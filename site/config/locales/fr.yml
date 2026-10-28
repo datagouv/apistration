@@ -382,6 +382,10 @@ fr:
           option:
             one: "%{count} mois"
             other: "%{count} mois"
+        allowed_ips:
+          label: "IP autorisées"
+          hint: "Une IP ou plage CIDR par ligne, au moins une, fixées à la création du jeton : seuls les appels venant de ces adresses sont acceptés."
+          envelope: "Elles doivent être incluses dans les plages autorisées de l'habilitation : %{ranges}."
         notice: "Le jeton porte tous les droits de l'habilitation. Les autres contacts de l'habilitation sont prévenus par mail."
         submit: "Créer le jeton"
         cancel: "Annuler"
@@ -510,6 +514,8 @@ fr:
       token_card:
         created_by: "Créé le %{date} par %{name}"
         created: "Créé le %{date}"
+        allowed_ips: "IP :"
+        no_allowed_ips: "IP : aucune restriction propre"
         transfer: "Transmettre"
         stats: "Statistiques"
         revoke: "Révoquer"
