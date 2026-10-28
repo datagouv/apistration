@@ -57,6 +57,31 @@ RSpec.describe JwtTokenService do
             expect(subject.scopes).to eq(['valid'])
           end
 
+          its(:token_allowed_ips) { is_expected.to eq([]) }
+
+          context 'when the token is restricted to some IPs' do
+            before { token.update!(allowed_ips: ['203.0.113.0/28', '198.51.100.12']) }
+
+            its(:token_allowed_ips) { is_expected.to eq(['203.0.113.0/28', '198.51.100.12/32']) }
+          end
+
+          context 'when siade is deployed before the site migration adds the token IPs' do
+            before do
+              token
+              ActiveRecord::Base.connection.remove_column(:tokens, :allowed_ips)
+              Token.reset_column_information
+            end
+
+            after do
+              ActiveRecord::Base.connection.add_column(:tokens, :allowed_ips, :cidr, array: true, default: [], null: false)
+              Token.reset_column_information
+            end
+
+            it 'still resolves the token, without IP restriction of its own' do
+              expect(subject).to have_attributes(id: uid, token_allowed_ips: [])
+            end
+          end
+
           it 'takes expiration from db, not token' do
             expect(subject.exp).to eq(expiration_date)
           end
