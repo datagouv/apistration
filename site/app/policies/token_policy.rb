@@ -13,6 +13,12 @@ class TokenPolicy < ApplicationPolicy
     contact? && token.active?
   end
 
+  def extend?
+    contact? &&
+      token.extendable? &&
+      authorization_request.eligible_for_token_creation?
+  end
+
   private
 
   def contact?
