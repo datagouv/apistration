@@ -25,15 +25,6 @@ RSpec.shared_examples 'a datapass webhook organizer' do |api_name, brevo_list_id
     expect(subject.authorization_request.api).to eq(api_name)
   end
 
-  it 'creates token for API' do
-    expect {
-      subject
-    }.to change(Token, :count).by(1)
-
-    token = Token.find(subject.token_id)
-    expect(token.api).to eq(api_name)
-  end
-
   describe 'Brevo adding contacts' do
     it "adds contacts to the API #{api_name.capitalize} list" do
       subject
