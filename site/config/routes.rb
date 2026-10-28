@@ -49,7 +49,9 @@ Rails.application.routes.draw do
     resource :settings, only: %i[show update], path: 'parametres'
     resources :contacts, only: %i[create edit update destroy], path: 'parametres/contacts', path_names: { edit: 'modifier' }
     resources :use_cases, only: %i[new create edit update destroy], path: 'parametres/cas-usage', path_names: { new: 'nouveau', edit: 'modifier' }
-    resources :authorization_requests, only: %i[index], path: 'habilitations'
+    resources :authorization_requests, only: %i[index], path: 'habilitations' do
+      resource :token, only: %i[create], path: 'jeton', controller: 'authorization_request_tokens'
+    end
     resources :delegations, only: %i[index], path: 'delegations'
     resources :tokens, only: %i[index create edit update] do
       member do
