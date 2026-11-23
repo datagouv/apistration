@@ -24,7 +24,7 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
       within_tab('general') { expect(page).to have_text(editor.siret) }
       expect(page).to have_no_field('editor_siret')
       expect(page).to have_no_field('editor_role')
-      expect(page).to have_no_field('editor_editor_tokens_enabled')
+      expect(page).to have_no_field('editor_editor_tokens_ready')
     end
 
     it 'displays the allowed IPs read-only, without an editable field' do
@@ -87,8 +87,8 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
     it 'does not let the editor tamper with its allowed IPs nor its token settings' do
       expect {
         page.driver.submit :patch, editor_settings_path(onglet: 'security'), editor: { deployment_type: 'on_premise', allowed_ips: '9.9.9.9' }
-        page.driver.submit :patch, editor_settings_path(onglet: 'general'), editor: { description: 'Logiciel enfance', copy_token: '1', editor_tokens_enabled: '1' }
-      }.not_to(change { editor.reload.slice(:allowed_ips, :copy_token, :editor_tokens_enabled) })
+        page.driver.submit :patch, editor_settings_path(onglet: 'general'), editor: { description: 'Logiciel enfance', copy_token: '1', editor_tokens_ready: '1' }
+      }.not_to(change { editor.reload.slice(:allowed_ips, :copy_token, :editor_tokens_ready) })
 
       expect(editor).to have_attributes(deployment_type: 'on_premise', description: 'Logiciel enfance')
     end
