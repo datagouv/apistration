@@ -7,5 +7,5 @@
   data-turbo-frame="main-modal-content"
   data-turbo-prefetch="false"
 >
-  <%= t('shared.tokens.reveal_token_button.cta') %>
+  <%= t('shared.tokens.reveal_token_button.cta') %><% if local_assigns[:name_for_screen_readers] %><span class="fr-sr-only"> « <%= token.name %> »</span><% end %>
 </a>
