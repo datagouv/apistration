@@ -1,4 +1,4 @@
-class GIPMDS::ServiceCivique::MakeRequest < MockedInteractor
+class GIPMDS::ServiceCivique::MakeRequest < MakeRequest::Get
   SERVICE_CIVIQUE_CODE = '89'.freeze
   PERIODE_COUVERTE = 5.years
 

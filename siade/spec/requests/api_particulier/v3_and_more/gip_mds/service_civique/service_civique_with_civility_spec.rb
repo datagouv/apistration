@@ -24,11 +24,11 @@ RSpec.describe 'GIPMDS: Servicecivique With Civility', api: :particulier, type: 
         ]
       )
 
-      let(:nomNaissance) { 'DUPONT' }
-      let(:'prenoms[]') { %w[MARIE LOUISE] }
-      let(:anneeDateNaissance) { 1998 }
-      let(:moisDateNaissance) { 3 }
-      let(:jourDateNaissance) { 15 }
+      let(:nomNaissance) { 'Dupont' }
+      let(:'prenoms[]') { %w[jean charlie] }
+      let(:anneeDateNaissance) { 2008 }
+      let(:moisDateNaissance) { 1 }
+      let(:jourDateNaissance) { 1 }
 
       unauthorized_request
 
@@ -40,6 +40,8 @@ RSpec.describe 'GIPMDS: Servicecivique With Civility', api: :particulier, type: 
 
       describe 'with valid token and mandatory params', :valid do
         describe 'when found' do
+          before { stub_gip_mds_service_civique_valid }
+
           response '200', 'Identité trouvée' do
             description SwaggerData.get('gip_mds.service_civique.description')
 
@@ -54,14 +56,26 @@ RSpec.describe 'GIPMDS: Servicecivique With Civility', api: :particulier, type: 
         end
 
         describe 'when not found' do
-          let(:nomNaissance) { 'INCONNU' }
-          let(:'prenoms[]') { %w[PERSONNE] }
-          let(:anneeDateNaissance) { 1990 }
-          let(:moisDateNaissance) { 1 }
-          let(:jourDateNaissance) { 1 }
+          before { stub_gip_mds_service_civique_not_found }
 
           response '404', 'Non trouvée' do
             build_rswag_example(NotFoundError.new('GIP-MDS'))
+
+            schema '$ref' => '#/components/schemas/Error'
+
+            run_test!
+          end
+        end
+
+        describe 'when too many individuals match' do
+          before { stub_gip_mds_service_civique_too_many_individus }
+
+          response '422', 'Entité non traitable' do
+            build_rswag_example(ProviderUnprocessableEntityError.new(
+              'GIP-MDS',
+              :ambiguous_identity,
+              "Les paramètres d'identité correspondent à plusieurs personnes. Nous ne pouvons pas fournir les informations de service civique pour cet individu."
+            ))
 
             schema '$ref' => '#/components/schemas/Error'
 
