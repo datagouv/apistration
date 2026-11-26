@@ -81,6 +81,14 @@ class EditorDelegationBatch
     pending_requests.one?
   end
 
+  def conventions?
+    return @conventions if defined?(@conventions)
+
+    @conventions = requests.joins(:cadre_juridique_document_attachment).exists?
+    preload_conventions if @conventions
+    @conventions
+  end
+
   def establishment(siret)
     establishments[siret]
   end
@@ -96,6 +104,10 @@ class EditorDelegationBatch
   end
 
   private
+
+  def preload_conventions
+    ActiveRecord::Associations::Preloader.new(records: pending_requests, associations: { cadre_juridique_document_attachment: :blob }).call
+  end
 
   def establishments
     @establishments ||= ::Organization.where(siret: requests.select(:siret)).index_by(&:siret)
