@@ -212,7 +212,7 @@ class Seeds
     hoptis_establishments.each do |siret, denomination|
       find_or_create_organization(siret, denomination:)
       dpo = siret.start_with?('834567893') ? {} : hoptis_data_protection_officer
-      request = create_editor_delegation_request(use_case, siret, 'creches@yopmail.com', **dpo)
+      request = create_editor_delegation_request(use_case, siret, 'creches@yopmail.com', **dpo, **hoptis_business_contact(siret, denomination))
       attach_convention(request) unless siret.start_with?('867901225')
     end
   end
@@ -230,6 +230,18 @@ class Seeds
       'CRÈCHE LES PETITS LOUPS' => %w[85679011800017 85679011800025 85679011800033],
       'CRÈCHE PIROUETTE' => %w[86790122500013 86790122500021]
     }.flat_map { |denomination, sirets| sirets.map { |siret| [siret, denomination] } }
+  end
+
+  def hoptis_business_contact(siret, denomination)
+    return {} if siret.start_with?('867901225')
+
+    {
+      contact_metier_given_name: 'Morgan',
+      contact_metier_family_name: denomination.split.last.capitalize,
+      contact_metier_email: "direction-#{siret}@yopmail.com",
+      contact_metier_phone_number: '0102030405',
+      contact_metier_job_title: 'Direction de la crèche'
+    }
   end
 
   def hoptis_data_protection_officer
