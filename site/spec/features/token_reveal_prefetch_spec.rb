@@ -14,7 +14,13 @@ RSpec.describe 'Token reveal links hovered without a click', :js do
       visit api_particulier_authorization_request_path(id: authorization_request.id)
     end
 
-    it 'emits no token reveal' do
+    it 'emits no token reveal from the simplified view' do
+      expect { hover_and_let_the_browser_settle(:link, 'Le copier dans mon logiciel') }.not_to emit_security_event('token.api_token.revealed')
+    end
+
+    it 'emits no token reveal from the expert view' do
+      find('label', text: 'Vue experte').click
+
       expect { hover_and_let_the_browser_settle(:link, 'Afficher le jeton') }.not_to emit_security_event('token.api_token.revealed')
     end
   end

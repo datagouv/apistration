@@ -1,0 +1,23 @@
+<div class="fr-tile fr-tile--horizontal fr-enlarge-link">
+  <div class="fr-tile__body">
+    <div class="fr-tile__content">
+      <h3 class="fr-tile__title">
+        <%= link_to title, path,
+          id:,
+          aria: { controls: 'main-modal' },
+          data: { fr_opened: false, turbo_frame: 'main-modal-content', turbo_prefetch: false } %>
+      </h3>
+      <p class="fr-tile__desc"><%= description %></p>
+    </div>
+  </div>
+  <div class="fr-tile__header">
+    <div class="fr-tile__pictogram">
+      <% artwork = asset_path("artwork/pictograms/#{picto}.svg") %>
+      <svg aria-hidden="true" class="fr-artwork" viewBox="0 0 80 80" width="80px" height="80px">
+        <% %w[decorative minor major].each do |part| %>
+          <use class="fr-artwork-<%= part %>" href="<%= artwork %>#artwork-<%= part %>"></use>
+        <% end %>
+      </svg>
+    </div>
+  </div>
+</div>

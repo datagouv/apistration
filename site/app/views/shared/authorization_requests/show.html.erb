@@ -3,71 +3,83 @@
   <%= render partial: 'shared/authorization_requests/breadcrumb', locals: { authorization_request: @authorization_request } %>
 
   <div class="fr-grid-row">
-    <div class="fr-col-12">
-      <header class="fr-mb-4w">
-        <%= render partial: 'shared/authorization_requests/header', locals: { authorization_request: @authorization_request } %>
-        <%= render partial: 'shared/authorization_requests/contacts', locals: { authorization_request: @authorization_request } %>
+    <div class="fr-col-12 account-view account-view--simple" data-controller="account-view">
+      <header class="account-view__top fr-mb-4w">
+        <div>
+          <%= render partial: 'shared/authorization_requests/header', locals: { authorization_request: @authorization_request } %>
+          <%= render partial: 'shared/authorization_requests/contacts', locals: { authorization_request: @authorization_request } %>
 
-        <div class="fr-mt-3w">
-          <%= external_link_to datapass_authorization_request_url(@authorization_request),
-            class: %w(fr-btn fr-btn--lg fr-icon-external-link-line fr-btn--icon-right) do %>
-            <%= t('.datapass_cta', external_id: @authorization_request.external_id) %>
-          <% end %>
+          <div class="fr-mt-3w">
+            <%= external_link_to datapass_authorization_request_url(@authorization_request),
+              class: %w(fr-btn fr-btn--lg fr-icon-external-link-line fr-btn--icon-right) do %>
+              <%= t('.datapass_cta', external_id: @authorization_request.external_id) %>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="fr-toggle fr-toggle--label-left account-view__toggle" title="<%= t('.expert_view.tooltip') %>">
+          <input type="checkbox" class="fr-toggle__input" id="expert_view_toggle" aria-describedby="expert_view_hint" data-account-view-target="toggle" data-action="account-view#switch">
+          <label class="fr-toggle__label" for="expert_view_toggle" data-fr-checked-label="<%= t('.expert_view.on') %>" data-fr-unchecked-label="<%= t('.expert_view.off') %>"><%= t('.expert_view.label') %></label>
+          <p id="expert_view_hint" class="fr-sr-only"><%= t('.expert_view.tooltip') %></p>
         </div>
       </header>
 
-      <%= render 'shared/authorization_requests/token_manager', authorization_request: @authorization_request, tokens: @tokens %>
+      <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, tokens: @tokens %>
 
-      <% if @active_delegations.any? || (@available_editors.any? && @authorization_request.eligible_for_token_creation?) %>
-        <section id="habilitation_delegations" class="fr-mb-6w">
-          <h2 class="fr-h3"><%= t('.delegations.title').html_safe %></h2>
-          <p class="fr-mb-2w"><%= t('.delegations.description') %></p>
+      <div class="account-view__expert">
+        <%= render 'shared/authorization_requests/token_manager', authorization_request: @authorization_request, tokens: @tokens %>
 
-          <% if @active_delegations.any? %>
-            <div class="fr-table fr-table--stretch">
-              <div class="fr-table__wrapper">
-                <div class="fr-table__container">
-                  <div class="fr-table__content">
-                    <table>
-                      <caption class="fr-sr-only"><%= t('.delegations.title').html_safe %></caption>
-                      <thead>
-                        <tr>
-                          <th scope="col"><%= t('.delegations.editor') %></th>
-                          <th scope="col"><%= t('.delegations.status') %></th>
-                          <th scope="col"><%= t('.delegations.actions') %></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <% @active_delegations.each do |delegation| %>
-                          <tr id="<%= dom_id(delegation) %>">
-                            <td><%= delegation.editor.name %></td>
-                            <td>
-                              <p class="fr-badge fr-badge--green-emeraude"><%= t('.delegations.status_active') %></p>
-                            </td>
-                            <td>
-                              <%= button_to t('.delegations.revoke'), authorization_request_delegation_path(@authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--secondary' %>
-                            </td>
+        <% if @active_delegations.any? || (@available_editors.any? && @authorization_request.eligible_for_token_creation?) %>
+          <section id="habilitation_delegations" class="fr-mb-6w">
+            <h2 class="fr-h3"><%= t('.delegations.title').html_safe %></h2>
+            <p class="fr-mb-2w"><%= t('.delegations.description') %></p>
+
+            <% if @active_delegations.any? %>
+              <div class="fr-table fr-table--stretch">
+                <div class="fr-table__wrapper">
+                  <div class="fr-table__container">
+                    <div class="fr-table__content">
+                      <table>
+                        <caption class="fr-sr-only"><%= t('.delegations.title').html_safe %></caption>
+                        <thead>
+                          <tr>
+                            <th scope="col"><%= t('.delegations.editor') %></th>
+                            <th scope="col"><%= t('.delegations.status') %></th>
+                            <th scope="col"><%= t('.delegations.actions') %></th>
                           </tr>
-                        <% end %>
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody>
+                          <% @active_delegations.each do |delegation| %>
+                            <tr id="<%= dom_id(delegation) %>">
+                              <td><%= delegation.editor.name %></td>
+                              <td>
+                                <p class="fr-badge fr-badge--green-emeraude"><%= t('.delegations.status_active') %></p>
+                              </td>
+                              <td>
+                                <%= button_to t('.delegations.revoke'), authorization_request_delegation_path(@authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--secondary' %>
+                              </td>
+                            </tr>
+                          <% end %>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          <% end %>
-
-          <% if @available_editors.any? && @authorization_request.eligible_for_token_creation? %>
-            <%= form_with url: authorization_request_delegations_path(@authorization_request), method: :post, class: 'fr-mt-2w' do |f| %>
-              <div class="fr-select-group">
-                <%= f.label :editor_id, t('.delegations.add_label'), class: 'fr-label' %>
-                <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') }, class: 'fr-select' %>
-              </div>
-              <%= f.submit t('.delegations.add_submit'), class: 'fr-btn fr-mt-1w' %>
             <% end %>
-          <% end %>
-        </section>
-      <% end %>
+
+            <% if @available_editors.any? && @authorization_request.eligible_for_token_creation? %>
+              <%= form_with url: authorization_request_delegations_path(@authorization_request), method: :post, class: 'fr-mt-2w' do |f| %>
+                <div class="fr-select-group">
+                  <%= f.label :editor_id, t('.delegations.add_label'), class: 'fr-label' %>
+                  <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') }, class: 'fr-select' %>
+                </div>
+                <%= f.submit t('.delegations.add_submit'), class: 'fr-btn fr-mt-1w' %>
+              <% end %>
+            <% end %>
+          </section>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
