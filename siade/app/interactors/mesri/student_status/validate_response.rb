@@ -3,6 +3,7 @@ class MESRI::StudentStatus::ValidateResponse < ValidateResponse
 
   def call
     resource_not_found! if http_not_found?
+    internal_server_error! if http_internal_error?
 
     return if http_ok? && valid_json? && data_present?
 

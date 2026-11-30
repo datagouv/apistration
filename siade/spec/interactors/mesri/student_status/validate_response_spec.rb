@@ -68,6 +68,19 @@ RSpec.describe MESRI::StudentStatus::ValidateResponse, type: :validate_response 
       end
     end
 
+    context 'when MESRI answers a 500 with a null body' do
+      let(:response) do
+        instance_double(Net::HTTPInternalServerError, code:, body:)
+      end
+
+      let(:code) { '500' }
+      let(:body) { 'null' }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
+    end
+
     context 'with a 400 code' do
       let(:response) do
         instance_double(Net::HTTPBadRequest, code:, body:)
