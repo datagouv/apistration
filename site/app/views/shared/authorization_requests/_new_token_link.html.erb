@@ -1,0 +1,6 @@
+<%= link_to label,
+  new_authorization_request_token_path(authorization_request_id: authorization_request.id),
+  id:,
+  class: 'fr-btn fr-btn--icon-left fr-icon-add-line',
+  aria: { controls: 'main-modal' },
+  data: { fr_opened: false, turbo_frame: 'main-modal-content', turbo_prefetch: false } %>

@@ -7,12 +7,7 @@
       <span class="fr-text--md fr-text-mention--grey"><%= t('.count', count: active_tokens.size, max: AuthorizationRequest::MAX_ACTIVE_TOKENS) %></span>
     </h2>
     <% if can_create %>
-      <%= link_to t('.create'),
-        new_authorization_request_token_path(authorization_request_id: authorization_request.id),
-        id: :new_token_link,
-        class: 'fr-btn fr-btn--icon-left fr-icon-add-line',
-        aria: { controls: 'main-modal' },
-        data: { fr_opened: false, turbo_frame: 'main-modal-content', turbo_prefetch: false } %>
+      <%= render 'shared/authorization_requests/new_token_link', authorization_request:, label: t('.create'), id: :new_token_link %>
     <% end %>
   </div>
 
