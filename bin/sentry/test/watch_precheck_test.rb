@@ -221,6 +221,48 @@ class SentryWatchPrecheckTest < Minitest::Test
     end
   end
 
+  def test_an_issue_triaged_three_times_in_the_last_24_hours_is_left_to_a_human_instead_of_starting_a_fourth_session
+    now = LAST_SUCCESS_AT + 600
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: LAST_SUCCESS_AT + 60)]
+    earlier_claims = [[TEAMMATE, now - 82_800], [FakeSentry::ME, now - 7200, 'reclaim 1'], [TEAMMATE, now - 3600, 'reclaim 2']]
+      .map { |user, at, suffix| [user, at, [SentryWatchPrecheck::CLAIM_NOTE, suffix && "since its regression of #{at.utc.iso8601(6)}"].compact.join(' ')] }
+    at(now) do
+      with_sentry(issues:, regressions: { '1' => LAST_SUCCESS_AT + 60 }, notes: { '1' => earlier_claims }) do |sentry|
+        assert_equal [1, "left to a human, triaged 3 times or more in 24h: SIADE-BACKEND-1\n", ''], run_precheck
+        assert_equal({ '1' => 1 }, sentry.claims_by(FakeSentry::ME))
+      end
+    end
+  end
+
+  def test_an_issue_whose_third_claim_of_the_day_is_our_own_from_a_failed_run_is_handed_again
+    now = LAST_SUCCESS_AT + 600
+    regressed_at = LAST_SUCCESS_AT + 60
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: regressed_at)]
+    claims = [[TEAMMATE, now - 82_800], [TEAMMATE, now - 7200, 'a'], [FakeSentry::ME, now - 300, 'b']]
+      .map { |user, at, suffix| [user, at, [SentryWatchPrecheck::CLAIM_NOTE, suffix && "since its regression of #{at.utc.iso8601(6)}"].compact.join(' ')] }
+    at(now) do
+      with_sentry(issues:, regressions: { '1' => regressed_at }, notes: { '1' => claims }) do |sentry|
+        _, handed = run_precheck_and_parse
+
+        assert_equal ['1'], handed.map { |i| i['id'] }
+        assert_equal({ '1' => 1 }, sentry.claims_by(FakeSentry::ME))
+      end
+    end
+  end
+
+  def test_an_issue_triaged_twice_in_the_last_24_hours_is_still_handed
+    now = LAST_SUCCESS_AT + 600
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: LAST_SUCCESS_AT + 60)]
+    earlier_claims = [[TEAMMATE, now - 90_000], [TEAMMATE, now - 82_800], [TEAMMATE, now - 3600, "#{SentryWatchPrecheck::CLAIM_NOTE} since its regression of #{(now - 3600).utc.iso8601(6)}"]]
+    at(now) do
+      with_sentry(issues:, regressions: { '1' => LAST_SUCCESS_AT + 60 }, notes: { '1' => earlier_claims }) do
+        _, handed = run_precheck_and_parse
+
+        assert_equal ['1'], handed.map { |i| i['id'] }
+      end
+    end
+  end
+
   def test_an_issue_a_teammate_claimed_since_it_appeared_is_left_to_them
     issues = [issue('1', first_seen: LAST_SUCCESS_AT + 60)]
     with_sentry(issues:, notes: { '1' => [[TEAMMATE, LAST_SUCCESS_AT + 120]] }) do |sentry|

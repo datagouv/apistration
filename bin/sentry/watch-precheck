@@ -19,6 +19,8 @@ class SentryWatchPrecheck
   CLAIM_NOTE = 'Triage claimed by the ags job sentry-watch'
   REGRESSION_CLAIM_NOTE = /\A#{Regexp.escape(CLAIM_NOTE)} since its regression of \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\z/
   CLAIM_SETTLING = 3
+  RECENT_CLAIMS_WINDOW = 24 * 3600
+  MAX_RECENT_CLAIMS = 3
   LOOKBACK_BEFORE_FIRST_SUCCESS = 6 * 3600
   AUTHENTICATION_STATUSES = %w[401 403].freeze
   OUTAGE_TOLERANCE = 30 * 60
@@ -52,7 +54,8 @@ class SentryWatchPrecheck
   end
 
   def run
-    exit_code = report(*claim(PROJECTS.flat_map { |project| candidates(project) }))
+    looping, candidates = PROJECTS.flat_map { |project| candidates(project) }.partition { |candidate| looping?(candidate) }
+    exit_code = report(*claim(candidates), looping)
     FileUtils.rm_f(outage_file)
     exit_code
   rescue UnavailableAPI => e
@@ -61,12 +64,25 @@ class SentryWatchPrecheck
 
   private
 
-  def report(claimed, held)
-    return skip('no new or regressed issue') if claimed.empty? && held.empty?
-    return skip("every new or regressed issue is claimed by a teammate: #{held.map(&:short_id).join(', ')}") if claimed.empty?
+  def report(claimed, held, looping)
+    return skip('no new or regressed issue') if [claimed, held, looping].all?(&:empty?)
+    return skip(skipped_reasons(held, looping)) if claimed.empty?
 
     puts JSON.pretty_generate(claimed.map { |candidate| summarize(candidate) })
     0
+  end
+
+  def skipped_reasons(held, looping)
+    [
+      ("every new or regressed issue is claimed by a teammate: #{held.map(&:short_id).join(', ')}" if held.any?),
+      ("left to a human, triaged #{MAX_RECENT_CLAIMS} times or more in 24h: #{looping.map(&:short_id).join(', ')}" if looping.any?),
+    ].compact.join("\n")
+  end
+
+  def looping?(candidate)
+    return false if first_claim(candidate)
+
+    claim_notes(candidate).count { |note| Time.iso8601(note['dateCreated']) >= Time.now - RECENT_CLAIMS_WINDOW } >= MAX_RECENT_CLAIMS
   end
 
   def candidates(project)

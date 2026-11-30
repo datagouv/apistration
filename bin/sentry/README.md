@@ -94,7 +94,9 @@ tard. La première note gagne (date et id attribués par Sentry), comptée
 depuis la régression pour une issue régressée, depuis toujours pour une
 nouvelle ; le perdant retire la sienne et ne transmet pas
 l'issue. Une issue déjà revendiquée par soi lors d'un run échoué est
-retransmise.
+retransmise. Une issue revendiquée 3 fois ou plus en 24 h, par n'importe
+qui, n'est plus transmise et reste à un humain : garde-fou contre une
+boucle de triage, quel que soit ce que conclut la session.
 
 ```bash
 AGS_JOB_STATE_DIR=tmp AGS_LAST_SUCCESS_AT=2026-11-03T00:00:00Z bin/sentry/watch-precheck
