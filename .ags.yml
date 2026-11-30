@@ -2,9 +2,13 @@ version: 1
 
 jobs:
   weekly-dependencies-bump:
-    schedule: "0 9 * * 1"
+    schedule: "0 9,14 * * 1"
     catch_up: "12h"
     precheck: |
+      if [ -n "$AGS_LAST_SUCCESS_AT" ] && ruby -rtime -rdate -e 'monday = Date.today - ((Date.today.wday - 1) % 7); exit(Time.iso8601(ARGV[0]) >= monday.to_time)' "$AGS_LAST_SUCCESS_AT"; then
+        echo "Already ran this week, at $AGS_LAST_SUCCESS_AT"
+        exit 1
+      fi
       fields='__typename id number
         assignees(first: 20) { nodes { login } }
         assignedTimeline: timelineItems(itemTypes: [ASSIGNED_EVENT], last: 50) {
@@ -29,8 +33,19 @@ jobs:
                 | . as $login
                 | select(([$item.assignedTimeline.nodes[] | select(.assignee.login == $login) | .createdAt] | max // "") >= $cutoff)
                 | "held \($item.number) \($login)" ) )'
+      bounded_gh() {
+        perl -e '
+          $limit = shift;
+          defined($pid = fork) or die "fork: $!";
+          exec @ARGV or die "exec: $!" unless $pid;
+          $SIG{ALRM} = sub { kill "TERM", $pid; sleep 1; kill "KILL", $pid; exit 124 };
+          alarm $limit;
+          waitpid $pid, 0;
+          exit($? & 127 ? 128 + ($? & 127) : $? >> 8)
+        ' "${gh_limit:-8}" gh "$@"
+      }
       scan() {
-        gh api graphql -F owner='{owner}' -F repo='{repo}' -f query="$query" --jq "$lines"
+        bounded_gh api graphql -F owner='{owner}' -F repo='{repo}' -f query="$query" --jq "$lines"
       }
       assignments() {
         mutation=$1
@@ -41,13 +56,24 @@ jobs:
           n=$((n + 1))
           calls="$calls a$n: $mutation(input: {assignableId: \"$id\", assigneeIds: [\"$me\"]}) { clientMutationId }"
         done
-        gh api graphql -f query="mutation { $calls }" --silent
+        bounded_gh api graphql -f query="mutation { $calls }" --silent
       }
       field() {
         printf '%s\n' "$state" | awk "$1"
       }
 
-      sleep $(($(od -An -N2 -tu2 /dev/urandom) % 40))
+      release_unless_claimed() {
+        if [ -z "$claimed" ] && [ -n "$items" ]; then
+          if gh_limit=3 assignments removeAssigneesFromAssignable $items >/dev/null 2>&1; then
+            echo "Released the assignments taken by this precheck"
+          else
+            echo "Could not release the assignments taken by this precheck" >&2
+            exit 2
+          fi
+        fi
+      }
+
+      sleep $(($(od -An -N2 -tu2 /dev/urandom) % 10))
       state=$(scan) || exit 2
       me=$(field '$1 == "me" { print $2 }')
       prs=$(field '$1 == "item" && $2 == "PullRequest"' | wc -l | tr -d ' ')
@@ -57,6 +83,8 @@ jobs:
       if [ -n "$held" ]; then echo "$held"; exit 1; fi
 
       items=$(field '$1 == "item" { print $3 }')
+      trap release_unless_claimed EXIT
+      trap 'exit 2' INT TERM HUP
       mine=$(field '$1 == "item" && $5 == "true" { print $3 }')
       if [ -n "$mine" ]; then assignments removeAssigneesFromAssignable $mine || exit 2; fi
       assignments addAssigneesToAssignable $items || exit 2
@@ -65,10 +93,10 @@ jobs:
       state=$(scan) || exit 2
       held=$(field '$1 == "held" { print "#" $2 " assigned to " $3 " meanwhile" }')
       if [ -n "$held" ]; then
-        assignments removeAssigneesFromAssignable $items || exit 2
         echo "$held"
         exit 1
       fi
+      claimed=yes
       echo "Claimed: $(field '$1 == "item" { print $4 }' | tr '\n' ' ')"
     prompt: |
       Run the weekly-dependencies-bump project skill. Teammates run this

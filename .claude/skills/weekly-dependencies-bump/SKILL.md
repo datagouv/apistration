@@ -18,7 +18,10 @@ assignment of the open Dependabot PRs and of the `bundler-audit` issue,
 all of them at once: one item assigned to someone else less than 24h ago
 means another pass is running or waits on a decision, so leave the whole
 pass. Older assignments are leftovers of a crashed run or of last week's
-questions: ignore them, the pass re-triages those PRs.
+questions: ignore them, the pass re-triages those PRs. A precheck that
+fails or is interrupted after assigning releases what it took, and the
+job runs again at 14:00 on a machine whose 9:00 pass did not succeed,
+reclaiming its own items.
 
 Run by hand, claim the same way before writing anything (push, PR,
 approval, merge):
