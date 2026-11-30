@@ -29,7 +29,7 @@ class SentryWatchPrecheck
 
   class UnavailableAPI < StandardError; end
 
-  Candidate = Struct.new(:project, :issue, :regressed_at) do
+  Candidate = Struct.new(:project, :issue, :regressed_at, :escalated_at) do
     def id
       issue['id']
     end
@@ -39,7 +39,11 @@ class SentryWatchPrecheck
     end
 
     def claimable_since
-      regressed_at || Time.at(0)
+      reopened_at || Time.at(0)
+    end
+
+    def reopened_at
+      regressed_at || escalated_at
     end
   end
 
@@ -66,7 +70,7 @@ class SentryWatchPrecheck
   end
 
   def candidates(project)
-    (regressed_issues(project) + new_issues(project)).uniq(&:id)
+    (regressed_issues(project) + escalated_issues(project) + new_issues(project)).uniq(&:id)
   end
 
   def new_issues(project)
@@ -78,6 +82,13 @@ class SentryWatchPrecheck
     search(project, "is:unresolved is:regressed level:#{LEVELS}").filter_map do |issue|
       regressed_at = last_regression_at(issue['id'])
       Candidate.new(project, issue, regressed_at) if regressed_at && regressed_at >= since
+    end
+  end
+
+  def escalated_issues(project)
+    search(project, "is:unresolved is:escalating level:#{LEVELS}").filter_map do |issue|
+      escalated_at = escalation_after_archive_at(issue['id'])
+      Candidate.new(project, issue, nil, escalated_at) if escalated_at && escalated_at >= since
     end
   end
 
@@ -137,10 +148,18 @@ class SentryWatchPrecheck
   end
 
   def last_regression_at(issue_id)
-    activities(issue_id)
-      .select { |activity| activity['type'] == 'set_regression' }
-      .map { |activity| Time.iso8601(activity['dateCreated']) }
-      .max
+    last_activity_at(activities(issue_id), 'set_regression')
+  end
+
+  def last_activity_at(history, type)
+    history.select { |activity| activity['type'] == type }.map { |activity| Time.iso8601(activity['dateCreated']) }.max
+  end
+
+  def escalation_after_archive_at(issue_id)
+    history = activities(issue_id)
+    archived_at = last_activity_at(history, 'set_ignored')
+    escalated_at = last_activity_at(history, 'set_escalating')
+    escalated_at if archived_at && escalated_at && escalated_at > archived_at
   end
 
   def activities(issue_id)
@@ -284,6 +303,8 @@ class SentryWatchPrecheck
       last_seen: issue['lastSeen'],
       regressed: !candidate.regressed_at.nil?,
       regressed_at: candidate.regressed_at&.utc&.iso8601,
+      escalated: !candidate.escalated_at.nil?,
+      escalated_at: candidate.escalated_at&.utc&.iso8601,
       url: issue['permalink'],
     }
   end

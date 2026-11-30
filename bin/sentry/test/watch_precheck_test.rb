@@ -18,9 +18,10 @@ class SentryWatchPrecheckTest < Minitest::Test
 
     attr_reader :notes
 
-    def initialize(issues, regressions, notes, racing_teammate)
+    def initialize(issues, regressions, notes, racing_teammate, history = {})
       @issues = issues
       @regressions = regressions
+      @history = history
       @notes = notes.transform_values { |claims| claims.map { |user, at, text = SentryWatchPrecheck::CLAIM_NOTE| note(user, at, text) } }
       @racing_teammate = racing_teammate
     end
@@ -80,13 +81,16 @@ class SentryWatchPrecheckTest < Minitest::Test
 
     def activities(issue_id)
       regressions = [@regressions[issue_id]].flatten.compact.map { |at| { 'type' => 'set_regression', 'dateCreated' => at.iso8601 } }
-      json({ 'activity' => [{ 'type' => 'note', 'dateCreated' => Time.now.iso8601, 'data' => { 'text' => 'a human comment' } }, *regressions, *notes_of(issue_id)] })
+      history = @history.fetch(issue_id, []).map { |type, at| { 'type' => type, 'dateCreated' => at.iso8601 } }
+      json({ 'activity' => [{ 'type' => 'note', 'dateCreated' => Time.now.iso8601, 'data' => { 'text' => 'a human comment' } }, *regressions, *history, *notes_of(issue_id)] })
     end
 
     def matches?(issue, query)
       query.split.all? do |term|
         case term
+        when 'is:unresolved' then issue['status'] == 'unresolved'
         when 'is:regressed' then @regressions.key?(issue['id'])
+        when 'is:escalating' then issue['substatus'] == 'escalating'
         when /\AfirstSeen:>=(.+)\z/ then Time.iso8601(issue['firstSeen']) >= Time.iso8601("#{Regexp.last_match(1)}Z")
         when /\AlastSeen:>=(.+)\z/ then Time.iso8601(issue['lastSeen']) >= Time.iso8601("#{Regexp.last_match(1)}Z")
         else true
@@ -177,6 +181,42 @@ class SentryWatchPrecheckTest < Minitest::Test
   def test_a_regression_older_than_the_last_success_is_not_handed_again
     issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: LAST_SUCCESS_AT + 120)]
     with_sentry(issues:, regressions: { '1' => LAST_SUCCESS_AT - 60 }) do
+      assert_equal [1, "no new or regressed issue\n", ''], run_precheck
+    end
+  end
+
+  def test_noise_archived_until_escalating_is_not_handed_again_while_its_events_keep_coming
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT + 60, last_seen: LAST_SUCCESS_AT + 600, status: 'ignored', substatus: 'archived_until_escalating')]
+    with_sentry(issues:, history: { '1' => [['set_ignored', LAST_SUCCESS_AT + 120]] }) do |sentry|
+      assert_equal [1, "no new or regressed issue\n", ''], run_precheck
+      assert_empty sentry.claims_by(FakeSentry::ME)
+    end
+  end
+
+  def test_archived_noise_whose_volume_escalates_since_the_last_success_is_handed_again
+    escalated_at = LAST_SUCCESS_AT + 60
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: escalated_at, substatus: 'escalating')]
+    history = { '1' => [['set_ignored', LAST_SUCCESS_AT - 3600], ['set_escalating', escalated_at]] }
+    with_sentry(issues:, history:, notes: { '1' => [[TEAMMATE, LAST_SUCCESS_AT - 7200]] }) do |sentry|
+      exit_code, handed = run_precheck_and_parse
+
+      assert_equal 0, exit_code
+      assert_equal [['1', false, true, escalated_at.iso8601]], handed.map { |i| [i['id'], i['regressed'], i['escalated'], i['escalated_at']] }
+      assert_equal({ '1' => 1 }, sentry.claims_by(FakeSentry::ME))
+    end
+  end
+
+  def test_an_escalation_older_than_the_last_success_is_not_handed_again
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 86_400, last_seen: LAST_SUCCESS_AT + 60, substatus: 'escalating')]
+    history = { '1' => [['set_ignored', LAST_SUCCESS_AT - 3600], ['set_escalating', LAST_SUCCESS_AT - 60]] }
+    with_sentry(issues:, history:) do
+      assert_equal [1, "no new or regressed issue\n", ''], run_precheck
+    end
+  end
+
+  def test_a_spike_of_an_issue_never_archived_is_not_handed_again
+    issues = [issue('1', first_seen: LAST_SUCCESS_AT - 600, last_seen: LAST_SUCCESS_AT + 60, substatus: 'escalating')]
+    with_sentry(issues:, history: { '1' => [['set_escalating', LAST_SUCCESS_AT + 60]] }) do
       assert_equal [1, "no new or regressed issue\n", ''], run_precheck
     end
   end
@@ -361,9 +401,11 @@ class SentryWatchPrecheckTest < Minitest::Test
 
   private
 
-  def issue(id, first_seen:, last_seen: first_seen, project: 'siade-backend')
+  def issue(id, first_seen:, last_seen: first_seen, project: 'siade-backend', status: 'unresolved', substatus: nil)
     {
       'project' => project,
+      'status' => status,
+      'substatus' => substatus,
       'id' => id,
       'shortId' => "#{project.upcase}-#{id}",
       'title' => 'NoMethodError',
@@ -379,8 +421,8 @@ class SentryWatchPrecheckTest < Minitest::Test
     FakeResponse.new('503', '<html><body>Service Unavailable</body></html>', 'text/html')
   end
 
-  def with_sentry(issues: [], regressions: {}, notes: {}, racing_teammate: nil)
-    sentry = FakeSentry.new(issues, regressions, notes, racing_teammate)
+  def with_sentry(issues: [], regressions: {}, notes: {}, racing_teammate: nil, history: {})
+    sentry = FakeSentry.new(issues, regressions, notes, racing_teammate, history)
     replacing(Kernel, :sleep, ->(_seconds) { sentry.settle }) { stub_http(sentry) { yield sentry } }
   end
 
