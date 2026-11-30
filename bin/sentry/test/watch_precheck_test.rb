@@ -298,10 +298,57 @@ class SentryWatchPrecheckTest < Minitest::Test
     end
   end
 
+  def test_a_sentry_too_slow_to_answer_within_the_run_budget_skips_the_run_before_the_ags_timeout
+    issues = (1..30).map { |id| issue(id.to_s, first_seen: LAST_SUCCESS_AT + id) }
+    clock = 0
+    slow_sentry = FakeSentry.new(issues, {}, {}, nil)
+    slow_sentry.define_singleton_method(:request) do |request|
+      clock += 10
+      super(request)
+    end
+    replacing(Process, :clock_gettime, ->(*) { clock }) do
+      replacing(Kernel, :sleep, ->(seconds) { clock += seconds }) do
+        stub_http(slow_sentry) do
+          exit_code, stdout, stderr = run_precheck
+
+          assert_equal 1, exit_code
+          assert_match(/Sentry API unavailable.*run budget of 45s exhausted/, stdout)
+          assert_empty stderr
+          assert_operator clock, :<, 60
+        end
+      end
+    end
+  end
+
+  def test_a_sentry_answer_dragging_past_the_run_budget_is_cut_and_skips_the_run
+    clock = 0
+    slow_sentry = FakeSentry.new([], {}, {}, nil)
+    slow_sentry.define_singleton_method(:request) do |request|
+      Kernel.sleep(2)
+      super(request)
+    end
+    replacing(Process, :clock_gettime, ->(*) { clock }) do
+      clock = 0
+      precheck = SentryWatchPrecheck.new
+      clock = SentryWatchPrecheck::RUN_BUDGET - 0.2
+      stub_http(slow_sentry) do
+        exit_code = nil
+        started = Time.now
+        stdout, stderr = capture_io { Dir.chdir(@workdir) { exit_code = precheck.run } }
+
+        assert_equal 1, exit_code
+        assert_match(/Sentry API unavailable/, stdout)
+        assert_empty stderr
+        assert_operator Time.now - started, :<, 1.5
+      end
+    end
+  end
+
   def test_a_missing_token_fails_at_once
     File.delete(File.join(@workdir, '.sentry_token'))
     with_sentry do
-      assert_raises(Errno::ENOENT) { run_precheck }
+      error = assert_raises(RuntimeError) { run_precheck }
+      assert_match(/\.sentry_token not found/, error.message)
     end
   end
 

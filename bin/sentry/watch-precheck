@@ -7,6 +7,7 @@ require 'net/http'
 require 'open3'
 require 'openssl'
 require 'time'
+require 'timeout'
 
 class SentryWatchPrecheck
   API_URL = 'https://errors.data.gouv.fr/api/0'
@@ -22,6 +23,9 @@ class SentryWatchPrecheck
   AUTHENTICATION_STATUSES = %w[401 403].freeze
   OUTAGE_TOLERANCE = 30 * 60
   OUTAGE_INTERRUPTION = 15 * 60
+  RUN_BUDGET = 45
+  OPEN_TIMEOUT = 10
+  READ_TIMEOUT = 30
 
   class UnavailableAPI < StandardError; end
 
@@ -37,6 +41,10 @@ class SentryWatchPrecheck
     def claimable_since
       regressed_at || Time.at(0)
     end
+  end
+
+  def initialize
+    @deadline = monotonic_now + RUN_BUDGET
   end
 
   def run
@@ -76,10 +84,16 @@ class SentryWatchPrecheck
   def claim(candidates)
     existing = candidates.to_h { |candidate| [candidate.id, first_claim(candidate)] }
     posted = candidates.reject { |candidate| existing[candidate.id] }.to_h { |candidate| [candidate.id, post_claim(candidate)] }
-    Kernel.sleep(CLAIM_SETTLING) unless posted.empty?
+    settle unless posted.empty?
     candidates.partition do |candidate|
       posted.key?(candidate.id) ? won?(candidate, posted[candidate.id]) : existing[candidate.id].dig('user', 'id') == me
     end
+  end
+
+  def settle
+    raise UnavailableAPI, "Sentry API too slow: run budget of #{RUN_BUDGET}s exhausted" if remaining_budget < CLAIM_SETTLING
+
+    Kernel.sleep(CLAIM_SETTLING)
   end
 
   def post_claim(candidate)
@@ -204,9 +218,23 @@ class SentryWatchPrecheck
   end
 
   def transmit(request)
-    Net::HTTP.start(request.uri.host, request.uri.port, use_ssl: true, read_timeout: 30) { |http| http.request(request) }
+    remaining = remaining_budget
+    raise UnavailableAPI, "Sentry API too slow: run budget of #{RUN_BUDGET}s exhausted" unless remaining.positive?
+
+    timeouts = { open_timeout: [OPEN_TIMEOUT, remaining].min, read_timeout: [READ_TIMEOUT, remaining].min, max_retries: 0 }
+    Timeout.timeout(remaining) do
+      Net::HTTP.start(request.uri.host, request.uri.port, use_ssl: true, **timeouts) { |http| http.request(request) }
+    end
   rescue Timeout::Error, SocketError, SystemCallError, EOFError, IOError, OpenSSL::SSL::SSLError, Net::HTTPBadResponse => e
     raise UnavailableAPI, "Sentry API unreachable: #{e.class}"
+  end
+
+  def remaining_budget
+    @deadline - monotonic_now
+  end
+
+  def monotonic_now
+    Process.clock_gettime(Process::CLOCK_MONOTONIC)
   end
 
   def parse(response)
@@ -237,7 +265,9 @@ class SentryWatchPrecheck
   def token_file(name)
     return name if File.exist?(name)
 
-    common_dir, = Open3.capture2('git', 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    common_dir, status = Open3.capture2('git', 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    raise "#{name} not found and not in a git checkout to look for it at the repository root" unless status.success?
+
     File.join(File.dirname(common_dir.strip), name)
   end
 
