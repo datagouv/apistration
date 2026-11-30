@@ -213,7 +213,7 @@ class Seeds
       find_or_create_organization(siret, denomination:)
       dpo = siret.start_with?('834567893') ? {} : hoptis_data_protection_officer
       request = create_editor_delegation_request(use_case, siret, 'creches@yopmail.com', **dpo, **hoptis_business_contact(siret, denomination))
-      attach_convention(request) unless siret.start_with?('867901225')
+      attach_convention(request)
     end
   end
 

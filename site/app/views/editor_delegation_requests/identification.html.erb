@@ -31,29 +31,20 @@
     </ol>
     <p class="fr-text--sm">Vous soumettez au nom de votre organisation, et non en votre nom propre.</p>
 
-    <% if @batch.contact_email.blank? %>
-      <div class="fr-alert fr-alert--warning">
-        <p>
-          <%= editor_name %> ne nous a pas transmis l'adresse électronique du demandeur de cette demande.
-          Demandez-lui de la compléter&nbsp;: vous recevrez alors un nouveau lien.
-        </p>
-      </div>
-    <% else %>
-      <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
-        <p>Identifiez-vous avec le compte ProConnect de <strong><%= @batch.masked_contact_email %></strong>.</p>
-      </div>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
+      <p>Identifiez-vous avec le compte ProConnect de <strong><%= @batch.masked_contact_email %></strong>.</p>
+    </div>
 
-      <div class="fr-connect-group">
-        <%= form_with(url: proconnect_login_path(@batch), method: :post, data: { turbo: false }) do |f| %>
-          <%= f.button class: %w(fr-connect fr-connect-proconnect), id: 'login_pro_connect' do %>
-            <span class="fr-connect__login">S’identifier avec</span>
-            <span class="fr-connect__brand">ProConnect</span>
-          <% end %>
+    <div class="fr-connect-group">
+      <%= form_with(url: proconnect_login_path(@batch), method: :post, data: { turbo: false }) do |f| %>
+        <%= f.button class: %w(fr-connect fr-connect-proconnect), id: 'login_pro_connect' do %>
+          <span class="fr-connect__login">S’identifier avec</span>
+          <span class="fr-connect__brand">ProConnect</span>
         <% end %>
-        <p>
-          <%= external_link_to 'https://www.proconnect.gouv.fr/' do %>Qu’est-ce que ProConnect ?<% end %>
-        </p>
-      </div>
-    <% end %>
+      <% end %>
+      <p>
+        <%= external_link_to 'https://www.proconnect.gouv.fr/' do %>Qu’est-ce que ProConnect ?<% end %>
+      </p>
+    </div>
   </div>
 </div>

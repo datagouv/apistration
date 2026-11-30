@@ -13,6 +13,7 @@ class EditorDelegationRequest::Import < ApplicationInteractor
 
   def call
     reject_unknown_columns
+    reject_rows_without_contact_email
 
     context.rows.each { |row| import_row(row) }
 
@@ -64,6 +65,13 @@ class EditorDelegationRequest::Import < ApplicationInteractor
     return if unknown_columns.empty?
 
     context.fail!(message: "Colonnes inconnues : #{unknown_columns.map { |column| column || '(sans en-tête)' }.join(', ')}")
+  end
+
+  def reject_rows_without_contact_email
+    sirets = context.rows.select { |row| row['contact_email'].blank? }.pluck('siret')
+    return if sirets.empty?
+
+    context.fail!(message: "Email du demandeur manquant pour : #{sirets.join(', ')}")
   end
 
   def unknown_columns

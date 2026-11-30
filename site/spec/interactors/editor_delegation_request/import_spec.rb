@@ -6,7 +6,7 @@ RSpec.describe EditorDelegationRequest::Import do
   let(:rows) do
     [
       { 'siret' => '21340172201787', 'contact_email' => ' achats@saint-exemple.fr ' },
-      { 'siret' => '213 401 722 01795', 'contact_email' => nil },
+      { 'siret' => '213 401 722 01795', 'contact_email' => 'creche@exemple.fr' },
       { 'siret' => '213401722', 'contact_email' => 'siren@exemple.fr' },
       { 'siret' => '21340172201788', 'contact_email' => 'luhn@exemple.fr' },
       { 'siret' => '21340172201787', 'contact_email' => 'doublon@exemple.fr' },
@@ -23,7 +23,7 @@ RSpec.describe EditorDelegationRequest::Import do
     expect { result }.to change(EditorDelegationRequest, :count).by(2)
 
     expect(result.created.map(&:siret)).to contain_exactly('21340172201787', '21340172201795')
-    expect(result.created.map(&:contact_email)).to contain_exactly('achats@saint-exemple.fr', nil)
+    expect(result.created.map(&:contact_email)).to contain_exactly('achats@saint-exemple.fr', 'creche@exemple.fr')
   end
 
   context 'when the editor provides the data protection officer' do
@@ -85,6 +85,17 @@ RSpec.describe EditorDelegationRequest::Import do
 
       expect(result).to be_failure
       expect(result.message).to eq('Colonnes inconnues : contact_metir_email')
+    end
+  end
+
+  context 'when the editor left the contact email of a row empty' do
+    let(:rows) { [{ 'siret' => '21340172201787', 'contact_email' => 'achats@saint-exemple.fr' }, { 'siret' => '21340172201795', 'contact_email' => ' ' }] }
+
+    it 'imports nothing and names the SIRET, the editor having to provide every email' do
+      expect { result }.not_to change(EditorDelegationRequest, :count)
+
+      expect(result).to be_failure
+      expect(result.message).to eq('Email du demandeur manquant pour : 21340172201795')
     end
   end
 

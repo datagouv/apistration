@@ -365,15 +365,4 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       expect(page).to have_no_button('Soumettre la demande')
     end
   end
-
-  context 'when the editor gave no contact email' do
-    let(:editor_delegation_request) { create_request('21340172201787', contact_email: nil) }
-
-    it 'offers no identification, since nobody could sign' do
-      visit editor_delegation_request.invitation_path
-
-      expect(page).to have_text('ne nous a pas transmis l\'adresse électronique du demandeur')
-      expect(page).to have_no_button('login_pro_connect')
-    end
-  end
 end

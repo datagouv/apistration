@@ -53,6 +53,7 @@ class EditorDelegationRequest < ApplicationRecord
   generates_token_for :invitation
 
   validates :siret, format: { with: /\A\d{14}\z/ }, uniqueness: { scope: :editor_delegation_campaign_id }
+  validates :contact_email, presence: true
   validates :authorization_request_id, uniqueness: true, allow_nil: true
   validates :delegue_protection_donnees_email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }, on: %i[data_protection_officer submission]
   validates :terms_of_service_accepted, :data_protection_officer_informed, acceptance: { accept: true, allow_nil: false }, on: :submission

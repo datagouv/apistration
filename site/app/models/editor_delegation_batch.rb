@@ -15,8 +15,6 @@ class EditorDelegationBatch
   end
 
   def requests
-    return EditorDelegationRequest.none if contact_email.blank?
-
     editor_delegation_campaign.editor_delegation_requests.where(contact_email:).order(:siret)
   end
 
@@ -29,7 +27,7 @@ class EditorDelegationBatch
   end
 
   def signatory?(user)
-    contact_email.present? && user.present? && user.email.to_s.strip.downcase == contact_email
+    user.present? && user.email.to_s.strip.downcase == contact_email
   end
 
   def organizations
@@ -94,7 +92,7 @@ class EditorDelegationBatch
   end
 
   def masked_contact_email
-    local, domain = contact_email.to_s.split('@', 2)
+    local, domain = contact_email.split('@', 2)
 
     "#{local.to_s.split('.').map { |part| "#{part.first}***" }.join('.')}@#{domain}"
   end
