@@ -22,7 +22,7 @@
   <% if scope_groups.any? || use_case.other_scope_groups.any? %>
     <%= hidden_field_tag 'editor_use_case[scopes][]', '', id: nil %>
     <% scope_groups.each do |group, options| %>
-      <%= render 'shared/editor_use_cases/scope_group', use_case:, group:, options:, muted: false %>
+      <%= render 'shared/editor_use_cases/scope_group', group:, options:, selected: use_case.scopes, input_name: 'editor_use_case[scopes][]' %>
     <% end %>
     <% other_groups = use_case.other_scope_groups %>
     <% if other_groups.any? %>
@@ -34,7 +34,7 @@
         </h3>
         <div class="fr-collapse" id="editor-use-case-other-scopes">
           <% other_groups.each do |group, options| %>
-            <%= render 'shared/editor_use_cases/scope_group', use_case:, group:, options:, muted: true %>
+            <%= render 'shared/editor_use_cases/scope_group', group:, options:, selected: use_case.scopes, input_name: 'editor_use_case[scopes][]', muted: true %>
           <% end %>
         </div>
       </section>

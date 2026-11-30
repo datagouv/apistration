@@ -25,13 +25,8 @@
 
 <% if scopes_by_group.any? %>
   <%= render layout: 'section', locals: { title: 'Les données' } do %>
-    <% scopes_by_group.each do |group, names| %>
-      <p class="fr-text--bold fr-mb-1v"><%= group %></p>
-      <ul>
-        <% names.each do |name| %>
-          <li><%= name %></li>
-        <% end %>
-      </ul>
+    <% scopes_by_group.each do |group, options| %>
+      <%= render 'shared/editor_use_cases/scope_group', group:, options:, selected: options.map(&:last), input_name: 'delegation_scopes[]', disabled: true %>
     <% end %>
   <% end %>
 <% end %>

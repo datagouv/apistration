@@ -206,6 +206,10 @@
   color: var(--text-mention-grey);
 }
 
+.editor-scopes-group--readonly .fr-checkbox-group input[type="checkbox"]:disabled + .fr-label {
+  color: var(--text-default-grey);
+}
+
 @media (max-width: 48em) {
   .editor-scopes-group__grid {
     grid-template-columns: 1fr;

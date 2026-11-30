@@ -25,7 +25,7 @@ class DatapassDefinition
     scopes
       .select { |scope| values.include?(scope['value']) }
       .group_by { |scope| scope['group'] }
-      .transform_values { |grouped_scopes| grouped_scopes.map { |scope| scope['name'] } }
+      .transform_values { |grouped_scopes| grouped_scopes.map { |scope| [scope['name'], scope['value']] } }
   end
 
   private
