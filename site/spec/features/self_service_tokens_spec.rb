@@ -101,6 +101,64 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
     end
   end
 
+  describe 'simplified view, shown by default' do
+    let!(:token) { create(:token, authorization_request:, name: 'Production', exp: 6.months.from_now.to_i) }
+
+    before { login_as(contact_metier) }
+
+    it 'offers to send the token to a technical provider or to copy it into a software' do
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_link('Le transmettre à mon prestataire', href: token_transfer_path(id: token.id))
+        expect(page).to have_link('Le copier dans mon logiciel', href: token_path(id: token.id))
+        expect(page).to have_no_link('Le prolonger')
+      end
+    end
+
+    it 'also offers to extend a token expiring within 30 days' do
+      token.update!(exp: 20.days.from_now.to_i)
+
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_link('Le prolonger', href: token_extension_path(id: token.id))
+      end
+    end
+
+    it 'announces a revocation scheduled before the expiry, with its date' do
+      token.update!(blacklisted_at: 2.days.from_now)
+
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_text("sa révocation est programmée le #{2.days.from_now.strftime('%d/%m/%Y')}")
+        expect(page).to have_no_text('il expire le')
+      end
+    end
+
+    it 'announces the expiry when it comes before a scheduled revocation' do
+      token.update!(exp: 5.days.from_now.to_i, blacklisted_at: 20.days.from_now)
+
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_text("il expire le #{5.days.from_now.strftime('%d/%m/%Y')}")
+        expect(page).to have_no_text('révocation est programmée')
+      end
+    end
+
+    it 'offers to create a token when none is active' do
+      token.update!(blacklisted_at: 1.day.ago)
+
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_link('Créer mon jeton')
+      end
+    end
+  end
+
   describe 'naming rules' do
     before do
       login_as(demandeur)
