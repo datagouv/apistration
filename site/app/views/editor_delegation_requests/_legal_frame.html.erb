@@ -1,10 +1,12 @@
 <% legal_frame = delegation_legal_frame(@batch) %>
-<% if legal_frame.any? %>
-  <p>
-    <strong>Cadre juridique&nbsp;:</strong>
-    <%= legal_frame['cadre_juridique_nature'] %>
+<% if legal_frame['cadre_juridique_nature'] %>
+  <p class="fr-mb-1w">Le cadre juridique est le suivant&nbsp;:</p>
+  <blockquote class="fr-highlight fr-ml-0 fr-mb-3w">
+    <p><%= legal_frame['cadre_juridique_nature'] %></p>
     <% if legal_frame['cadre_juridique_url'] %>
-      <%= external_link_to legal_frame['cadre_juridique_nature'] ? 'voir le texte' : 'voir le texte de référence', legal_frame['cadre_juridique_url'] %>
+      <p class="fr-text--sm"><%= external_link_to 'Voir le texte', legal_frame['cadre_juridique_url'] %></p>
     <% end %>
-  </p>
+  </blockquote>
+<% elsif legal_frame['cadre_juridique_url'] %>
+  <p>Le cadre juridique est le suivant&nbsp;: <%= external_link_to 'voir le texte de référence', legal_frame['cadre_juridique_url'] %></p>
 <% end %>

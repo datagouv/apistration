@@ -9,11 +9,19 @@ class EditorDelegationCampaign < ApplicationRecord
   validates :api, inclusion: { in: APIS }
   validates :datapass_form_uid, presence: true, uniqueness: { scope: :editor_id }
 
+  delegate :name, to: :datapass_formulaire, prefix: true
+
   def datapass_data
-    DatapassFormulaire.find(datapass_form_uid, api:).data.merge(data)
+    datapass_formulaire.data.merge(data)
   end
 
   def datapass_definition
     DatapassDefinition.find(api)
+  end
+
+  private
+
+  def datapass_formulaire
+    DatapassFormulaire.find(datapass_form_uid, api:)
   end
 end

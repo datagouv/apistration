@@ -16,6 +16,12 @@ module EditorDelegationRequestsHelper
     {}
   end
 
+  def delegation_procedure_name(batch)
+    batch.datapass_formulaire_name.presence
+  rescue DatapassAPIClient::Error, DatapassFormulaire::NotFound
+    nil
+  end
+
   def of_editor(editor)
     name = editor.name.strip
 

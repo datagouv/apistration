@@ -58,8 +58,8 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       expect(page).to have_text('Vos 2 habilitations DataPass')
       expect(page).to have_css('.fr-stepper__title', text: 'S’identifier')
       expect(page).to have_text('Complétez ou vérifiez le délégué à la protection des données')
-      expect(page).to have_text('Cadre juridique')
-      expect(page).to have_text('Omnikles')
+      expect(page).to have_text('Vous allez soumettre 2 demandes d’habilitation DataPass, une par établissement, pour la démarche « API Entreprise - Marchés publics », en déléguant l’accès technique à l’API Entreprise à l’éditeur Omnikles.')
+      expect(page).to have_css('blockquote', text: 'Marchés publics')
       expect(page).to have_text('a***@saint-exemple.fr')
       expect(page).to have_no_text('21340172201787')
 
