@@ -94,6 +94,63 @@ RSpec.describe 'API Particulier: birth commune deduced from its name (transcogag
     before { stub_mesri_with_civility_valid }
 
     it_behaves_like 'an endpoint deducing the birth commune from its name'
+
+    describe 'in staging, where providers are mocked' do
+      let(:params) do
+        civility_params.merge(
+          nomNaissance: 'De Carvalho',
+          prenoms: %w[Alexandra],
+          anneeDateNaissance: '2000',
+          moisDateNaissance: '03',
+          jourDateNaissance: '14',
+          sexeEtatCivil: 'F',
+          nomCommuneNaissance:,
+          codeCogInseeDepartementNaissance: '69'
+        )
+      end
+
+      let(:mocked_student) do
+        payload = YAML.load_file(Rails.root.join('config/mock_payloads/api_particulier_v3_mesri_statut_etudiant_with_civility/civility_etudiant_inscrit_de_carvalho_alexandra.yml'))['payload']
+
+        JSON.parse(payload)
+      end
+
+      before do
+        allow(Rails.env).to receive(:staging?).and_return(true)
+      end
+
+      context 'when the birth commune is one of the mocked communes' do
+        let(:nomCommuneNaissance) { 'lyon' }
+
+        it 'returns the mocked student born in this commune without calling INSEE nor MESRI' do
+          call_endpoint
+
+          expect(response).to have_http_status(:ok)
+          expect(response_json).to eq(mocked_student.deep_symbolize_keys)
+          expect(a_request(:get, /#{insee_communes_url}/)).not_to have_been_made
+          expect(provider_request).not_to have_been_made
+        end
+
+        it 'reports the mocked commune lookup as found' do
+          allow(MonitoringService.instance).to receive(:track).and_call_original
+
+          call_endpoint
+
+          expect(MonitoringService.instance).to have_received(:track).with('debug', /api_particulier_insee_metadonnees_communes .* : OK\z/)
+        end
+      end
+
+      context 'when the birth commune is not one of the mocked communes' do
+        let(:nomCommuneNaissance) { 'Villeurbanne' }
+
+        it 'returns the INSEE not found error' do
+          call_endpoint
+
+          expect(response).to have_http_status(:not_found)
+          expect(response_json[:errors].first[:code]).to eq(NotFoundError.new('INSEE', 'irrelevant').code)
+        end
+      end
+    end
   end
 
   describe 'CNOUS student scholarship' do
