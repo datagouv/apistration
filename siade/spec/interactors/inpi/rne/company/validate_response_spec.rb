@@ -30,6 +30,16 @@ RSpec.describe INPI::RNE::Company::ValidateResponse, type: :validate_response do
     its(:errors) { is_expected.to include(instance_of(NotFoundError)) }
   end
 
+  context 'when INPI RNE answers a 500 with a serverError body' do
+    let(:response) do
+      instance_double(Net::HTTPInternalServerError, code: '500', body: '{"code":"500","message":"Connection timed out [tcp://redis:6379]","type":"serverError"}')
+    end
+
+    it { is_expected.to be_a_failure }
+
+    its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
+  end
+
   context 'with a 429 error' do
     let(:response) { instance_double(Net::HTTPTooManyRequests, code: '429') }
 
