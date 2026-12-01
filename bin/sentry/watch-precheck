@@ -7,6 +7,7 @@ require 'net/http'
 require 'open3'
 require 'openssl'
 require 'time'
+require 'timeout'
 
 class SentryWatchPrecheck
   API_URL = 'https://errors.data.gouv.fr/api/0'
@@ -18,14 +19,19 @@ class SentryWatchPrecheck
   CLAIM_NOTE = 'Triage claimed by the ags job sentry-watch'
   REGRESSION_CLAIM_NOTE = /\A#{Regexp.escape(CLAIM_NOTE)} since its regression of \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z\z/
   CLAIM_SETTLING = 3
+  RECENT_CLAIMS_WINDOW = 24 * 3600
+  MAX_RECENT_CLAIMS = 3
   LOOKBACK_BEFORE_FIRST_SUCCESS = 6 * 3600
   AUTHENTICATION_STATUSES = %w[401 403].freeze
   OUTAGE_TOLERANCE = 30 * 60
   OUTAGE_INTERRUPTION = 15 * 60
+  RUN_BUDGET = 45
+  OPEN_TIMEOUT = 10
+  READ_TIMEOUT = 30
 
   class UnavailableAPI < StandardError; end
 
-  Candidate = Struct.new(:project, :issue, :regressed_at) do
+  Candidate = Struct.new(:project, :issue, :regressed_at, :escalated_at) do
     def id
       issue['id']
     end
@@ -35,12 +41,21 @@ class SentryWatchPrecheck
     end
 
     def claimable_since
-      regressed_at || Time.at(0)
+      reopened_at || Time.at(0)
+    end
+
+    def reopened_at
+      regressed_at || escalated_at
     end
   end
 
+  def initialize
+    @deadline = monotonic_now + RUN_BUDGET
+  end
+
   def run
-    exit_code = report(*claim(PROJECTS.flat_map { |project| candidates(project) }))
+    looping, candidates = PROJECTS.flat_map { |project| candidates(project) }.partition { |candidate| looping?(candidate) }
+    exit_code = report(*claim(candidates), looping)
     FileUtils.rm_f(outage_file)
     exit_code
   rescue UnavailableAPI => e
@@ -49,16 +64,29 @@ class SentryWatchPrecheck
 
   private
 
-  def report(claimed, held)
-    return skip('no new or regressed issue') if claimed.empty? && held.empty?
-    return skip("every new or regressed issue is claimed by a teammate: #{held.map(&:short_id).join(', ')}") if claimed.empty?
+  def report(claimed, held, looping)
+    return skip('no new or regressed issue') if [claimed, held, looping].all?(&:empty?)
+    return skip(skipped_reasons(held, looping)) if claimed.empty?
 
     puts JSON.pretty_generate(claimed.map { |candidate| summarize(candidate) })
     0
   end
 
+  def skipped_reasons(held, looping)
+    [
+      ("every new or regressed issue is claimed by a teammate: #{held.map(&:short_id).join(', ')}" if held.any?),
+      ("left to a human, triaged #{MAX_RECENT_CLAIMS} times or more in 24h: #{looping.map(&:short_id).join(', ')}" if looping.any?),
+    ].compact.join("\n")
+  end
+
+  def looping?(candidate)
+    return false if first_claim(candidate)
+
+    claim_notes(candidate).count { |note| Time.iso8601(note['dateCreated']) >= Time.now - RECENT_CLAIMS_WINDOW } >= MAX_RECENT_CLAIMS
+  end
+
   def candidates(project)
-    (regressed_issues(project) + new_issues(project)).uniq(&:id)
+    (regressed_issues(project) + escalated_issues(project) + new_issues(project)).uniq(&:id)
   end
 
   def new_issues(project)
@@ -73,13 +101,26 @@ class SentryWatchPrecheck
     end
   end
 
+  def escalated_issues(project)
+    search(project, "is:unresolved is:escalating level:#{LEVELS}").filter_map do |issue|
+      escalated_at = escalation_after_archive_at(issue['id'])
+      Candidate.new(project, issue, nil, escalated_at) if escalated_at && escalated_at >= since
+    end
+  end
+
   def claim(candidates)
     existing = candidates.to_h { |candidate| [candidate.id, first_claim(candidate)] }
     posted = candidates.reject { |candidate| existing[candidate.id] }.to_h { |candidate| [candidate.id, post_claim(candidate)] }
-    Kernel.sleep(CLAIM_SETTLING) unless posted.empty?
+    settle unless posted.empty?
     candidates.partition do |candidate|
       posted.key?(candidate.id) ? won?(candidate, posted[candidate.id]) : existing[candidate.id].dig('user', 'id') == me
     end
+  end
+
+  def settle
+    raise UnavailableAPI, "Sentry API too slow: run budget of #{RUN_BUDGET}s exhausted" if remaining_budget < CLAIM_SETTLING
+
+    Kernel.sleep(CLAIM_SETTLING)
   end
 
   def post_claim(candidate)
@@ -123,10 +164,18 @@ class SentryWatchPrecheck
   end
 
   def last_regression_at(issue_id)
-    activities(issue_id)
-      .select { |activity| activity['type'] == 'set_regression' }
-      .map { |activity| Time.iso8601(activity['dateCreated']) }
-      .max
+    last_activity_at(activities(issue_id), 'set_regression')
+  end
+
+  def last_activity_at(history, type)
+    history.select { |activity| activity['type'] == type }.map { |activity| Time.iso8601(activity['dateCreated']) }.max
+  end
+
+  def escalation_after_archive_at(issue_id)
+    history = activities(issue_id)
+    archived_at = last_activity_at(history, 'set_ignored')
+    escalated_at = last_activity_at(history, 'set_escalating')
+    escalated_at if archived_at && escalated_at && escalated_at > archived_at
   end
 
   def activities(issue_id)
@@ -204,9 +253,23 @@ class SentryWatchPrecheck
   end
 
   def transmit(request)
-    Net::HTTP.start(request.uri.host, request.uri.port, use_ssl: true, read_timeout: 30) { |http| http.request(request) }
+    remaining = remaining_budget
+    raise UnavailableAPI, "Sentry API too slow: run budget of #{RUN_BUDGET}s exhausted" unless remaining.positive?
+
+    timeouts = { open_timeout: [OPEN_TIMEOUT, remaining].min, read_timeout: [READ_TIMEOUT, remaining].min, max_retries: 0 }
+    Timeout.timeout(remaining) do
+      Net::HTTP.start(request.uri.host, request.uri.port, use_ssl: true, **timeouts) { |http| http.request(request) }
+    end
   rescue Timeout::Error, SocketError, SystemCallError, EOFError, IOError, OpenSSL::SSL::SSLError, Net::HTTPBadResponse => e
     raise UnavailableAPI, "Sentry API unreachable: #{e.class}"
+  end
+
+  def remaining_budget
+    @deadline - monotonic_now
+  end
+
+  def monotonic_now
+    Process.clock_gettime(Process::CLOCK_MONOTONIC)
   end
 
   def parse(response)
@@ -237,7 +300,9 @@ class SentryWatchPrecheck
   def token_file(name)
     return name if File.exist?(name)
 
-    common_dir, = Open3.capture2('git', 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    common_dir, status = Open3.capture2('git', 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    raise "#{name} not found and not in a git checkout to look for it at the repository root" unless status.success?
+
     File.join(File.dirname(common_dir.strip), name)
   end
 
@@ -254,6 +319,8 @@ class SentryWatchPrecheck
       last_seen: issue['lastSeen'],
       regressed: !candidate.regressed_at.nil?,
       regressed_at: candidate.regressed_at&.utc&.iso8601,
+      escalated: !candidate.escalated_at.nil?,
+      escalated_at: candidate.escalated_at&.utc&.iso8601,
       url: issue['permalink'],
     }
   end

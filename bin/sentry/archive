@@ -1,0 +1,58 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'json'
+require 'net/http'
+require 'open3'
+
+class SentryArchive
+  ISSUE_URL_PREFIX = 'https://errors.data.gouv.fr/api/0/issues/'
+  TOKEN_FILE = '.sentry_write_token'
+  ARCHIVED_UNTIL_ESCALATING = { status: 'ignored', substatus: 'archived_until_escalating', statusDetails: {} }.freeze
+
+  def initialize(issue_id)
+    raise ArgumentError, 'usage: bin/sentry/archive <numeric issue id, not short id>' unless issue_id.to_s.match?(/\A[1-9]\d*\z/)
+
+    @issue_id = Integer(issue_id, 10)
+  end
+
+  def run
+    response = put(ARCHIVED_UNTIL_ESCALATING)
+    raise "Sentry refused: HTTP #{response.code} #{response.body.to_s[0, 200]}" unless response.code == '200'
+
+    issue = JSON.parse(response.body)
+    archived = issue['status'] == 'ignored' && issue['substatus'] == 'archived_until_escalating'
+    raise "issue #{@issue_id} is #{issue.values_at('status', 'substatus').inspect}, not archived until escalating" unless archived
+
+    puts "issue #{@issue_id} archived until it escalates"
+  end
+
+  private
+
+  def put(body)
+    uri = URI("#{ISSUE_URL_PREFIX}#{@issue_id}/")
+    request = Net::HTTP::Put.new(uri)
+    request['Authorization'] = "Bearer #{File.read(token_file).strip}"
+    request['Content-Type'] = 'application/json'
+    request.body = JSON.generate(body)
+    Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30, max_retries: 0) { |http| http.request(request) }
+  end
+
+  def token_file
+    return TOKEN_FILE if File.exist?(TOKEN_FILE)
+
+    common_dir, status = Open3.capture2('git', 'rev-parse', '--path-format=absolute', '--git-common-dir')
+    raise "#{TOKEN_FILE} not found and not in a git checkout to look for it at the repository root" unless status.success?
+
+    File.join(File.dirname(common_dir.strip), TOKEN_FILE)
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  begin
+    SentryArchive.new(ARGV.first).run
+  rescue StandardError => e
+    warn "sentry-archive: #{e.message}"
+    exit 1
+  end
+end

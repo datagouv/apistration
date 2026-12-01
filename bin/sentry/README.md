@@ -76,8 +76,13 @@ Note : sur `siade-backend`, sans `--full`, `http_body` sera vide. Utiliser
 
 Liste en JSON les issues unresolved de niveau error/fatal des deux projets,
 apparues ou régressées depuis `AGS_LAST_SUCCESS_AT` (6 h avant le premier
-succès), dédupliquées. Exit 1 si rien de neuf. Une API en panne (429,
-5xx, page HTML) fait sauter le run ; elle devient une erreur après 30 min
+succès), ainsi que les issues archivées qui ont escaladé depuis, dédupliquées. Le bruit est archivé jusqu'à
+escalade (`archive`) plutôt que résolu : résolu, chaque event le faisait
+régresser et relançait une session (139 sur SIADE-BACKEND-39R en novembre
+2026). Une issue qui escalade sans avoir été archivée (pic d'une issue
+neuve) n'est pas retransmise. Exit 1 si rien de neuf. Une API en panne (429,
+5xx, page HTML, lenteur : connexion bornée à 10 s, run entier à 45 s sous
+le timeout de 60 s d'ags) fait sauter le run ; elle devient une erreur après 30 min
 de panne continue (état dans `AGS_JOB_STATE_DIR`). 401/403 : erreur
 immédiate. Prompt du job : `.ags/sentry-watch.md`.
 
@@ -89,18 +94,24 @@ tard. La première note gagne (date et id attribués par Sentry), comptée
 depuis la régression pour une issue régressée, depuis toujours pour une
 nouvelle ; le perdant retire la sienne et ne transmet pas
 l'issue. Une issue déjà revendiquée par soi lors d'un run échoué est
-retransmise.
+retransmise. Une issue revendiquée 3 fois ou plus en 24 h, par n'importe
+qui, n'est plus transmise et reste à un humain : garde-fou contre une
+boucle de triage, quel que soit ce que conclut la session.
 
 ```bash
 AGS_JOB_STATE_DIR=tmp AGS_LAST_SUCCESS_AT=2026-11-03T00:00:00Z bin/sentry/watch-precheck
 ruby bin/sentry/test/watch_precheck_test.rb  # Ruby stdlib, HTTP stubbé
 ```
 
-### resolve - Résoudre une issue
+### archive - Archiver une issue jusqu'à escalade
 
 ```bash
-bin/sentry/resolve 123456  # id numérique, pas le short id
+bin/sentry/archive 123456  # id numérique, pas le short id
 ```
+
+Sentry la garde archivée tant que son volume suit son rythme habituel, et
+la repasse unresolved (`escalating`) quand il explose : le précheck la
+retransmet alors.
 
 Token d'écriture distinct dans `.sentry_write_token` (scope `event:write`),
 cherché comme `.sentry_token`.
