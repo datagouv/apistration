@@ -33,6 +33,14 @@ class PDFExtractor
     @pages ||= pdf_reader.pages
   end
 
+  def first_page_with_text
+    @first_page_with_text ||= pages.find { |page| page.text.present? } || pages.first
+  end
+
+  def page_lines(page)
+    page.text.dup.force_encoding('UTF-8').split("\n").reject(&:empty?)
+  end
+
   private
 
   def raised_by_pdf_reader?(error)

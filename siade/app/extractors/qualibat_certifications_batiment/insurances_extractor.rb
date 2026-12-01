@@ -91,7 +91,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   end
 
   def first_page_chunks
-    @first_page_chunks ||= pages[0].text.force_encoding('UTF-8').split("\n").reject(&:empty?)
+    @first_page_chunks ||= page_lines(first_page_with_text)
   end
 
   def monitoring_service

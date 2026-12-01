@@ -77,7 +77,7 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
       cordistes: 'CORDISTES',
       verification_mesures_systemes_ventilation: 'VÉRIFICATIONS ET MESURES DES SYSTÈMES DE VENTILATION'
     }.each do |kind, identifier|
-      raise PDFNotSupported, kind if pages.first.text.include?(identifier)
+      raise PDFNotSupported, kind if first_page_with_text.text.include?(identifier)
     end
 
     extract_certifications!
@@ -88,6 +88,6 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
   end
 
   def first_page_chunks
-    @first_page_chunks ||= pages[0].text.force_encoding('UTF-8').split("\n").reject(&:empty?)
+    @first_page_chunks ||= page_lines(first_page_with_text)
   end
 end
