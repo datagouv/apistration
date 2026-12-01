@@ -32,6 +32,28 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
       end
     end
 
+    context 'when a page has no extractable text' do
+      let(:filename) { 'one_page_with_blank_page' }
+
+      it 'ignores the blank page and extracts the certifications of the other pages' do
+        expect(extract[:entity][:certifications]).to contain_exactly(
+          hash_including(code: '5111'),
+          hash_including(code: '5211')
+        )
+      end
+    end
+
+    context 'when the first page has no extractable text' do
+      let(:filename) { 'blank_page_then_one_page' }
+      let(:same_certificate_without_blank_page) do
+        described_class.new(Rails.root.join(pdf_path.sub(filename, 'one_page')).read).perform
+      end
+
+      it 'reads the dates, insurances and certifications from the next page' do
+        expect(extract).to eq(same_certificate_without_blank_page)
+      end
+    end
+
     context 'when the first page has no insurance label' do
       let(:filename) { 'without_insurance_labels' }
       let(:empty_insurance) { { nom: nil, identifiant: nil } }

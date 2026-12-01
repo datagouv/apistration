@@ -10,7 +10,7 @@ class QUALIBATCertificationsBatiment::CertificationsExtractor < PDFExtractor
   # rubocop:disable-next Metrics/MethodLength
   def certifications
     certifications_pages.each_with_object([]) do |page, certifications|
-      chunks = extract_chunks(page)
+      chunks = page_lines(page)
       last_line_before_certifications = chunks.find_index { |chunk| chunk.include?('d\'attribution') }
 
       next unless last_line_before_certifications
@@ -49,7 +49,7 @@ class QUALIBATCertificationsBatiment::CertificationsExtractor < PDFExtractor
 
   def certifications_pages
     valid_pages = pages.select do |page|
-      extract_chunks(page)[0..5].any? do |chunk|
+      page_lines(page)[0..5].any? do |chunk|
         chunk =~ /CERTIFICAT\s+QUALIBAT/i
       end
     end
@@ -106,9 +106,5 @@ class QUALIBATCertificationsBatiment::CertificationsExtractor < PDFExtractor
 
   def nomenclature_data
     @nomenclature_data ||= JSON.parse(File.read(NOMENCLATURE_PATH))
-  end
-
-  def extract_chunks(page)
-    page.text.force_encoding('UTF-8').split("\n").reject(&:empty?)
   end
 end
