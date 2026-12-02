@@ -16,6 +16,10 @@ class INSEE::CommuneINSEECode::BuildResource < BuildResource
 
   private
 
+  def use_mocked_data?
+    context.mocked_data.present?
+  end
+
   def code_insee
     if communes.one?
       communes.first['code']

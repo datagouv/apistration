@@ -139,9 +139,13 @@ class MakeRequest < ApplicationInteractor
   end
 
   def track_mock_operation
-    mocked_operation_ok = context.mocked_data.present? ? 'OK' : 'NOK'
+    mocked_operation_ok = mock_found? ? 'OK' : 'NOK'
 
     MonitoringService.instance.track('debug', "## Mocking operation #{operation_id} with params #{mocked_params} : #{mocked_operation_ok}")
+  end
+
+  def mock_found?
+    context.mocked_data.present?
   end
 
   def fail_to_request_provider!(provider_klass_error)

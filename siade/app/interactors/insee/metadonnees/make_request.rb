@@ -23,6 +23,20 @@ class INSEE::Metadonnees::MakeRequest < MakeRequest::Get
     }
   end
 
+  protected
+
+  def mock_call
+    context.response = INSEE::Metadonnees::MockedResponse.new(nom_commune_naissance)
+  end
+
+  def operation_id
+    'api_particulier_insee_metadonnees_communes'
+  end
+
+  def mock_found?
+    context.response.code == '200'
+  end
+
   private
 
   def base_url
