@@ -49,6 +49,12 @@ RSpec.describe ANTS::ExtraitImmatriculationVehicule::MakeRequest, type: :make_re
           .to_return(status: 401, body: '')
       end
       let!(:stubbed_authenticate) { stub_ants_authenticate }
+      let(:memory_cache) { ActiveSupport::Cache::MemoryStore.new }
+
+      before do
+        allow(Rails).to receive(:cache).and_return(memory_cache)
+        EncryptedCache.write(:'ants/authenticate', 'stale_token')
+      end
 
       it { is_expected.to be_a_success }
 
