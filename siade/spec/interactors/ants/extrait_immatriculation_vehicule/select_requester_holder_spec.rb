@@ -37,7 +37,7 @@ RSpec.describe ANTS::ExtraitImmatriculationVehicule::SelectRequesterHolder, type
     {
       'code' => 'TIT',
       'libelle' => 'Titulaire',
-      'identite' => { 'estPhysique' => false, 'nomNaiss' => nil, 'prenom' => nil, 'raisonSociale' => 'ACME' },
+      'identite' => titulaire['identite'].merge('estPhysique' => false, 'raisonSociale' => 'ACME'),
       'adresse' => {}
     }
   end
