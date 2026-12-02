@@ -80,6 +80,18 @@ RSpec.describe ANTS::ExtraitImmatriculationVehicule::BuildResource, type: :build
     end
   end
 
+  describe 'identite_particulier prenom when ANTS returns several first names' do
+    subject { instance.bundled_data.data.identite_particulier[:prenom] }
+
+    let(:holder) do
+      qualite = JSON.parse(body)['listeDossiers'][0]['personne']['qualiteType'][0]
+      qualite['identite']['prenom'] = 'JEAN PIERRE'
+      qualite
+    end
+
+    it { is_expected.to eq('JEAN') }
+  end
+
   describe 'statut_rattachement' do
     subject { instance.bundled_data.data.statut_rattachement }
 

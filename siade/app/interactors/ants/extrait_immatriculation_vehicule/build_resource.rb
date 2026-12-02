@@ -81,7 +81,7 @@ class ANTS::ExtraitImmatriculationVehicule::BuildResource < BuildResource
   def identite_particulier
     {
       nom: identite['nomNaiss'],
-      prenom: identite['prenom'],
+      prenom: identite['prenom']&.split&.first,
       sexe_etat_civil: SEXE_ETAT_CIVIL_BY_SIV2_CODE[identite['sexe']],
       code_departement_naissance: naissance.dig('departement', 'code')
     }.merge(date_naissance)
