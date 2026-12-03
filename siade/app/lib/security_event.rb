@@ -2,6 +2,8 @@ module SecurityEvent
   NOTIFICATION_NAME = 'security_event'.freeze
   CATALOG_PATH = Rails.root.join('config/security_events.yml')
   SERVICE = 'siade'.freeze
+  CAPABILITY_PATH = %r{\A(/api/attestations|/proxy/files|/proxy/inpi/download)/[^/]+}
+  FILTERED = '[FILTERED]'.freeze
 
   class UndeclaredError < StandardError; end
 
@@ -15,6 +17,10 @@ module SecurityEvent
 
     def api_client_actor
       { email: nil, role: 'api_client' }
+    end
+
+    def filtered_path(path)
+      path.squeeze('/').sub(CAPABILITY_PATH, "\\1/#{FILTERED}")
     end
 
     def catalog
