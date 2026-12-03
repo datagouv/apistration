@@ -2,6 +2,7 @@ module SecurityEvent
   NOTIFICATION_NAME = 'security_event'.freeze
   CATALOG_PATH = Rails.root.join('config/security_events.yml')
   SERVICE = 'siade'.freeze
+  REQUEST_CONTEXT_KEY = :security_event_request
   CAPABILITY_PATH = %r{\A(/api/attestations|/proxy/files|/proxy/inpi/download)/[^/]+}
   FILTERED = '[FILTERED]'.freeze
 
