@@ -97,6 +97,22 @@ RSpec.describe 'IP Whitelist', api: :entreprise do
         )
       end
 
+      it 'writes the blocked request event on its own logstash line, with the context of the request away from the access log columns' do
+        logstash_output = StringIO.new
+        allow(LogStasher).to receive(:logger).and_return(Logger.new(logstash_output))
+
+        get url, headers: headers_params, env: { 'REMOTE_ADDR' => non_whitelisted_ip }
+
+        security_event_line = JSON.parse(logstash_output.string.lines.find { |line| line.include?('"security_event"') })
+        expect(security_event_line).to include(
+          'type' => 'siade',
+          'tags' => ['security_event'],
+          'request' => { 'request_id' => be_present, 'ip' => non_whitelisted_ip, 'method' => 'GET', 'path' => url },
+          'security_events' => [hash_including('event' => 'api.request.blocked')]
+        )
+        expect(security_event_line.keys).not_to include('path', 'request_id')
+      end
+
       it 'rejects a token already known without querying the database' do
         get url, headers: headers_params, env: { 'REMOTE_ADDR' => non_whitelisted_ip }
 

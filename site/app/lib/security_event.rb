@@ -4,6 +4,7 @@ module SecurityEvent
   ANONYMOUS_ACTOR = { email: nil, role: 'anonymous' }.freeze
   DATAPASS_ACTOR = { email: nil, role: 'datapass' }.freeze
   API_CLIENT_ACTOR = { email: nil, role: 'api_client' }.freeze
+  REQUEST_CONTEXT_KEY = :security_event_request
 
   class UndeclaredError < StandardError; end
 

@@ -1,9 +1,6 @@
 class RackAttack::TrackBlockedRequest < ApplicationOrganizer
   include SecurityEvent::Tracking
 
-  CAPABILITY_PATH = %r{\A(/api/attestations|/proxy/files|/proxy/inpi/download)/[^/]+}
-  FILTERED = '[FILTERED]'.freeze
-
   BLOCKLIST_REASONS = {
     'JWT blacklist' => 'blacklisted',
     'IP whitelist' => 'ip_not_allowed'
@@ -25,7 +22,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
       **credential_details(user, request.env[UserResolutionMiddleware::DELEGATION_ENV_KEY]),
       ip: request.ip,
       method: request.request_method,
-      path: request.path.squeeze('/').sub(CAPABILITY_PATH, "\\1/#{FILTERED}"),
+      path: SecurityEvent.filtered_path(request.path),
       user_agent: request.user_agent
     }
   end
