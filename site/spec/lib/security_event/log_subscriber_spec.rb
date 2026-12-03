@@ -3,7 +3,8 @@ require 'rails_helper'
 RSpec.describe SecurityEvent::LogSubscriber do
   subject(:emit) { described_class.new.emit(event) }
 
-  let(:event) { { name: SecurityEvent::NOTIFICATION_NAME, payload:, context: {} } }
+  let(:event) { { name: SecurityEvent::NOTIFICATION_NAME, payload:, context: } }
+  let(:context) { {} }
   let(:payload) do
     {
       event: 'auth.session.closed',
@@ -16,55 +17,37 @@ RSpec.describe SecurityEvent::LogSubscriber do
   let(:dedicated_line) { JSON.parse(logstash_output.string) }
 
   before do
-    RequestStore.clear!
     allow(LogStasher).to receive(:logger).and_return(logstash_output)
   end
 
-  after { RequestStore.clear! }
-
-  context 'when emitted while a controller action is processed' do
-    before { described_class.open_request_line }
-
-    it 'appends the event to the request logstash line' do
-      emit
-      described_class.new.emit(event)
-
-      expect(LogStasher.store[:security_events]).to eq([payload, payload])
+  context 'when emitted during a request' do
+    let(:context) do
+      {
+        security_event_actor: { email: 'user@example.com', role: 'user' },
+        SecurityEvent::REQUEST_CONTEXT_KEY => { request_id: 'request-id', ip: '203.0.113.4', method: 'DELETE', path: '/compte/se-deconnecter' }
+      }
     end
 
-    it 'does not write a dedicated line' do
+    it 'writes a dedicated line carrying the context of the request under request, away from the access log columns' do
       emit
 
-      expect(logstash_output.string).to be_empty
-    end
-  end
-
-  context 'when emitted after the request logstash line was written' do
-    before do
-      described_class.open_request_line
-      described_class.close_request_line
+      expect(dedicated_line).to include(
+        'type' => 'admin',
+        'tags' => ['security_event'],
+        'request' => { 'request_id' => 'request-id', 'ip' => '203.0.113.4', 'method' => 'DELETE', 'path' => '/compte/se-deconnecter' },
+        'security_events' => [payload.deep_stringify_keys]
+      )
     end
 
-    it 'writes a dedicated logstash line instead of losing the event' do
+    it 'does not touch the request line' do
       emit
-
-      expect(dedicated_line['security_events']).to eq([payload.deep_stringify_keys])
-    end
-  end
-
-  context 'when another action is processed in the same request, like an error page' do
-    it 'does not log the events of the previous action again' do
-      described_class.open_request_line
-      emit
-      described_class.close_request_line
-      described_class.open_request_line
 
       expect(LogStasher.store).not_to have_key(:security_events)
     end
   end
 
-  context 'when emitted outside a request' do
-    it 'writes a dedicated logstash line' do
+  context 'when emitted without request context, as from a job run outside any request' do
+    it 'writes a dedicated line without request context' do
       emit
 
       expect(dedicated_line).to include(
@@ -72,6 +55,7 @@ RSpec.describe SecurityEvent::LogSubscriber do
         'tags' => ['security_event'],
         'security_events' => [payload.deep_stringify_keys]
       )
+      expect(dedicated_line).not_to have_key('request')
     end
   end
 end

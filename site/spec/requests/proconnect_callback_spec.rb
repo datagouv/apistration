@@ -19,7 +19,9 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
     ).to_s
   end
   let(:logstash_output) { StringIO.new }
-  let(:logstash_line) { JSON.parse(logstash_output.string.lines.last) }
+  let(:login_attempt_line) do
+    logstash_output.string.lines.map { |line| JSON.parse(line) }.find { |line| line['security_events']&.sole&.dig('event') == 'auth.login.attempted' }
+  end
 
   before do
     host! 'entreprise.api.localtest.me'
@@ -55,11 +57,11 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
       expect(response).to redirect_to(authorization_requests_url)
     end
 
-    it 'logs the login attempt in the logstash line of the callback' do
+    it 'logs the login attempt on its own logstash line, with the IP of the callback' do
       callback
 
-      expect(logstash_line).to include(
-        'ip' => '203.0.113.4',
+      expect(login_attempt_line).to include(
+        'request' => hash_including('ip' => '203.0.113.4'),
         'security_events' => [
           {
             'event' => 'auth.login.attempted',
@@ -81,10 +83,10 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
       expect(response).to redirect_to(login_url)
     end
 
-    it 'logs the denied login attempt in the logstash line of the callback' do
+    it 'logs the denied login attempt on its own logstash line' do
       callback
 
-      expect(logstash_line['security_events'].sole).to include(
+      expect(login_attempt_line['security_events'].sole).to include(
         'event' => 'auth.login.attempted',
         'details' => hash_including('outcome' => 'denied', 'reason' => 'mfa_missing', 'acr' => 'eidas1', 'idp' => 'idp-uuid')
       )
