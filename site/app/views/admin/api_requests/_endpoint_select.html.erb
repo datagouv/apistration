@@ -1,12 +1,11 @@
-<div class="fr-select-group">
-  <%= label_tag :endpoint_uid, "Endpoint", class: "fr-label" %>
-  <%= select_tag :endpoint_uid,
-      grouped_options_for_select(@facade.endpoints_grouped_by_tag, @facade.selected_endpoint_uid),
-      include_blank: "Sélectionner un endpoint",
-      class: "fr-select",
-      id: "endpoint_uid",
-      onchange: "this.form.action='#{admin_api_requests_path}'; this.form.method='get'; this.form.submit();" %>
-</div>
+<%= render 'shared/dsfr_searchable_select',
+    name: :endpoint_uid,
+    id: 'endpoint_uid',
+    label: 'Endpoint',
+    grouped_options: @facade.endpoints_grouped_by_tag,
+    selected: @facade.selected_endpoint_uid,
+    placeholder: 'Sélectionner un endpoint',
+    select_options: { onchange: "this.form.action='#{admin_api_requests_path}'; this.form.method='get'; this.form.submit();" } %>
 
 <div class="fr-input-group fr-mt-2w">
   <%= label_tag :context, "Contexte", class: "fr-label" %>
