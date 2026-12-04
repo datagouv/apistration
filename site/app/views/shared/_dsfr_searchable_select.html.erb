@@ -1,0 +1,67 @@
+<% selected_label = grouped_options.values.flatten(1).to_h.invert[selected] %>
+<div class="fr-select-group dsfrx-select" data-controller="dsfr-searchable-select">
+  <%= label_tag id, label, class: "fr-label", id: "#{id}-label", data: { action: "click->dsfr-searchable-select#focusTrigger" } %>
+
+  <%= select_tag name,
+      grouped_options_for_select(grouped_options, selected),
+      { include_blank: placeholder, class: "fr-select", id: id, data: { dsfr_searchable_select_target: "nativeSelect" } }.merge(select_options) %>
+
+  <div class="dsfrx-searchable-select dsfrx-searchable-select--js-only" data-dsfr-searchable-select-target="container">
+    <div class="fr-select"
+         role="combobox"
+         tabindex="0"
+         aria-haspopup="listbox"
+         aria-expanded="false"
+         aria-controls="<%= id %>-listbox"
+         aria-labelledby="<%= id %>-label <%= id %>-value"
+         data-dsfr-searchable-select-target="trigger"
+         data-action="click->dsfr-searchable-select#toggle keydown->dsfr-searchable-select#handleTriggerKeydown">
+      <span id="<%= id %>-value" class="dsfrx-searchable-select__label <%= 'dsfrx-searchable-select--placeholder' if selected_label.nil? %>" data-dsfr-searchable-select-target="label"><%= selected_label || placeholder %></span>
+    </div>
+
+    <div class="dsfrx-dropdown fr-hidden" data-dsfr-searchable-select-target="dropdown">
+      <div class="dsfrx-searchable-select__toolbar">
+        <input type="search"
+               class="fr-input"
+               autocomplete="off"
+               aria-label="Rechercher dans la liste <%= label %>"
+               aria-controls="<%= id %>-listbox"
+               placeholder="Rechercher"
+               data-dsfr-searchable-select-target="searchInput"
+               data-action="input->dsfr-searchable-select#search keydown->dsfr-searchable-select#handleSearchKeydown">
+      </div>
+
+      <ul class="dsfrx-searchable-select__list"
+          role="listbox"
+          id="<%= id %>-listbox"
+          aria-labelledby="<%= id %>-label"
+          tabindex="-1"
+          data-dsfr-searchable-select-target="listbox">
+        <% grouped_options.each_with_index do |(group_label, options), group_index| %>
+          <li role="group" aria-labelledby="<%= id %>-group-<%= group_index %>" class="dsfrx-searchable-select__group">
+            <span id="<%= id %>-group-<%= group_index %>" role="presentation" class="dsfrx-searchable-select__group-label"><%= group_label %></span>
+            <ul role="none" class="dsfrx-searchable-select__group-options">
+              <% options.each_with_index do |(option_label, option_value), option_index| %>
+                <li role="option"
+                    id="<%= id %>-option-<%= group_index %>-<%= option_index %>"
+                    class="dsfrx-searchable-select__item"
+                    tabindex="-1"
+                    aria-selected="<%= option_value == selected %>"
+                    data-value="<%= option_value %>"
+                    data-label="<%= option_label %>"
+                    data-search="<%= [option_label, group_label].join(' ') %>"
+                    data-action="click->dsfr-searchable-select#selectOption keydown->dsfr-searchable-select#handleOptionKeydown"><%= option_label %></li>
+              <% end %>
+            </ul>
+          </li>
+        <% end %>
+      </ul>
+
+      <div class="dsfrx-searchable-select__list dsfrx-searchable-select__list--empty fr-hidden" data-dsfr-searchable-select-target="emptyState">
+        <p>Aucun résultat</p>
+      </div>
+    </div>
+
+    <p class="fr-sr-only" role="status" aria-live="polite" data-dsfr-searchable-select-target="srAnnouncement"></p>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+.dsfrx-select > .fr-label {
+  margin-bottom: 0.5rem;
+}
+
+.dsfrx-searchable-select {
+  display: block;
+  position: relative;
+  width: 100%;
+}
+
+.dsfrx-searchable-select .fr-select {
+  min-height: 2.5rem;
+  text-align: left;
+  cursor: pointer;
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' x='0px' y='0px' viewBox='0 0 24 24' ><path fill='%23161616' d='M12,13.1l5-4.9l1.4,1.4L12,15.9L5.6,9.5l1.4-1.4L12,13.1z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 0.75rem) center;
+  background-size: 1rem 1rem;
+}
+
+.dsfrx-searchable-select .fr-select:hover {
+  background-color: var(--background-contrast-grey-hover);
+}
+
+.dsfrx-searchable-select .fr-select[aria-expanded="true"] {
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' x='0px' y='0px' viewBox='0 0 24 24' ><path fill='%23161616' d='M12,10.9l5,4.9l1.4-1.4L12,8.1L5.6,14.5l1.4,1.4L12,10.9z'/></svg>");
+}
+
+.dsfrx-searchable-select__label {
+  flex: 1;
+}
+
+.dsfrx-searchable-select--placeholder {
+  color: var(--text-default-grey);
+}
+
+.dsfrx-searchable-select .dsfrx-dropdown {
+  position: absolute;
+  z-index: 1000;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--background-overlap-grey);
+  border: 1px solid var(--border-default-grey);
+  border-top: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.dsfrx-searchable-select__toolbar {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--background-contrast-grey);
+}
+
+.dsfrx-searchable-select__toolbar input[type='search']::-webkit-search-cancel-button {
+  display: none;
+}
+
+.dsfrx-searchable-select__list {
+  position: relative;
+  overflow: auto;
+  list-style: none;
+  background-color: var(--background-overlap-grey);
+  margin: 0;
+  line-height: 1.5rem;
+  color: var(--text-title-grey);
+  text-align: left;
+  padding: 0;
+  max-height: 20rem;
+}
+
+.dsfrx-searchable-select__list--empty p {
+  padding: 0.5rem 1rem;
+  background-color: var(--background-default-grey);
+  margin: 0;
+}
+
+.dsfrx-searchable-select__item {
+  line-height: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  outline-offset: -2px;
+  cursor: pointer;
+}
+
+.dsfrx-searchable-select__item:hover {
+  background: var(--background-alt-blue-france-hover);
+}
+
+.dsfrx-searchable-select__item:focus-visible {
+  background: var(--background-alt-blue-france-hover);
+  outline: 2px solid #0a76f6;
+  outline-offset: -2px;
+}
+
+.dsfrx-searchable-select__item--first-match {
+  box-shadow: inset 4px 0 0 0 var(--border-active-blue-france);
+}
+
+.dsfrx-searchable-select__item[aria-selected="true"] {
+  background: var(--background-alt-blue-france-active);
+  font-weight: 700;
+}
+
+.dsfrx-searchable-select__item[aria-selected="true"]:hover,
+.dsfrx-searchable-select__item[aria-selected="true"]:focus-visible {
+  background: var(--background-alt-blue-france-hover);
+}
+
+.dsfrx-searchable-select--js-only {
+  display: none;
+}
+
+:root[data-fr-theme="dark"] .dsfrx-searchable-select .fr-select {
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' x='0px' y='0px' viewBox='0 0 24 24' ><path fill='%23fff' d='M12,13.1l5-4.9l1.4,1.4L12,15.9L5.6,9.5l1.4-1.4L12,13.1z'/></svg>");
+}
+
+:root[data-fr-theme="dark"] .dsfrx-searchable-select .fr-select[aria-expanded="true"] {
+  background-image: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' x='0px' y='0px' viewBox='0 0 24 24' ><path fill='%23fff' d='M12,10.9l5,4.9l1.4-1.4L12,8.1L5.6,14.5l1.4,1.4L12,10.9z'/></svg>");
+}
+
+.dsfrx-searchable-select__group {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dsfrx-searchable-select__group-label {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+  color: var(--text-title-grey);
+  background-color: var(--background-contrast-grey);
+  font-size: 0.875rem;
+}
+
+.dsfrx-searchable-select__group-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
