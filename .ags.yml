@@ -2,12 +2,12 @@ version: 1
 
 jobs:
   weekly-dependencies-bump:
-    schedule: "0 9,14 * * 1"
+    schedule: "0 9,14 * * 1-5"
     catch_up: "12h"
     precheck: |
+      weekly_pass_done=""
       if [ -n "$AGS_LAST_SUCCESS_AT" ] && ruby -rtime -rdate -e 'monday = Date.today - ((Date.today.wday - 1) % 7); exit(Time.iso8601(ARGV[0]) >= monday.to_time)' "$AGS_LAST_SUCCESS_AT"; then
-        echo "Already ran this week, at $AGS_LAST_SUCCESS_AT"
-        exit 1
+        weekly_pass_done=yes
       fi
       fields='__typename id number
         assignees(first: 20) { nodes { login } }
@@ -18,7 +18,7 @@ jobs:
         viewer { id login }
         repository(owner: \$owner, name: \$repo) {
           pullRequests(states: OPEN, first: 100) { nodes { $fields author { login } } }
-          issues(states: OPEN, labels: [\"bundler-audit\"], first: 10) { nodes { $fields } }
+          issues(states: OPEN, labels: [\"bundler-audit\"], first: 10) { nodes { $fields body } }
         }
       }"
       lines='(now - 86400 | todate) as $cutoff
@@ -32,7 +32,9 @@ jobs:
                 | select(. != $me.login)
                 | . as $login
                 | select(([$item.assignedTimeline.nodes[] | select(.assignee.login == $login) | .createdAt] | max // "") >= $cutoff)
-                | "held \($item.number) \($login)" ) )'
+                | "held \($item.number) \($login)" ) ),
+          ( $repo.issues.nodes[]
+            | "report \(.number) \((.body | capture("report-sha256: (?<sha>[0-9a-f]+)") | .sha) // "unknown")" )'
       bounded_gh() {
         perl -e '
           $limit = shift;
@@ -77,8 +79,17 @@ jobs:
       state=$(scan) || exit 2
       me=$(field '$1 == "me" { print $2 }')
       prs=$(field '$1 == "item" && $2 == "PullRequest"' | wc -l | tr -d ' ')
-      echo "$prs open Dependabot PRs"
-      test "$prs" -gt 0 || exit 1
+      issues=$(field '$1 == "item" && $2 == "Issue"' | wc -l | tr -d ' ')
+      new_reports=$(field '$1 == "report" { print "issue-" $2 "-" $3 }' | ags seen --ttl 90d) || exit 2
+      echo "$prs open Dependabot PRs, $issues open bundler-audit issue"
+      if [ -n "$new_reports" ]; then
+        echo "New bundler-audit findings: $(printf '%s\n' "$new_reports" | tr '\n' ' ')"
+      elif [ -n "$weekly_pass_done" ]; then
+        echo "Already ran this week, at $AGS_LAST_SUCCESS_AT, and no new bundler-audit finding"
+        exit 1
+      elif [ "$prs" -eq 0 ] && [ "$issues" -eq 0 ]; then
+        exit 1
+      fi
       held=$(field '$1 == "held" { print "#" $2 " assigned to " $3 " less than 24h ago" }')
       if [ -n "$held" ]; then echo "$held"; exit 1; fi
 
@@ -102,7 +113,11 @@ jobs:
       Run the weekly-dependencies-bump project skill. Teammates run this
       same job: the precheck locked the work by assigning you to the
       open Dependabot PRs and the bundler-audit issue listed below.
-      Work only on those.
+      Work only on those. There may be no Dependabot PR: a new
+      bundler-audit finding runs this job on any weekday, the weekly
+      pass runs on Mondays. Before bumping a gem the issue lists, look
+      for an open pull request that already bumps it: if there is
+      one, check it instead of opening another.
       Merge what the skill's rules allow without asking. Leave every PR
       that needs a decision open and end with one question per PR, with
       what was checked.
