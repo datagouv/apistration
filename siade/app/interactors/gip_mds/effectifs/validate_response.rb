@@ -17,8 +17,14 @@ class GIPMDS::Effectifs::ValidateResponse < ValidateResponse
 
   private
 
+  def list_of_regimes?
+    [*json_body] == json_body &&
+      json_body.all? { |regime| Hash.try_convert(regime) }
+  end
+
   def all_required_regime_are_present?
-    (json_body.pluck('source') & required_regimes).sort == required_regimes
+    list_of_regimes? &&
+      (json_body.pluck('source') & required_regimes).sort == required_regimes
   end
 
   def internal_server_error?

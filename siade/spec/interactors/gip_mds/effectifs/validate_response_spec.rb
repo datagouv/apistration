@@ -146,6 +146,29 @@ RSpec.describe GIPMDS::Effectifs::ValidateResponse, type: :validate_response do
     its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
   end
 
+  context 'with a 400 status and a JSON object body' do
+    let(:code) { '400' }
+    let(:body) do
+      {
+        code: 'KO_FONCTIONNEL',
+        message: 'Requete invalide'
+      }.to_json
+    end
+
+    it { is_expected.to be_a_failure }
+
+    its(:errors) { is_expected.to include(instance_of(ProviderUnknownError)) }
+  end
+
+  context 'with a 200 status and an array of non-object entries' do
+    let(:code) { '200' }
+    let(:body) { [1, 2].to_json }
+
+    it { is_expected.to be_a_failure }
+
+    its(:errors) { is_expected.to include(instance_of(ProviderUnknownError)) }
+  end
+
   context 'with unknown provider code' do
     let(:code) { '66' }
     let(:body) { 'execute order' }
