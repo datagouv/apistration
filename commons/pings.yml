@@ -148,6 +148,7 @@ shared:
         params:
           immatriculation: 'AAA-000-AAA'
         status_to_check: 200
+        token_interactor: 'ANTS::Authenticate'
     dsnj_service_national:
       kind: 'make_request'
       cache: <%= 2.minutes %>
