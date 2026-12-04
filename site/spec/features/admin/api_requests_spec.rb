@@ -31,6 +31,63 @@ RSpec.describe 'Admin: API requests' do
       end
     end
 
+    describe 'choosing the endpoint by searching for it', :js do
+      it 'filters the endpoints on what the admin types, then loads the parameters of the one picked' do
+        visit admin_api_requests_path
+
+        find('[role="combobox"]', text: 'Sélectionner un endpoint').click
+        find_field(type: 'search').fill_in with: 'donnees unite legale v3'
+
+        expect(page).to have_css('[role="option"]', text: 'Données unité légale (v3)')
+        expect(page).to have_no_css('[role="option"]', text: "Chiffre d'affaires (v3)")
+
+        find('[role="option"]', text: 'Données unité légale (v3)').click
+
+        expect(page).to have_field('siren')
+        expect(page).to have_css('[role="combobox"]', text: 'Données unité légale (v3)')
+      end
+
+      it 'picks the first match with the keyboard alone' do
+        visit admin_api_requests_path
+
+        page.execute_script('document.querySelector(\'[role="combobox"]\').focus()')
+        page.send_keys(:enter)
+        page.send_keys('Données unité légale (v3)', :enter)
+
+        expect(page).to have_field('siren')
+        expect(page).to have_css('[role="combobox"]', text: 'Données unité légale (v3)')
+      end
+
+      it 'never fires the API call of the endpoint already filled in when Enter is pressed in the search' do
+        stub_request(:get, %r{#{siade_entreprise_url}/v3/insee/sirene/unites_legales/130025265})
+        visit admin_api_requests_path(endpoint_uid: '/v3/insee/sirene/unites_legales/{siren}')
+        fill_in 'siren', with: '130025265'
+        page.execute_script(<<~JS)
+          window.formSubmitted = false;
+          document.querySelector('form').addEventListener('submit', (event) => {
+            window.formSubmitted = true;
+            event.preventDefault();
+          });
+        JS
+
+        find('[role="combobox"]').click
+        find_field(type: 'search').send_keys('introuvable', :enter)
+
+        expect(page.evaluate_script('window.formSubmitted')).to be(false)
+        expect(a_request(:get, %r{#{siade_entreprise_url}/v3/insee/sirene/unites_legales/130025265})).not_to have_been_made
+      end
+
+      it 'says so when nothing matches' do
+        visit admin_api_requests_path
+
+        find('[role="combobox"]').click
+        find_field(type: 'search').fill_in with: 'introuvable'
+
+        expect(page).to have_text('Aucun résultat')
+        expect(page).to have_no_css('[role="option"]')
+      end
+    end
+
     describe 'making an API Entreprise request' do
       let(:response_body) { { data: { siren: '130025265' } }.to_json }
       let(:custom_context) { 'Admin custom trace' }

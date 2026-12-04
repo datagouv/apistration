@@ -4,6 +4,7 @@
  *= require utility/dsfr-utility.min
  *= require dsfr-corrections
  *= require commons
+ *= require components/dsfr_searchable_select
  *= require_tree ./vendor
  *= require_self
 */
