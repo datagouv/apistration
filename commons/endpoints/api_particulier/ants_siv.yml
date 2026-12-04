@@ -69,9 +69,6 @@ fiche:
       - 'siv'
       - 'carte grise'
       - 'stationnement résidentiel'
-    api_cgu:
-      description: |+
-          Les conditions d'utilisations spécifiques à l'API
     swagger:
       ants.extrait_immatriculation_vehicule:
         title: Extrait d'immatriculation véhicule
