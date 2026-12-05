@@ -42,38 +42,7 @@
         <% end %>
 
 
-      <nav aria-label="Sommaire de la page">
-        <ul>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#perimetre">Périmètre de l'API</a>
-            </li>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#parameters_details">Modalités d'appel</a>
-            </li>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#donnees">Données distribuées</a>
-            </li>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#scopes">Scopes</a>
-            </li>
-            <% if @endpoint.provider_errors.any? %>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#erreurs">Erreurs</a>
-            </li>
-            <% end %>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#faq">Q & R</a>
-            </li>
-             <% if @endpoint.historicized? %>
-             <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#historique">Historique de version</a>
-            </li>
-            <% end %>
-            <li>
-                <a class="fr-link fr-fi-arrow-down-line fr-link--icon-right" href="#cgu">Conditions d'utilisation</a>
-            </li>
-          </ul>
-      </nav>
+      <%= render 'shared/endpoints/table_of_contents', endpoint: @endpoint, with_scopes: true %>
     </div>
 
     <div class="providers fr-col-md-<%= 12 - layout_main_bloc %> fr-col-12">

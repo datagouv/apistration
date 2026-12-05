@@ -69,13 +69,6 @@ fiche:
       - 'siv'
       - 'carte grise'
       - 'stationnement résidentiel'
-    faq:
-      - q: "Question ?"
-        a: |+
-          Réponse à la question. Le markdown GFM est supporté ici.
-    api_cgu:
-      description: |+
-          Les conditions d'utilisations spécifiques à l'API
     swagger:
       ants.extrait_immatriculation_vehicule:
         title: Extrait d'immatriculation véhicule

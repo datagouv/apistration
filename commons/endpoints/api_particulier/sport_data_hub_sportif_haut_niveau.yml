@@ -95,9 +95,6 @@ fiche:
             Juges (sports notés : gymnastique, patinage, natation artistique, etc.)
             Officiels techniques (athlétisme, escrime, haltérophilie, etc.)
 
-    api_cgu:
-      description: |+
-          Les conditions d'utilisations spécifiques à l'API
     swagger:
       sdh.statut_sportif:
         title: API Statut sportif de haut niveau et sur liste ministérielle
