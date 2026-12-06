@@ -41,7 +41,7 @@ class DataEncryptor
   end
 
   def passphrase_callback(_hook, _uid_hint, _passphrase_info, _prev_was_bad, file_descriptor)
-    io = IO.for_fd(file_descriptor, 'w')
+    io = IO.for_fd(file_descriptor, 'w', autoclose: false)
     io.puts(signer_info[:signer_passphrase])
     io.flush
   end

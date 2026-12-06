@@ -22,4 +22,19 @@ RSpec.describe DataEncryptor do
       expect(subject).to eq('data')
     end
   end
+
+  describe 'passphrase callback given to GPGME' do
+    subject(:passphrase_callback) { described_class.new('data').method(:passphrase_callback) }
+
+    it 'writes the signer passphrase to the descriptor owned by GPGME and leaves it open after garbage collection' do
+      reader, writer = IO.pipe
+
+      passphrase_callback.call(nil, nil, nil, 0, writer.fileno)
+      GC.start(full_mark: true, immediate_sweep: true)
+
+      expect { writer.write("still open\n") }.not_to raise_error
+      writer.close
+      expect(reader.read).to eq("#{described_class.signer_info[:signer_passphrase]}\nstill open\n")
+    end
+  end
 end
