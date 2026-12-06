@@ -109,4 +109,26 @@ RSpec.describe MakeRequestPingDriver, type: :ping_driver do
       it { is_expected.to eq(:bad_gateway) }
     end
   end
+
+  describe 'ANTS status page ping' do
+    subject(:make_ping) { described_class.new(driver_params).perform }
+
+    let(:driver_params) { Rails.application.config_for(:pings)[:api_particulier][:ants][:driver_params] }
+
+    let!(:stubbed_authenticate) { stub_ants_authenticate }
+    let!(:stubbed_request) do
+      stub_request(:post, Siade.credentials[:ants_siv2_url])
+        .with(headers: { 'Authorization' => 'Bearer test_token' })
+        .to_return(status: 200)
+    end
+
+    it { is_expected.to eq(:ok) }
+
+    it 'authenticates before calling the provider' do
+      make_ping
+
+      expect(stubbed_authenticate).to have_been_made.once
+      expect(stubbed_request).to have_been_made.once
+    end
+  end
 end
