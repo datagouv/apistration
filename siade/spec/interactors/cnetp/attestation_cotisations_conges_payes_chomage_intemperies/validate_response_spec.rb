@@ -25,6 +25,16 @@ RSpec.describe CNETP::AttestationCotisationsCongesPayesChomageIntemperies::Valid
     its(:errors) { is_expected.to include(instance_of(NotFoundError)) }
   end
 
+  context 'when CNETP answers a 500 with a Java exception text body' do
+    let(:response) do
+      instance_double(Net::HTTPInternalServerError, code: '500', body: 'I/O error on POST request for "http://aswas1:8283/": Un hôte distant a rejeté une tentative de connexion (connect).')
+    end
+
+    it { is_expected.to be_a_failure }
+
+    its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
+  end
+
   context 'when it is an another response' do
     let(:response) { instance_double(Net::HTTPBadGateway, code: '502', body: '') }
 
