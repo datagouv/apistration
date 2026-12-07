@@ -5,6 +5,7 @@
  *= require dsfr-corrections
  *= require commons
  *= require components/dsfr_searchable_select
+ *= require components/footer_brand
  *= require_tree ./vendor
  *= require_self
 */

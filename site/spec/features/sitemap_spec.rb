@@ -33,6 +33,44 @@ RSpec.describe 'Site map' do
          /mentions-legales /cgu /donnees_personnelles /accessibilite /plan-du-site]
   end
 
+  shared_examples 'a site map reached from the footer of the logged-in spaces' do |provider_uid|
+    before { login_as(user) }
+
+    context 'with an editor' do
+      let(:user) { create(:user, :editor) }
+
+      it 'is linked from the editor space footer and shows the editor space' do
+        visit editor_settings_path
+        expect(page).to have_css('.fr-skiplinks a[href="#footer"]', text: 'Pied de page')
+        within('#footer') { click_link 'Plan du site' }
+
+        expect(page).to have_css('h1', text: 'Plan du site')
+        expect(page).to have_css('h2', text: 'Espace éditeur')
+      end
+    end
+
+    context 'with a provider' do
+      let(:user) { create(:user, provider_uids: [provider_uid]) }
+
+      it 'is linked from the provider space footer and shows the provider space' do
+        visit provider_dashboard_path(provider_uid:)
+        expect(page).to have_css('.fr-skiplinks a[href="#footer"]', text: 'Pied de page')
+        within('#footer') { click_link 'Plan du site' }
+
+        expect(page).to have_css('h1', text: 'Plan du site')
+        expect(page).to have_css('h2', text: 'Espace fournisseur')
+      end
+    end
+  end
+
+  describe 'from the API Entreprise logged-in spaces', app: :api_entreprise do
+    it_behaves_like 'a site map reached from the footer of the logged-in spaces', 'insee'
+  end
+
+  describe 'from the API Particulier logged-in spaces', app: :api_particulier do
+    it_behaves_like 'a site map reached from the footer of the logged-in spaces', 'cnous'
+  end
+
   describe 'on API Particulier', app: :api_particulier do
     it_behaves_like 'a site map reached from the footer', 'API Particulier',
       %w[/ /catalogue /fiches /developpeurs /developpeurs/openapi /developpeurs/openapi-v2 /developpeurs/openapi-v3 /developpeurs/etat-des-fournisseurs

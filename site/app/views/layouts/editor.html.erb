@@ -3,4 +3,5 @@
   <meta name="turbo-prefetch" content="false">
 <% end %>
 <% content_for :header, render(partial: 'shared/editor/header') %>
+<% content_for :footer, render(partial: "shared/api_#{namespace}/footer") %>
 <%= render template: 'layouts/admin' %>
