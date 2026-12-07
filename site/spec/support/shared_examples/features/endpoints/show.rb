@@ -52,6 +52,10 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
         visit endpoint_path(uid: single_endpoint.uid)
 
         expect(page).to have_css("##{dom_id(single_endpoint)}")
+
+        sommaire_targets = page.all('nav[aria-label="Sommaire de la page"] a', visible: :all).pluck(:href)
+        expect(sommaire_targets).not_to be_empty
+        sommaire_targets.each { |target| expect(page).to have_css(target, visible: :all) }
       end
     end
   end

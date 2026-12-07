@@ -1,5 +1,6 @@
 <% content_for :page_title, @endpoint.title %>
 <% layout_main_bloc = 8 %>
+<% sections = endpoint_table_of_contents(@endpoint) %>
 <article id="<%= dom_id(@endpoint) %>" class="endpoint">
   <h1>
     <%= @endpoint.title %>
@@ -45,7 +46,7 @@
       </p>
 
 
-    <%= render 'shared/endpoints/table_of_contents', endpoint: @endpoint %>
+    <%= render 'shared/endpoints/table_of_contents', sections: sections %>
     </div>
 
 
@@ -169,7 +170,7 @@
       <%= render partial: 'shared/endpoints/use_cases', locals: { id: 'use_cases_mobile', extra_classes: 'fr-hidden-md' } %>
       <%= render partial: 'details', locals: { id: 'use_cases_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
 
-      <% if @endpoint.implemented? %>
+      <% if sections.key?('donnees') %>
         <h2 id="donnees" class="fr-mt-md-5w fr-mt-8w">
           <%= t('.data.title') %>
         </h2>
@@ -251,9 +252,11 @@
             </div>
           <% end %>
         </div>
+      <% end %>
 
-        <%= render 'shared/endpoints/reference_sections', endpoint: @endpoint %>
+      <%= render 'shared/endpoints/reference_sections', endpoint: @endpoint, sections: sections %>
 
+      <% if sections.key?('cgu') %>
         <%= render layout: 'shared/endpoints/cgu', locals: { endpoint: @endpoint } do %>
           <%= icon(t("endpoint.opening.#{@endpoint.opening}.icon", raise: true)) rescue nil %>
           <%= t("endpoint.opening.#{@endpoint.opening}.name", raise: true) %><br/>
