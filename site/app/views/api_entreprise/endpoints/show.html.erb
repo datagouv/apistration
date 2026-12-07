@@ -9,7 +9,7 @@
 
   <div class="fr-grid-row fr-pb-2w">
     <div class="fr-col-md-<%= layout_main_bloc %> fr-col-12">
-      <p class="fr-text--lead fr-mt-md-2w">
+      <div class="fr-text--lead fr-mt-md-2w">
         <%= @endpoint.description %>
 
         <span class="fr-mb-0 fr-text--sm">
@@ -18,7 +18,7 @@
         </span>
 
         <% if @endpoint.incoming? %>
-          <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-2w">
+          <div class="fr-alert fr-alert--info fr-alert--sm fr-mt-2w fr-mb-2w">
             <p class="fr-alert__title">
               <%= t('.incoming.title') %>
             </p>
@@ -30,7 +30,7 @@
             </p>
           </div>
         <% elsif @endpoint.beta? %>
-          <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-2w">
+          <div class="fr-alert fr-alert--info fr-alert--sm fr-mt-2w fr-mb-2w">
             <p class="fr-alert__title">
               <%= t('shared.endpoints.show.beta.title') %>
             </p>
@@ -43,7 +43,7 @@
         <% if @endpoint.extra_description.present? %>
           <%= markdown_to_html(@endpoint.extra_description) %>
         <% end %>
-      </p>
+      </div>
 
 
     <%= render 'shared/endpoints/table_of_contents', sections: sections %>
@@ -168,7 +168,7 @@
       <% end %>
 
       <%= render partial: 'shared/endpoints/use_cases', locals: { id: 'use_cases_mobile', extra_classes: 'fr-hidden-md' } %>
-      <%= render partial: 'details', locals: { id: 'use_cases_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
+      <%= render partial: 'details', locals: { id: 'details_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
 
       <% if sections.key?('donnees') %>
         <h2 id="donnees" class="fr-mt-md-5w fr-mt-8w">

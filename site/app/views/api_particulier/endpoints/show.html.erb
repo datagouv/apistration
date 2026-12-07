@@ -9,14 +9,14 @@
 
   <div class="fr-grid-row fr-pb-2w">
     <div class="fr-col-md-<%= layout_main_bloc %> fr-col-12">
-      <p class="fr-text--lead fr-mt-md-2w">
+      <div class="fr-text--lead fr-mt-md-2w">
         <%= @endpoint.description %>
 
 
       <% if @endpoint.extra_description.present? %>
           <%= markdown_to_html(@endpoint.extra_description) %>
         <% end %>
-      </p>
+      </div>
 
 
         <% if @endpoint.incoming? %>
@@ -151,7 +151,7 @@
       <% end %>
 
       <%= render partial: 'shared/endpoints/use_cases', locals: { id: 'use_cases_mobile', extra_classes: 'fr-hidden-md' } %>
-      <%= render partial: 'details', locals: { id: 'use_cases_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
+      <%= render partial: 'details', locals: { id: 'details_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
 
       <% if sections.key?('parameters_details') %>
         <h2 id="parameters_details" class="fr-mt-md-5w fr-mt-8w">
