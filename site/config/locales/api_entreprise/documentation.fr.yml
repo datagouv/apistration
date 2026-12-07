@@ -371,7 +371,7 @@ fr:
 
                   Comme sur les endpoints de données, l'appel échoue en `422` (code `00212`) si plusieurs délégations correspondent et qu'aucun `delegation_id` n'est fourni, et en `403` (code `00213`) si aucune délégation ne correspond.
 
-                  La liste des scopes renvoyée correspond aux API autorisées. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"}.
+                  La liste des scopes renvoyée correspond aux API autorisées. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"}.
 
                   L'ancien endpoint `https://entreprise.api.gouv.fr/privileges?token=LeTokenATester`, qui ne renvoie que la liste des privilèges, reste disponible.
 
@@ -568,7 +568,7 @@ fr:
 
                   #### Éléments constitutifs de la requête HTTP d'API&nbsp;Entreprise
 
-                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"},
+                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"},
 
                   {:.fr-h6}
                   ##### Exemple de requête :

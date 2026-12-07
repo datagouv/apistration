@@ -604,7 +604,7 @@ fr:
 
                   Comme sur les endpoints de données, l'appel échoue en `422` (code `00212`) si plusieurs délégations correspondent et qu'aucun `delegation_id` n'est fourni, et en `403` (code `00213`) si aucune délégation ne correspond.
 
-                  La liste des scopes renvoyée correspond aux API et aux champs autorisés. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"}.
+                  La liste des scopes renvoyée correspond aux API et aux champs autorisés. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"}.
 
                   L'ancien endpoint v2 `https://particulier.api.gouv.fr/api/introspect?token=LeTokenATester`, qui ne renvoie que les scopes, reste disponible.
 
@@ -820,7 +820,7 @@ fr:
 
                   #### Éléments constitutifs de la requête HTTP d'API&nbsp;Particulier
 
-                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"}.
+                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"}.
 
                   #### Constatez votre première trace d’appel depuis le compte utilisateur
 
