@@ -25,5 +25,11 @@ RSpec.shared_examples 'a documentation feature' do
 
       expect(page).to have_no_css('[role="status"]', text: 'Lien copié !', visible: :all)
     end
+
+    it 'names the copy-link button after the section title, without the emoji screen readers skip', :js do
+      visit developers_path
+
+      expect(page).to have_button('Copier le lien vers la section « Spécifications générales »', exact: true)
+    end
   end
 end

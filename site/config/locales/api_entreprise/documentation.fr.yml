@@ -3,26 +3,26 @@ fr:
   api_entreprise:
     documentation_pages:
       developers:
-        title: Espace développeurs&nbsp;🛠
+        title: Espace développeurs&nbsp;<span aria-hidden="true">🛠</span>
         sections:
           - anchor: 'prerequis-techniques'
             title: Prérequis techniques
             content: |+
               Voici la liste des **fondamentaux techniques à mettre en place pour le bon fonctionnement de l’API&nbsp;Entreprise**&nbsp;:
 
-              - ☑️ Être en mesure de gérer le protocole HTTPS ;
-              - ☑️ Avoir une version de langage récente. Si vous utilisez Java, une version >= 1.8 est nécessaire (pour la gestion des certificats de +1024 bit, du TLS 1.2 minimum et des suites cryptographiques - ciphers) ;
-              - ☑️ S’assurer que nos Autorités de Certification (AC) pour les certificats SSL sont autorisées par vos systèmes ;
-              - ☑️ L'API&nbsp;Entreprise est uniquement accessible par internet. Si vous avez un pare-feu, il faut donc prévoir de whitelister l'adresse IP du service API Entreprise ;
-              - ☑️ Il est interdit d'interroger l'API&nbsp;Entreprise depuis un site web en front-end, car le jeton d'accès serait alors divulgué. Il vous faut donc interroger nos API depuis une application en back-end. Nous n'autoriserons pas le CORS (CORS - Cross Origin Ressource Sharing) ;
-              - ☑️ Prévoir non seulement les coûts de développement mais également les coûts de maintenance ;
-              - ☑️ Être en capacité de gérer les mises à jour de l'API&nbsp;Entreprise.
+              - Être en mesure de gérer le protocole HTTPS ;
+              - Avoir une version de langage récente. Si vous utilisez Java, une version >= 1.8 est nécessaire (pour la gestion des certificats de +1024 bit, du TLS 1.2 minimum et des suites cryptographiques - ciphers) ;
+              - S’assurer que nos Autorités de Certification (AC) pour les certificats SSL sont autorisées par vos systèmes ;
+              - L'API&nbsp;Entreprise est uniquement accessible par internet. Si vous avez un pare-feu, il faut donc prévoir de whitelister l'adresse IP du service API Entreprise ;
+              - Il est interdit d'interroger l'API&nbsp;Entreprise depuis un site web en front-end, car le jeton d'accès serait alors divulgué. Il vous faut donc interroger nos API depuis une application en back-end. Nous n'autoriserons pas le CORS (CORS - Cross Origin Ressource Sharing) ;
+              - Prévoir non seulement les coûts de développement mais également les coûts de maintenance ;
+              - Être en capacité de gérer les mises à jour de l'API&nbsp;Entreprise.
 
               <br>
               💡 Pour mieux comprendre l'API&nbsp;Entreprise avant de demander un accès, **vous pouvez utiliser [notre environnement de test](<%= developers_path(anchor: 'tester-api-preproduction') %>)**.
 
           - anchor: 'specifications-generales'
-            title: Spécifications générales&nbsp;🎛
+            title: Spécifications générales&nbsp;<span aria-hidden="true">🎛</span>
             subsections:
               - title: Respecter la volumétrie
                 anchor: 'respecter-la-volumétrie'
@@ -376,7 +376,7 @@ fr:
                   L'ancien endpoint `https://entreprise.api.gouv.fr/privileges?token=LeTokenATester`, qui ne renvoie que la liste des privilèges, reste disponible.
 
           - anchor: 'sdks-officiels'
-            title: SDKs officiels&nbsp;📦
+            title: SDKs officiels&nbsp;<span aria-hidden="true">📦</span>
             content: |+
               Des **SDKs officiels** construits sur le [Swagger](<%= developers_openapi_path %>) sont publiés dans le dossier [`clients/`](https://github.com/datagouv/apistration/tree/develop/clients){:target="_blank"} du dépôt. Ils encapsulent l'authentification, l'enveloppe JSON:API, la hiérarchie d'erreurs, le rate-limit (avec retry opt-in sur 429&nbsp;/ 502&nbsp;/ 503) et les validateurs SIRET&nbsp;/ SIREN&nbsp;: vous écrivez du code métier, le SDK gère la plomberie HTTP.
 
@@ -395,7 +395,7 @@ fr:
               Vous souhaitez contribuer un port dans un autre langage&nbsp;? Suivez la checklist de conformité de [`SPECS.md`](https://github.com/datagouv/apistration/blob/develop/clients/SPECS.md){:target="_blank"} et inspirez-vous de l'implémentation Ruby.
 
           - anchor: 'integration-editeur'
-            title: Intégration éditeur&nbsp;🤝
+            title: Intégration éditeur&nbsp;<span aria-hidden="true">🤝</span>
             content: |+
               Un **éditeur de logiciel** intègre l'API&nbsp;Entreprise pour le compte de ses administrations clientes. Le modèle historique — un jeton d'accès par administration cliente — impose à l'éditeur de collecter, stocker et faire tourner autant de secrets qu'il a de clients&nbsp;: coûteux à opérer et fragile.
 
@@ -516,7 +516,7 @@ fr:
                   > 🔒 Par choix de sécurité, les cas «&nbsp;délégation manquante&nbsp;», «&nbsp;`delegation_id` invalide ou révoqué&nbsp;» et «&nbsp;accès non autorisé&nbsp;» renvoient une **réponse 401&nbsp;/&nbsp;403 indifférenciée**&nbsp;: l'API ne révèle jamais l'existence d'une délégation à un appelant qui n'y a pas droit.
 
           - anchor: 'kit-de-mise-en-production'
-            title: Kit de mise en production&nbsp;🚀
+            title: Kit de mise en production&nbsp;<span aria-hidden="true">🚀</span>
             subsections:
               - title: Tester l'API en préproduction
                 anchor: 'tester-api-preproduction'
@@ -540,7 +540,7 @@ fr:
 
                   **Pour en savoir plus, veuillez consulter le [README du dépôt Github](https://github.com/datagouv/apistration/tree/develop/mocks){:target="_blank"}.**
 
-              - title: Récupérer le jeton JWT&nbsp;🔑
+              - title: Récupérer le jeton JWT&nbsp;<span aria-hidden="true">🔑</span>
                 anchor: 'récupérer-le-jeton-jwt'
                 content: |+
                   Seule la personne ayant fait la demande d'habilitation a accès au token, au travers du [compte utilisateur API&nbsp;Entreprise](<%= authorization_requests_path %>){:target="_blank"}.
@@ -583,9 +583,9 @@ fr:
                   |**Domaine** <br>(ou préfixe) <br>qui conduit à l'API de façon sécurisée| prédéfini par endpoint|`https://entreprise.api.gouv.fr`|
                   |**Numéro de la version** <br>(par défaut désormais en V3)| prédéfini par endpoint| `/v3`|
                   |**Nom de la donnée recherchée** <br>(ou *endpoint*)| prédéfini par endpoint| `/attestation_fiscale_dgfip`|
-                  |**Identité de l'établissement concerné** <br>(souvent SIREN ou SIRET)| à choisir 📝|`/SIRENouSIRETdeL'Etablissement`|
-                  |**Votre jeton d'accès**| à renseigner 📝|`?token=JetonD'Habilitation`|
-                  |**Des paramètres de traçabilité**| à renseigner 📝| `&context=CadreDeLaRequête`<br> ℹ️ Plus d'informations disponibles dans la partie [Instruire les paramètres de traçabilité](<%= developers_path(anchor: 'renseigner-les-paramètres-dappel-et-de-traçabilité') %>){:target="_blank"}|
+                  |**Identité de l'établissement concerné** <br>(souvent SIREN ou SIRET)| à choisir|`/SIRENouSIRETdeL'Etablissement`|
+                  |**Votre jeton d'accès**| à renseigner|`?token=JetonD'Habilitation`|
+                  |**Des paramètres de traçabilité**| à renseigner| `&context=CadreDeLaRequête`<br> ℹ️ Plus d'informations disponibles dans la partie [Instruire les paramètres de traçabilité](<%= developers_path(anchor: 'renseigner-les-paramètres-dappel-et-de-traçabilité') %>){:target="_blank"}|
 
                   #### Constatez votre première trace d’appel depuis le compte utilisateur
 
@@ -604,7 +604,7 @@ fr:
                   - abonnez-vous aux incidents et opérations de maintenance directement depuis notre [page de statut](https://status.entreprise.api.gouv.fr/){:target="_blank"}.
 
           - anchor: 'incidents-et-maintenances'
-            title: Incidents et maintenances&nbsp;🚧
+            title: Incidents et maintenances&nbsp;<span aria-hidden="true">🚧</span>
             subsections:
               - title: Que faire en cas de rupture de service ?
                 anchor: 'que-faire-en-cas-de-rupture-de-service-'
@@ -632,7 +632,7 @@ fr:
                   > 💡Pour des soucis de traçabilité, nous vous recommandons de bien logger le header `X-Request-ID` de chaque appel que vous faites à l'API.
 
           - anchor: 'prolongation-du-jwt'
-            title: Prolongation de la durée de vie du JWT&nbsp;🔑
+            title: Prolongation de la durée de vie du JWT&nbsp;<span aria-hidden="true">🔑</span>
             content: >-
               Pour comprendre comment prolonger votre jeton, consultez [cette rubrique de notre FAQ](<%= faq_index_path(anchor: 'comment-prolonger-mon-jeton-arrivant-a-expiration') %>){:target="_blank"}.
 

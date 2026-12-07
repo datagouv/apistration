@@ -46,10 +46,17 @@ document.addEventListener("turbo:load", function () {
         anchorCopyButton.type = 'button';
         anchorCopyButton.id = `button-anchor-${id}`;
         anchorCopyButton.classList.add('fr-btn', 'fr-btn--tertiary-no-outline', 'fr-btn--sm', 'fr-icon-links-line', 'fr-copy-anchor-btn');
-        anchorCopyButton.textContent = `Copier le lien vers la section « ${heading.textContent.replace(/\s+/g, ' ').trim()} »`;
+        anchorCopyButton.textContent = `Copier le lien vers la section « ${this._spokenText(heading)} »`;
         anchorCopyButton.addEventListener('click', () => copyAnchor(anchorCopyButton));
 
         return anchorCopyButton;
+      };
+
+      _spokenText(heading) {
+        const copy = heading.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
+
+        return copy.textContent.replace(/\s+/g, ' ').trim();
       };
     }
   )
