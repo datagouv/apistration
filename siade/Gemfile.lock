@@ -507,9 +507,9 @@ GEM
       rack (~> 3.0)
     vcr (6.4.1)
     version_gem (1.1.17)
-    webmock (3.38.0)
+    webmock (4.0.0)
       addressable (>= 2.8.0)
-      crack (>= 0.3.2)
+      crack (>= 0.4.6)
       hashdiff (>= 0.4.0, < 2.0.0)
     xml-simple (1.1.9)
       rexml
@@ -598,7 +598,7 @@ DEPENDENCIES
   uri (= 1.1.2)
   utf8-cleaner
   vcr
-  webmock (~> 3.38)
+  webmock (~> 4.0)
   xml-simple
 
 BUNDLED WITH
