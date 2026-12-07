@@ -1,5 +1,5 @@
 <% content_for :title, t('.title') %>
-<div id="catalogue" class="fr-mb-1v" data-controller="search-catalogue">
+<div id="catalogue" class="fr-mb-1v" data-controller="search-catalogue" data-search-catalogue-no-results-value="<%= t('.search.no_results') %>" data-search-catalogue-one-result-value="<%= t('.search.one_result') %>" data-search-catalogue-many-results-value="<%= t('.search.many_results') %>">
   <div class="banner-container">
     <div class="fr-container">
       <div class="fr-grid-row">
@@ -23,9 +23,6 @@
                     data-search-catalogue-target="input"
                     data-action="input->search-catalogue#filter"
                   >
-                  <button class="fr-btn" title="<%= t('.search.button') %>" type="button">
-                    <%= t('.search.button') %>
-                  </button>
                 </div>
               </div>
             </div>
@@ -42,9 +39,7 @@
           <%= render @endpoints %>
         </div>
 
-        <div class="fr-alert fr-alert--info fr-mt-4v" data-search-catalogue-target="noResults" aria-live="polite" aria-atomic="true" style="display: none;">
-          <p><%= t('.search.no_results') %></p>
-        </div>
+        <div role="status" data-search-catalogue-target="status"></div>
       </div>
     </div>
   </div>

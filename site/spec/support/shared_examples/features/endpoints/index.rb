@@ -27,6 +27,20 @@ RSpec.shared_examples 'an endpoints index feature' do |api_module|
     expect(page).to have_css('[data-search-catalogue-target="matchingKeywords"] .fr-tag')
   end
 
+  it 'tells screen reader users how many APIs match the search', :js do
+    visit endpoints_path
+
+    search_catalogue('zzzz')
+    expect(page).to have_css('[role="status"]', text: 'Aucune API ne correspond à votre recherche.')
+
+    search_catalogue('api')
+    visible_cards = page.all('.endpoint-card').count
+    expect(page).to have_css('[role="status"]', text: "#{visible_cards} API trouvées", visible: :all)
+
+    search_catalogue('ap')
+    expect(page).to have_css('[role="status"]', text: '', exact_text: true, visible: :all)
+  end
+
   it 'displays endpoints with basic info and link to show' do
     visit endpoints_path
 
