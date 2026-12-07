@@ -65,6 +65,13 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
           expect(page).to have_text(example_content)
         end
       end
+
+      it 'names the modal after the title of the example' do
+        click_link 'example_link'
+
+        title = find('#main-modal-content :is(h1, h2, h3)[id]', text: 'Exemple de réponse (JSON)')
+        expect(page).to have_css("#main-modal[aria-labelledby='#{title[:id]}']")
+      end
     end
   end
 end

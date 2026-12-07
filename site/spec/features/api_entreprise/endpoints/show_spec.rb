@@ -142,6 +142,13 @@ RSpec.describe 'Endpoints show', app: :api_entreprise do
           expect(page).to have_text('Conditions générales')
         end
       end
+
+      it 'names the modal after the title of the CGU' do
+        click_link 'cgu_link'
+
+        title = find('#main-modal-content :is(h1, h2, h3)[id]', text: "Conditions générales d'utilisation")
+        expect(page).to have_css("#main-modal[aria-labelledby='#{title[:id]}']")
+      end
     end
   end
 end
