@@ -24,8 +24,8 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
     context 'when endpoint is up' do
       let(:api_status) { 200 }
 
-      it 'displays UP status' do
-        expect(page).to have_css('.api-status-ok')
+      it 'displays UP status in the mobile and desktop copies' do
+        expect(page).to have_css('.api-status-ok', count: 2, visible: :all)
       end
     end
 
@@ -56,6 +56,9 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
         sommaire_targets = page.all('nav[aria-label="Sommaire de la page"] a', visible: :all).pluck(:href)
         expect(sommaire_targets).not_to be_empty
         sommaire_targets.each { |target| expect(page).to have_css(target, visible: :all) }
+
+        frame_ids = page.all('turbo-frame[id]', visible: :all).pluck(:id)
+        expect(frame_ids).to eq(frame_ids.uniq)
       end
     end
   end

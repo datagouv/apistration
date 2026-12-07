@@ -38,13 +38,10 @@
   <h3 class="fr-h6 fr-pt-4w fr-mb-1v">
     <%= t('.availability.title') %>
   </h3>
-  <turbo-frame id="endpoint_status" src="<%= api_particulier_endpoint_status_path(uid: @endpoint.uid) %>">
-    <div class="fr-pb-1w" style="color: grey;">Loading...</div>
+  <turbo-frame id="<%= id %>_status" src="<%= api_particulier_endpoint_status_path(uid: @endpoint.uid) %>">
+    <div class="fr-pb-1w">Chargement…</div>
   </turbo-frame>
-  <a class="fr-pt-1v fr-link" title="API Particulier Status Page" href="https://status.particulier.api.gouv.fr" target="_blank" rel="noopener noreferrer">
-    <%= t('.availability.link') %>
-    <span class="fr-sr-only">(nouvelle fenêtre)</span>
-  </a>
+  <%= external_link_to t('.availability.link'), 'https://status.particulier.api.gouv.fr', class: 'fr-pt-1v fr-link' %>
   <div class="fr-pt-1w">
     <% if @endpoint.maintenances.present? %>
       <%= t('.availability.maintenance', from_hour: @endpoint.maintenances['from_hour'], to_hour: @endpoint.maintenances['to_hour']) %>
