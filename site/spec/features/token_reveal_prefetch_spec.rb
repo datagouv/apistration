@@ -2,7 +2,7 @@ RSpec.describe 'Token reveal links hovered without a click', :js do
   def hover_and_let_the_browser_settle(*locator)
     find(*locator).hover
     sleep 0.3
-    page.driver.wait_for_network_idle
+    page.driver.browser.network.wait_idle
   end
 
   describe 'a demandeur hovering the link to display a token', app: :api_particulier do
