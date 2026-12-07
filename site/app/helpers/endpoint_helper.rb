@@ -1,6 +1,8 @@
 module EndpointHelper
   def endpoint_status_badge(endpoint)
-    "<abbr title=\"#{endpoint_status_title(endpoint)}\" class=\"fr-badge fr-badge--#{endpoint_status_color(endpoint)} fr-mb-2v\">#{endpoint_status_label(endpoint)}</abbr>".html_safe unless endpoint.pending_status.nil?
+    return if endpoint.pending_status.nil?
+
+    tag.p(endpoint_status_label(endpoint), class: "fr-badge fr-badge--#{endpoint_status_color(endpoint)} fr-mb-2v")
   end
 
   def order_by_position_or_status(endpoint1, endpoint2)
@@ -19,6 +21,10 @@ module EndpointHelper
   def production_date_label(iso_date)
     format = iso_date.match?(/\A\d{4}-\d{2}\z/) ? '%B %Y' : :long
     l(Date.iso8601(iso_date), format:)
+  end
+
+  def endpoint_card_title_tag
+    controller_name == 'endpoints' ? :h2 : :h3
   end
 
   private
@@ -55,10 +61,6 @@ module EndpointHelper
 
   def endpoint_status_color(endpoint)
     I18n.t("#{endpoint.pending_status}.color")
-  end
-
-  def endpoint_status_title(endpoint)
-    I18n.t("#{endpoint.pending_status}.title")
   end
 
   def endpoint_status_label(endpoint)

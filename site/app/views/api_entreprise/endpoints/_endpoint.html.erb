@@ -6,14 +6,12 @@
       </div>
       <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--start">
         <div class="fr-col-8">
-          <h3 class="fr-h5" data-search-catalogue-target="title">
-            <%= endpoint.title %>
-          </h3>
+          <%= content_tag endpoint_card_title_tag, endpoint.title, class: 'fr-h5', data: { search_catalogue_target: 'title' } %>
         </div>
 
         <div class="fr-col-4">
           <% endpoint.providers.each do |provider| %>
-            <%= image_tag(provider.image_path, alt: "", class: %w(provider)) %>
+            <%= image_tag(provider.image_path, alt: provider.name, class: %w(provider)) %>
           <% end %>
         </div>
       </div>

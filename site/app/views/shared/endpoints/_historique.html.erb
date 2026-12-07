@@ -13,7 +13,7 @@
   <ul>
     <% endpoint.old_endpoints.each do |old_endpoint| %>
       <li>
-        <%= link_to old_endpoint.uid, endpoint_path(uid: old_endpoint.uid) %>
+        <%= link_to old_endpoint.title, endpoint_path(uid: old_endpoint.uid) %>
       </li>
     <% end %>
   </ul>
