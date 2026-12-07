@@ -12,6 +12,7 @@ RSpec.describe BuildResourceGenerator, type: :generator do
       before { run_generator [resource_name] }
 
       it_behaves_like 'a valid BuildResource'
+
       it { is_expected.to contain(/class #{resource_name}::BuildResource < BuildResource/) }
       it { is_expected.to have_method 'resource_attributes' }
     end
@@ -20,6 +21,7 @@ RSpec.describe BuildResourceGenerator, type: :generator do
       before { run_generator [resource_name, '--document', 'false'] }
 
       it_behaves_like 'a valid BuildResource'
+
       it { is_expected.to contain(/class #{resource_name}::BuildResource < BuildResource/) }
       it { is_expected.to have_method 'resource_attributes' }
     end
@@ -28,6 +30,7 @@ RSpec.describe BuildResourceGenerator, type: :generator do
       before { run_generator [resource_name, '--document', 'true'] }
 
       it_behaves_like 'a valid BuildResource'
+
       it { is_expected.to contain(/class #{resource_name}::BuildResource < BuildResource::Document/) }
       it { is_expected.to have_method 'id' }
     end
@@ -38,6 +41,7 @@ RSpec.describe BuildResourceGenerator, type: :generator do
       before { run_generator [resource_name, '--is_collection', 'true'] }
 
       it_behaves_like 'a valid BuildResource'
+
       it { is_expected.to contain(/class #{resource_name}::BuildResourceCollection < BuildResourceCollection/) }
       it { is_expected.to have_method 'items' }
       it { is_expected.to have_method 'items_meta' }

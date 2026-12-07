@@ -14,6 +14,7 @@ RSpec.describe MakeRequestGenerator, type: :generator do
       before { run_generator [request_name, '--verb', 'GET'] }
 
       it_behaves_like 'a valid MakeRequest'
+
       it { is_expected.to contain(/class #{request_name}::MakeRequest < MakeRequest::Get/) }
     end
 
@@ -21,6 +22,7 @@ RSpec.describe MakeRequestGenerator, type: :generator do
       before { run_generator [request_name, '--verb', 'POST'] }
 
       it_behaves_like 'a valid MakeRequest'
+
       it { is_expected.to contain(/class #{request_name}::MakeRequest < MakeRequest::Post/) }
     end
 
@@ -28,6 +30,7 @@ RSpec.describe MakeRequestGenerator, type: :generator do
       before { run_generator [request_name] }
 
       it_behaves_like 'a valid MakeRequest'
+
       it { is_expected.to contain(/class #{request_name}::MakeRequest < MakeRequest::Get/) }
     end
   end
