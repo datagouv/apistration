@@ -14,6 +14,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--validation_type', 'siren'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/organize ValidateSiren/) }
     end
 
@@ -21,6 +22,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--validation_type', 'siret'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/organize ValidateSiret/) }
     end
 
@@ -28,6 +30,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--validation_type', 'custom'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/organize #{resource_name}::ValidateParams/) }
     end
 
@@ -35,6 +38,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/organize ValidateSiren/) }
     end
 
@@ -42,6 +46,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--document', 'false'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.not_to contain(/UploadDocument/) }
     end
 
@@ -49,6 +54,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--document', 'true'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/#{resource_name}::UploadDocument/) }
     end
 
@@ -56,6 +62,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.not_to contain(/UploadDocument/) }
     end
 
@@ -63,6 +70,7 @@ RSpec.describe RetrieverGenerator, type: :generator do
       before { run_generator [resource_name, '--prochainement', 'false'] }
 
       it_behaves_like 'a valid RetrieverOrganizer'
+
       it { is_expected.to contain(/ValidateResponse/) }
     end
   end
