@@ -116,11 +116,14 @@ depuis un contrôleur ni un modèle.
   plus. Accepte un texte ou un bloc, et des `html_options` (`class`, `id`,
   `title`).
 - Markdown (`commons/endpoints`, FAQ, fiches pratiques) :
-  `{:target="_blank"}` suffit, `NewTabSafeHtmlConverter` ajoute le `rel`.
+  `{:target="_blank"}` suffit, `NewTabSafeHtmlConverter` ajoute le `rel`
+  et le libellé.
 - Traduction contenant un lien HTML : écrire `rel="noopener noreferrer"`
-  à côté de `target="_blank"`, sinon `spec/i18n_spec.rb` échoue.
+  à côté de `target="_blank"`, sinon `spec/i18n_spec.rb` échoue, et
+  `<span class='fr-sr-only'>(nouvelle fenêtre)</span>` dans le lien.
 - Mails MJML : pas d'`external_link_to`, `fr-sr-only` n'existe pas dans
-  leur CSS et le libellé y serait visible.
+  leur CSS et le libellé y serait visible ; le markdown d'un mail passe
+  par `without_screen_reader_labels` (`MailerUrlHelper`).
 - Icône décorative : `aria-hidden="true"`.
 - Specs feature : `expect(page).not_to expose_window_opener` vérifie
   qu'aucun lien de la page ne s'ouvre dans un nouvel onglet sans

@@ -38,6 +38,15 @@ class NewTabSafeHtmlConverter < Kramdown::Converter::Html
   end
 
   def protect_window_opener(element)
-    element.attr['rel'] = 'noopener noreferrer' if element.attr['target'] == '_blank'
+    return unless element.attr['target'] == '_blank'
+
+    element.attr['rel'] = 'noopener noreferrer'
+    element.children << new_window_label
+  end
+
+  def new_window_label
+    label = Kramdown::Element.new(:html_element, 'span', { 'class' => 'fr-sr-only' }, category: :span)
+    label.children << Kramdown::Element.new(:text, '(nouvelle fenêtre)')
+    label
   end
 end

@@ -36,6 +36,10 @@ RSpec.describe MarkdownInterpolator do
     it 'prevents the opened page from reaching window.opener' do
       expect(html).to include('rel="noopener noreferrer"')
     end
+
+    it 'tells screen reader users that the link opens a new window' do
+      expect(html).to include('Légifrance<span class="fr-sr-only">(nouvelle fenêtre)</span></a>')
+    end
   end
 
   context 'with an HTML link opening in a new tab' do
@@ -44,6 +48,10 @@ RSpec.describe MarkdownInterpolator do
     it 'prevents the opened page from reaching window.opener' do
       expect(html).to include('rel="noopener noreferrer"')
     end
+
+    it 'tells screen reader users that the link opens a new window' do
+      expect(html).to include('Légifrance<span class="fr-sr-only">(nouvelle fenêtre)</span></a>')
+    end
   end
 
   context 'with a link opening in the same tab' do
@@ -51,6 +59,7 @@ RSpec.describe MarkdownInterpolator do
 
     it 'leaves the link untouched' do
       expect(html).not_to include('rel=')
+      expect(html).not_to include('nouvelle fenêtre')
     end
   end
 end

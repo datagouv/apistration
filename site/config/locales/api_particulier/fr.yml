@@ -167,7 +167,7 @@ fr:
         historique:
           old_endpoints:
             link_documentation_html: |-
-              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation</a>.
+              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         cgu:
           main_title_opening: "Ouverture de la donnée :"
           general_conditions_intro: "Cette API et l'utilisation de ses données sont soumises aux CGU générales d'API Particulier, dont voici les principaux éléments auxquels vous vous engagez :"
