@@ -243,8 +243,6 @@ fr:
         not_implemented:
           title: "Cette API n'est pas encore implémentée en V.3."
         deprecated:
-          title: "Cette API est dépréciée"
-          description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
           link_documentation: |-
             Plus d'informations sur la gestion de version API&nbsp;Entreprise dans cette <a href='https://entreprise.api.gouv.fr/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         incoming:
@@ -287,24 +285,10 @@ fr:
         title: "Détails de l'API"
         format:
           title: "Format de l'information"
-        availability:
-          title: "Disponibilité"
-          link: "Page de statut des API"
-          maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
-          no_maintenance: "Disponible 24h/24 et 7j/7"
         parameters:
           title:
             one: "Identifiant d'appel"
             other: "Identifiants d'appel"
-        rate_limiting:
-          title: "Limite d'appels"
-          len_per_second:
-            one: "%{count} requête / seconde"
-            other: "%{count} requêtes / seconde"
-          len_per_minute:
-            one: "%{count} requête / minute"
-            other: "%{count} requêtes / minute"
-          shared: "(partagé entre API du groupe)"
         technical_specifications:
           title: "Spécifications techniques :"
           cta: "Consulter le swagger"

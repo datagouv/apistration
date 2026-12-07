@@ -102,25 +102,7 @@
         <hr />
         <br>
       <% elsif @endpoint.deprecated? %>
-        <div class="fr-alert fr-alert--error fr-mb-2w">
-          <p class="fr-alert__title">
-            <%= t('.deprecated.title') %>
-          </p>
-
-          <p>
-            <%= t('.deprecated.description') %>
-          </p>
-          <ul>
-            <% @endpoint.new_endpoints.each do |endpoint| %>
-              <li>
-                <%= link_to endpoint.title, endpoint_path(uid: endpoint.uid) %>
-              </li>
-            <% end %>
-          </ul>
-          <p class="fr-text--sm fr-mt-2w">
-            <%= t('.deprecated.link_documentation').html_safe %>
-          </p>
-        </div>
+        <%= render 'shared/endpoints/deprecated_alert', endpoint: @endpoint, link_documentation: t('.deprecated.link_documentation').html_safe %>
       <% end %>
       <h2 id="perimetre">
         <%= t('.perimeter.title') %>

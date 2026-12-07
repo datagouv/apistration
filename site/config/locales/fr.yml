@@ -600,6 +600,23 @@ fr:
           see_less: "Voir moins"
       status:
         real_time: "Temps réel"
+      availability:
+        title: "Disponibilité"
+        link: "Page de statut des API"
+        maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
+        no_maintenance: "Disponible 24h/24 et 7j/7"
+        rate_limiting:
+          title: "Limite d'appels"
+          len_per_second:
+            one: "%{count} requête / seconde"
+            other: "%{count} requêtes / seconde"
+          len_per_minute:
+            one: "%{count} requête / minute"
+            other: "%{count} requêtes / minute"
+          shared: "(partagé entre API du groupe)"
+      deprecated_alert:
+        title: "Cette API est dépréciée"
+        description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
       property:
         array:
           label: "Cette propriété contient 1 ou plusieurs éléments ayant les spécifications suivantes :"
