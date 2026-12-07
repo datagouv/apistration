@@ -407,7 +407,7 @@ fr:
                   |`409` | **Conflit** – Une requête associée à votre jeton est déjà en cours de traitement pour ces paramètres. Veuillez attendre la fin du traitement avant d'effectuer une nouvelle requête.|
 
 
-                  ###### En cas d’échec, si l’erreur provient d’API&nbsp;Particulier ou bien des fournisseurs de données, le code HTTP commence par 5 :
+                  ##### En cas d’échec, si l’erreur provient d’API&nbsp;Particulier ou bien des fournisseurs de données, le code HTTP commence par 5 :
 
                   {:.fr-table .fr-table--no-caption caption="Codes HTTP d’échec dont l’erreur vient d’API Particulier ou des fournisseurs de données"}
                   | Code HTTP                        |      Signification                     |
@@ -681,7 +681,7 @@ fr:
                   > ℹ️ À chaque appel, l'API résout l'habilitation effective à partir du jeton éditeur et du `recipient`. Le rate-limit et les scopes appliqués sont ceux de l'habilitation cliente résolue.
 
                   {:.fr-h6}
-                  ##### Comment les délégations sont créées&nbsp;?
+                  #### Comment les délégations sont créées&nbsp;?
 
                   Par défaut, les délégations sont **automatiquement liées aux formulaires d'habilitation portés par l'éditeur**&nbsp;: lorsqu'une administration cliente valide un formulaire déposé par un éditeur référencé, l'habilitation obtenue devient déléguée à cet éditeur.
 
@@ -712,7 +712,7 @@ fr:
                   L'endpoint **`GET /editeur/api/v1/delegations`** renvoie la liste des délégations dont dispose l'éditeur authentifié sur l'API courante (déterminée par le domaine appelé). Authentifiez-vous avec votre **jeton éditeur** via l'en-tête `Authorization: Bearer`.
 
                   {:.fr-h6}
-                  ##### Exemple de requête&nbsp;:
+                  #### Exemple de requête&nbsp;:
 
                   ```
                   curl https://particulier.api.gouv.fr/editeur/api/v1/delegations \
@@ -740,7 +740,7 @@ fr:
                   Pour interroger un endpoint de consommation au nom d'une administration cliente, ajoutez le paramètre **`recipient`** (SIRET du client) à votre requête, authentifiée avec votre **jeton éditeur**. Les paramètres d'identité propres à l'endpoint restent inchangés.
 
                   {:.fr-h6}
-                  ##### Exemple — une seule délégation sur ce client&nbsp;:
+                  #### Exemple — une seule délégation sur ce client&nbsp;:
 
                   ```
                   curl "https://particulier.api.gouv.fr/v3/dss/quotient_familial/identite?recipient=13002526500013" \
@@ -750,7 +750,7 @@ fr:
                   Lorsque l'éditeur dispose de **plusieurs délégations actives sur le même `recipient`**, l'appel doit préciser **`delegation_id`** (l'`id` obtenu via le listing des délégations) pour lever l'ambiguïté&nbsp;:
 
                   {:.fr-h6}
-                  ##### Exemple — plusieurs délégations sur ce client&nbsp;:
+                  #### Exemple — plusieurs délégations sur ce client&nbsp;:
 
                   ```
                   curl "https://particulier.api.gouv.fr/v3/dss/quotient_familial/identite?recipient=13002526500013&delegation_id=6f3c8d9a-1b2c-4d5e-8f90-abcdef012345" \
