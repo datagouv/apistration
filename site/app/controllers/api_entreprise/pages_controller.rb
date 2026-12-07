@@ -30,6 +30,10 @@ class APIEntreprise::PagesController < APIEntrepriseController
     render 'shared/pages/accessibility'
   end
 
+  def sitemap
+    render 'shared/pages/sitemap'
+  end
+
   def redoc
     render 'shared/pages/redoc'
   end

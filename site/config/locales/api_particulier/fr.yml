@@ -109,6 +109,8 @@ fr:
         page_title: Données personnelles
       accessibility:
         page_title: Accessibilité
+      sitemap:
+        page_title: Plan du site
       current_status:
         page_title: Statut des API
       redoc:
