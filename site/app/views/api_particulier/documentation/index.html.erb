@@ -20,7 +20,7 @@
         </div>
       <% end %>
 
-      <div class="documentation doc_markdown_to_html doc_markdown_to_html--emphasize-titles" data-action="DOMNodeInserted->anchor-buttons#addAllAnchorCopyButtons">
+      <div class="documentation doc_markdown_to_html doc_markdown_to_html--emphasize-titles">
         <% @documentation_page.sections.each do |section| %>
           <div id="<%= section[:introduction].id %>">
             <h2 id="<%= section[:introduction].anchor %>">
