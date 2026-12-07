@@ -15,9 +15,17 @@ class NewTabSafeHtmlConverter < Kramdown::Converter::Html
     return super unless dsfr_table?(element)
 
     classes = element.attr.delete('class')
-    table = super
+    caption = element.attr.delete('caption')
+    table = with_caption(super, caption)
     element.attr['class'] = classes
+    element.attr['caption'] = caption if caption
 
+    dsfr_table_block(classes, table)
+  end
+
+  private
+
+  def dsfr_table_block(classes, table)
     <<~HTML
       <div class="#{escape_html(classes, :attribute)} fr-table--bordered fr-table--multiline">
         <div class="fr-table__wrapper">
@@ -31,10 +39,14 @@ class NewTabSafeHtmlConverter < Kramdown::Converter::Html
     HTML
   end
 
-  private
-
   def dsfr_table?(element)
     element.attr['class'].to_s.split.include?('fr-table')
+  end
+
+  def with_caption(table, caption)
+    return table unless caption
+
+    table.sub(/<table[^>]*>/) { |tag| "#{tag}\n<caption>#{escape_html(caption)}</caption>" }
   end
 
   def protect_window_opener(element)

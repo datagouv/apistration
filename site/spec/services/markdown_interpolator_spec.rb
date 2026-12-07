@@ -21,6 +21,14 @@ RSpec.describe MarkdownInterpolator do
     end
   end
 
+  context 'with a DSFR Markdown table given a caption' do
+    let(:content) { "{:.fr-table caption=\"Plafonds & seuils\"}\n| A | B |\n| - | - |\n| 1 | 2 |\n" }
+
+    it 'titles the table with that caption, for screen readers listing the tables' do
+      expect(html).to match(%r{<table>\s*<caption>Plafonds &amp; seuils</caption>})
+    end
+  end
+
   context 'with an untagged Markdown table' do
     let(:content) { "| A | B |\n| - | - |\n| 1 | 2 |\n" }
 

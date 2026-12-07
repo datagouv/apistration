@@ -314,7 +314,7 @@ fr:
 
                   Dans toutes les réponses de nos API, le header vous transmet des informations sur la volumétrie&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header de volumétrie, dans toutes les réponses"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `RateLimit-Limit` |La **limite** concernant l'endpoint appelé, soit le nombre de requête/minute. | Nombre|
@@ -339,7 +339,7 @@ fr:
                   - des trois champs précédents ;
                   - d'un champ supplémentaire indiquant le temps à attendre avant de pouvoir effectuer des nouveaux appels.
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header en cas de dépassement de la volumétrie"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `RateLimit-Limit` |La **limite** concernant l'endpoint appelé, soit le nombre de requête/minute. | Nombre|
@@ -390,14 +390,14 @@ fr:
 
                   ##### En cas de succès, le code HTTP commence par 2 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP de succès"}
                   | Code HTTPS                                       |      Signification                 |
                   |--------------------------------------------------|------------------------------------|
                   |`200` | **Tout va bien.**|
 
                   ##### En cas d’échec, si l’erreur vient de votre côté, le code HTTP commence par 4 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP d’échec dont l’erreur vient de votre côté"}
                   | Code HTTP                       |      Signification                     |
                   |---------------------------------|----------------------------------------|
                   |`400` | **Mauvaise requête** – La syntaxe de votre requête est erronée: les paramètres ne sont pas valides.|
@@ -409,7 +409,7 @@ fr:
 
                   ###### En cas d’échec, si l’erreur provient d’API&nbsp;Particulier ou bien des fournisseurs de données, le code HTTP commence par 5 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP d’échec dont l’erreur vient d’API Particulier ou des fournisseurs de données"}
                   | Code HTTP                        |      Signification                     |
                   |----------------------------------|----------------------------------------|
                   |`500` | **Erreur interne à API&nbsp;Particulier** – Une erreur interne du serveur d’API&nbsp;Particulier est survenue.
@@ -435,7 +435,7 @@ fr:
 
                   Pour chaque endpoint, nous précisons dans le [swagger, rubrique "Query parameters"](<%= developers_openapi_path %>){:target="_blank"} les paramètres obligatoires spécifiques, ci-dessous une explication détaillée des éléments à fournir pour chaque paramètre de traçabilité :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Paramètres de traçabilité obligatoires"}
                   | Paramètre                                                  |      Information à renseigner           |
                   |:----------------------------------------------------------:|-----------------------------------------|
                   |`&recipient=BénéficaireDeL'Appel`|**Le bénéficiaire de l'appel** <br><br>Ce paramètre permet la traçabilité de l'appel et doit correspondre au _SIRET de l'organisation publique habilitée à utiliser la donnée_. <br><br>Si vous êtes une collectivité ou une administration, ce paramètre doit donc être votre numéro de SIRET. Si vous êtes un éditeur, il s'agit du SIRET de l'organisation publique cliente demandant la donnée.<br><br>Une vérification est effectuée par API Particulier pour refuser tout format qui ne serait pas un numéro de SIRET.
@@ -646,7 +646,7 @@ fr:
 
               **Implémentations disponibles&nbsp;:**
 
-              {:.fr-table}
+              {:.fr-table .fr-table--no-caption caption="SDKs officiels disponibles"}
               | Langage | Statut | Lien |
               |---|---|---|
               | Ruby | ✅ Disponible — implémentation de référence | [`clients/ruby/api_particulier`](https://github.com/datagouv/apistration/tree/develop/clients/ruby/api_particulier){:target="_blank"} |
@@ -669,7 +669,7 @@ fr:
                 content: |+
                   Un **éditeur de logiciel** intègre l'API&nbsp;Particulier pour le compte de ses administrations clientes. Plutôt que de gérer un jeton par client, il peut utiliser un jeton dit «&nbsp;**éditeur**&nbsp;» unique et permanent et **agir pour le compte d'un client** grâce à la **délégation**.
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Notions du jeton éditeur et de la délégation"}
                   | Notion | Description |
                   |---|---|
                   | **Jeton éditeur** | Un jeton **JWT** unique, fourni à l'éditeur. Il ne porte aucune habilitation en propre&nbsp;: les droits sont résolus à chaque appel via la délégation. |
@@ -721,7 +721,7 @@ fr:
 
                   La réponse est paginée (`meta`) et chaque délégation (`data`) expose&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs d’une délégation"}
                   | Champ | Description |
                   |---|---|
                   | `id` | UUID de la délégation, à transmettre en `delegation_id` lors d'un appel de consommation. |
@@ -762,7 +762,7 @@ fr:
                 content: |+
                   La résolution de la délégation peut renvoyer les erreurs suivantes&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Erreurs de résolution de la délégation"}
                   | Situation | Réponse |
                   |---|---|
                   | `recipient` absent ou SIRET invalide | `422` — paramètre invalide. |
@@ -878,7 +878,7 @@ fr:
 
                   1. Dans toutes les réponses de nos APIs, l'entête vous transmet des informations sur le cache&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header de cache, dans toutes les réponses"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `X-Response-Cached` |Indique si la réponse a été caché. | Booléen|
@@ -886,7 +886,7 @@ fr:
 
                   2. Il est possible de forcer un appel sans utiliser le cache
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champ du header pour forcer un appel sans cache"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|
                   | `Cache-Control` | Si cette valeur est fixée à "no-cache", le système de cache est alors ignoré et la donnée est directement récupérée depuis le fournisseur de données. |
