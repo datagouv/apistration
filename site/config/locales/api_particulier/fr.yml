@@ -172,7 +172,7 @@ fr:
         cgu:
           main_title_opening: "Ouverture de la donnée :"
           general_conditions_intro: "Cette API et l'utilisation de ses données sont soumises aux CGU générales d'API Particulier, dont voici les principaux éléments auxquels vous vous engagez :"
-          cta: "CGU API Particulier"
+          cta: "CGU API Particulier (PDF, 76 Ko)"
       details:
         title: "Spécifications de l'API"
         format:
