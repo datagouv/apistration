@@ -608,6 +608,8 @@ fr:
         scope_badge: "%{name}"
       example:
         title: "Exemple de réponse (JSON)"
+        page_title: "Exemple de réponse — %{endpoint}"
+        code_label: "Exemple de réponse JSON"
       cgu:
         title: "Conditions d'utilisation des données"
         api_cgu_title: "Conditions spécifiques à cette API :"
