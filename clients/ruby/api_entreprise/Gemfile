@@ -8,5 +8,5 @@ end
 
 group :test do
   gem 'rspec', '~> 3.12'
-  gem 'webmock', '~> 3.38'
+  gem 'webmock', '~> 3.42'
 end
