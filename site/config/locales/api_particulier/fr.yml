@@ -208,7 +208,7 @@ fr:
             description: "Collecter facilement le quotient familial CAF ou MSA des particuliers"
     tokens:
       show:
-        page_title: ""
+        page_title: Utiliser le jeton
       stats:
         page_title: Statistiques d'utilisation
       token:
@@ -493,7 +493,7 @@ fr:
         page_title: Article
     transfer_tokens:
       new:
-        page_title: ""
+        page_title: Transférer le jeton d'accès
     public_token_magic_links:
       show:
         page_title: ""

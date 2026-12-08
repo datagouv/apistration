@@ -56,7 +56,9 @@
                                 <p class="fr-badge fr-badge--green-emeraude"><%= t('.delegations.status_active') %></p>
                               </td>
                               <td>
-                                <%= button_to t('.delegations.revoke'), authorization_request_delegation_path(@authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--secondary' %>
+                                <%= button_to authorization_request_delegation_path(@authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--secondary' do %>
+                                  <%= t('.delegations.revoke') %><span class="fr-sr-only"> <%= delegation.editor.name %></span>
+                                <% end %>
                               </td>
                             </tr>
                           <% end %>
@@ -72,7 +74,7 @@
               <%= form_with url: authorization_request_delegations_path(@authorization_request), method: :post, class: 'fr-mt-2w' do |f| %>
                 <div class="fr-select-group">
                   <%= f.label :editor_id, t('.delegations.add_label'), class: 'fr-label' %>
-                  <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') }, class: 'fr-select' %>
+                  <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') }, required: true, class: 'fr-select' %>
                 </div>
                 <%= f.submit t('.delegations.add_submit'), class: 'fr-btn fr-mt-1w' %>
               <% end %>

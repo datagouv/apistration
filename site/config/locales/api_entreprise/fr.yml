@@ -55,7 +55,7 @@ fr:
   api_entreprise:
     tokens:
       show:
-        page_title: ""
+        page_title: Utiliser le jeton
       stats:
         page_title: Statistiques d'utilisation
       token:
@@ -432,7 +432,7 @@ fr:
         page_title: Article
     transfer_tokens:
       new:
-        page_title: ""
+        page_title: Transférer le jeton d'accès
     changelogs:
       index:
         page_title: Nouveautés
