@@ -19,7 +19,7 @@ RSpec.describe APIParticulier::Endpoint do
   describe '.find with specific endpoint' do
     subject { described_class.find(example_uid) }
 
-    its(:path) { is_expected.to eq('/v3/dss/quotient_familial/identite') }
+    its(:path) { is_expected.to eq('/v4/dss/quotient_familial/identite') }
 
     its(:attributes) { is_expected.to have_key('allocataires') }
     its(:attributes) { is_expected.to have_key('adresse') }

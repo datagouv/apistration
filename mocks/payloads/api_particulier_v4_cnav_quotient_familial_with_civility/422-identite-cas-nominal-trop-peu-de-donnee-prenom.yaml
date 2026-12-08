@@ -1,0 +1,32 @@
+---
+description: |-
+  ## IDENTITÉ CAS NOMINAL
+
+  Ce cas fait partie de l'ensemble des cas de test identite-cas-nominal/limite.
+  Le nom ainsi que les deuxième et troisième prenoms ont été retiré des données
+
+params:
+  codeCogInseeCommuneNaissance: '08480'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'F'
+  nomNaissance: 'DUPONT'
+  prenoms:
+    - 'ALEXIS'
+  anneeDateNaissance: 1982
+  moisDateNaissance: 12
+  jourDateNaissance: 27
+status: 422
+payload: |-
+  {
+    "errors": [
+      {
+        "code": "35560",
+        "title": "Identité non reconnue par le fournisseur de données",
+        "detail": "Les paramètres d'identité fournis ne correspondent à aucune personne connue du fournisseur de données.",
+        "source": null,
+        "meta": {
+          "provider": "CNAF & MSA"
+        }
+      }
+    ]
+  }

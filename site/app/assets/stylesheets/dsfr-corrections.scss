@@ -4,3 +4,9 @@
     margin-bottom: 20px;
   }
 }
+
+.fr-alert .markdown-wrapper {
+  p + ul {
+    margin-top: 0;
+  }
+}

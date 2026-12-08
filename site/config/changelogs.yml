@@ -1,3 +1,9 @@
+- date: 2026-12-08
+  scope: api_particulier
+  title: "Quotient familial v4 : période de calcul (MSA) et période de validité (CAF) séparées"
+  description: |
+    La v4 de l'API [quotient familial CAF & MSA](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) distingue les deux périodes que transmettent les caisses : `annee_calcul` et `mois_calcul` portent la période de calcul, remplie pour la MSA et `null` pour la CAF ; les nouveaux champs `annee_validite` et `mois_validite` portent la période de validité, remplie pour la CAF et `null` pour la MSA. En [v3](<%= endpoint_path(uid: 'cnav/quotient_familial_v3') %>), qui reste accessible, `annee_calcul` et `mois_calcul` contiennent la période de validité pour la CAF : la CNAF ne dispose pas de la date de calcul du quotient familial.
+
 - date: 2026-12-07
   scope: both
   title: "Nouvelle page : plan du site"
