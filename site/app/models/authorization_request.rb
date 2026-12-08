@@ -68,6 +68,7 @@ class AuthorizationRequest < ApplicationRecord
   scope :eligible_for_token_creation, -> { where.not(validated_at: nil).where.not(status: %w[archived revoked]) }
   scope :for_api, ->(api) { where(api:) }
   scope :viewable_by_users, -> { where('(status in (?) or validated_at is not null) and status is distinct from ?', %w[archived revoked validated], 'refused') }
+  scope :listed_to_users, -> { viewable_by_users.where('status is distinct from ?', 'archived') }
 
   has_many :contacts_authorization_request_roles,
     -> { where.not(role: 'demandeur') },
