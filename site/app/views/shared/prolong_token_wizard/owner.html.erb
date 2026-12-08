@@ -3,7 +3,7 @@
 <div class="fr-p-4v" style="background-color: var(--background-default-grey)">
   <%= render partial: 'shared/prolong_token_wizard/build/stepper', locals: { prolong_token_wizard: @prolong_token_wizard } %>
   <%= form_for @prolong_token_wizard, url: wizard_path, method: :put  do |f| %>
-    <fieldset class="fr-fieldset">
+    <fieldset id="prolong_token_owner_answers" class="fr-fieldset" aria-describedby="prolong_token_owner_status">
       <legend class="fr-fieldset__legend--regular fr-fieldset__legend">
       <%= f.label :owner,
         t('.label',
@@ -36,23 +36,36 @@
       </div>
     </fieldset>
 
-    <div id="disclaimer_prolong_token_owner_not_in_charge" class="hidden fr-pt-2v">
-      <div class="fr-alert fr-alert--warning">
+    <template id="disclaimer_prolong_token_owner_not_in_charge">
+      <div class="fr-alert fr-alert--warning fr-mt-2v">
         <%= t('.not_in_charge_alert.text',  api: namespace.gsub('_', '-')).html_safe %>
       </div>
-    </div>
+    </template>
+    <div id="prolong_token_owner_status" role="status"></div>
 
     <%= render partial: 'shared/prolong_token_wizard/build/wizard_buttons', locals: { f: f } %>
   <% end %>
 </div>
 
 <script type="text/javascript">
- (function() {
-   document.getElementById('prolong_token_wizard_owner_not_in_charge').addEventListener('click', function() {
-      if (this.value == 'not_in_charge') {
-        document.getElementById('disclaimer_prolong_token_owner_not_in_charge').classList.remove('hidden')
-        document.getElementById('next_prolong_token_wizard').classList.add('hidden')
+  (function() {
+    var answers = document.getElementById('prolong_token_owner_answers')
+    var status = document.getElementById('prolong_token_owner_status')
+    var disclaimer = document.getElementById('disclaimer_prolong_token_owner_not_in_charge')
+    var next = document.getElementById('next_prolong_token_wizard')
+
+    function followAnswer() {
+      var notInCharge = answers.querySelector('input:checked').value === 'not_in_charge'
+
+      next.disabled = notInCharge
+      if (notInCharge) {
+        status.replaceChildren(disclaimer.content.cloneNode(true))
+      } else {
+        status.replaceChildren()
       }
-    });
+    }
+
+    answers.addEventListener('change', followAnswer)
+    followAnswer()
   })();
 </script>

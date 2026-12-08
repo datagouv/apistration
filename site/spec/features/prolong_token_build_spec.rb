@@ -56,6 +56,23 @@ RSpec.describe 'follows the prolong token wizard' do
       login_as(authenticated_user)
     end
 
+    describe 'when the owner answers with the arrow keys', :js do
+      it 'gives « Suivant » back once the arrows leave « Non, je ne suis plus en charge »' do
+        visit token_prolong_build_path(token_id: token.id, id: 'owner')
+
+        find_by_id('prolong_token_wizard_owner_still_in_charge', visible: :all).send_keys(:down, :down)
+
+        expect(page).to have_button('Suivant', disabled: true)
+        expect(page).to have_css('[role="status"]', text: 'vous devez la transférer à une autre personne')
+
+        page.send_keys(:up, :up)
+
+        expect(page).to have_checked_field('prolong_token_wizard_owner_still_in_charge', visible: :all)
+        expect(page).to have_button('Suivant', disabled: false)
+        expect(page).to have_no_text('vous devez la transférer à une autre personne')
+      end
+    end
+
     describe 'when contact_technique or contact_metier is not present' do
       let(:in_charge_option) { 'prolong_token_wizard_owner_still_in_charge' }
       let(:project_purpose_option) { 'prolong_token_wizard_project_purpose_true' }
