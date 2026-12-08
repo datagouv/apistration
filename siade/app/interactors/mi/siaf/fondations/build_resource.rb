@@ -1,4 +1,4 @@
-class MI::SIAF::Fondations::BuildResource < BuildResource
+class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
   DOMAINES_INTERET_GENERAL = [
     'Culturel',
     "Défense de l'environnement naturel",
@@ -42,10 +42,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
   }.freeze
 
   DOMAINE_INTERET_GENERAL_PATTERN = /\s*((?:#{Regexp.union(DOMAINES_INTERET_GENERAL).source})(?=\s*(?:,|\z))|[^,]+)/
-
-  def self.departements
-    AppConfig.yaml_file(Rails.root.join('config/data/insee/departements.yml'))
-  end
 
   def self.natures_des_pieces
     AppConfig.yaml_file(Rails.root.join('config/data/mi/siaf/fondations_natures_des_pieces.yml'))
@@ -91,13 +87,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
       adresse_siege:,
       courriel: fondation['email'],
       telephone: fondation['phone']
-    }
-  end
-
-  def service_instructeur
-    {
-      code: fondation['department'],
-      libelle: self.class.departements[fondation['department']]
     }
   end
 
@@ -249,12 +238,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
     )
 
     nil
-  end
-
-  def date(iso8601_timestamp)
-    return if iso8601_timestamp.blank?
-
-    Date.parse(iso8601_timestamp)
   end
 
   def fondation
