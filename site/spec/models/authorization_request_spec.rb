@@ -50,7 +50,7 @@ RSpec.describe AuthorizationRequest do
       let!(:authorization_request) { create(:authorization_request, :with_tokens, :validated, :with_all_contacts) }
 
       before do
-        create(:magic_link, token: authorization_request.token)
+        create(:magic_link, token: authorization_request.latest_active_token)
       end
 
       it 'does not raise error due to db integrity checks' do
@@ -119,31 +119,6 @@ RSpec.describe AuthorizationRequest do
     end
   end
 
-  describe 'fetch token with the most recent expiration date' do
-    let(:authorization_request) do
-      create(:authorization_request, :with_multiple_tokens_one_valid)
-    end
-
-    it 'returns the tokens that expires the latest' do
-      expect(authorization_request.most_recent_token).not_to eq(authorization_request.tokens.first.id)
-    end
-  end
-
-  describe 'active_token associations' do
-    let(:authorization_request) do
-      create(:authorization_request, :with_multiple_tokens_one_valid)
-    end
-
-    it 'returns a token' do
-      expect(authorization_request.token).to be_present
-    end
-
-    it 'returns an active token' do
-      expect(authorization_request.active_token).to be_present
-      expect(authorization_request.token.id).to eq(authorization_request.active_token.id)
-    end
-  end
-
   describe 'contacts' do
     let(:authorization_request) { create(:authorization_request, :with_contact_technique, :with_roles, roles: %i[demandeur contact_metier]) }
 
@@ -157,36 +132,6 @@ RSpec.describe AuthorizationRequest do
 
     it 'doesnt returns demandeur even if also contact' do
       expect(authorization_request.contacts_no_demandeur).not_to include(authorization_request.demandeur)
-    end
-  end
-
-  describe '.prolong_token_expecting_updates' do
-    subject { authorization_request.prolong_token_expecting_updates? }
-
-    let!(:authorization_request) { create(:authorization_request) }
-
-    context 'when there is no token' do
-      it { is_expected.to be_falsey }
-    end
-
-    context 'when there is a token' do
-      let!(:token) { create(:token, authorization_request:) }
-
-      context 'when there is no last prolong token wizard' do
-        it { is_expected.to be_falsey }
-      end
-
-      context 'when the last prolong token wizard requires update' do
-        let!(:prolong_token_wizard) { create(:prolong_token_wizard, :requires_update, token:) }
-
-        it { is_expected.to be_truthy }
-      end
-
-      context 'when the last prolong token wizard does not require update' do
-        let(:last_prolong_token_wizard) { create(:prolong_token_wizard, token:, status: 'owner') }
-
-        it { is_expected.to be_falsey }
-      end
     end
   end
 
@@ -246,7 +191,27 @@ RSpec.describe AuthorizationRequest do
     end
 
     it 'blacklists the token' do
-      expect { revoke! }.to change { authorization_request.token.reload.blacklisted_at }.from(nil)
+      expect { revoke! }.to change { authorization_request.tokens.first.reload.blacklisted_at }.from(nil)
+    end
+
+    context 'with several active tokens' do
+      let!(:other_token) { create(:token, authorization_request:) }
+
+      it 'blacklists every token of the authorization request' do
+        revoke!
+
+        expect(authorization_request.tokens.reload).to all(be_blacklisted)
+      end
+    end
+
+    context 'with an expired token' do
+      let!(:expired_token) { create(:token, authorization_request:, exp: 1.day.ago.to_i) }
+
+      it 'blacklists it too, so it can never be extended again' do
+        revoke!
+
+        expect(expired_token.reload.blacklisted_at).to be_present
+      end
     end
 
     it 'revokes the active delegations' do
@@ -266,12 +231,12 @@ RSpec.describe AuthorizationRequest do
     subject { authorization_request.available_editors_for_delegation }
 
     let(:authorization_request) { create(:authorization_request) }
-    let!(:delegable_editor) { create(:editor, :delegable) }
-    let!(:non_delegable_editor) { create(:editor) }
+    let!(:delegable_editor) { create(:editor, :editor_tokens_ready) }
+    let!(:editor_not_ready) { create(:editor) }
 
     context 'without any delegation' do
-      it 'returns all delegable editors' do
-        expect(subject).to contain_exactly(delegable_editor)
+      it 'returns every editor of the API, ready for editor tokens or not' do
+        expect(subject).to contain_exactly(delegable_editor, editor_not_ready)
       end
     end
 
@@ -279,7 +244,7 @@ RSpec.describe AuthorizationRequest do
       before { create(:editor_delegation, editor: delegable_editor, authorization_request:) }
 
       it 'excludes the already delegated editor' do
-        expect(subject).to be_empty
+        expect(subject).to contain_exactly(editor_not_ready)
       end
     end
 
@@ -287,7 +252,7 @@ RSpec.describe AuthorizationRequest do
       before { create(:editor_delegation, editor: delegable_editor, authorization_request:, revoked_at: 1.day.ago) }
 
       it 'includes the editor again' do
-        expect(subject).to contain_exactly(delegable_editor)
+        expect(subject).to contain_exactly(delegable_editor, editor_not_ready)
       end
     end
   end

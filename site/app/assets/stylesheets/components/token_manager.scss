@@ -1,0 +1,41 @@
+.token-card {
+  height: 100%;
+}
+
+.token-card .fr-card__footer .fr-btns-group {
+  margin-bottom: 0;
+}
+
+.token-manager__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-view__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.account-view__top > :first-child {
+  flex: 1 1 30rem;
+}
+
+.account-view__toggle {
+  flex: 0 0 14rem;
+}
+
+.account-view--simple .account-view__expert,
+.account-view:not(.account-view--simple) .account-view__simple {
+  display: none;
+}
+
+.account-view__notice {
+  border-left: 4px solid var(--border-default-blue-france);
+  padding-left: 0.75rem;
+}

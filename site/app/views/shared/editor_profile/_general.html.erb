@@ -29,7 +29,7 @@
       </div>
     </div>
     <div class="fr-grid-row fr-grid-row--gutters fr-mb-3w">
-      <% { copy_token: 'Peut copier les jetons de ses clients', editor_tokens_enabled: 'Jetons éditeurs activés' }.each do |attribute, label| %>
+      <% { copy_token: 'Peut copier les jetons de ses clients', editor_tokens_ready: 'Jetons éditeurs activés' }.each do |attribute, label| %>
         <div class="fr-col-12 fr-col-md-6"><%= editor_profile_checkbox(f, attribute, label) %></div>
       <% end %>
     </div>

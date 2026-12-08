@@ -77,7 +77,7 @@ RSpec.describe TokenExpirationNoticeJob do
       expect(notices_sent_to(token)).to eq([30])
     end
 
-    it 'sends each notice once over the life of a token' do
+    it 'sends the 90, 60, 30, 15, 7 and 0 days notices once over the life of a token' do
       token = create(:token, exp: 91.days.from_now.to_i)
 
       (0..(93 * 6)).each do |run|

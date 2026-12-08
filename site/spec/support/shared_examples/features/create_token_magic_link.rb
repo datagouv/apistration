@@ -26,7 +26,7 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
       create(:authorization_request, :with_tokens, :with_demandeur, :validated, demandeur: user)
     end
   end
-  let(:token) { authorization_request.token }
+  let(:token) { authorization_request.latest_active_token }
   let(:new_magic_link) { MagicLink.find_by(email:) }
 
   context 'when the user is not logged in' do
@@ -45,10 +45,8 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
         let(:email) { 'valid@email.com' }
 
         describe 'with javascript actived', :js do
-          it 'from authorization_request page, displays modal on click' do
-            visit send(authorization_request_path_helper, authorization_request)
-            click_link dom_id(token, :show)
-            click_link dom_id(token, :transfer_modal_button)
+          it 'from transfer page, displays transfer form' do
+            visit send(token_transfer_path_helper, token)
             expect(page).to have_button(I18n.t('shared.transfer_tokens.new.modal.transfer.cta'))
           end
         end

@@ -37,7 +37,7 @@ class Editor < ApplicationRecord
   validate :certifications_included_in_list
   validate :apis_included_in_list
 
-  scope :delegable, -> { where(editor_tokens_enabled: true) }
+  scope :editor_tokens_ready, -> { where(editor_tokens_ready: true) }
   scope :for_api, ->(api) { where('ARRAY[:api]::varchar[] <@ apis', api:) }
   scope :for_demarche, ->(demarche) { where(id: EditorUseCase.where(form_uid: demarche).select(:editor_id)) }
   scope :search_by_name_or_siret, lambda { |query|

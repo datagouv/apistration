@@ -1,0 +1,9 @@
+<%= render partial: "mailers/header" %>
+<%= render "mailers/status_band", tone: :info, status: "Prolongé jusqu'au #{@expiration_date}", title: "Un jeton a été prolongé" %>
+<%= render layout: "mailers/status_body", locals: { href: api_url(:authorization_request, id: @authorization_request.id), cta: "Voir les jetons de l'habilitation" } do %>
+  <p>
+    <%= @actor.full_name %> a prolongé le jeton <b>« <%= @token.name %> »</b>
+    de l'habilitation DataPass n°<%= @authorization_request.external_id %> (<%= @authorization_request.intitule %>) jusqu'au <%= @expiration_date %>.
+  </p>
+<% end %>
+<%= render partial: "mailers/footer" %>

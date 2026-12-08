@@ -233,13 +233,13 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
       expect { within_tab('general') { click_on 'Enregistrer' } }.not_to emit_security_event('access.editor_config.changed')
     end
 
-    it 'allows toggling editor_tokens_enabled' do
+    it 'allows toggling editor_tokens_ready' do
       within_tab('general') do
-        check 'editor_editor_tokens_enabled'
+        check 'editor_editor_tokens_ready'
         click_on 'Enregistrer'
       end
 
-      expect(editor.reload.editor_tokens_enabled).to be true
+      expect(editor.reload.editor_tokens_ready).to be true
       expect(page).to have_css('.fr-alert.fr-alert--success')
     end
 

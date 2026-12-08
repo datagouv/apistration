@@ -1,7 +1,7 @@
 EditorProfileSection = Data.define(:key, :editor_attributes, :admin_attributes) do
   def self.all
     [
-      new(key: 'general', editor_attributes: %i[name description domain], admin_attributes: [:siret, :role, :copy_token, :editor_tokens_enabled, { apis: [] }]),
+      new(key: 'general', editor_attributes: %i[name description domain], admin_attributes: [:siret, :role, :copy_token, :editor_tokens_ready, { apis: [] }]),
       new(key: 'contacts', editor_attributes: [], admin_attributes: []),
       new(key: 'security', editor_attributes: security_attributes, admin_attributes: %i[allowed_ips]),
       new(key: 'use_cases', editor_attributes: [], admin_attributes: [])

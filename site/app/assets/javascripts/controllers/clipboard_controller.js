@@ -2,13 +2,16 @@ document.addEventListener("turbo:load", function () {
   window.Stimulus.register(
     "clipboard",
     class extends window.StimulusController {
-      static targets = ["source"];
+      static targets = ["source", "status"];
       static values = {
         alertMessage: String,
+        copiedMessage: String,
+        copyFailedMessage: String,
       };
 
       copy() {
         const masked = this.sourceTarget.type === "password";
+        let copied = false;
 
         if (masked) {
           this.sourceTarget.type = "text";
@@ -16,7 +19,7 @@ document.addEventListener("turbo:load", function () {
 
         try {
           this.sourceTarget.select();
-          document.execCommand("copy");
+          copied = document.execCommand("copy");
         } finally {
           if (masked) {
             this.sourceTarget.type = "password";
@@ -24,7 +27,11 @@ document.addEventListener("turbo:load", function () {
           }
         }
 
-        if (this.hasAlertMessageValue) {
+        if (this.hasStatusTarget) {
+          this.statusTarget.textContent = copied ? this.copiedMessageValue : this.copyFailedMessageValue;
+        }
+
+        if (copied && this.hasAlertMessageValue) {
           alert(this.alertMessageValue);
         }
       }

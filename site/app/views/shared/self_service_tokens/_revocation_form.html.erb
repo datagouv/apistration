@@ -1,0 +1,13 @@
+<%= form_with url: token_revoke_path(id: token.id), method: :post, id: dom_id(token, :revocation), data: { turbo_frame: '_top' } do |form| %>
+  <%= render 'shared/modal_title', id: dom_id(token, :revocation_title), title: t('.title', name: token.name), icon: 'fr-icon-close-circle-line' %>
+
+  <p><%= t('.description', name: token.name) %></p>
+
+  <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
+    <p><%= t('.replace_first') %></p>
+  </div>
+
+  <p class="fr-text--sm"><%= t('.notice') %></p>
+
+  <%= render('shared/panel_form_actions', form:, submit: t('.submit'), cancel: t('.cancel'), cancel_path: authorization_request_path(id: authorization_request.id), modal:) %>
+<% end %>

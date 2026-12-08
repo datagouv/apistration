@@ -1,0 +1,9 @@
+<% colors = { good: ['#18753c', '#e8f7ec'], info: ['#0063cb', '#f4f6ff'], warning: ['#b34000', '#fff4f0'], error: ['#ce0500', '#fff4f4'] }.fetch(tone) %>
+<mj-section background-color="<%= colors.last %>" border-left="6px solid <%= colors.first %>" padding="20px 26px">
+  <mj-column>
+    <mj-text padding="0px">
+      <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:<%= colors.first %>"><%= status %></p>
+      <h1 style="margin:4px 0 0;font-size:26px;font-weight:800;line-height:1.25;color:#161616"><%= title %></h1>
+    </mj-text>
+  </mj-column>
+</mj-section>
