@@ -183,6 +183,11 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
               expect(page).to have_css('#habilitation_main_token_infos_link')
               expect(page).to have_css('#habilitation_contacts_infos_link')
             end
+
+            it 'leads the « Droits d\'accès » link of the summary to its section, not to itself' do
+              expect(page).to have_link("Droits d'accès", href: '#habilitation_access_infos')
+              expect(page).to have_css('#habilitation_access_infos', count: 1)
+            end
           end
 
           describe 'when the user is contact technique' do
