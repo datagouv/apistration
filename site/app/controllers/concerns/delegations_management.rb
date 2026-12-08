@@ -1,6 +1,8 @@
 module DelegationsManagement
   extend ActiveSupport::Concern
 
+  EDITOR_ERROR_ID = 'delegation_editor_error'.freeze
+
   included do
     before_action :set_authorization_request
   end
@@ -14,7 +16,7 @@ module DelegationsManagement
     if result.success?
       success_message(title: t('concerns.delegations_management.create.success.title'))
     else
-      error_message(title: result.message)
+      error_message(title: result.message, id: EDITOR_ERROR_ID)
     end
 
     redirect_to authorization_request_path(@authorization_request)

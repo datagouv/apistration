@@ -3,7 +3,7 @@ class EditorDelegation::Create < ApplicationInteractor
     context.editor = find_editor
     context.delegation = create_delegation
   rescue ActiveRecord::RecordNotFound
-    fail!('Editor not found or not delegable', :warning, editor_id: context.editor_id)
+    fail!('Choisissez un éditeur dans la liste.', :warning, editor_id: context.editor_id)
   rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique => e
     fail!(e.message, :warning)
   end

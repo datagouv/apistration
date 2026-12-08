@@ -313,9 +313,16 @@
 
             <% if @available_editors.any? %>
               <%= form_with url: authorization_request_delegations_path(@authorization_request), method: :post, class: 'fr-mt-2w' do |f| %>
-                <div class="fr-select-group">
+                <% editor_error = flash[:error]&.dig('id') == DelegationsManagement::EDITOR_ERROR_ID %>
+                <div class="<%= class_names('fr-select-group', 'fr-select-group--error': editor_error) %>">
                   <%= f.label :editor_id, t('.delegations.add_label'), class: 'fr-label' %>
-                  <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') }, class: 'fr-select' %>
+                  <%= f.select :editor_id, @available_editors.map { |e| [e.name, e.id] }, { prompt: t('.delegations.select_prompt') },
+                      class: class_names('fr-select', 'fr-select--error': editor_error),
+                      required: true,
+                      aria: { invalid: editor_error, describedby: ('delegation_editor_error_message' if editor_error) } %>
+                  <% if editor_error %>
+                    <p class="fr-error-text" id="delegation_editor_error_message"><%= flash[:error]['title'] %></p>
+                  <% end %>
                 </div>
                 <%= f.submit t('.delegations.add_submit'), class: 'fr-btn fr-mt-1w' %>
               <% end %>

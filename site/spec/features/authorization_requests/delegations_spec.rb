@@ -28,6 +28,16 @@ RSpec.describe 'Authorization requests: delegations', app: :api_entreprise do
       expect(page).to have_css('.fr-badge--green-emeraude', text: 'Actif')
     end
 
+    it 'ties the error of an add without editor to the editor list, in French' do
+      visit authorization_request_path(authorization_request)
+
+      click_on 'Ajouter'
+
+      select = find_field('editor_id')
+      expect(select['aria-invalid']).to eq('true')
+      expect(page).to have_css(".fr-select-group [id='#{select['aria-describedby']}'].fr-error-text", exact_text: 'Choisissez un éditeur dans la liste.')
+    end
+
     context 'with an active delegation' do
       let!(:delegation) { create(:editor_delegation, editor: delegable_editor, authorization_request:) }
 
