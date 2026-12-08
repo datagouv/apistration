@@ -112,7 +112,7 @@ fr:
       current_status:
         page_title: Statut des API
       redoc:
-        page_title: ""
+        page_title: Documentation OpenAPI (Swagger)
       redoc_v2:
         page_title: Documentation OpenAPI v2
       redoc_v3:

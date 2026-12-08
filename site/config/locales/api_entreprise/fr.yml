@@ -407,7 +407,7 @@ fr:
       current_status:
         page_title: Statut des API
       redoc:
-        page_title: ""
+        page_title: Documentation OpenAPI (Swagger)
       redoc_editor:
         page_title: Swagger — API Éditeur
     documentation:
