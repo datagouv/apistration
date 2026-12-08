@@ -93,6 +93,8 @@ shared:
       - api_particulier_v3_sdh_statut_sportif_with_identifiant
       - api_particulier_v3_gip_mds_service_civique_with_civility
       - api_particulier_v3_gip_mds_service_civique_with_france_connect
+      - api_particulier_v3_dgefp_diplomes_certifications_with_civility
+      - api_particulier_v3_dgefp_diplomes_certifications_with_france_connect
     limit: 250
     period: 60
 

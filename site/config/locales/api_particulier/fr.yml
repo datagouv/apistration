@@ -317,6 +317,8 @@ fr:
             label: GIP-MDS || API Service civique || Organisme d'accueil
           gip_mds_service_civique_dates:
             label: GIP-MDS || API Service civique || Dates de contrat
+          dgefp_diplomes_certifications:
+            label: DGEFP || API Diplômes et certifications || Diplômes et certifications
           men_statut_identite:
             label: Min. éducation nationale || API Statut élève scolarisé et boursier || Identité de l'élève
           men_statut_etablissement:

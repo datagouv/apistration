@@ -1,0 +1,39 @@
+Titre,Description,Paramètres,Status,Réponse
+,Aucun diplôme ni certification trouvé pour cette identité FranceConnect,"{""nomNaissance"":""INCONNU"",""prenoms"":[""PERSONNE""],""anneeDateNaissance"":1990,""moisDateNaissance"":1,""jourDateNaissance"":1,""sexeEtatCivil"":""M""}",404,"{
+  ""errors"": [
+    {
+      ""code"": ""45003"",
+      ""title"": ""Entité non trouvée"",
+      ""detail"": ""Le ou les paramètre(s) d'entrée n'existent pas, ne sont pas connus, ou ne comportent aucune information pour cet appel. Veuillez vérifier que votre recherche est couverte par le périmètre de l'API."",
+      ""source"": null,
+      ""meta"": {
+        ""provider"": ""DGEFP""
+      }
+    }
+  ]
+}"
+,"## PERSONNE TITULAIRE D'UN TITRE PROFESSIONNEL (Token all_fc)
+
+Identité FranceConnect: Thomas DELATOUR (token all_fc).","{""nomNaissance"":""Delatour"",""prenoms"":[""Thomas""],""anneeDateNaissance"":1994,""moisDateNaissance"":4,""jourDateNaissance"":16,""sexeEtatCivil"":""M"",""codeCogInseeCommuneNaissance"":""75111""}",200,"{
+  ""data"": {
+    ""diplomes_et_certifications"": [
+      {
+        ""code_certification"": ""RNCP37805"",
+        ""libelle_certification"": ""Développeur web et web mobile"",
+        ""type_certification"": ""RNCP"",
+        ""niveau_certification"": ""5"",
+        ""type_diplome"": ""Titre professionnel"",
+        ""libelle_diplome"": ""Titre professionnel développeur web et web mobile"",
+        ""date_debut_validite"": ""2023-06-30"",
+        ""date_fin_validite"": null,
+        ""mention"": ""Admis"",
+        ""certificateur"": {
+          ""siret"": ""13002526500013"",
+          ""raison_sociale"": ""DIRECTION INTERMINISTERIELLE DU NUMERIQUE""
+        }
+      }
+    ]
+  },
+  ""links"": {},
+  ""meta"": {}
+}"

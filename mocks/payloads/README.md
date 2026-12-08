@@ -52,6 +52,8 @@ génère une payload par défaut basée sur la spécification OpenAPI associée.
 * [[Identité] Statut étudiant boursier](api_particulier_v5_cnous_etudiant_boursier_with_civility) (`/v5/cnous/etudiant_boursier/identite`)
 * [[FranceConnect] Statut étudiant boursier](api_particulier_v5_cnous_etudiant_boursier_with_france_connect) (`/v5/cnous/etudiant_boursier/france_connect`)
 * [[INE] Statut étudiant boursier](api_particulier_v5_cnous_etudiant_boursier_with_ine) (`/v5/cnous/etudiant_boursier/ine`)
+* [[Identité] API Diplômes et certifications](api_particulier_v3_dgefp_diplomes_certifications_with_civility) (`/v3/dgefp/diplomes_certifications/identite`)
+* [[FranceConnect] API Diplômes et certifications](api_particulier_v3_dgefp_diplomes_certifications_with_france_connect) (`/v3/dgefp/diplomes_certifications/france_connect`)
 * [[Identité] API Service national](api_particulier_v3_dsnj_service_national_with_civility) (`/v3/dsnj/service_national/identite`)
 * [[FranceConnect] API Service national](api_particulier_v3_dsnj_service_national_with_france_connect) (`/v3/dsnj/service_national/france_connect`)
 * [Paiements versés par France Travail](api_particulier_v3_france_travail_indemnites_with_identifiant) (`/v3/france_travail/indemnites/identifiant`)
