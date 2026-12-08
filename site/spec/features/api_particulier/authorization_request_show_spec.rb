@@ -171,6 +171,10 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
               expect(page).to have_no_css('#ask-for-prolongation-token-modal-link')
             end
 
+            it 'hides the emoji of « C\'est moi ! » from screen readers' do
+              expect(page).to have_css('#contact_demandeur_its_me [aria-hidden="true"]', text: '✋')
+            end
+
             it 'displays the contact informations' do
               expect(page).to have_css('#contact_demandeur')
               expect(page).to have_css('#contact_demandeur_its_me')

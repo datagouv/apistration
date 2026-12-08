@@ -72,6 +72,6 @@ module AuthorizationRequestHelper
   end
 
   def authorization_request_status_label(authorization_request)
-    I18n.t("shared.authorization_requests.status.label.#{authorization_request.status}")
+    I18n.t("shared.authorization_requests.status.label.#{authorization_request.status}_html")
   end
 end

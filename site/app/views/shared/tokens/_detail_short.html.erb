@@ -3,9 +3,9 @@
   <br />
   <%= t(".no_token.description", status: t(".no_token.status.#{token.authorization_request.status}")) %>
 <% else %>
-  <% unless t(".status.label.#{token.status}").blank? %>
+  <% unless t(".status.label.#{token.status}_html").blank? %>
     <p class="fr-badge fr-badge--<%= t(".status.color.#{token.status}") %>">
-      <%= t(".status.label.#{token.status}") %>
+      <%= t(".status.label.#{token.status}_html") %>
     </p>
   <% end %>
   <span class="fr-mb-1v fr-text--sm">

@@ -347,7 +347,7 @@ fr:
           <strong>En cliquant sur "Continuer" vous serez transféré sur le site DataPass</strong>.
           <br>
           Pour en savoir plus, consultez <a href='https://%{api}.api.gouv.fr/faq#comment-elargir-le-perimetre-des-api-disponibles-avec-mon-jeton-obtenir-de-nouvelles-donnees' target='_blank' rel='noopener noreferrer'>cette rubrique de notre FAQ<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
-        continue: ⬜ Continuer
+        continue_html: '<span aria-hidden="true">⬜&nbsp;</span>Continuer'
       stats:
         title: "Statistiques du jeton — %{title}"
         tabs:
@@ -411,11 +411,11 @@ fr:
             active: green-emeraude
             new_token: green-emeraude
           label:
-            revoked: 🚫 Banni
-            revoked_later: 🚫 Banni
-            expired: ☠️  Expiré
-            active: 🔑 Actif
-            new_token: 🔑 Nouveau jeton à utiliser
+            revoked_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            revoked_later_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            expired_html: '<span aria-hidden="true">☠️&nbsp;</span>Expiré'
+            active_html: '<span aria-hidden="true">🔑&nbsp;</span>Actif'
+            new_token_html: '<span aria-hidden="true">🔑&nbsp;</span>Nouveau jeton à utiliser'
         modal:
           transfer:
             display_cta: 'Transmettre le jeton en sécurité'
@@ -454,21 +454,21 @@ fr:
             active: green-emeraude
             new_token: green-emeraude
           label:
-            draft: ''
-            revoked: 🚫 Banni
-            revoked_later: 🚫 Banni
-            expired: ☠️  Expiré
-            active: 🔑 Actif
-            new_token: 🔑 Nouveau jeton à utiliser
+            draft_html: ''
+            revoked_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            revoked_later_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            expired_html: '<span aria-hidden="true">☠️&nbsp;</span>Expiré'
+            active_html: '<span aria-hidden="true">🔑&nbsp;</span>Actif'
+            new_token_html: '<span aria-hidden="true">🔑&nbsp;</span>Nouveau jeton à utiliser'
       detail:
         links:
           stats: Voir les statistiques
         remaining_time:
           new_token: "Durée restante du jeton : <strong>%{remaining_time}</strong>"
           active: "Durée restante du jeton : <strong>%{remaining_time}</strong>"
-          expired: "Durée restante du jeton : <strong>Expiré</strong> ☠️"
-          revoked_later: "Durée restante du jeton : 🔥 <strong>%{remaining_time}</strong>"
-          revoked: "Durée restante du jeton : <strong>Banni</strong> ☠️"
+          expired: 'Durée restante du jeton : <strong>Expiré</strong> <span aria-hidden="true">☠️</span>'
+          revoked_later: 'Durée restante du jeton : <span aria-hidden="true">🔥&nbsp;</span><strong>%{remaining_time}</strong>'
+          revoked: 'Durée restante du jeton : <strong>Banni</strong> <span aria-hidden="true">☠️</span>'
         call_for_a_week:
           zero: "%{count} appel les 7 derniers jours"
           one: "%{count} appel les 7 derniers jours"
@@ -481,11 +481,11 @@ fr:
             active: green-emeraude
             new_token: green-emeraude
           label:
-            revoked: 🚫 Banni
-            revoked_later: 🚫 Banni
-            expired: ☠️  Expiré
-            active: 🔑 Actif
-            new_token: 🔑 Nouveau jeton à utiliser
+            revoked_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            revoked_later_html: '<span aria-hidden="true">🚫&nbsp;</span>Banni'
+            expired_html: '<span aria-hidden="true">☠️&nbsp;</span>Expiré'
+            active_html: '<span aria-hidden="true">🔑&nbsp;</span>Actif'
+            new_token_html: '<span aria-hidden="true">🔑&nbsp;</span>Nouveau jeton à utiliser'
     authorization_requests:
       index:
         modal:
@@ -528,13 +528,13 @@ fr:
           draft: yellow-canari
           changes_requested: yellow-canari
         label:
-          refused: 📃 Demande refusée
-          revoked: 📃 Habilitation révoquée
-          archived: 📃 Habilitation archivée
-          validated: 📃 Habilitation active
-          submitted: 🕐 Habilitation en cours d'instruction
-          draft: ✏️ Mise à jour de l'habilitation en cours
-          changes_requested: ✏️ Modifications demandées sur l'habilitation
+          refused_html: '<span aria-hidden="true">📃&nbsp;</span>Demande refusée'
+          revoked_html: '<span aria-hidden="true">📃&nbsp;</span>Habilitation révoquée'
+          archived_html: '<span aria-hidden="true">📃&nbsp;</span>Habilitation archivée'
+          validated_html: '<span aria-hidden="true">📃&nbsp;</span>Habilitation active'
+          submitted_html: '<span aria-hidden="true">🕐&nbsp;</span>Habilitation en cours d''instruction'
+          draft_html: '<span aria-hidden="true">✏️&nbsp;</span>Mise à jour de l''habilitation en cours'
+          changes_requested_html: '<span aria-hidden="true">✏️&nbsp;</span>Modifications demandées sur l''habilitation'
       header:
         delivered_at: "Délivré le : %{humanized_date}"
       show:
@@ -565,7 +565,7 @@ fr:
             title: "Contact technique&nbsp;:"
           contact_metier:
             title: "Contact metier&nbsp;:"
-          its_me: "✋ C'est moi !"
+          its_me_html: '<span aria-hidden="true">✋&nbsp;</span>C''est moi !'
         delegations:
           title: "Délégations&nbsp;:"
           description: "Vous pouvez déléguer votre habilitation à un éditeur de logiciel. Celui-ci pourra alors interagir avec l'API au travers de votre demande en utilisant ses propres accès."

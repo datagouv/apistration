@@ -172,6 +172,15 @@ RSpec.describe 'displays authorization requests', app: :api_particulier do
         end
       end
 
+      it 'hides the emojis of the badges from screen readers' do
+        go_to_authorization_requests_index
+
+        badges = all('.fr-badge')
+
+        expect(badges).not_to be_empty
+        expect(badges).to all(have_css('[aria-hidden="true"]', text: /\A[^[:alpha:]]+\z/))
+      end
+
       it 'says which links open a new window' do
         go_to_authorization_requests_index
 

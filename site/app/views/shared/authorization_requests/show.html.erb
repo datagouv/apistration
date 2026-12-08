@@ -151,7 +151,7 @@
                 <% @other_tokens.each do |token| %>
                   <tr id="<%= dom_id(token) %>" >
                     <td><%= token.id %></td>
-                    <td><%= t("shared.tokens.show.status.label.#{token.status}") %></td>
+                    <td><%= t("shared.tokens.show.status.label.#{token.status}_html") %></td>
                     <td><%= friendly_date_from_timestamp(token.created_at) %></td>
                     <td><%= friendly_date_from_timestamp(token.exp) %></td>
                     <td>
@@ -185,7 +185,7 @@
                       <ul class="fr-badges-group fr-badges-group--right">
                         <li>
                           <p id="contact_demandeur_its_me" class="fr-badge fr-badge--blue-ecume">
-                            <%= t('.contacts.its_me') %>
+                            <%= t('.contacts.its_me_html') %>
                           </p>
                         </li>
                       </ul>
@@ -215,7 +215,7 @@
                         <ul class="fr-badges-group fr-badges-group--right">
                           <li>
                             <p id="contact_metier_its_me" class="fr-badge fr-badge--blue-ecume">
-                              <%= t('.contacts.its_me') %>
+                              <%= t('.contacts.its_me_html') %>
                             </p>
                           </li>
                         </ul>
@@ -246,7 +246,7 @@
                         <ul class="fr-badges-group fr-badges-group--right">
                           <li>
                             <p id="contact_technique_its_me" class="fr-badge fr-badge--blue-ecume">
-                              <%= t('.contacts.its_me') %>
+                              <%= t('.contacts.its_me_html') %>
                             </p>
                           </li>
                         </ul>

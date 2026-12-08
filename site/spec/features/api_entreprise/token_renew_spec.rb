@@ -14,6 +14,10 @@ RSpec.describe 'token renew page', app: :api_entreprise do
     expect(page).to have_link(href: datapass_reopen_authorization_request_url(token.authorization_request))
   end
 
+  it 'hides the emoji of « Continuer » from screen readers' do
+    expect(page).to have_css("##{dom_id(token, :renew)} [aria-hidden=\"true\"]", text: '⬜')
+  end
+
   it 'says which links open a new window' do
     expect(page).to announce_every_new_window
   end

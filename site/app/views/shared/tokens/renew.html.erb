@@ -4,7 +4,7 @@
     <p><%= t('.description').html_safe %></p>
 
     <%= link_to datapass_reopen_authorization_request_url(@token.authorization_request), id: dom_id(@token, :renew), class: %w(fr-btn fr-col-offset-md-8 fr-col-offset-lg-9), target: '_blank', rel: 'noopener noreferrer', data: { turbo: false } do %>
-      <%= t('.continue') %>
+      <%= t('.continue_html') %>
       <span class="fr-sr-only">(nouvelle fenêtre)</span>
     <% end %>
   </div>

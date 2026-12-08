@@ -3,7 +3,7 @@
   <p class="fr-mt-8v fr-mb-1v">
 
     <p class="fr-badge fr-badge--<%= t(".status.color.#{token.status}") %>">
-      <%= t(".status.label.#{token.status}") %>
+      <%= t(".status.label.#{token.status}_html") %>
     </p>
     <p class="fr-mb-1v" id="<%= dom_id(token, :token_label) %>">
       <%= t('.token_label', token_id: token.id).html_safe %>
