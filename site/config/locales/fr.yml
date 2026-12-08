@@ -448,14 +448,22 @@ fr:
           submitted: yellow-canari
           draft: yellow-canari
           changes_requested: yellow-canari
+        icon:
+          refused: 📃
+          revoked: 📃
+          archived: 📃
+          validated: 📃
+          submitted: 🕐
+          draft: ✏️
+          changes_requested: ✏️
         label:
-          refused: 📃 Habilitation refusée
-          revoked: 📃 Habilitation révoquée
-          archived: 📃 Habilitation archivée
-          validated: 📃 Habilitation active
-          submitted: 🕐 Habilitation en cours d'instruction
-          draft: ✏️ Mise à jour de l'habilitation en cours
-          changes_requested: ✏️ Modifications demandées sur l'habilitation
+          refused: Habilitation refusée
+          revoked: Habilitation révoquée
+          archived: Habilitation archivée
+          validated: Habilitation active
+          submitted: Habilitation en cours d'instruction
+          draft: Mise à jour de l'habilitation en cours
+          changes_requested: Modifications demandées sur l'habilitation
       contacts:
         demandeur_html: "<strong>Demandeur :</strong>"
         contact_technique_html: "<strong>Contact technique :</strong>"
