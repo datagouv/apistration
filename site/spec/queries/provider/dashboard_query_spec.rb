@@ -509,7 +509,8 @@ RSpec.describe Provider::DashboardQuery do
 
       expect(described_class.new(provider, narrow).success_per_endpoint_and_modality.map { |row| row.values_at(:endpoint, :modality, :total) }).to eq([
         ["Statut prime d'activité", 'civility', 1],
-        ["Statut prime d'activité", 'france_connect', 0]
+        ["Statut prime d'activité", 'france_connect', 0],
+        ["Statut prime d'activité", 'nir', 0]
       ])
     end
   end

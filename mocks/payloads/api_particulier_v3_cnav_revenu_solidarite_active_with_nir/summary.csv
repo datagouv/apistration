@@ -1,0 +1,26 @@
+Titre,Description,Paramètres,Status,Réponse
+,"## Bénéficiaire avec majoration
+
+Appel avec le NIR et le nom de naissance.","{""nir"":""1800908480100"",""nomNaissance"":""MARTIN""}",200,"{
+  ""data"": {
+    ""est_beneficiaire"": true,
+    ""avec_majoration"": true,
+    ""date_debut_droit"": ""1992-11-20""
+  },
+  ""links"": {},
+  ""meta"": {}
+}"
+,## Allocataire non trouvé,"{""nir"":""2750808404100"",""nomNaissance"":""LEFEBVRE""}",404,"{
+  ""errors"": [
+    {
+      ""code"": ""23003"",
+      ""title"": ""Dossier allocataire absent CNAF"",
+      ""detail"": ""Le dossier allocataire n'a pas été trouvé auprès de la CNAF."",
+      ""source"": null,
+      ""meta"": {
+        ""provider"": ""CNAF"",
+        ""origin"": ""CNAF""
+      }
+    }
+  ]
+}"

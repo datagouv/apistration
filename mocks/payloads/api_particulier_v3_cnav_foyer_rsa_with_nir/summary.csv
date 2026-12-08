@@ -1,0 +1,40 @@
+Titre,Description,Paramètres,Status,Réponse
+,"Foyer RSA avec un couple allocataire/conjoint et aucune personne à charge, appel avec le NIR et le nom de naissance","{""nir"":""1800908480107"",""nomNaissance"":""MARTIN""}",200,"{
+  ""data"": {
+    ""beneficiaires"": [
+      {
+        ""nom_naissance"": ""MARTIN"",
+        ""nom_usage"": null,
+        ""prenoms"": ""Alice"",
+        ""date_naissance"": ""1985-06-15"",
+        ""sexe"": ""F"",
+        ""qualite"": ""allocataire""
+      },
+      {
+        ""nom_naissance"": ""PETIT"",
+        ""nom_usage"": ""MARTIN"",
+        ""prenoms"": ""Paul"",
+        ""date_naissance"": ""1983-02-09"",
+        ""sexe"": ""M"",
+        ""qualite"": ""conjoint""
+      }
+    ],
+    ""personnes_a_charge"": []
+  },
+  ""links"": {},
+  ""meta"": {}
+}"
+,Dossier allocataire non trouvé,"{""nir"":""2750808404107"",""nomNaissance"":""LEFEBVRE""}",404,"{
+  ""errors"": [
+    {
+      ""code"": ""23003"",
+      ""title"": ""Dossier allocataire absent CNAF"",
+      ""detail"": ""Le dossier allocataire n'a pas été trouvé auprès de la CNAF."",
+      ""source"": null,
+      ""meta"": {
+        ""provider"": ""CNAF"",
+        ""origin"": ""CNAF""
+      }
+    }
+  ]
+}"

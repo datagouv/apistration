@@ -1,0 +1,18 @@
+---
+description: |-
+  ## Bénéficiaire
+
+  Appel avec le NIR et le nom de naissance.
+params:
+  nir: '1800908480105'
+  nomNaissance: 'MARTIN'
+status: 200
+payload: |-
+  {
+    "data": {
+      "status": "allocataire",
+      "date_debut_droit": "2023-06-15"
+    },
+    "links": {},
+    "meta": {}
+  }

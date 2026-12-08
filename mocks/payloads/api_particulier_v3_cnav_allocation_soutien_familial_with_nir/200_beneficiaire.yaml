@@ -1,0 +1,18 @@
+---
+description: |-
+  ## Bénéficiaire
+
+  Appel avec le NIR et le nom de naissance.
+params:
+  nir: '1800908480102'
+  nomNaissance: 'MARTIN'
+status: 200
+payload: |-
+  {
+    "data": {
+      "est_beneficiaire": true,
+      "date_debut_droit": "1992-11-29"
+    },
+    "links": {},
+    "meta": {}
+  }
