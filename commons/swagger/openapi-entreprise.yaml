@@ -35587,7 +35587,6 @@ paths:
       summary: Données associations
       tags:
       - Informations générales
-      - Prochainement
       parameters:
       - name: siren_or_siret_or_rna
         in: path
@@ -35653,9 +35652,7 @@ paths:
       - jwt_bearer_token: []
       description: 'Données de référence d''une association issues du Répertoire National
         des Associations (RNA), opéré par le Ministère de l''Intérieur via le SIAF
-        : identité, reconnaissance d''utilité publique, activités, dirigeants, filiation,
-        groupement constitué (union, fédération), établissements, conformité comptable
-        et pièces justificatives.'
+        : identifiants, identité, adresse du siège, coordonnées et activités.'
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -35834,40 +35831,6 @@ paths:
                             format: date
                             nullable: true
                             example:
-                          duree_determinee:
-                            title: Durée déterminée
-                            description: Vrai lorsque les statuts fixent un terme
-                              à l'organisme, faux lorsque sa durée est indéterminée.
-                            type: boolean
-                            nullable: true
-                            example: false
-                          date_terme:
-                            title: Date du terme
-                            description: Échéance fixée par les statuts, notamment
-                              pour les fondations d'entreprise créées pour une durée
-                              déterminée. Null lorsque la durée est indéterminée.
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
-                          cloture_exercice:
-                            title: Clôture de l'exercice comptable
-                            description: Jour et mois de clôture de l'exercice comptable,
-                              sans année.
-                            type: object
-                            nullable: true
-                            properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                example: 12
-                              jour:
-                                title: Jour de clôture
-                                type: integer
-                                example: 31
-                            required:
-                            - mois
-                            - jour
                           adresse_siege:
                             title: Adresse du siège de l'association
                             type: object
@@ -35884,13 +35847,15 @@ paths:
                                 example:
                               numero_voie:
                                 title: Numéro de voie
+                                description: Numéro suivi, le cas échéant, de l'indice
+                                  de répétition (B pour bis, T pour ter…).
                                 type: string
                                 nullable: true
                                 example: '10'
                               type_voie:
-                                title: Type de voie
-                                description: Type de voie tel que saisi dans le référentiel,
-                                  non normalisé (RUE, AV, BD, CHEM…).
+                                title: Code du type de voie
+                                description: Code du type de voie tel que saisi au
+                                  RNA (RUE, AV, BD, PL, CHEM…), sans libellé ni normalisation.
                                 type: string
                                 nullable: true
                                 example: RUE
@@ -35901,6 +35866,7 @@ paths:
                                 example: DE LA REPUBLIQUE
                               distribution:
                                 title: Mention de distribution spéciale
+                                description: Lieu-dit, hameau ou boîte postale.
                                 type: string
                                 nullable: true
                                 example:
@@ -35919,11 +35885,6 @@ paths:
                                 type: string
                                 nullable: true
                                 example: DIJON
-                              pays:
-                                title: Pays
-                                type: string
-                                nullable: true
-                                example: France
                             required:
                             - adresse_complete
                             - complement
@@ -35934,14 +35895,15 @@ paths:
                             - code_insee
                             - code_postal
                             - commune
-                            - pays
                           courriel:
                             title: Courriel de l'association
+                            description: Renseigné pour environ la moitié des associations.
                             type: string
                             nullable: true
                             example: contact@association.fr
                           telephone:
                             title: Numéro de téléphone de l'association
+                            description: Renseigné pour environ 40 % des associations.
                             type: string
                             nullable: true
                             example: "+33102030405"
@@ -35951,38 +35913,9 @@ paths:
                         - service_instructeur
                         - date_creation
                         - date_dissolution
-                        - duree_determinee
-                        - date_terme
-                        - cloture_exercice
                         - adresse_siege
                         - courriel
                         - telephone
-                      utilite_publique:
-                        title: Reconnaissance d'utilité publique
-                        type: object
-                        properties:
-                          reconnue:
-                            title: Association reconnue d'utilité publique
-                            type: boolean
-                            nullable: true
-                            example: true
-                          date_publication:
-                            title: Date de publication de la reconnaissance d'utilité
-                              publique
-                            type: string
-                            format: date
-                            nullable: true
-                            example: '2018-04-10'
-                          date_fin:
-                            title: Date de fin de la reconnaissance d'utilité publique
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
-                        required:
-                        - reconnue
-                        - date_publication
-                        - date_fin
                       activites:
                         title: Activités de l'association
                         type: object
@@ -36018,391 +35951,13 @@ paths:
                             required:
                             - code
                             - libelle
-                          activite_internationale_prevue_par_statuts:
-                            title: Activité internationale prévue par les statuts
-                            type: boolean
-                            nullable: true
-                            example: false
                         required:
                         - objet
                         - objet_social1
-                        - activite_internationale_prevue_par_statuts
-                      dirigeants:
-                        title: Dirigeants et membres des organes de gouvernance
-                        description: Personnes physiques exerçant des fonctions de
-                          direction ou siégeant dans les organes de gouvernance. Un
-                          dirigeant peut représenter une personne morale, détaillée
-                          dans personne_morale.
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            nom:
-                              title: Nom du dirigeant
-                              type: string
-                              nullable: true
-                              example: DUPONT
-                            prenom:
-                              title: Prénom du dirigeant
-                              type: string
-                              nullable: true
-                              example: Marie
-                            fonction:
-                              title: Fonction exercée
-                              type: string
-                              nullable: true
-                              example: Présidente
-                            qualite:
-                              title: Qualité au titre de laquelle la personne siège
-                              type: string
-                              nullable: true
-                              example: Membre du conseil d'administration
-                            date_naissance:
-                              title: Date de naissance
-                              type: string
-                              format: date
-                              nullable: true
-                              example: '1980-05-12'
-                            nationalite:
-                              title: Nationalité
-                              type: string
-                              nullable: true
-                              example: Française
-                            pays_residence:
-                              title: Pays de résidence
-                              type: string
-                              nullable: true
-                              example: France
-                            profession:
-                              title: Profession
-                              type: string
-                              nullable: true
-                              example: Juriste
-                            date_entree_fonction:
-                              title: Date d'entrée dans les fonctions
-                              type: string
-                              format: date
-                              nullable: true
-                              example: '2023-06-01'
-                            date_sortie_fonction:
-                              title: Date de sortie des fonctions
-                              type: string
-                              format: date
-                              nullable: true
-                              example:
-                            fondateur:
-                              title: Statut de fondateur
-                              type: boolean
-                              nullable: true
-                              example: false
-                            adresse_domiciliation:
-                              title: Adresse de domiciliation du dirigeant
-                              type: object
-                              properties:
-                                adresse_complete:
-                                  title: Adresse complète sur une ligne
-                                  type: string
-                                  nullable: true
-                                  example: 10 RUE DE LA REPUBLIQUE 21000 DIJON
-                                complement:
-                                  title: Complément d'adresse
-                                  type: string
-                                  nullable: true
-                                  example:
-                                numero_voie:
-                                  title: Numéro de voie
-                                  type: string
-                                  nullable: true
-                                  example: '10'
-                                type_voie:
-                                  title: Type de voie
-                                  description: Type de voie tel que saisi dans le
-                                    référentiel, non normalisé (RUE, AV, BD, CHEM…).
-                                  type: string
-                                  nullable: true
-                                  example: RUE
-                                libelle_voie:
-                                  title: Libellé de la voie
-                                  type: string
-                                  nullable: true
-                                  example: DE LA REPUBLIQUE
-                                distribution:
-                                  title: Mention de distribution spéciale
-                                  type: string
-                                  nullable: true
-                                  example:
-                                code_insee:
-                                  title: Code INSEE de la commune
-                                  type: string
-                                  nullable: true
-                                  example: '21231'
-                                code_postal:
-                                  title: Code postal
-                                  type: string
-                                  nullable: true
-                                  example: '21000'
-                                commune:
-                                  title: Commune
-                                  type: string
-                                  nullable: true
-                                  example: DIJON
-                                pays:
-                                  title: Pays
-                                  type: string
-                                  nullable: true
-                                  example: France
-                            personne_morale:
-                              title: Personne morale représentée
-                              description: Renseigné lorsque le dirigeant siège en
-                                tant que représentant d'une personne morale. Null
-                                pour une personne physique siégeant en son nom propre.
-                              type: object
-                              nullable: true
-                              properties:
-                                type:
-                                  title: Type de personne morale
-                                  type: string
-                                  nullable: true
-                                  example: Entreprise
-                                identifiant:
-                                  title: Identifiant de la personne morale
-                                  type: string
-                                  nullable: true
-                                  example: '98765432100012'
-                                nom:
-                                  title: Nom de la personne morale
-                                  type: string
-                                  nullable: true
-                                  example: ENTREPRISE EXEMPLE
-                                pays:
-                                  title: Pays de la personne morale
-                                  type: string
-                                  nullable: true
-                                  example: France
-                      filiation:
-                        title: Filiation de l'organisme
-                        description: Organismes liés par une opération de transformation,
-                          de fusion ou de scission. Chaque entrée porte le type de
-                          l'opération et l'identifiant de l'organisme qui en est issu.
-                          La liste est vide lorsque l'organisme n'est concerné par
-                          aucune opération.
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            type_operation:
-                              title: Type d'opération
-                              type: string
-                              enum:
-                              - Transformation
-                              - Fusion
-                              - Scission
-                              example: Fusion
-                            identifiant:
-                              title: Identifiant de l'organisme issu de l'opération
-                              description: Identifiant RNA ou RNF selon la nature
-                                de l'organisme lié.
-                              type: string
-                              nullable: true
-                              example: W987654321
-                      groupement:
-                        title: Groupement constitué par l'association
-                        description: Renseigné lorsque l'association est elle-même
-                          une union ou une fédération d'associations. Null pour une
-                          association simple. L'appartenance de l'association à un
-                          groupement n'est pas servie par le référentiel à ce jour.
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            title: Type de groupement
-                            description: Union ou fédération. Seule la valeur Union
-                              a été observée à ce jour ; le vocabulaire exact reste
-                              à figer avec le fournisseur.
-                            type: string
-                            nullable: true
-                            example: Union
-                          associations_membres:
-                            title: Associations membres du groupement
-                            type: array
-                            items:
-                              type: object
-                              properties:
-                                rna:
-                                  title: Identifiant RNA de l'association membre
-                                  type: string
-                                  nullable: true
-                                  example: W987654321
-                        required:
-                        - type
-                        - associations_membres
-                      etablissements:
-                        title: Liste des établissements de l'association pour lesquels
-                          des informations sont disponibles
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            nom:
-                              title: Nom de l'établissement
-                              type: string
-                              nullable: true
-                              example: Antenne Dijon
-                            adresse:
-                              title: Adresse de l'établissement
-                              type: object
-                              properties:
-                                adresse_complete:
-                                  title: Adresse complète sur une ligne
-                                  type: string
-                                  nullable: true
-                                  example: 10 RUE DE LA REPUBLIQUE 21000 DIJON
-                                complement:
-                                  title: Complément d'adresse
-                                  type: string
-                                  nullable: true
-                                  example:
-                                numero_voie:
-                                  title: Numéro de voie
-                                  type: string
-                                  nullable: true
-                                  example: '10'
-                                type_voie:
-                                  title: Type de voie
-                                  description: Type de voie tel que saisi dans le
-                                    référentiel, non normalisé (RUE, AV, BD, CHEM…).
-                                  type: string
-                                  nullable: true
-                                  example: RUE
-                                libelle_voie:
-                                  title: Libellé de la voie
-                                  type: string
-                                  nullable: true
-                                  example: DE LA REPUBLIQUE
-                                distribution:
-                                  title: Mention de distribution spéciale
-                                  type: string
-                                  nullable: true
-                                  example:
-                                code_insee:
-                                  title: Code INSEE de la commune
-                                  type: string
-                                  nullable: true
-                                  example: '21231'
-                                code_postal:
-                                  title: Code postal
-                                  type: string
-                                  nullable: true
-                                  example: '21000'
-                                commune:
-                                  title: Commune
-                                  type: string
-                                  nullable: true
-                                  example: DIJON
-                                pays:
-                                  title: Pays
-                                  type: string
-                                  nullable: true
-                                  example: France
-                      conformite_comptable:
-                        title: Conformité comptable de l'association
-                        type: object
-                        properties:
-                          etat_transmission_comptes:
-                            title: État de transmission des comptes
-                            description: En défaut lorsque l'organisme est en retard
-                              dans le dépôt de ses comptes annuels.
-                            type: string
-                            enum:
-                            - En règle
-                            - En défaut
-                            example: En règle
-                          annees_exercices_comptables_transmis:
-                            title: Années des exercices comptables transmis
-                            description: Années au titre desquelles l'association
-                              a déposé ses comptes annuels.
-                            type: array
-                            items:
-                              type: integer
-                              example: 2024
-                            example:
-                            - 2023
-                            - 2024
-                            - 2025
-                        required:
-                        - etat_transmission_comptes
-                        - annees_exercices_comptables_transmis
-                      documents:
-                        title: Pièces justificatives déposées par l'association
-                        description: Métadonnées des documents déposés par l'association
-                          (statuts, listes de dirigeants, procès verbaux, comptes…).
-                          Le type et le nombre de documents varient selon l'association.
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            id:
-                              title: Identifiant du document
-                              type: string
-                              example: df9ee99e-89c7-11f1-9645-27365eec5438
-                            type:
-                              title: Type de document
-                              description: Typologie grossière du RNA en quatre valeurs,
-                                dont Autre couvre la majorité des pièces ; elle diffère
-                                du couple Pièce / Récépissé servi par la DJEPVA. Se
-                                référer à sous_type pour une qualification fine.
-                              type: string
-                              example: Statuts
-                            sous_type:
-                              title: Sous-type de document
-                              description: Code de pièce du RNA et son libellé. Les
-                                codes sont ceux déjà servis par l'API Données association
-                                de la DJEPVA (STC, LDC, PV, MD, ARR…).
-                              type: object
-                              properties:
-                                code:
-                                  title: Code de la pièce
-                                  type: string
-                                  nullable: true
-                                  example: STC
-                                libelle:
-                                  title: Libellé de la pièce
-                                  type: string
-                                  nullable: true
-                                  example: Statuts certifiés
-                            date_depot:
-                              title: Date de dépôt du document
-                              type: string
-                              format: date
-                              nullable: true
-                              example: '2018-03-26'
-                            annee_depot:
-                              title: Année de dépôt du document
-                              description: Conservée à côté de date_depot par alignement
-                                avec l'API Données association de la DJEPVA, où la
-                                date complète est parfois absente.
-                              type: integer
-                              nullable: true
-                              example: 2018
-                            url:
-                              title: URL de téléchargement du document
-                              description: Lien de téléchargement servi par API Entreprise,
-                                valable 24 heures. Sur l'environnement de test, l'API
-                                est simulée et ces liens ne servent aucun fichier.
-                              type: string
-                              nullable: true
-                              example: https://entreprise.api.gouv.fr/proxy/files/8f1c0a2e-6b34-4d95-9f77-2c5a1e0b7d43
                     required:
                     - identifiants
                     - identite
-                    - utilite_publique
                     - activites
-                    - dirigeants
-                    - filiation
-                    - groupement
-                    - etablissements
-                    - conformite_comptable
-                    - documents
                     additionalProperties: false
                   links:
                     type: object
@@ -36598,13 +36153,12 @@ paths:
         source: |-
           curl -X GET \
             -H "Authorization: Bearer $token" \
-            --url "https://staging.entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
+            --url "https://entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
   "/v3/ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}":
     get:
       summary: Données associations en open data
       tags:
       - Informations générales
-      - Prochainement
       parameters:
       - name: siren_or_siret_or_rna
         in: path
@@ -36670,8 +36224,7 @@ paths:
       - jwt_bearer_token: []
       description: 'Données publiques de référence d''une association issues du Répertoire
         National des Associations (RNA), opéré par le Ministère de l''Intérieur via
-        le SIAF : identité, reconnaissance d''utilité publique, activités, filiation,
-        groupement constitué (union, fédération), établissements et conformité comptable.'
+        le SIAF : identifiants, identité, adresse du siège et activités.'
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -36850,40 +36403,6 @@ paths:
                             format: date
                             nullable: true
                             example:
-                          duree_determinee:
-                            title: Durée déterminée
-                            description: Vrai lorsque les statuts fixent un terme
-                              à l'organisme, faux lorsque sa durée est indéterminée.
-                            type: boolean
-                            nullable: true
-                            example: false
-                          date_terme:
-                            title: Date du terme
-                            description: Échéance fixée par les statuts, notamment
-                              pour les fondations d'entreprise créées pour une durée
-                              déterminée. Null lorsque la durée est indéterminée.
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
-                          cloture_exercice:
-                            title: Clôture de l'exercice comptable
-                            description: Jour et mois de clôture de l'exercice comptable,
-                              sans année.
-                            type: object
-                            nullable: true
-                            properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                example: 12
-                              jour:
-                                title: Jour de clôture
-                                type: integer
-                                example: 31
-                            required:
-                            - mois
-                            - jour
                           adresse_siege:
                             title: Adresse du siège de l'association
                             type: object
@@ -36900,13 +36419,15 @@ paths:
                                 example:
                               numero_voie:
                                 title: Numéro de voie
+                                description: Numéro suivi, le cas échéant, de l'indice
+                                  de répétition (B pour bis, T pour ter…).
                                 type: string
                                 nullable: true
                                 example: '10'
                               type_voie:
-                                title: Type de voie
-                                description: Type de voie tel que saisi dans le référentiel,
-                                  non normalisé (RUE, AV, BD, CHEM…).
+                                title: Code du type de voie
+                                description: Code du type de voie tel que saisi au
+                                  RNA (RUE, AV, BD, PL, CHEM…), sans libellé ni normalisation.
                                 type: string
                                 nullable: true
                                 example: RUE
@@ -36917,6 +36438,7 @@ paths:
                                 example: DE LA REPUBLIQUE
                               distribution:
                                 title: Mention de distribution spéciale
+                                description: Lieu-dit, hameau ou boîte postale.
                                 type: string
                                 nullable: true
                                 example:
@@ -36935,11 +36457,6 @@ paths:
                                 type: string
                                 nullable: true
                                 example: DIJON
-                              pays:
-                                title: Pays
-                                type: string
-                                nullable: true
-                                example: France
                             required:
                             - adresse_complete
                             - complement
@@ -36950,43 +36467,13 @@ paths:
                             - code_insee
                             - code_postal
                             - commune
-                            - pays
                         required:
                         - nom
                         - etat
                         - service_instructeur
                         - date_creation
                         - date_dissolution
-                        - duree_determinee
-                        - date_terme
-                        - cloture_exercice
                         - adresse_siege
-                      utilite_publique:
-                        title: Reconnaissance d'utilité publique
-                        type: object
-                        properties:
-                          reconnue:
-                            title: Association reconnue d'utilité publique
-                            type: boolean
-                            nullable: true
-                            example: true
-                          date_publication:
-                            title: Date de publication de la reconnaissance d'utilité
-                              publique
-                            type: string
-                            format: date
-                            nullable: true
-                            example: '2018-04-10'
-                          date_fin:
-                            title: Date de fin de la reconnaissance d'utilité publique
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
-                        required:
-                        - reconnue
-                        - date_publication
-                        - date_fin
                       activites:
                         title: Activités de l'association
                         type: object
@@ -37025,168 +36512,10 @@ paths:
                         required:
                         - objet
                         - objet_social1
-                      filiation:
-                        title: Filiation de l'organisme
-                        description: Organismes liés par une opération de transformation,
-                          de fusion ou de scission. Chaque entrée porte le type de
-                          l'opération et l'identifiant de l'organisme qui en est issu.
-                          La liste est vide lorsque l'organisme n'est concerné par
-                          aucune opération.
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            type_operation:
-                              title: Type d'opération
-                              type: string
-                              enum:
-                              - Transformation
-                              - Fusion
-                              - Scission
-                              example: Fusion
-                            identifiant:
-                              title: Identifiant de l'organisme issu de l'opération
-                              description: Identifiant RNA ou RNF selon la nature
-                                de l'organisme lié.
-                              type: string
-                              nullable: true
-                              example: W987654321
-                      groupement:
-                        title: Groupement constitué par l'association
-                        description: Renseigné lorsque l'association est elle-même
-                          une union ou une fédération d'associations. Null pour une
-                          association simple. L'appartenance de l'association à un
-                          groupement n'est pas servie par le référentiel à ce jour.
-                        type: object
-                        nullable: true
-                        properties:
-                          type:
-                            title: Type de groupement
-                            description: Union ou fédération. Seule la valeur Union
-                              a été observée à ce jour ; le vocabulaire exact reste
-                              à figer avec le fournisseur.
-                            type: string
-                            nullable: true
-                            example: Union
-                          associations_membres:
-                            title: Associations membres du groupement
-                            type: array
-                            items:
-                              type: object
-                              properties:
-                                rna:
-                                  title: Identifiant RNA de l'association membre
-                                  type: string
-                                  nullable: true
-                                  example: W987654321
-                        required:
-                        - type
-                        - associations_membres
-                      etablissements:
-                        title: Liste des établissements de l'association pour lesquels
-                          des informations sont disponibles
-                        type: array
-                        items:
-                          type: object
-                          properties:
-                            nom:
-                              title: Nom de l'établissement
-                              type: string
-                              nullable: true
-                              example: Antenne Dijon
-                            adresse:
-                              title: Adresse de l'établissement
-                              type: object
-                              properties:
-                                adresse_complete:
-                                  title: Adresse complète sur une ligne
-                                  type: string
-                                  nullable: true
-                                  example: 10 RUE DE LA REPUBLIQUE 21000 DIJON
-                                complement:
-                                  title: Complément d'adresse
-                                  type: string
-                                  nullable: true
-                                  example:
-                                numero_voie:
-                                  title: Numéro de voie
-                                  type: string
-                                  nullable: true
-                                  example: '10'
-                                type_voie:
-                                  title: Type de voie
-                                  description: Type de voie tel que saisi dans le
-                                    référentiel, non normalisé (RUE, AV, BD, CHEM…).
-                                  type: string
-                                  nullable: true
-                                  example: RUE
-                                libelle_voie:
-                                  title: Libellé de la voie
-                                  type: string
-                                  nullable: true
-                                  example: DE LA REPUBLIQUE
-                                distribution:
-                                  title: Mention de distribution spéciale
-                                  type: string
-                                  nullable: true
-                                  example:
-                                code_insee:
-                                  title: Code INSEE de la commune
-                                  type: string
-                                  nullable: true
-                                  example: '21231'
-                                code_postal:
-                                  title: Code postal
-                                  type: string
-                                  nullable: true
-                                  example: '21000'
-                                commune:
-                                  title: Commune
-                                  type: string
-                                  nullable: true
-                                  example: DIJON
-                                pays:
-                                  title: Pays
-                                  type: string
-                                  nullable: true
-                                  example: France
-                      conformite_comptable:
-                        title: Conformité comptable de l'association
-                        type: object
-                        properties:
-                          etat_transmission_comptes:
-                            title: État de transmission des comptes
-                            description: En défaut lorsque l'organisme est en retard
-                              dans le dépôt de ses comptes annuels.
-                            type: string
-                            enum:
-                            - En règle
-                            - En défaut
-                            example: En règle
-                          annees_exercices_comptables_transmis:
-                            title: Années des exercices comptables transmis
-                            description: Années au titre desquelles l'association
-                              a déposé ses comptes annuels.
-                            type: array
-                            items:
-                              type: integer
-                              example: 2024
-                            example:
-                            - 2023
-                            - 2024
-                            - 2025
-                        required:
-                        - etat_transmission_comptes
-                        - annees_exercices_comptables_transmis
                     required:
                     - identifiants
                     - identite
-                    - utilite_publique
                     - activites
-                    - filiation
-                    - groupement
-                    - etablissements
-                    - conformite_comptable
                     additionalProperties: false
                   links:
                     type: object
@@ -37382,7 +36711,7 @@ paths:
         source: |-
           curl -X GET \
             -H "Authorization: Bearer $token" \
-            --url "https://staging.entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/open_data/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
+            --url "https://entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/open_data/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
   "/v3/ministere_interieur/siaf/fondations/{siren_or_siret_or_rnf}":
     get:
       summary: Données fondations
