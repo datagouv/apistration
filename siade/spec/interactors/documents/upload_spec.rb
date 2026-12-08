@@ -24,7 +24,7 @@ RSpec.describe Documents::Upload, :self_hosted_doc do
       let(:error) { Excon::Error::ServiceUnavailable.new('whatever') }
 
       before do
-        allow(described_class).to receive(:storage_shared_connexion).and_raise(error)
+        allow(DocumentStorage::Swift).to receive(:connexion).and_raise(error)
       end
 
       it { is_expected.to be_failure }

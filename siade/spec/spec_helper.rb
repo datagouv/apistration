@@ -35,8 +35,8 @@ RSpec.configure do |config|
 
   config.include(SelfHostedDoc, :self_hosted_doc)
   config.before do
-    allow_any_instance_of(Documents::Upload).to receive(:document_public_url) do |upload|
-      url = upload.send(:document_url)
+    allow_any_instance_of(DocumentStorage::Swift).to receive(:public_url) do |swift, path|
+      url = swift.send(:document_url, path)
       url.sub(%r{https?.*?/AUTH_[[:alnum:]]*/}, 'https://my_example_storage.fr/')
     end
   end
