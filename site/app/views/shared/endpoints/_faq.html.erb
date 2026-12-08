@@ -7,9 +7,7 @@
     <section class="fr-accordion faq-entry" id="<%= dom_id(endpoint, "faq_entry_#{index}") %>">
       <h3 class="fr-accordion__title">
         <button class="fr-accordion__btn" aria-expanded="false" aria-controls="<%= dom_id(endpoint, "faq_entry_answer_#{index}") %>">
-          <div>
-            <%= raw faq_entry['question'] %>
-          </div>
+          <%= raw faq_entry['question'] %>
         </button>
       </h3>
 

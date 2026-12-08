@@ -7,7 +7,7 @@
 </p>
 
 <p>
-  <%= t('shared.endpoints.provider_errors.json_html', link: link_to(endpoint.errors_nomenclature_url, endpoint.errors_nomenclature_url, target: '_blank', rel: 'noopener')) %>
+  <%= t('shared.endpoints.provider_errors.json_html', link: external_link_to(t('shared.endpoints.provider_errors.json_link'), endpoint.errors_nomenclature_url)) %>
 </p>
 
 <%= render 'shared/endpoints/provider_errors_by_status', errors_by_status: endpoint.provider_errors %>

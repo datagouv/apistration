@@ -1,0 +1,21 @@
+<div class="fr-alert fr-alert--error fr-mb-2w">
+  <p class="fr-alert__title">
+    <%= t('.title') %>
+  </p>
+
+  <p>
+    <%= t('.description') %>
+  </p>
+  <ul>
+    <% endpoint.new_endpoints.each do |new_endpoint| %>
+      <li>
+        <%= link_to new_endpoint.title, endpoint_path(uid: new_endpoint.uid) %>
+      </li>
+    <% end %>
+  </ul>
+  <% if local_assigns[:link_documentation] %>
+    <p class="fr-text--sm fr-mt-2w">
+      <%= link_documentation %>
+    </p>
+  <% end %>
+</div>

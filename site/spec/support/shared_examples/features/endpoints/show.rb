@@ -24,8 +24,8 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
     context 'when endpoint is up' do
       let(:api_status) { 200 }
 
-      it 'displays UP status' do
-        expect(page).to have_css('.api-status-ok')
+      it 'displays UP status in the mobile and desktop copies' do
+        expect(page).to have_css('.api-status-ok', count: 2, visible: :all)
       end
     end
 
@@ -52,6 +52,13 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
         visit endpoint_path(uid: single_endpoint.uid)
 
         expect(page).to have_css("##{dom_id(single_endpoint)}")
+
+        sommaire_targets = page.all('nav[aria-label="Sommaire de la page"] a', visible: :all).pluck(:href)
+        expect(sommaire_targets).not_to be_empty
+        sommaire_targets.each { |target| expect(page).to have_css(target, visible: :all) }
+
+        frame_ids = page.all('turbo-frame[id]', visible: :all).pluck(:id)
+        expect(frame_ids).to eq(frame_ids.uniq)
       end
     end
   end
@@ -64,6 +71,13 @@ RSpec.shared_examples 'an endpoints show feature' do |api_module, default_uid, e
         within('#main-modal-content') do
           expect(page).to have_text(example_content)
         end
+      end
+
+      it 'names the modal after the title of the example' do
+        click_link 'example_link'
+
+        title = find('#main-modal-content :is(h1, h2, h3)[id]', text: 'Exemple de réponse (JSON)')
+        expect(page).to have_css("#main-modal[aria-labelledby='#{title[:id]}']")
       end
     end
   end

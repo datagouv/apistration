@@ -127,8 +127,9 @@ fr:
         search:
           label: "Rechercher une API"
           placeholder: "Rechercher par nom, description ou fournisseur..."
-          button: "Rechercher"
           no_results: "Aucune API ne correspond à votre recherche."
+          one_result: "API trouvée"
+          many_results: "API trouvées"
       endpoint:
         cta:
           swagger: Swagger
@@ -136,9 +137,6 @@ fr:
       show:
         error:
           record_not_found: "L'API que vous essayez d'accéder est introuvable."
-        deprecated:
-          title: "Cette API est dépréciée"
-          description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
         incoming:
           title: "Cette API est bientôt disponible, testez-là !"
           description: "Cette API est en cours de conception et va bientôt rejoindre le catalogue d'API Particulier."
@@ -167,34 +165,20 @@ fr:
         historique:
           old_endpoints:
             link_documentation_html: |-
-              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation</a>.
+              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         cgu:
           main_title_opening: "Ouverture de la donnée :"
           general_conditions_intro: "Cette API et l'utilisation de ses données sont soumises aux CGU générales d'API Particulier, dont voici les principaux éléments auxquels vous vous engagez :"
-          cta: "CGU API Particulier"
+          cta: "CGU API Particulier (PDF, 76 Ko)"
       details:
         title: "Spécifications de l'API"
         format:
           title: "Format de l'information"
-        availability:
-          title: "Disponibilité"
-          link: "Page de statut des API"
-          maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
-          no_maintenance: "Disponible 24h/24 et 7j/7"
         parameters:
           title:
             one: "Modalité d'appel"
             other: "Modalités d'appel"
           link: "Détails des modalités"
-        rate_limiting:
-          title: "Limite d'appels"
-          len_per_second:
-            one: "%{count} requête / seconde"
-            other: "%{count} requêtes / seconde"
-          len_per_minute:
-            one: "%{count} requête / minute"
-            other: "%{count} requêtes / minute"
-          shared: "(partagé entre API du groupe)"
         technical_specifications:
           title: "Spécifications techniques :"
           cta: "Consulter le swagger"
@@ -592,21 +576,16 @@ fr:
           in_progress: En cours
   beta:
     label: Version beta
-    title: Cette API est disponible dans une version non-définitive
     color: purple-glycine
   incoming:
     label: prochainement
-    title: Cette API arrivera prochainement dans le catalogue, dites-nous ce que vous pensez de la structure proposée
     color: yellow-moutarde
   novelty:
     label: Nouveauté
-    title: Cette API est nouvelle dans le catalogue
     color: blue-ecume
   new_version:
     label: Nouvelle version
-    title: Une nouvelle version de cette API est disponible
     color: blue-ecume
   deprecated:
     label: Déprécié
-    title: Cette API est dépréciée
     color: pink-macaron

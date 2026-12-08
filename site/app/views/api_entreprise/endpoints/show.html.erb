@@ -1,14 +1,15 @@
 <% content_for :page_title, @endpoint.title %>
 <% layout_main_bloc = 8 %>
+<% sections = endpoint_table_of_contents(@endpoint) %>
 <article id="<%= dom_id(@endpoint) %>" class="endpoint">
   <h1>
     <%= @endpoint.title %>
-    <%= endpoint_status_badge(@endpoint) %>
   </h1>
+  <%= endpoint_status_badge(@endpoint) %>
 
   <div class="fr-grid-row fr-pb-2w">
     <div class="fr-col-md-<%= layout_main_bloc %> fr-col-12">
-      <p class="fr-text--lead fr-mt-md-2w">
+      <div class="fr-text--lead fr-mt-md-2w">
         <%= @endpoint.description %>
 
         <span class="fr-mb-0 fr-text--sm">
@@ -17,7 +18,7 @@
         </span>
 
         <% if @endpoint.incoming? %>
-          <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-2w">
+          <div class="fr-alert fr-alert--info fr-alert--sm fr-mt-2w fr-mb-2w">
             <p class="fr-alert__title">
               <%= t('.incoming.title') %>
             </p>
@@ -29,7 +30,7 @@
             </p>
           </div>
         <% elsif @endpoint.beta? %>
-          <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-2w">
+          <div class="fr-alert fr-alert--info fr-alert--sm fr-mt-2w fr-mb-2w">
             <p class="fr-alert__title">
               <%= t('shared.endpoints.show.beta.title') %>
             </p>
@@ -42,10 +43,10 @@
         <% if @endpoint.extra_description.present? %>
           <%= markdown_to_html(@endpoint.extra_description) %>
         <% end %>
-      </p>
+      </div>
 
 
-    <%= render 'shared/endpoints/table_of_contents', endpoint: @endpoint %>
+    <%= render 'shared/endpoints/table_of_contents', sections: sections %>
     </div>
 
 
@@ -101,25 +102,7 @@
         <hr />
         <br>
       <% elsif @endpoint.deprecated? %>
-        <div class="fr-alert fr-alert--error fr-mb-2w">
-          <p class="fr-alert__title">
-            <%= t('.deprecated.title') %>
-          </p>
-
-          <p>
-            <%= t('.deprecated.description') %>
-          </p>
-          <ul>
-            <% @endpoint.new_endpoints.each do |endpoint| %>
-              <li>
-                <%= link_to endpoint.title, endpoint_path(uid: endpoint.uid) %>
-              </li>
-            <% end %>
-          </ul>
-          <p class="fr-text--sm fr-mt-2w">
-            <%= t('.deprecated.link_documentation').html_safe %>
-          </p>
-        </div>
+        <%= render 'shared/endpoints/deprecated_alert', endpoint: @endpoint, link_documentation: t('.deprecated.link_documentation').html_safe %>
       <% end %>
       <h2 id="perimetre">
         <%= t('.perimeter.title') %>
@@ -167,9 +150,9 @@
       <% end %>
 
       <%= render partial: 'shared/endpoints/use_cases', locals: { id: 'use_cases_mobile', extra_classes: 'fr-hidden-md' } %>
-      <%= render partial: 'details', locals: { id: 'use_cases_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
+      <%= render partial: 'details', locals: { id: 'details_mobile', extra_classes: 'fr-mb-3w fr-hidden-md' } %>
 
-      <% if @endpoint.implemented? %>
+      <% if sections.key?('donnees') %>
         <h2 id="donnees" class="fr-mt-md-5w fr-mt-8w">
           <%= t('.data.title') %>
         </h2>
@@ -251,9 +234,11 @@
             </div>
           <% end %>
         </div>
+      <% end %>
 
-        <%= render 'shared/endpoints/reference_sections', endpoint: @endpoint %>
+      <%= render 'shared/endpoints/reference_sections', endpoint: @endpoint, sections: sections %>
 
+      <% if sections.key?('cgu') %>
         <%= render layout: 'shared/endpoints/cgu', locals: { endpoint: @endpoint } do %>
           <%= icon(t("endpoint.opening.#{@endpoint.opening}.icon", raise: true)) rescue nil %>
           <%= t("endpoint.opening.#{@endpoint.opening}.name", raise: true) %><br/>
