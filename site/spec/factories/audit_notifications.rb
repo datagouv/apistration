@@ -12,7 +12,7 @@ FactoryBot.define do
     reason { 'Vous ne renseignez pas correctement le recipient' }
 
     request_id_access_logs do
-      token = authorization_request.active_token || create(:token, authorization_request: authorization_request)
+      token = authorization_request.latest_active_token || create(:token, authorization_request: authorization_request)
 
       2.times.map do
         create(:access_log, token: token).request_id

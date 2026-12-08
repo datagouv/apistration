@@ -61,7 +61,7 @@ RSpec.describe 'Editor: authorization requests', app: :api_entreprise do
 
           expect(page).to have_css('.authorization-request', count: 2)
           expect(page).to have_no_css('.copy-token')
-          expect(page.html).not_to include(valid_authorization_requests.first.token.rehash)
+          expect(page.html).not_to include(valid_authorization_requests.first.latest_active_token.rehash)
         end
 
         it 'emits no token reveal' do
@@ -76,7 +76,7 @@ RSpec.describe 'Editor: authorization requests', app: :api_entreprise do
           visit editor_authorization_requests_path
 
           expect(page).to have_css('.copy-token', count: 2)
-          expect(page.html).to include(valid_authorization_requests.first.token.rehash)
+          expect(page.html).to include(valid_authorization_requests.first.latest_active_token.rehash)
         end
 
         it 'lists an authorization request without token next to the others' do
@@ -94,7 +94,7 @@ RSpec.describe 'Editor: authorization requests', app: :api_entreprise do
             target: { type: 'token', id: nil },
             details: {
               surface: 'editor_list',
-              jtis: match_array(valid_authorization_requests.map { |authorization_request| authorization_request.token.id }),
+              jtis: match_array(valid_authorization_requests.map { |authorization_request| authorization_request.latest_active_token.id }),
               datapass_ids: match_array(valid_authorization_requests.map(&:external_id)),
               count: 2,
               editor_id: editor.id

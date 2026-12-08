@@ -5,7 +5,7 @@ RSpec.shared_examples 'a token mailer' do |api_name, prolong_path_method|
   let(:authorization_request) do
     create(:authorization_request, :with_all_contacts, :with_tokens, api: api == 'entreprise' ? 'entreprise' : 'particulier')
   end
-  let(:token) { authorization_request.token }
+  let(:token) { authorization_request.latest_active_token }
   let(:host) { api == 'entreprise' ? 'entreprise.api.gouv.fr' : 'particulier.api.gouv.fr' }
   let(:magic_link_subject) { api == 'entreprise' ? "Lien d'accès temporaire au jeton API Entreprise" : "Lien d'accès temporaire au jeton API Particulier" }
 

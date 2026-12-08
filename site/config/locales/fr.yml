@@ -354,32 +354,6 @@ fr:
             expired: ☠️  Expiré
             active: 🔑 Actif
             new_token: 🔑 Nouveau jeton à utiliser
-      detail:
-        links:
-          stats: Voir les statistiques
-        remaining_time:
-          new_token: "Durée restante du jeton : <strong>%{remaining_time}</strong>"
-          active: "Durée restante du jeton : <strong>%{remaining_time}</strong>"
-          expired: "Durée restante du jeton : <strong>Expiré</strong> ☠️"
-          revoked_later: "Durée restante du jeton : 🔥 <strong>%{remaining_time}</strong>"
-          revoked: "Durée restante du jeton : <strong>Banni</strong> ☠️"
-        call_for_a_week:
-          zero: "%{count} appel les 7 derniers jours"
-          one: "%{count} appel les 7 derniers jours"
-          other: "%{count} appels les 7 derniers jours"
-        status:
-          color:
-            revoked: pink-tuile
-            revoked_later: pink-tuile
-            expired: no-specific-color
-            active: green-emeraude
-            new_token: green-emeraude
-          label:
-            revoked: 🚫 Banni
-            revoked_later: 🚫 Banni
-            expired: ☠️  Expiré
-            active: 🔑 Actif
-            new_token: 🔑 Nouveau jeton à utiliser
     token_extensions:
       form:
         title: "Prolonger le jeton « %{name} »"

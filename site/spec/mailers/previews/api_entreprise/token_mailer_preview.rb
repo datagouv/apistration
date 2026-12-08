@@ -34,7 +34,7 @@ class APIEntreprise::TokenMailerPreview < ActionMailer::Preview
   def cc; end
 
   def token
-    AuthorizationRequest.with_tokens_for('entreprise').first.token
+    AuthorizationRequest.with_tokens_for('entreprise').first.tokens.order(exp: :desc).first
   end
 
   def banned_token

@@ -22,13 +22,6 @@ class AuthorizationRequest < ApplicationRecord
     inverse_of: :authorization_request,
     dependent: :destroy
 
-  has_one :active_token, -> { active },
-    class_name: 'Token',
-    inverse_of: :authorization_request,
-    required: false,
-    foreign_key: 'authorization_request_model_id',
-    dependent: :destroy
-
   has_one :latest_active_token, -> { active.order(created_at: :desc) },
     class_name: 'Token',
     inverse_of: :authorization_request,
@@ -75,14 +68,6 @@ class AuthorizationRequest < ApplicationRecord
   scope :eligible_for_token_creation, -> { where.not(validated_at: nil).where.not(status: %w[archived revoked]) }
   scope :for_api, ->(api) { where(api:) }
   scope :viewable_by_users, -> { where('(status in (?) or validated_at is not null) and status is distinct from ?', %w[archived revoked validated], 'refused') }
-
-  def token
-    active_token || most_recent_token
-  end
-
-  def most_recent_token
-    tokens.order(exp: :desc).limit(1).first
-  end
 
   has_many :contacts_authorization_request_roles,
     -> { where.not(role: 'demandeur') },

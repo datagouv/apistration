@@ -50,7 +50,7 @@ RSpec.describe AuthorizationRequest do
       let!(:authorization_request) { create(:authorization_request, :with_tokens, :validated, :with_all_contacts) }
 
       before do
-        create(:magic_link, token: authorization_request.token)
+        create(:magic_link, token: authorization_request.latest_active_token)
       end
 
       it 'does not raise error due to db integrity checks' do
@@ -116,31 +116,6 @@ RSpec.describe AuthorizationRequest do
     it 'returns viewable authorization requests' do
       expect(subject).to include(*viewable_authorization_requests)
       expect(subject).not_to include(not_viewable_authorization_request)
-    end
-  end
-
-  describe 'fetch token with the most recent expiration date' do
-    let(:authorization_request) do
-      create(:authorization_request, :with_multiple_tokens_one_valid)
-    end
-
-    it 'returns the tokens that expires the latest' do
-      expect(authorization_request.most_recent_token).not_to eq(authorization_request.tokens.first.id)
-    end
-  end
-
-  describe 'active_token associations' do
-    let(:authorization_request) do
-      create(:authorization_request, :with_multiple_tokens_one_valid)
-    end
-
-    it 'returns a token' do
-      expect(authorization_request.token).to be_present
-    end
-
-    it 'returns an active token' do
-      expect(authorization_request.active_token).to be_present
-      expect(authorization_request.token.id).to eq(authorization_request.active_token.id)
     end
   end
 
@@ -216,7 +191,7 @@ RSpec.describe AuthorizationRequest do
     end
 
     it 'blacklists the token' do
-      expect { revoke! }.to change { authorization_request.token.reload.blacklisted_at }.from(nil)
+      expect { revoke! }.to change { authorization_request.tokens.first.reload.blacklisted_at }.from(nil)
     end
 
     context 'with several active tokens' do

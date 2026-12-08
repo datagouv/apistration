@@ -26,7 +26,7 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
       create(:authorization_request, :with_tokens, :with_demandeur, :validated, demandeur: user)
     end
   end
-  let(:token) { authorization_request.token }
+  let(:token) { authorization_request.latest_active_token }
   let(:new_magic_link) { MagicLink.find_by(email:) }
 
   context 'when the user is not logged in' do

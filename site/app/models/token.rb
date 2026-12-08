@@ -32,7 +32,6 @@ class Token < ApplicationRecord
 
   has_many :users, through: :authorization_request
   has_many :contacts, through: :authorization_request
-  has_many :demandeurs, through: :authorization_request
   has_many :access_logs, inverse_of: :token, dependent: nil
   has_many :magic_links, inverse_of: :token, dependent: :destroy
 
