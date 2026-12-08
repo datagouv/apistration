@@ -417,20 +417,16 @@ cnav:
           annee_calcul:
             title: "Année du calcul du QF"
             type: integer
-            description: "Année lors de laquelle le calcul du quotient familial demandé a été effectué. Cette année peut différer de l'année effective du quotient familial.
+            description: "Pour la MSA, année lors de laquelle le quotient familial a été calculé : la MSA recalcule le quotient à chaque appel, c'est donc l'année en cours.
               \n\n
-              Pour la CAF, le quotient familial est recalculé uniquement si de nouvelles informations sont venues rectifier la situation de l'allocataire.
-              \n
-              Pour la MSA, le quotient familial est systématiquement recalculé ; l'année correspond donc toujours à l'année courante."
+              ⚠️ Pour la CAF, ce champ contient l'année de la période de **validité** du quotient familial, et non son année de calcul, que la CAF ne fournit pas. La v4 sépare les deux périodes en annee_calcul (MSA) et annee_validite (CAF)."
             example: 2023
           mois_calcul:
             title: "Mois du calcul du QF"
             type: integer
-            description: "Mois lors duquel le calcul du quotient familial demandé a été effectué. Ce mois peut différer du mois effectif du quotient familial.
+            description: "Pour la MSA, mois lors duquel le quotient familial a été calculé : la MSA recalcule le quotient à chaque appel, c'est donc le mois en cours.
               \n\n
-              Pour la CAF, le quotient familial est recalculé uniquement si de nouvelles informations sont venues rectifier la situation de l'allocataire.
-              \n
-              Pour la MSA, le quotient familial est systématiquement recalculé ; le mois correspond donc toujours au mois en cours."
+              ⚠️ Pour la CAF, ce champ contient le mois de la période de **validité** du quotient familial (presque toujours 12), et non son mois de calcul, que la CAF ne fournit pas. La v4 sépare les deux périodes en mois_calcul (MSA) et mois_validite (CAF)."
             example: 9
 
     v4_attributes:

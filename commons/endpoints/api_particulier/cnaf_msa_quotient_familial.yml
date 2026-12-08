@@ -1,17 +1,17 @@
 ---
 fiche:
   - uid: 'cnav/quotient_familial'
-    production_date: '2024-09-02'
     first_version_production_date: '2020-05'
     datagouv_uid: '672cf982fcc8065be6e66f54'
     opening: protected
+    new_version: true
     old_endpoint_uids:
-      - 'cnav/v2/quotient_familial_v2'
-    path: '/v3/dss/quotient_familial/identite'
+      - 'cnav/quotient_familial_v3'
+    path: '/v4/dss/quotient_familial/identite'
     controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility'
-    ping_url: 'https://particulier.api.gouv.fr/api/cnaf_msa_quotient_familial/ping'
+    ping_url: &quotient_familial_ping_url 'https://particulier.api.gouv.fr/api/cnaf_msa_quotient_familial/ping'
     position: 200
-    perimeter:
+    perimeter: &quotient_familial_perimeter
       entity_type_description: |+
         **Cette API concerne les allocataires de la majorité des régimes** :
         - ✅ le régime agricole (MSA) ;
@@ -41,7 +41,7 @@ fiche:
 
         {:.fr-highlight}
         > 💡 Pour les collectivités effectuant une mise à jour annuelle des ressources en janvier, les appels doivent donc être effectués en février car c'est en février que le calcul intègre les ressources de janvier. 
-    data:
+    data: &quotient_familial_data
       description: |+
         **Cette API délivre les données suivantes du mois en cours** :
         - **la [composition familiale](#composition-familiale)** du particulier : données d'identité de l'allocataire, du conjoint et des enfants ;
@@ -60,7 +60,7 @@ fiche:
         > Si le particulier n'a plus d'allocations, son QF n'est pas renvoyé. Une erreur 404 "Dossier allocataire absent" est transmise par l'API.
 
 
-    parameters_details:
+    parameters_details: &quotient_familial_parameters_details
       description: |+
         **L'API est appelable avec l'identité de l'allocataire principal ou avec celle d'une personne composant son foyer** (conjoint, enfants et autres ayants droit).
 
@@ -102,15 +102,15 @@ fiche:
           </div>
         </section>
 
-    provider_uids:
+    provider_uids: &quotient_familial_provider_uids
       - 'cnav'
-    call_id:
+    call_id: &quotient_familial_call_id
       - Identité pivot
       - FranceConnect
-    parameters:
+    parameters: &quotient_familial_parameters
       - Identité pivot
       - FranceConnect
-    keywords:
+    keywords: &quotient_familial_keywords
       - composition
       - quotient
       - famille
@@ -120,7 +120,7 @@ fiche:
       - adresse
       - CAF
       - MSA
-    faq:
+    faq: &quotient_familial_faq
       - q: <a name="difference-qf-caf-dgfip"></a> Quelle différence entre le quotient familial CAF/MSA et le QF de l'administration fiscale ?
         a: |+
           Le quotient familial retourné par l'API est le quotient familial de la CAF ou de la MSA. Ce QF est différent de celui de l'administration fiscale car il prend en compte les prestations familiales. Contrairement au quotient familial DGFIP calculé au moment de la déclaration de revenu, le QF CAF/MSA est revu à chaque changement de situation familiale et/ou professionnelle.
@@ -140,6 +140,17 @@ fiche:
 
               {:.fr-highlight.fr-highlight--example}
               > Par exemple, un appel le 28 juin 2023 du quotient familial du mois en cours (juin 2023) : la MSA recalculera le QF le 28 juin 2023.
+
+      - q: <a name="periode-calcul-validite"></a> Pourquoi l'API renvoie-t-elle une période de calcul pour la MSA et une période de validité pour la CAF ?
+        a: |+
+          **La CAF et la MSA ne transmettent pas la même période avec le quotient familial** :
+          - **la MSA** transmet la période de **calcul** du quotient familial. Comme elle recalcule le quotient à chaque appel, c'est le mois et l'année en cours ;
+          - **la CAF** transmet la période de **validité** du quotient familial, dont le mois vaut presque toujours `12` (décembre). La date de calcul du quotient familial n'existe pas dans le système d'information de la CNAF : elle ne peut pas être fournie.
+
+          Depuis la v4, l'API renvoie donc quatre champs : `annee_calcul` et `mois_calcul`, remplis pour la MSA et `null` pour la CAF ; `annee_validite` et `mois_validite`, remplis pour la CAF et `null` pour la MSA. Le champ `fournisseur` indique quelle caisse a répondu.
+
+          {:.fr-highlight.fr-highlight--caution}
+          > ⚠️ En v3, les champs `annee_calcul` et `mois_calcul` contiennent la période de calcul pour la MSA, mais **la période de validité pour la CAF**. Ne les interprétez pas comme une date de calcul pour les allocataires CAF.
 
       - q: <a name="composition-familiale"></a> Quelle est la composition familiale renvoyée par cette API ?
         a: |+
@@ -239,6 +250,14 @@ fiche:
           `meta.origin` et `meta.provider` coexistent car ils ne disent pas la même chose : `meta.provider` reste l'émetteur du code d'erreur dans la nomenclature des erreurs, qui ne désigne pas toujours l'organisme qui a répondu (un allocataire non référencé porte par exemple le fournisseur `CNAF & MSA` et l'origine `RNCPS`).
 
     historique: |+
+      **Ce que change cette nouvelle version de l'API par rapport à la précédente :**
+      Les champs `annee_calcul` et `mois_calcul` ne désignaient pas la même période selon le fournisseur : la période de calcul pour la MSA, la période de validité pour la CAF. La v4 les sépare en deux paires, [en savoir plus](#periode-calcul-validite) :
+      - `annee_calcul` et `mois_calcul` : période de calcul, remplie pour la MSA, `null` pour la CAF ;
+      - `annee_validite` et `mois_validite` : nouveaux champs, période de validité, remplie pour la CAF, `null` pour la MSA.
+
+      **Ce qui ne change pas :**
+      Tout le reste est identique à la v3 (paramètres d'appel, scopes, composition familiale, adresse, valeur du quotient familial).
+
       **15/10/2026 — Origine des erreurs 404**
 
       Les erreurs `404` précisent désormais dans `meta.origin` l'organisme qui a répondu (RNCPS, CNAF ou MSA). [En savoir plus](#origine-erreur-404).
@@ -248,4 +267,40 @@ fiche:
       - Le passage à la V.3 n'a pas eu d'impact sur la donnée distribuée qui reste identique ;
       - Tous les changements sont décrits dans la [table de correspondance du guide migration](/blog/migration-api-particulier-v3#correspondance-api-quotient-familial-msa-caf){:target="_blank"}
 
+  - uid: 'cnav/quotient_familial_v3'
+    production_date: '2024-09-02'
+    first_version_production_date: '2020-05'
+    opening: protected
+    new_endpoint_uids:
+      - 'cnav/quotient_familial'
+    old_endpoint_uids:
+      - 'cnav/v2/quotient_familial_v2'
+    path: '/v3/dss/quotient_familial/identite'
+    controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility'
+    ping_url: *quotient_familial_ping_url
+    position: 201
+    alert:
+      title: "annee_calcul et mois_calcul ne désignent pas la même période selon le fournisseur"
+      description: |+
+        En v3, les champs `annee_calcul` et `mois_calcul` contiennent :
+        - **pour la MSA**, la période de calcul du quotient familial ;
+        - **pour la CAF**, la période de **validité** du quotient familial, dont le mois vaut presque toujours `12`. La CAF ne fournit pas de date de calcul.
 
+        Le champ `fournisseur` indique quelle caisse a répondu. La [v4](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) sépare les deux périodes en `annee_calcul` / `mois_calcul` (MSA) et `annee_validite` / `mois_validite` (CAF) : nous vous recommandons de migrer.
+    perimeter: *quotient_familial_perimeter
+    parameters_details: *quotient_familial_parameters_details
+    data: *quotient_familial_data
+    provider_uids: *quotient_familial_provider_uids
+    keywords: *quotient_familial_keywords
+    call_id: *quotient_familial_call_id
+    parameters: *quotient_familial_parameters
+    faq: *quotient_familial_faq
+    historique: |+
+      **15/10/2026 — Origine des erreurs 404**
+
+      Les erreurs `404` précisent désormais dans `meta.origin` l'organisme qui a répondu (RNCPS, CNAF ou MSA). [En savoir plus](#origine-erreur-404).
+
+      **Ce que change le passage à la V.3 d'API Particulier:**
+
+      - Le passage à la V.3 n'a pas eu d'impact sur la donnée distribuée qui reste identique ;
+      - Tous les changements sont décrits dans la [table de correspondance du guide migration](/blog/migration-api-particulier-v3#correspondance-api-quotient-familial-msa-caf){:target="_blank"}
