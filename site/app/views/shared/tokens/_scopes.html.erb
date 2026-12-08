@@ -6,13 +6,14 @@
     </ul>
   <% else %>
     <% scopes.each_pair do |key, values| %>
+      <% accordion_id = "accordion-#{[scope_type, key].join('-').parameterize}" %>
       <section class="fr-accordion">
         <h3 class="fr-accordion__title">
-          <button class="fr-accordion__btn" aria-expanded="false" aria-controls="accordion-<%= key %>">
+          <button class="fr-accordion__btn" aria-expanded="false" aria-controls="<%= accordion_id %>">
             <%= key %>
           </button>
         </h3>
-        <div class="fr-collapse" id="accordion-<%= key %>">
+        <div class="fr-collapse" id="<%= accordion_id %>">
           <%= render partial: 'shared/tokens/scopes',
             locals: {
               scopes: values,
