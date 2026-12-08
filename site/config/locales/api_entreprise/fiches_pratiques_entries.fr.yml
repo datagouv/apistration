@@ -53,7 +53,7 @@ fr:
                {:.fr-highlight.fr-highlight--example}
                ⚙️ **En arrière-plan** : Un appel à l'API Entreprise est effectué.
 
-               ![Image de présentation de l'article sur le numéro de TVA intracommunautaire](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1a.png') %>){:width="600px"}
+               ![Exemple de formulaire « Commencer la démarche » : l'usager saisit son numéro SIRET ou RNA, puis clique sur « Suivant »](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1a.png') %>){:width="600px"}
 
 
             2. **Les informations administratives en open data la concernant sont pré-remplies automatiquement**. Elle les corrige si besoin et poursuit sa démarche :
@@ -62,7 +62,7 @@ fr:
                ⚙️ **En arrière-plan** : À partir du format structuré (.json) transmis par l'API Entreprise, vous choisissez la façon d'afficher l'information sur votre site.
                ⚠️ Si votre démarche ne permet pas d'authentifier l'usager, seule de la donnée ouverte peut être pré-remplie. Les données protégées ne doivent jamais être accessibles sans authentification au préalable.
 
-               ![Image de présentation de l'article sur le numéro de TVA intracommunautaire](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1b.png') %>){:width="600px"}
+               ![Exemple de formulaire prérempli : raison sociale, adresse, activité, effectif et date de création de l'entreprise, avec les boutons « Modifier » et « Suivant »](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1b.png') %>){:width="600px"}
 
             {:.fr-h4}
             ### Un exemple avec Laurent, mandataire d'une association :
