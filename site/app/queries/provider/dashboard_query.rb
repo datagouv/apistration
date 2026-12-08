@@ -274,7 +274,7 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
 
   def all_provider? = provider.uid == 'all'
 
-  MODALITIES = %w[civility ine france_connect].freeze # rubocop:disable Lint/UselessConstantScoping
+  MODALITIES = %w[civility ine france_connect nir].freeze # rubocop:disable Lint/UselessConstantScoping
 
   UNTITLED_ENDPOINT_SQL = Arel.sql("regexp_replace(api, '^.*/', '')") # rubocop:disable Lint/UselessConstantScoping
 

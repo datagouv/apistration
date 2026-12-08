@@ -201,6 +201,10 @@ class AbstractEndpoint
     @ine_provider_errors ||= errors_only_in(sibling_operation_id('ine'))
   end
 
+  def nir_provider_errors
+    @nir_provider_errors ||= errors_only_in(sibling_operation_id('nir'))
+  end
+
   def collection?
     response_schema['properties']['data']['type'] == 'array'
   end

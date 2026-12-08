@@ -645,6 +645,9 @@ fr:
         ine:
           title: "Modalité INE"
           description: "En appelant cet endpoint avec l'Identifiant National Étudiant (INE), les erreurs suivantes s'ajoutent aux précédentes."
+        nir:
+          title: "Modalité NIR"
+          description: "En appelant cet endpoint avec le numéro d'inscription au répertoire (NIR), les erreurs suivantes s'ajoutent aux précédentes."
       show:
         beta:
           title: "Cette API est en bêta test"
@@ -746,6 +749,7 @@ fr:
           civility: Identité
           ine: INE
           france_connect: FranceConnect
+          nir: NIR
         metrics:
           success: Succès
           not_found: Non trouvés
