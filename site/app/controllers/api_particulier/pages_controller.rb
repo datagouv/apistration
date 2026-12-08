@@ -28,7 +28,7 @@ class APIParticulier::PagesController < APIParticulierController
   end
 
   def redoc_editor
-    render 'shared/pages/redoc', locals: { title: t('shared.pages.redoc.editor.title'), intro: t('shared.pages.redoc.editor.intro_html') }
+    render 'shared/pages/redoc', locals: { title: t('shared.pages.redoc.editor.title'), intro: t('shared.pages.redoc.editor.intro_html'), catalogue: false }
   end
 
   def redoc_v2

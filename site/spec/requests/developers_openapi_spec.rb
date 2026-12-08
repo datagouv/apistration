@@ -20,4 +20,14 @@ RSpec.describe 'GET /developpeurs/openapi' do
 
     expect(page_title).to eq('Documentation OpenAPI (Swagger) — API Particulier')
   end
+
+  it 'downloads the OpenAPI file under its own name, not « true.txt »' do
+    host! 'entreprise.api.localtest.me'
+
+    get '/developpeurs/openapi'
+
+    link = Nokogiri::HTML(response.body).at('a[download]')
+    expect(link['href']).to eq('/open-api-without-deprecated-paths.yml')
+    expect(link['download']).to be_empty
+  end
 end

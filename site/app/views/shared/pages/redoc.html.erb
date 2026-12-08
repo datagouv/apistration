@@ -1,8 +1,15 @@
-<%# locals: (title: nil, intro: nil) -%>
+<%# locals: (title: nil, intro: nil, catalogue: true) -%>
 <div class="fr-container">
   <h1><%= title || t('.title') %></h1>
 
   <p><%= intro || t('.description', api_name:).html_safe %></p>
+
+  <ul class="fr-links-group">
+    <li><%= link_to t('.download'), redoc_spec_path, download: '', class: 'fr-link fr-link--download' %></li>
+    <% if catalogue %>
+      <li><%= link_to t('.catalogue'), endpoints_path, class: 'fr-link' %></li>
+    <% end %>
+  </ul>
 </div>
 
 <div class="fr-mt-5w" id="redoc_container">
@@ -16,7 +23,35 @@
         jsonSampleExpandLevel: 'all',
         expandResponses: '200',
         expandSingleSchemaField: true,
-        schemaExpansionLevel: 'all'
+        schemaExpansionLevel: 'all',
+        hideDownloadButton: true,
+        labels: {
+          enum: 'Valeurs possibles',
+          enumSingleValue: 'Valeur',
+          enumArray: 'Éléments',
+          default: 'Valeur par défaut',
+          deprecated: 'Déprécié',
+          example: 'Exemple',
+          examples: 'Exemples',
+          recursive: 'Récursif',
+          arrayOf: 'Tableau de ',
+          webhook: 'Événement',
+          const: 'Valeur',
+          noResultsFound: 'Aucun résultat',
+          download: 'Télécharger',
+          downloadSpecification: 'Télécharger la spécification OpenAPI',
+          responses: 'Réponses',
+          callbackResponses: 'Réponses de rappel',
+          requestSamples: 'Exemples de requête',
+          responseSamples: 'Exemples de réponse'
+        },
+        theme: {
+          colors: {
+            success: { main: '#18753c' },
+            error: { main: '#ce0500' }
+          },
+          schema: { typeNameColor: '#555555' }
+        }
       },
       document.getElementById('redoc_container')
     )
