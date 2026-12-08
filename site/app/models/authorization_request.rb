@@ -118,6 +118,14 @@ class AuthorizationRequest < ApplicationRecord
     validated_at.present? && %w[archived revoked].exclude?(status)
   end
 
+  def allowed_ip_ranges
+    Array(security_settings&.allowed_ips)
+  end
+
+  def usable_allowed_ip_ranges
+    allowed_ip_ranges.filter_map { |entry| AllowedIpsValidator.parse(entry) }
+  end
+
   def active_tokens_limit_reached?
     tokens.active.count >= MAX_ACTIVE_TOKENS
   end
