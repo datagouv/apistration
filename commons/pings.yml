@@ -584,6 +584,18 @@ shared:
         params:
           id: '42135938100033'
 
+    mi/siaf/associations:
+      kind: 'retriever'
+      cache: <%= 5.minutes %>
+      provider: 'SIAF'
+      status_page:
+        name: 'SIAF - Associations'
+        alerts_wait: 3
+      driver_params:
+        retriever: 'MI::SIAF::Associations'
+        params:
+          siren_or_siret_or_rna: 'W804002832'
+
     mi/siaf/fondations:
       kind: 'retriever'
       cache: <%= 5.minutes %>

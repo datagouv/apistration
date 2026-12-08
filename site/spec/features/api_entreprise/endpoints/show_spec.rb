@@ -66,7 +66,13 @@ RSpec.describe 'Endpoints show', app: :api_entreprise do
   end
 
   describe 'alert' do
-    let(:uid) { 'siaf/associations' }
+    before do
+      endpoint.alert = { 'title' => 'API disponible uniquement en environnement de test', 'description' => 'Pas encore en production.' }
+      allow(APIEntreprise::Endpoint).to receive(:find).and_call_original
+      allow(APIEntreprise::Endpoint).to receive(:find).with(uid).and_return(endpoint)
+
+      visit endpoint_path(uid:)
+    end
 
     it 'displays the title' do
       expect(page).to have_css('.fr-alert__title', text: 'API disponible uniquement en environnement de test')

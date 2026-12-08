@@ -3,13 +3,9 @@ fiche:
   - uid: 'siaf/associations'
     path: '/v3/ministere_interieur/siaf/associations/{siren_or_siret_or_rna}'
     controller: 'api_entreprise/v3_and_more/mi/siaf/associations'
+    ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations'
     position: 156
-    alert: &siaf_associations_alert
-      title: "API disponible uniquement en environnement de test"
-      description: |+
-        Cette API est en cours de raccordement au SIAF (Système d'Information des Associations et Fondations) du Ministère de l'Intérieur.
-        Elle est **appelable sur l'environnement de test** (`https://staging.entreprise.api.gouv.fr`) avec des données fictives, afin de préparer les intégrations.
-        Elle n'est pas encore disponible en production.
+    novelty: true
     perimeter: &siaf_associations_perimeter
       entity_type_description: |+
         Cette API concerne ✅ **les associations inscrites au Répertoire National des Associations (RNA)**, tenu par le Ministère de l'Intérieur.
@@ -116,8 +112,9 @@ fiche:
   - uid: 'siaf/associations_open_data'
     path: '/v3/ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}'
     controller: 'api_entreprise/v3_and_more/mi/siaf/associations_open_data'
+    ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations'
     position: 157
-    alert: *siaf_associations_alert
+    novelty: true
     perimeter: *siaf_associations_perimeter
     call_id: *siaf_associations_call_id
     provider_uids: *siaf_associations_provider_uids

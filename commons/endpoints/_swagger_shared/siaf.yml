@@ -367,7 +367,6 @@ siaf:
     description: "Données de référence d'une association issues du Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : identifiants, identité, adresse du siège, coordonnées et activités."
     tags:
       - "Informations générales"
-      - "Prochainement"
     meta: &siaf_association_meta
       date_derniere_mise_a_jour:
         title: "Date de dernière mise à jour de l'association"
@@ -533,7 +532,6 @@ siaf:
     description: "Données publiques de référence d'une association issues du Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : identifiants, identité, adresse du siège et activités."
     tags:
       - "Informations générales"
-      - "Prochainement"
     meta: *siaf_association_meta
     attributes:
       identifiants: *siaf_association_identifiants

@@ -120,6 +120,14 @@
   api: 'entreprise'
   path: '/v3/ministere_interieur/rna/associations/77571979202650/documents'
 
+- name: "Ministère de l'Intérieur SIAF associations"
+  api: 'entreprise'
+  path: '/v3/ministere_interieur/siaf/associations/W442001747'
+
+- name: "Ministère de l'Intérieur SIAF associations open data"
+  api: 'entreprise'
+  path: '/v3/ministere_interieur/siaf/associations/open_data/W442001747'
+
 - name: "Ministère de l'Intérieur SIAF fondations"
   api: 'entreprise'
   path: '/v3/ministere_interieur/siaf/fondations/075-FRUP-00194-01'
