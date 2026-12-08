@@ -34,6 +34,15 @@ RSpec.shared_examples 'a cas usages feature' do |api_module, path_prefix = nil|
       end
     end
 
+    it 'does not offer the sheet being read among the other sheets' do
+      fiches_pratiques_class.all.each do |fiche_pratique|
+        sheet_path = send(show_path_method, uid: fiche_pratique.uid)
+        visit sheet_path
+
+        expect(page).to have_no_css(".other-use-cases a[href='#{sheet_path}']")
+      end
+    end
+
     it 'redirects to root path when cas_usage is not found' do
       visit send(show_path_method, uid: '0123456789')
       expect(page).to have_current_path root_path
