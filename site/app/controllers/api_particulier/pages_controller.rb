@@ -49,6 +49,10 @@ class APIParticulier::PagesController < APIParticulierController
     render 'shared/pages/accessibility'
   end
 
+  def sitemap
+    render 'shared/pages/sitemap'
+  end
+
   private
 
   def page_layout

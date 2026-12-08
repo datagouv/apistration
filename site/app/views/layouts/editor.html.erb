@@ -1,40 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr" data-fr-scheme="light">
-  <head>
-    <title>Espace éditeur - <%= t("api_#{namespace}.name") %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="turbo-prefetch" content="false">
-
-    <%= render partial: 'shared/favicons' %>
-
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= stylesheet_link_tag 'admin', media: 'all', 'data-turbo-track': 'reload' %>
-    <%= javascript_include_tag 'admin', 'data-turbo-track': 'reload' %>
-    <%= javascript_include_tag "turbo", type: "module" %>
-    <%= render partial: 'shared/common_head_scripts' %>
-  </head>
-
-  <body>
-    <div class="fr-skiplinks">
-      <nav class="fr-container" role="navigation" aria-label="Accès rapide">
-        <ul class="fr-skiplinks__list">
-          <li><a class="fr-link" href="#content">Aller au contenu</a></li>
-        </ul>
-      </nav>
-    </div>
-    <%= render partial: 'shared/test_environment_banner' %>
-    <%= render partial: 'shared/editor/header' %>
-
-    <main id="content" class="fr-container fr-mb-5w fr-mt-5w">
-      <turbo-frame id="alerts">
-        <%= render partial: 'shared/alerts' %>
-      </turbo-frame>
-
-      <%= yield %>
-    </main>
-
-    <%= render partial: 'shared/modal' %>
-  </body>
-</html>
+<% content_for :space_title, "Espace éditeur - #{t("api_#{namespace}.name")}" %>
+<% content_for :head do %>
+  <meta name="turbo-prefetch" content="false">
+<% end %>
+<% content_for :header, render(partial: 'shared/editor/header') %>
+<% content_for :footer, render(partial: "shared/api_#{namespace}/footer") %>
+<%= render template: 'layouts/admin' %>

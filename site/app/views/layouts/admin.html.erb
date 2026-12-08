@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr" data-fr-scheme="light">
   <head>
-    <title><% if content_for?(:page_title) %><%= yield(:page_title) %> — <% end %>Admin – API Entreprise / API Particulier</title>
+    <title><% if content_for?(:page_title) %><%= yield(:page_title) %> — <% end %><%= content_for?(:space_title) ? yield(:space_title) : 'Admin – API Entreprise / API Particulier' %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= yield(:head) %>
 
     <%= render partial: 'shared/favicons' %>
 
@@ -20,11 +21,14 @@
       <nav class="fr-container" role="navigation" aria-label="Accès rapide">
         <ul class="fr-skiplinks__list">
           <li><a class="fr-link" href="#content">Aller au contenu</a></li>
+          <% if content_for?(:footer) %>
+            <li><a class="fr-link" href="#footer">Pied de page</a></li>
+          <% end %>
         </ul>
       </nav>
     </div>
     <%= render partial: 'shared/test_environment_banner' %>
-    <%= render partial: 'shared/admin/header' %>
+    <%= content_for?(:header) ? yield(:header) : render(partial: 'shared/admin/header') %>
 
     <main id="content" class="fr-container fr-mb-5w fr-mt-5w">
       <turbo-frame id="alerts">
@@ -34,6 +38,7 @@
       <%= yield %>
     </main>
 
+    <%= yield(:footer) %>
     <%= render partial: 'shared/modal' %>
   </body>
 </html>

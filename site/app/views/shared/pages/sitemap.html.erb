@@ -1,0 +1,86 @@
+<% particulier = namespace == 'api_particulier' %>
+<div class="fr-grid-row">
+  <div class="fr-col-12 fr-col-sm-8 fr-col-offset-sm-2">
+    <h1>Plan du site</h1>
+
+    <p>
+      Cette page présente l’organisation des pages du site <%= api_name %>.
+      Elle constitue une aide à la navigation alternative au menu principal.
+    </p>
+
+    <h2>Le site</h2>
+    <ul>
+      <li><%= link_to 'Accueil', root_path %></li>
+      <li>
+        <%= link_to 'Catalogue des API', endpoints_path %>
+        <ul>
+          <li>Détail d’une API (une page par API du catalogue)</li>
+        </ul>
+      </li>
+      <li>
+        <%= link_to 'Cas d’usage', cas_usages_path %>
+        <ul>
+          <li>Détail d’un cas d’usage (une page par cas d’usage)</li>
+        </ul>
+      </li>
+      <li>
+        <%= link_to 'Développeurs', developers_path %>
+        <ul>
+          <li><%= link_to 'Documentation OpenAPI', developers_openapi_path %></li>
+          <% if particulier %>
+            <li><%= link_to 'Documentation OpenAPI v2', api_particulier_developers_openapi_v2_path %></li>
+            <li><%= link_to 'Documentation OpenAPI v3', api_particulier_developers_openapi_v3_path %></li>
+          <% end %>
+          <li><%= link_to 'Documentation OpenAPI de l’API éditeur', editor_openapi_path %></li>
+          <li><%= link_to 'État des fournisseurs', provider_pings_path %></li>
+        </ul>
+      </li>
+      <li><%= link_to 'Questions fréquentes', faq_index_path %></li>
+      <li><%= link_to 'Statistiques', stats_path %></li>
+      <% if particulier %>
+        <li><%= link_to 'Suivi DataPass', api_particulier_dashboard_reporter_path %></li>
+      <% end %>
+      <li><%= external_link_to 'Disponibilité des API', provider_ping_status_page_url %></li>
+      <li><%= link_to 'Nouveautés', changelogs_path %></li>
+      <li><%= link_to 'Infolettre', newsletter_path %></li>
+    </ul>
+
+    <h2>Mon compte</h2>
+    <p>Ces pages nécessitent d’être connecté.</p>
+    <ul>
+      <li><%= link_to 'Mon compte', user_profile_path %></li>
+      <li>
+        <%= link_to 'Mes demandes d’habilitation', authorization_requests_path %>
+        <ul>
+          <li>Détail d’une demande (une page par demande)</li>
+        </ul>
+      </li>
+      <li>Détail d’un jeton (une page par jeton : statistiques, renouvellement, prolongation, partage)</li>
+    </ul>
+
+    <h2>Espace fournisseur</h2>
+    <p>Ces pages nécessitent d’être connecté en tant que fournisseur de données.</p>
+    <ul>
+      <li><%= link_to 'Espace fournisseur', provider_path %></li>
+      <li>Tableau de bord d’un fournisseur (une page par fournisseur : vue globale, réussite, durée, consommateurs, habilitations)</li>
+    </ul>
+
+    <h2>Espace éditeur</h2>
+    <p>Ces pages nécessitent d’être connecté en tant qu’éditeur.</p>
+    <ul>
+      <li><%= link_to 'Vos informations éditeur', editor_settings_path %></li>
+      <li><%= link_to 'Habilitations', editor_authorization_requests_path %></li>
+      <li><%= link_to 'Délégations', editor_delegations_path %></li>
+      <li><%= link_to 'Jetons éditeur', editor_tokens_path %></li>
+    </ul>
+
+    <h2>Informations légales</h2>
+    <ul>
+      <li><%= link_to 'Mentions légales', mentions_path %></li>
+      <li><%= link_to particulier ? 'Conditions générales d’utilisation (PDF)' : 'Conditions générales d’utilisation', cgu_path %></li>
+      <li><%= link_to 'Données personnelles', donnees_personnelles_path %></li>
+      <li><%= link_to 'Accessibilité', accessibilite_path %></li>
+      <li><%= link_to 'Plan du site', sitemap_path %></li>
+    </ul>
+  </div>
+</div>
