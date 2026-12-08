@@ -1,0 +1,4 @@
+<%= external_link_to "https://status.#{namespace == 'api_entreprise' ? 'entreprise' : 'particulier'}.api.gouv.fr", class: 'fr-link' do %>
+  <span class="circle circle-<%= status_to_color(status) %> fr-mr-1w" aria-hidden="true"></span>
+  <%= t('shared.pages.current_status.title') %>&nbsp;: <%= t("shared.pages.current_status.states.#{status}") %>
+<% end %>

@@ -7,9 +7,7 @@
     </li>
     <li>
       <turbo-frame id="current_status" style="display: inherit;" src="<%= current_status_path %>">
-        <%= external_link_to 'https://status.entreprise.api.gouv.fr', class: 'fr-link', title: 'API Entreprise Status Page' do %>
-          <span class="circle circle-undefined fr-mr-1w"></span> <%= t('shared.pages.current_status.title') %>
-        <% end %>
+        <%= render 'shared/status_link', status: :undefined %>
       </turbo-frame>
       <span class="fr-header-separator"></span>
     </li>

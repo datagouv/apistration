@@ -42,10 +42,10 @@ class Openapi::ErrorsNomenclatureLinker
   end
 
   def reference(operation_id, path)
-    reference = "L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur #{errors_url}?operation_id=#{operation_id}"
+    reference = "L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est dans la [nomenclature des erreurs](#{errors_url}?operation_id=#{operation_id})"
     fiche = fiche_url(path)
 
-    reference += ", et commentée dans la section « Erreurs » de #{fiche}" if fiche
+    reference += ", et commentée dans la [section « Erreurs » de la fiche](#{fiche})" if fiche
 
     "#{reference}."
   end

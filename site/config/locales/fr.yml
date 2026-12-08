@@ -575,22 +575,24 @@ fr:
           add_submit: Ajouter
     pages:
       redoc:
-        title: "Swagger 📟"
+        title: Documentation OpenAPI (Swagger)
         description: |-
           Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
-      redoc_v2:
-        title: "Swagger 📟"
-        description: |-
-          Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
+          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc<span class='fr-sr-only'> (nouvelle fenêtre)</span></a> et se base sur le fichier OpenAPI.
+        download: Télécharger la spécification OpenAPI (YAML)
+        catalogue: Consulter les fiches du catalogue des API
+        editor:
+          title: Swagger — API Éditeur
+          intro_html: |-
+            Documentation technique de l'API de délégation destinée aux éditeurs
+            (<code>GET /editeur/api/v1/delegations</code>), authentifiée par jeton éditeur.
       current_status:
         title: "Statuts des API"
-      redoc_v3:
-        title: "Swagger 📟"
-        description: |-
-          Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
+        states:
+          up: "tous les services fonctionnent"
+          has_issues: "incident en cours"
+          maintenance: "maintenance"
+          undefined: "état inconnu"
     endpoints:
       use_cases:
         main:
