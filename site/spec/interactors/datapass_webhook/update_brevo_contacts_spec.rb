@@ -122,7 +122,7 @@ RSpec.describe DatapassWebhook::UpdateBrevoContacts, type: :interactor do
       stub_brevo_contacts_upsert(status: 400)
     end
 
-    it 'raises, so that the DataPass webhook fails as it did with Mailjet' do
+    it 'raises, so that the job retries' do
       expect { subject }.to raise_error(Faraday::BadRequestError)
     end
   end

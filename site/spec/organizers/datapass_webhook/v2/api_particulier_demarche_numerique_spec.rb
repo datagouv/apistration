@@ -28,8 +28,10 @@ RSpec.describe DatapassWebhook::V2::APIParticulierDemarcheNumerique, type: :inte
   end
 
   describe 'Brevo adding contacts' do
+    include ActiveJob::TestHelper
+
     it 'adds contacts to the API Particulier list' do
-      subject
+      perform_enqueued_jobs(only: UpdateBrevoContactsJob) { subject }
 
       expect(
         a_request(:post, BrevoAPIMocks::BREVO_CONTACTS_URL).with(body: hash_including(listIds: [4]))

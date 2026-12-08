@@ -16,6 +16,6 @@ module DatapassWebhook::V2
       ::DatapassWebhook::CreateTokenOnValidation,
       ::DatapassWebhook::ArchiveCurrentAuthorizationRequest,
       ::DatapassWebhook::RevokeCurrentToken,
-      ::DatapassWebhook::UpdateBrevoContacts
+      ::DatapassWebhook::ScheduleBrevoContactsUpdate
   end
 end

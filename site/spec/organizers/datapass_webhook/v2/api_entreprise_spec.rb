@@ -128,8 +128,10 @@ RSpec.describe DatapassWebhook::V2::APIEntreprise, type: :interactor do
   end
 
   describe 'Brevo adding contacts' do
+    include ActiveJob::TestHelper
+
     it 'adds each contact to the API Entreprise list with its roles' do
-      subject
+      perform_enqueued_jobs(only: UpdateBrevoContactsJob) { subject }
 
       expect(
         brevo_contact_upsert(

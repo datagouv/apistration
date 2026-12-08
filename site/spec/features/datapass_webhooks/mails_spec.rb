@@ -37,5 +37,17 @@ RSpec.describe 'datapass webhook trigger mails', type: :request do
         expect(email.to).to match_array(contacts.pluck('email'))
       end
     end
+
+    context 'when Brevo times out' do
+      before do
+        stub_request(:post, BrevoAPIMocks::BREVO_CONTACTS_URL).to_raise(Net::ReadTimeout)
+      end
+
+      it 'succeeds and still schedules the emails of the authorization request' do
+        expect { subject }.to have_enqueued_job(ScheduleAuthorizationRequestEmailJob)
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
   end
 end
