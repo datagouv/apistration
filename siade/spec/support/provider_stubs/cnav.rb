@@ -3,7 +3,7 @@ require_relative '../provider_stubs'
 # rubocop:disable-next Metrics/ModuleLength
 module ProviderStubs::CNAV
   # rubocop:disable Metrics/MethodLength
-  def stub_cnav_valid(api, siret: valid_siret, extra_params: {})
+  def stub_cnav_valid(api, siret: valid_siret, extra_params: {}, provider_label: 'CNAF')
     stub_request(:get, cnav_url(api)).with(
       query: hash_including({
         codeLieuNaissance: '17300',
@@ -22,7 +22,7 @@ module ProviderStubs::CNAV
       status: 200,
       body: read_payload_file("cnav/#{api}/make_request_valid.json"),
       headers: {
-        'X-APISECU-FD' => '00810011'
+        'X-APISECU-FD' => CNAV::RetrieverOrganizer::REGIME_CODE_FROM_LABEL[provider_label]
       }
     )
   end
