@@ -34,7 +34,14 @@ RSpec.describe 'MI - SIAF : Associations', api: :entreprise, type: %i[request sw
 
           let(:siren_or_siret_or_rna) { siaf_association_rna_id }
 
-          run_test!
+          before do
+            stub_siaf_association
+          end
+
+          run_test! do
+            expect(key_paths(response_json[:data])).to match_array(documented_key_paths(SwaggerData.get('siaf.associations.attributes')))
+            expect(response_json[:meta]).to eq(date_derniere_mise_a_jour: '2026-12-05')
+          end
         end
 
         describe 'server errors' do
@@ -44,6 +51,10 @@ RSpec.describe 'MI - SIAF : Associations', api: :entreprise, type: %i[request sw
 
           response '404', 'Association non trouvée' do
             let(:siren_or_siret_or_rna) { non_existing_rna_id }
+
+            before do
+              stub_siaf_association_not_found
+            end
 
             build_rswag_example(NotFoundError.new('SIAF'))
 

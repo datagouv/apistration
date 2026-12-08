@@ -121,6 +121,7 @@ RSpec.configure do |config|
 
   config.include ResponsesHelper, type: :controller
   config.include ResponsesHelper, type: :request
+  config.include SchemaKeyPathsHelper, type: :request
   config.include CommonErrorsMessagesHelpers
   config.include TokenHelpers
 
