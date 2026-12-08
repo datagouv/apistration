@@ -574,6 +574,7 @@ fr:
           actions: Actions
           status_active: Actif
           revoke: Révoquer
+          revoke_target: la délégation de %{editor}
           add_label: Ajouter une délégation
           select_prompt: Sélectionner un éditeur
           add_submit: Ajouter

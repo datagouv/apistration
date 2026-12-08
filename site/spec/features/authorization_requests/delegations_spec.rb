@@ -48,6 +48,12 @@ RSpec.describe 'Authorization requests: delegations', app: :api_entreprise do
         expect(page).to have_css('.fr-badge--green-emeraude', text: 'Actif')
       end
 
+      it 'names the delegation each « Révoquer » button revokes' do
+        visit authorization_request_path(authorization_request)
+
+        expect(page).to have_button('Révoquer la délégation de UMAD Corp')
+      end
+
       it 'allows revoking a delegation' do
         visit authorization_request_path(authorization_request)
 
