@@ -345,6 +345,38 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
     end
   end
 
+  describe 'IP ranges of the habilitation, shown on its page' do
+    before do
+      create(:token, authorization_request:, name: 'Production')
+      login_as(demandeur)
+    end
+
+    it 'shows nothing when the admin set no range' do
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('#authorization_request_tokens')
+      expect(page).to have_no_css('#habilitation_allowed_ips')
+    end
+
+    it 'lists the ranges in the header, next to the delivery date' do
+      create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.0/24', '198.51.100.16/28'])
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('header #habilitation_allowed_ips', text: 'IP autorisées : 203.0.113.0/24 198.51.100.16/28')
+    end
+
+    it 'warns that every call is refused when none of the ranges is valid' do
+      create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.0/24'])
+      AuthorizationRequestSecuritySettings.find_by!(authorization_request:).update_column(:allowed_ips, ['not-an-ip'])
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('header #habilitation_allowed_ips.fr-text-default--error', text: 'tout appel à l\'API est refusé')
+      expect(page).to have_css('#habilitation_allowed_ips a[href^="mailto:support@entreprise.api.gouv.fr"]', text: 'support@entreprise.api.gouv.fr')
+    end
+  end
+
   describe 'revocation' do
     let!(:token) { create(:token, authorization_request:, name: 'Recette') }
 

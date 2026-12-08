@@ -496,6 +496,10 @@ fr:
         option:
           expiry: "%{name} (expire le %{date})"
           revoked_later: "%{name} (révocation programmée le %{date})"
+      allowed_ip_ranges:
+        restricted_html: "<strong>IP autorisées :</strong> %{ranges}"
+        unusable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. Écrivez à %{support_link}."
+        support_subject: "Plages d'adresses IP de l'habilitation DataPass %{external_id}"
       token_manager:
         title: "Jetons"
         count:

@@ -9,6 +9,10 @@ module AuthorizationRequestHelper
     tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')
   end
 
+  def allowed_ip_ranges_support_link(authorization_request)
+    mail_to support_email, support_email, subject: I18n.t('shared.authorization_requests.allowed_ip_ranges.support_subject', external_id: authorization_request.external_id)
+  end
+
   private
 
   def authorization_request_status_color(authorization_request)

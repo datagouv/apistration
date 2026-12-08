@@ -1,0 +1,8 @@
+<% unless authorization_request.allowed_ip_ranges.empty? %>
+  <% usable_ranges = authorization_request.usable_allowed_ip_ranges %>
+  <% if usable_ranges.any? %>
+    <p id="habilitation_allowed_ips" class="fr-text--sm fr-mt-1v fr-mb-0"><%= t('.restricted_html', ranges: safe_join(usable_ranges.map { |range| tag.code(range.cidr) }, ' ')) %></p>
+  <% else %>
+    <p id="habilitation_allowed_ips" class="fr-text--sm fr-text-default--error fr-mt-1v fr-mb-0"><%= t('.unusable_html', support_link: allowed_ip_ranges_support_link(authorization_request)) %></p>
+  <% end %>
+<% end %>
