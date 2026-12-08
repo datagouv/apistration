@@ -7,7 +7,7 @@ document.addEventListener("turbo:load", function () {
         alertMessage: String,
       };
 
-      copy() {
+      copy(event) {
         const masked = this.sourceTarget.type === "password";
 
         if (masked) {
@@ -23,6 +23,8 @@ document.addEventListener("turbo:load", function () {
             this.sourceTarget.setSelectionRange(0, 0);
           }
         }
+
+        event.currentTarget.focus();
 
         if (this.hasStatusTarget) {
           this.statusTarget.textContent = this.alertMessageValue;

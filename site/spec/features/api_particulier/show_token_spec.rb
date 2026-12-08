@@ -89,6 +89,13 @@ RSpec.describe 'displays the token', app: :api_particulier do
       expect(page).to have_css('[role="status"]', text: 'Jeton copié')
     end
 
+    it 'keeps the focus on « Copier le jeton » after the copy', :js do
+      click_on 'Copier le jeton'
+
+      expect(page).to have_css('[role="status"]', text: 'Jeton copié')
+      expect(page.evaluate_script('document.activeElement.textContent').strip).to eq('Copier le jeton')
+    end
+
     it 'emits a token reveal by the demandeur' do
       expect { visit api_particulier_token_path(id: token.id) }.to emit_security_event('token.api_token.revealed').with(
         actor: { email: authenticated_user.email, role: 'user' },
