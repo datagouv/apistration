@@ -195,6 +195,18 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
               expect(page).to have_css("[id='#{summary['aria-labelledby']}']", text: 'Sommaire')
               expect(page).to have_no_css('nav nav')
             end
+
+            context 'with a named demandeur' do
+              let!(:authenticated_user) { create(:user, :demandeur, :contact_technique, :contact_metier, first_name: 'Camille', last_name: 'Martin') }
+
+              it 'presents the contact under its role heading, not as a heading of the same level' do
+                within('#contact_demandeur') do
+                  expect(page).to have_css('h3', text: 'Demandeur')
+                  expect(page).to have_text('MARTIN Camille')
+                  expect(page).to have_no_css('h3', text: 'MARTIN Camille')
+                end
+              end
+            end
           end
 
           describe 'when the user is contact technique' do
