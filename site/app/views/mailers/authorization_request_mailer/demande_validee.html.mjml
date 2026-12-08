@@ -1,61 +1,54 @@
 <%= render partial: "mailers/header" %>
-<mj-section mj-class="section-main">
-  <mj-column>
-    <mj-text>
-      <p>Bonjour,</p>
-      <% if @update %>
-        <p>
-          La mise à jour de votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » a été validée.
-          Vos jetons restent valables.
-        </p>
-      <% elsif @delegated_editor %>
-        <p>
-          Votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » à l'<%= api_full_name %> a été validée.
-          Elle est déléguée à l'éditeur <b><%= @delegated_editor.name %></b>, qui appelle l'API pour votre compte avec ses propres accès :
-          vous n'avez rien d'autre à faire.
-        </p>
-      <% elsif @token_generating_editor && @token_created %>
-        <p>
-          Votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » à l'<%= api_full_name %> a été validée et un jeton d'accès a été créé.
-          L'éditeur <b><%= @token_generating_editor.name %></b> le récupère depuis son espace éditeur :
-          vous n'avez rien d'autre à faire.
-        </p>
-      <% elsif @token_generating_editor %>
-        <p>
-          Votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » à l'<%= api_full_name %> a été validée.
-          L'éditeur <b><%= @token_generating_editor.name %></b> génère et récupère le jeton depuis son espace éditeur :
-          vous n'avez rien d'autre à faire.
-        </p>
-      <% elsif @token_created %>
-        <p>
-          Votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » à l'<%= api_full_name %> a été validée
-          et un jeton d'accès a été créé automatiquement. Il est disponible sur la page de l'habilitation, où vous pouvez aussi en créer d'autres.
-        </p>
-        <% if @client_software_editor %>
-          <p>
-            Saisissez-le dans le logiciel <b><%= @client_software_editor.name %></b>,
-            ou transmettez-le à votre prestataire avec le bouton « Transmettre ».
-          </p>
-        <% end %>
+<% habilitation = "Votre habilitation DataPass n°#{@authorization_request.external_id} « #{@authorization_request.intitule} » à l'#{api_full_name}" %>
+<% if @update %>
+  <%= render "mailers/status_band", tone: :good, status: 'Mise à jour validée', title: 'Votre habilitation est à jour' %>
+<% elsif @delegated_editor %>
+  <%= render "mailers/status_band", tone: :info, status: "Déléguée à #{@delegated_editor.name}", title: 'Votre habilitation est validée' %>
+<% elsif @token_generating_editor %>
+  <%= render "mailers/status_band", tone: :info, status: "Jeton géré par #{@token_generating_editor.name}", title: 'Votre habilitation est validée' %>
+<% elsif @token_created %>
+  <%= render "mailers/status_band", tone: :good, status: 'Jeton disponible', title: 'Votre habilitation est validée' %>
+<% else %>
+  <%= render "mailers/status_band", tone: :good, status: 'Jeton à créer', title: 'Votre habilitation est validée' %>
+<% end %>
+<%= render layout: "mailers/status_body", locals: { href: @authorization_request_url, cta: validation_button_label } do %>
+  <% if @update %>
+    <p>
+      La mise à jour de votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » a été validée.
+      Vos jetons restent valables.
+    </p>
+  <% elsif @delegated_editor %>
+    <p>
+      <%= habilitation %> a été validée. Elle est déléguée à l'éditeur <b><%= @delegated_editor.name %></b>,
+      qui appelle l'API pour votre compte avec ses propres accès.
+    </p>
+    <p>Vous n'avez rien d'autre à faire.</p>
+  <% elsif @token_generating_editor && @token_created %>
+    <p>
+      <%= habilitation %> a été validée et un jeton d'accès a été créé.
+      L'éditeur <b><%= @token_generating_editor.name %></b> le récupère depuis son espace éditeur.
+    </p>
+    <p>Vous n'avez rien d'autre à faire.</p>
+  <% elsif @token_generating_editor %>
+    <p>
+      <%= habilitation %> a été validée.
+      L'éditeur <b><%= @token_generating_editor.name %></b> génère et récupère le jeton depuis son espace éditeur.
+    </p>
+    <p>Vous n'avez rien d'autre à faire.</p>
+  <% else %>
+    <p>
+      <% if @token_created %>
+        <%= habilitation %> a été validée et un jeton d'accès a été créé automatiquement.
+        Il est disponible sur la page de l'habilitation, où vous pouvez aussi en créer d'autres.
       <% else %>
-        <p>
-          Votre habilitation DataPass n°<%= @authorization_request.external_id %> « <%= @authorization_request.intitule %> » à l'<%= api_full_name %> a été validée.
-          Vous pouvez créer votre jeton d'accès depuis la page de l'habilitation.
-        </p>
-        <% if @client_software_editor %>
-          <p>
-            Une fois le jeton créé, saisissez-le dans le logiciel <b><%= @client_software_editor.name %></b>,
-            ou transmettez-le à votre prestataire avec le bouton « Transmettre ».
-          </p>
-        <% end %>
+        <%= habilitation %> a été validée. Créez votre jeton d'accès depuis la page de l'habilitation.
       <% end %>
-    </mj-text>
-    <mj-button href="<%= @authorization_request_url %>">
-      <%= validation_button_label %>
-    </mj-button>
-    <mj-text>
-      <p><b>L'équipe <%= api_full_name %></b></p>
-    </mj-text>
-  </mj-column>
-</mj-section>
+    </p>
+    <% software = @client_software_editor ? "dans le logiciel <b>#{ERB::Util.html_escape(@client_software_editor.name)}</b>".html_safe : 'dans le champ prévu de votre logiciel' %>
+    <%= render "mailers/ways", ways: [
+      ['Je saisis le jeton moi-même', safe_join(["copiez-le depuis la page de l'habilitation et collez-le ", software, '.'])],
+      ["J'ai un prestataire technique", "transmettez-lui le jeton par un lien sécurisé, avec le bouton « Transmettre »."]
+    ] %>
+  <% end %>
+<% end %>
 <%= render partial: "mailers/footer" %>

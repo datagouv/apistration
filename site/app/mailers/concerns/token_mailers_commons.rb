@@ -8,7 +8,8 @@ module TokenMailersCommons
 
   def expiration_notice
     assign_expiring_token(params[:token])
-    @expired = params[:days].zero?
+    @days = params[:days]
+    @expired = @days.zero?
 
     mail(
       to: @authorization_request.users.map(&:email).compact_blank.uniq,

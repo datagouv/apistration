@@ -1,0 +1,6 @@
+<p style="margin-bottom:8px"><b>Deux façons de faire :</b></p>
+<ul style="margin:0 0 8px;padding-left:20px">
+  <% ways.each do |label, text| %>
+    <li style="margin-bottom:8px"><b><%= label %> :</b> <%= text %></li>
+  <% end %>
+</ul>

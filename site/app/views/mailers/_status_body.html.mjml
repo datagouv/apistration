@@ -1,0 +1,13 @@
+<mj-section mj-class="section-main" padding="24px 20px 10px 20px">
+  <mj-column>
+    <mj-text>
+      <%= yield %>
+    </mj-text>
+    <mj-button href="<%= href %>" width="100%">
+      <%= cta %>
+    </mj-button>
+    <mj-text>
+      <p style="color:#666666">L'équipe <%= api_full_name %></p>
+    </mj-text>
+  </mj-column>
+</mj-section>

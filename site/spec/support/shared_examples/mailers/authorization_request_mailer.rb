@@ -59,7 +59,7 @@ RSpec.shared_examples 'an authorization request mailer' do
 
     context 'without editor' do
       it 'invites the contacts to create their token' do
-        expect(mail.text_part.decoded).to include('Vous pouvez créer votre jeton')
+        expect(mail.text_part.decoded).to include('Créez votre jeton')
         expect(mail.html_part.decoded).to include('Créer mon jeton')
       end
     end
@@ -71,7 +71,7 @@ RSpec.shared_examples 'an authorization request mailer' do
         expect(mail.subject).to include('votre jeton')
         expect(mail.subject).to include('est disponible')
         expect(mail.text_part.decoded).to include("un jeton d'accès a été créé automatiquement")
-        expect(mail.text_part.decoded).not_to include('Vous pouvez créer votre jeton')
+        expect(mail.text_part.decoded).not_to include('Créez votre jeton')
         expect(mail.html_part.decoded).to include('Voir mon jeton')
       end
     end
@@ -84,7 +84,7 @@ RSpec.shared_examples 'an authorization request mailer' do
       it 'says the editor handles everything, without asking for a token' do
         expect(mail.subject).to end_with('✅ Habilitation validée ')
         expect(mail.text_part.decoded).to include("déléguée à l'éditeur Marchés Online")
-        expect(mail.text_part.decoded).not_to include('créer votre jeton')
+        expect(mail.text_part.decoded).not_to include('Créez votre jeton')
       end
     end
 
@@ -95,7 +95,7 @@ RSpec.shared_examples 'an authorization request mailer' do
 
       it 'says the editor generates the token, without asking the contacts for one' do
         expect(mail.text_part.decoded).to include("L'éditeur Logiciel Mairie génère et récupère le jeton")
-        expect(mail.text_part.decoded).not_to include('créer votre jeton')
+        expect(mail.text_part.decoded).not_to include('Créez votre jeton')
       end
 
       context 'when a token was created on validation' do
@@ -113,7 +113,7 @@ RSpec.shared_examples 'an authorization request mailer' do
       let(:authorization_request) { create(:authorization_request, :with_all_contacts, demarche: 'logiciel-mairie') }
 
       it 'asks to paste the token in the software' do
-        expect(mail.text_part.decoded).to include('saisissez-le dans le logiciel Logiciel Mairie')
+        expect(mail.text_part.decoded).to include('collez-le dans le logiciel Logiciel Mairie')
       end
 
       context 'when a token was created on validation' do
@@ -121,7 +121,7 @@ RSpec.shared_examples 'an authorization request mailer' do
 
         it 'asks to paste the created token in the software' do
           expect(mail.text_part.decoded).to include("un jeton d'accès a été créé automatiquement")
-          expect(mail.text_part.decoded).to include('Saisissez-le dans le logiciel Logiciel Mairie')
+          expect(mail.text_part.decoded).to include('collez-le dans le logiciel Logiciel Mairie')
         end
       end
     end
