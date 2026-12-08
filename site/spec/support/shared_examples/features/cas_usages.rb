@@ -34,6 +34,21 @@ RSpec.shared_examples 'a cas usages feature' do |api_module, path_prefix = nil|
       end
     end
 
+    it 'sends every link to this site to a section or a page that exists' do
+      dead_links = fiches_pratiques_class.all.flat_map do |fiche_pratique|
+        visit send(show_path_method, uid: fiche_pratique.uid)
+        sheet = Capybara.string(page.html)
+        sheet_path = URI(current_url).path
+        on_sheet, elsewhere = links_to_this_site.partition { |url| url.path == sheet_path }
+
+        missing_sections = on_sheet.select { |url| url.fragment && !section_exists?(sheet, url.fragment) }
+        missing_pages = elsewhere.uniq(&:request_uri).reject { |url| page_exists?(url) }
+        (missing_sections + missing_pages).map { |url| "#{fiche_pratique.uid}: #{url}" }
+      end
+
+      expect(dead_links).to be_empty
+    end
+
     it 'does not offer the sheet being read among the other sheets' do
       fiches_pratiques_class.all.each do |fiche_pratique|
         sheet_path = send(show_path_method, uid: fiche_pratique.uid)
@@ -47,5 +62,27 @@ RSpec.shared_examples 'a cas usages feature' do |api_module, path_prefix = nil|
       visit send(show_path_method, uid: '0123456789')
       expect(page).to have_current_path root_path
     end
+  end
+
+  def links_to_this_site
+    sheet_url = URI(current_url)
+    hrefs = all('#cas-usage a[href]', visible: :all).map { |link| link[:href] }.uniq
+    hrefs.map { |href| URI.join(sheet_url, with_accents_escaped(href)) }.select { |url| url.host == sheet_url.host }
+  end
+
+  def with_accents_escaped(href)
+    URI::RFC2396_PARSER.escape(href, /[^[:ascii:]]/)
+  end
+
+  def page_exists?(url)
+    visit url.request_uri
+    page.status_code == 200 && URI(current_url).path == url.path
+  rescue ActionController::RoutingError
+    false
+  end
+
+  def section_exists?(sheet, fragment)
+    id = URI::RFC2396_PARSER.unescape(fragment)
+    sheet.has_css?("[id='#{id}'], a[name='#{id}']", visible: :all, wait: 0)
   end
 end
