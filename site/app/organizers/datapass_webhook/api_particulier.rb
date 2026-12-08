@@ -14,7 +14,7 @@ module DatapassWebhook
       ::DatapassWebhook::CreateTokenOnValidation,
       ::DatapassWebhook::ArchiveCurrentAuthorizationRequest,
       ::DatapassWebhook::RevokeCurrentToken,
-      ::DatapassWebhook::UpdateBrevoContacts,
+      ::DatapassWebhook::ScheduleBrevoContactsUpdate,
       ::DatapassWebhook::ScheduleCreateFormulaireQFResourcesJob,
       ::DatapassWebhook::ScheduleAuthorizationRequestEmails,
       ::DatapassWebhook::APIParticulier::NotifyReporters

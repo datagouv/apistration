@@ -26,8 +26,10 @@ RSpec.shared_examples 'a datapass webhook organizer' do |api_name, brevo_list_id
   end
 
   describe 'Brevo adding contacts' do
+    include ActiveJob::TestHelper
+
     it "adds contacts to the API #{api_name.capitalize} list" do
-      subject
+      perform_enqueued_jobs(only: UpdateBrevoContactsJob) { subject }
 
       expect(
         a_request(:post, BrevoAPIMocks::BREVO_CONTACTS_URL).with(body: hash_including(listIds: [brevo_list_id]))

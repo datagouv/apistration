@@ -13,7 +13,7 @@ module DatapassWebhook
       ::DatapassWebhook::ArchivePreviousAuthorizationRequest,
       ::DatapassWebhook::ArchiveCurrentAuthorizationRequest,
       ::DatapassWebhook::RevokeCurrentToken,
-      ::DatapassWebhook::UpdateBrevoContacts,
+      ::DatapassWebhook::ScheduleBrevoContactsUpdate,
       ::DatapassWebhook::ScheduleAuthorizationRequestEmails
   end
 end
