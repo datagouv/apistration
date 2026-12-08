@@ -454,6 +454,8 @@ fr:
     transfer_tokens:
       new:
         page_title: ""
+      create:
+        page_title: ""
     prolong_token_wizard:
       start:
         page_title: ""

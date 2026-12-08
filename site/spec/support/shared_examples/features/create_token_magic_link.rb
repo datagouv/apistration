@@ -51,6 +51,18 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
             click_link dom_id(token, :transfer_modal_button)
             expect(page).to have_button(I18n.t('shared.transfer_tokens.new.modal.transfer.cta'))
           end
+
+          it 'keeps the modal open with the error when the server refuses the address' do
+            visit send(authorization_request_path_helper, authorization_request)
+            click_link dom_id(token, :show)
+            click_link dom_id(token, :transfer_modal_button)
+            fill_in 'email', with: 'jean@dupont'
+            accept_confirm { click_button I18n.t('shared.transfer_tokens.new.modal.transfer.cta') }
+
+            within('#main-modal.fr-modal--opened') do
+              expect(page).to have_css('.fr-error-text', text: "Vérifiez que l'adresse e-mail est valide")
+            end
+          end
         end
 
         it_behaves_like 'it creates a magic link'
@@ -97,7 +109,15 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
         let(:email) { 'not an email' }
 
         it_behaves_like 'it aborts magic link', mailer_class
-        it_behaves_like 'display alert', :error
+
+        it 'shows the error next to the email field, which keeps what was typed' do
+          subject
+
+          field = find_field('email', with: email)
+
+          expect(field['aria-invalid']).to eq('true')
+          expect(page).to have_css("[id='#{field['aria-describedby']}']", text: "Vérifiez que l'adresse e-mail est valide")
+        end
 
         it 'emits no token sharing' do
           expect { subject }.not_to emit_security_event('token.api_token.shared')
