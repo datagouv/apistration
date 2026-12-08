@@ -17644,7 +17644,8 @@ paths:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17665,7 +17666,8 @@ paths:
         '403':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17688,7 +17690,8 @@ paths:
         '429':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17830,7 +17833,8 @@ paths:
         '404':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17857,7 +17861,8 @@ paths:
         '422':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17877,7 +17882,8 @@ paths:
         '502':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17902,7 +17908,8 @@ paths:
         '504':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17925,7 +17932,8 @@ paths:
         '409':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17949,7 +17957,8 @@ paths:
         '503':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
@@ -17970,7 +17979,8 @@ paths:
         '400':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility).'
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_dgefp_diplomes_certifications_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/dgefp/diplomes_certifications#erreurs).'
           content:
             application/json:
               examples:
