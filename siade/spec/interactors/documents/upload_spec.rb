@@ -31,6 +31,15 @@ RSpec.describe Documents::Upload, :self_hosted_doc do
       its(:errors) { is_expected.to include(instance_of(HostingServiceError)) }
     end
 
+    context 'when OVH authentication answers 502 Bad Gateway' do
+      before do
+        allow(DocumentStorage::Swift).to receive(:connexion).and_raise(Excon::Error::BadGateway.new('Bad Gateway'))
+      end
+
+      it { is_expected.to be_failure }
+      its(:errors) { is_expected.to include(instance_of(HostingServiceError)) }
+    end
+
     context 'when the environment stores documents in S3' do
       let(:doc_params) do
         {
