@@ -8,8 +8,8 @@
       <p><%= t('.warning').html_safe %></p>
     </blockquote>
     <p class="fr-mb-1v">
-      <%= t('.token_label', token_id: @token.id).html_safe %>
-      <%= render partial: 'shared/tokens/hashed_value_input', locals: { token: @token } %>
+      <span id="<%= dom_id(@token, :token_label) %>"><%= t('.token_label', token_id: @token.id).html_safe %></span>
+      <%= render partial: 'shared/tokens/hashed_value_input', locals: { token: @token, labelledby: dom_id(@token, :token_label) } %>
     </p>
 
     <div>

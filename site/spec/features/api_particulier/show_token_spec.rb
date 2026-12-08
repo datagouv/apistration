@@ -69,6 +69,12 @@ RSpec.describe 'displays the token', app: :api_particulier do
       expect(page).to have_text("Jeton d'accès")
     end
 
+    it 'names the token field after the text above it' do
+      field = find_field(id: dom_id(token, :token_hash))
+
+      expect(page).to have_css("[id='#{field['aria-labelledby']}']", text: "Jeton d'accès (identifiant technique :#{token.id})")
+    end
+
     it 'emits a token reveal by the demandeur' do
       expect { visit api_particulier_token_path(id: token.id) }.to emit_security_event('token.api_token.revealed').with(
         actor: { email: authenticated_user.email, role: 'user' },
