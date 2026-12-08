@@ -19,11 +19,11 @@ fiche:
       geographical_scope_description: |+
         ❌ Les unités légales immatriculées dans les DROM COM français ne peuvent pas avoir de numéro de TVA intracommunautaire car elles ne font pas partie du territoire communautaire en matière de TVA en vertu de l'[article 6 de la Directive européenne de TVA](https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32006L0112&from=FR#d1e1914-1-1).
       updating_rules_description: |+
-        Les données proviennent d'une **extraction publiée quotidiennement par la DGFIP** sur [data.gouv.fr](https://www.data.gouv.fr/fr/datasets/liste-des-entreprises-beneficiaires-du-traitement-tva/).
+        Les données proviennent d'une **extraction publiée quotidiennement par la DGFIP** sur [data.gouv.fr](https://www.data.gouv.fr/datasets/numeros-de-tva-intracommunautaire-francais).
 
         ⚠️ La fraîcheur des données est de **J+1** : elles ne sont **pas en temps réel** et reflètent la situation du jour précédent. Si une entreprise vient d'être assujettie à la TVA intracommunautaire, son numéro de TVA peut ne pas encore être disponible via cette API.
       know_more_description: |+
-        - [Jeu de données DGFIP sur data.gouv.fr : Liste des entreprises bénéficiaires du traitement TVA](https://www.data.gouv.fr/fr/datasets/liste-des-entreprises-beneficiaires-du-traitement-tva/){:target="_blank"}
+        - [Jeu de données DGFIP sur data.gouv.fr : Numéros de TVA intracommunautaire français](https://www.data.gouv.fr/datasets/numeros-de-tva-intracommunautaire-francais){:target="_blank"}
         - [Définition d'un Numéro de TVA intracommunautaire par Service-Public.fr](https://entreprendre.service-public.fr/vosdroits/F23570){:target="_blank"}
       entities:
         - entreprises
@@ -56,7 +56,7 @@ fiche:
           Les données provenant d'une extraction quotidienne (J+1), si l'enregistrement TVA est très récent, il est également possible qu'il ne soit pas encore disponible dans l'extraction du jour.
       - q: "Mon cas d'usage implique un grand volume de recherches, l'API Entreprise est-elle adaptée ?"
         a: |+
-          L'API Entreprise est soumise à des **quotas d'appels** et n'est pas conçue pour des traitements en masse. Si votre besoin implique des recherches sur de nombreux SIREN en dehors d'un flux métier (traitement batch, constitution d'une base de données, etc.), nous vous recommandons d'utiliser directement le **[fichier plat publié quotidiennement par la DGFIP sur data.gouv.fr](https://www.data.gouv.fr/fr/datasets/liste-des-entreprises-beneficiaires-du-traitement-tva/){:target="_blank"}** : il contient l'ensemble des numéros de TVA actifs, sans contrainte de quota.
+          L'API Entreprise est soumise à des **quotas d'appels** et n'est pas conçue pour des traitements en masse. Si votre besoin implique des recherches sur de nombreux SIREN en dehors d'un flux métier (traitement batch, constitution d'une base de données, etc.), nous vous recommandons d'utiliser directement le **[fichier plat publié quotidiennement par la DGFIP sur data.gouv.fr](https://www.data.gouv.fr/datasets/numeros-de-tva-intracommunautaire-francais){:target="_blank"}** : il contient l'ensemble des numéros de TVA actifs, sans contrainte de quota.
 
           {:.fr-highlight}
           L'API Entreprise reste le bon choix pour des vérifications ponctuelles à la volée dans un flux applicatif (formulaire, instruction de dossier, etc.).
@@ -75,7 +75,7 @@ fiche:
           2. sinon, le seul numéro trouvé ;
           3. sinon, le numéro attribué le plus récemment ; en cas d'égalité de date d'attribution, le premier dans l'ordre alphanumérique décroissant.
 
-          Pour obtenir tous les numéros d'une entreprise, utilisez le [fichier publié par la DGFIP sur data.gouv.fr](https://www.data.gouv.fr/fr/datasets/liste-des-entreprises-beneficiaires-du-traitement-tva/){:target="_blank"}.
+          Pour obtenir tous les numéros d'une entreprise, utilisez le [fichier publié par la DGFIP sur data.gouv.fr](https://www.data.gouv.fr/datasets/numeros-de-tva-intracommunautaire-francais){:target="_blank"}.
       - q: "Quelles sont les entreprises disposant d'un numéro de TVA intracommunautaire ?"
         a: |+
           Toute entreprise domiciliée dans l'Union Européenne (UE) et qui est redevable de la TVA doit disposer d'un numéro de TVA intracommunautaire.
