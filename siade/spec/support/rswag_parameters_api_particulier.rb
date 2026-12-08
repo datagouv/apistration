@@ -1,5 +1,42 @@
 # rubocop:disable-next Metrics/ModuleLength
 module RSwagParametersAPIParticulier
+  def parameters_nir
+    parameters_nir_number
+    parameters_nir_nom_naissance
+    parameters_nir_prenoms
+  end
+
+  def parameters_nir_number
+    parameter name: :nir,
+      in: :query,
+      description: SwaggerData.get('cnav.commons.parameters.nir.description'),
+      example: SwaggerData.get('cnav.commons.parameters.nir.example'),
+      schema: {
+        type: :string,
+        pattern: SwaggerData.get('cnav.commons.parameters.nir.pattern')
+      },
+      required: true
+  end
+
+  def parameters_nir_nom_naissance
+    parameter name: :nomNaissance,
+      in: :query,
+      description: SwaggerData.get('cnav.commons.parameters.nir_nom_naissance.description'),
+      example: 'CHAMPION',
+      schema: { type: :string },
+      required: true
+  end
+
+  def parameters_nir_prenoms
+    parameter name: 'prenoms[]',
+      in: :query,
+      description: SwaggerData.get('cnav.commons.parameters.nir_prenoms.description'),
+      schema: { type: :array, items: { type: :string } },
+      style: :form,
+      explode: true,
+      required: false
+  end
+
   def parameters_identite_pivot_nom_usage(required, api)
     parameter name: :nomUsage,
       in: :query,

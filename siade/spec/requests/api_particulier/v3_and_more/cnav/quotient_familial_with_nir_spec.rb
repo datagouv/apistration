@@ -9,30 +9,7 @@ RSpec.describe 'API Particulier CNAV: Quotient Familial with NIR', api: :particu
 
       cacheable_request
 
-      parameter name: :nir,
-        in: :query,
-        description: SwaggerData.get('cnav.commons.parameters.nir.description'),
-        example: SwaggerData.get('cnav.commons.parameters.nir.example'),
-        schema: {
-          type: :string,
-          pattern: SwaggerData.get('cnav.commons.parameters.nir.pattern')
-        },
-        required: true
-
-      parameter name: :nomNaissance,
-        in: :query,
-        description: SwaggerData.get('cnav.commons.parameters.nir_nom_naissance.description'),
-        example: 'CHAMPION',
-        schema: { type: :string },
-        required: true
-
-      parameter name: 'prenoms[]',
-        in: :query,
-        description: SwaggerData.get('cnav.commons.parameters.nir_prenoms.description'),
-        schema: { type: :array, items: { type: :string } },
-        style: :form,
-        explode: true,
-        required: false
+      parameters_nir
 
       parameter name: :annee,
         in: :query,
