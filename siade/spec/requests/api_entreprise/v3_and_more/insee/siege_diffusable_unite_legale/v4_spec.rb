@@ -5,8 +5,6 @@ RSpec.describe 'INSEE: Siege diffusible Unite Legale', api: :entreprise, type: %
     get SwaggerData.get('insee.siege_diffusable_unite_legale_v4.title') do
       tags(*SwaggerData.get('insee.siege_diffusable_unite_legale_v4.tags'))
 
-      tags 'Informations generales'
-
       parameter_siren
 
       common_action_attributes

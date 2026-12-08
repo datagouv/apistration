@@ -24,11 +24,14 @@ RSpec.describe Openapi::ErrorsNomenclatureLinker do
     open_api.dig('paths', path, 'get', 'responses', '404', 'description')
   end
 
-  it 'links each error response to the full list of the operation errors' do
+  it 'links each error response to the operation errors, each link named by its destination' do
     link
 
     expect(not_found_description).to start_with('Établissement non trouvé')
-    expect(not_found_description).to include("https://entreprise.api.gouv.fr/v3/errors?operation_id=#{operation_id}")
+    expect(not_found_description).to include(
+      "[nomenclature des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=#{operation_id})",
+      '[section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/insee/etablissements_diffusibles_v3#erreurs)'
+    )
   end
 
   it 'leaves the 200 response untouched' do
