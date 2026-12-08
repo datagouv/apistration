@@ -23,6 +23,12 @@ RSpec.describe 'show token from magic link', app: :api_entreprise do
             expect(page).to have_css("##{dom_id(token_linked)}")
           end
 
+          it 'tells the link holder which DataPass habilitation the token belongs to' do
+            subject
+
+            expect(page).to have_text("DataPass n° : #{token_linked.authorization_request.external_id}")
+          end
+
           it 'does not disclose the contacts of the habilitation to the link holder' do
             subject
 
