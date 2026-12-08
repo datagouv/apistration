@@ -35652,7 +35652,11 @@ paths:
       - jwt_bearer_token: []
       description: 'Données de référence d''une association issues du Répertoire National
         des Associations (RNA), opéré par le Ministère de l''Intérieur via le SIAF
-        : identifiants, identité, adresse du siège, coordonnées et activités.'
+        : identité, activités et agréments, dirigeants, personnes morales liées, situation
+        financière, patrimoine, établissements et pièces jointes, servis selon les
+        scopes du jeton. Une partie des blocs n''est pas encore alimentée par le référentiel
+        : ils sont servis vides (null ou liste vide) jusqu''à l''ouverture des démarches
+        correspondantes, prévue en février-mars 2027.'
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -35800,9 +35804,9 @@ paths:
                           service_instructeur:
                             title: Service instructeur
                             description: Département du service instructeur, préfecture
-                              ou sous-préfecture ayant instruit la déclaration.
+                              ou sous-préfecture ayant instruit la déclaration. Valeurs
+                              nulles lorsque le référentiel ne le sert pas.
                             type: object
-                            nullable: true
                             properties:
                               code:
                                 title: Code du département
@@ -35831,6 +35835,42 @@ paths:
                             format: date
                             nullable: true
                             example:
+                          duree_determinee:
+                            title: Durée déterminée
+                            description: Vrai lorsque les statuts fixent un terme
+                              à l'organisme, faux lorsque sa durée est indéterminée.
+                            type: boolean
+                            nullable: true
+                            example: false
+                          date_terme:
+                            title: Date du terme
+                            description: Échéance fixée par les statuts, notamment
+                              pour les fondations d'entreprise créées pour une durée
+                              déterminée. Null lorsque la durée est indéterminée.
+                            type: string
+                            format: date
+                            nullable: true
+                            example:
+                          cloture_exercice:
+                            title: Clôture de l'exercice comptable
+                            description: Jour et mois de clôture de l'exercice comptable,
+                              sans année. Valeurs nulles lorsque le référentiel ne
+                              la sert pas.
+                            type: object
+                            properties:
+                              mois:
+                                title: Mois de clôture
+                                type: integer
+                                nullable: true
+                                example: 12
+                              jour:
+                                title: Jour de clôture
+                                type: integer
+                                nullable: true
+                                example: 31
+                            required:
+                            - mois
+                            - jour
                           adresse_siege:
                             title: Adresse du siège de l'association
                             type: object
@@ -35895,6 +35935,22 @@ paths:
                             - code_insee
                             - code_postal
                             - commune
+                          association_etrangere:
+                            title: Association étrangère
+                            description: 'Association dont l''un des établissements
+                              est en France et le siège à l''étranger. Pas encore
+                              alimenté, sujet à changement : servi null.'
+                            type: boolean
+                            nullable: true
+                            example:
+                          adresse_siege_etranger:
+                            title: Adresse du siège de l'association étrangère, à
+                              l'étranger
+                            description: 'Adresse sur une ligne. Pas encore alimenté,
+                              sujet à changement : servi null.'
+                            type: string
+                            nullable: true
+                            example:
                           courriel:
                             title: Courriel de l'association
                             description: Renseigné pour environ la moitié des associations.
@@ -35913,7 +35969,12 @@ paths:
                         - service_instructeur
                         - date_creation
                         - date_dissolution
+                        - duree_determinee
+                        - date_terme
+                        - cloture_exercice
                         - adresse_siege
+                        - association_etrangere
+                        - adresse_siege_etranger
                         - courriel
                         - telephone
                       activites:
@@ -35951,13 +36012,797 @@ paths:
                             required:
                             - code
                             - libelle
+                          domaines_interet_general:
+                            title: Domaines d'intérêt général
+                            description: 'Renseignés pour une association reconnue
+                              d''utilité publique ou d''intérêt général, une fois
+                              la démarche de reconnaissance validée. Un libellé peut
+                              contenir une virgule : chaque élément de la liste est
+                              un domaine entier.'
+                            type: array
+                            items:
+                              type: string
+                              example: Social
+                            example: []
+                          activite_internationale_prevue_par_statuts:
+                            title: Activité internationale prévue par les statuts
+                            description: Renseignée pour une association reconnue
+                              d'utilité publique ou d'intérêt général. Servie à false
+                              par le référentiel pour toutes les associations à ce
+                              jour, sans distinguer « non » de « non renseigné ».
+                            type: boolean
+                            nullable: true
+                            example: false
                         required:
                         - objet
                         - objet_social1
+                        - domaines_interet_general
+                        - activite_internationale_prevue_par_statuts
+                      utilite_publique:
+                        title: Reconnaissance d'utilité publique
+                        description: 'Périodes de reconnaissance d''utilité publique.
+                          Liste vide lorsque l''association n''est pas reconnue d''utilité
+                          publique. Pas encore alimenté, sujet à changement : liste
+                          vide.'
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date_reconnaissance:
+                              title: Date de reconnaissance
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2018-04-10'
+                            date_fin:
+                              title: Date de fin
+                              type: string
+                              format: date
+                              nullable: true
+                              example:
+                        example: []
+                      grande_capacite_juridique:
+                        title: Grande capacité juridique
+                        description: 'Périodes pendant lesquelles l''association bénéficie
+                          de la grande capacité juridique. Pas encore alimenté, sujet
+                          à changement : liste vide.'
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date_reconnaissance:
+                              title: Date de reconnaissance
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2018-04-10'
+                            date_fin:
+                              title: Date de fin
+                              type: string
+                              format: date
+                              nullable: true
+                              example:
+                        example: []
+                      filiation:
+                        title: Filiation de l'association
+                        description: Organismes dont l'association est issue, avec
+                          le type de l'opération (transformation, fusion, scission).
+                          La liste est vide lorsque l'association n'est issue d'aucune
+                          opération.
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            type_operation:
+                              title: Type d'opération
+                              type: string
+                              example: Transformation
+                            identifiant:
+                              title: Identifiant de l'organisme dont la fondation
+                                est issue
+                              description: Identifiant RNA pour une association, RNF
+                                pour une fondation. Null lorsque le référentiel ne
+                                connaît pas l'organisme d'origine.
+                              type: string
+                              nullable: true
+                              example: W751000001
+                      union:
+                        title: Union ou fédération
+                        description: 'Union ou fédération d''associations dont l''association
+                          est membre. Valeurs nulles et liste vide lorsqu''elle n''est
+                          membre d''aucune union. Pas encore alimenté, sujet à changement
+                          : valeurs nulles.'
+                        type: object
+                        properties:
+                          type:
+                            title: Type de groupement
+                            type: string
+                            nullable: true
+                            example: Union
+                          date_entree:
+                            title: Date d'entrée de l'association dans l'union ou
+                              la fédération
+                            type: string
+                            format: date
+                            nullable: true
+                            example: '2015-01-01'
+                          associations_membres:
+                            title: Identifiants RNA des associations membres de l'union
+                            type: array
+                            items:
+                              type: string
+                              example: W987654321
+                        required:
+                        - type
+                        - date_entree
+                        - associations_membres
+                      liquidateur:
+                        title: Liquidateur
+                        description: 'Personne chargée de la liquidation de l''association
+                          dissoute. Valeurs nulles lorsque l''association n''est pas
+                          en liquidation. Pas encore alimenté, sujet à changement
+                          : valeurs nulles.'
+                        type: object
+                        properties:
+                          nom:
+                            title: Nom
+                            type: string
+                            nullable: true
+                            example: DUPONT
+                          prenom:
+                            title: Prénom
+                            type: string
+                            nullable: true
+                            example: Jean
+                        required:
+                        - nom
+                        - prenom
+                      dirigeants:
+                        title: Dirigeants en fonction
+                        description: 'Personnes siégeant dans les organes de gouvernance
+                          ou exerçant des fonctions de direction, encore en fonction.
+                          Le référentiel ne distingue pas dirigeants, représentants
+                          légaux et bénéficiaires effectifs : ce sont les mêmes personnes,
+                          dont seuls les champs communicables varient selon le cas
+                          d''usage. Non alimenté à ce jour pour les associations :
+                          liste vide.'
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            nom:
+                              title: Nom
+                              type: string
+                              nullable: true
+                              example: DUPONT
+                            prenom:
+                              title: Prénom
+                              type: string
+                              nullable: true
+                              example: Marie
+                            fonction:
+                              title: Fonction exercée
+                              description: 'Valeurs servies à ce jour : Président,
+                                Vice président, Trésorier, Secrétaire, Administrateur.
+                                Null pour les personnes exerçant des fonctions de
+                                direction, dont la qualité suffit à décrire le rôle.'
+                              type: string
+                              nullable: true
+                              example: Président
+                            qualite:
+                              title: Qualité au titre de laquelle la personne siège
+                              description: 'Valeurs servies à ce jour : Membre du
+                                conseil d''administration, Membre du conseil de surveillance,
+                                Membre du directoire, Personne exerçant des fonctions
+                                de direction.'
+                              type: string
+                              nullable: true
+                              example: Membre du conseil d'administration
+                      beneficiaires_effectifs:
+                        title: Bénéficiaires effectifs
+                        description: 'Identité complète des personnes siégeant dans
+                          les organes de gouvernance ou exerçant des fonctions de
+                          direction, y compris celles sorties de leurs fonctions.
+                          Non alimenté à ce jour : liste vide.'
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            nom:
+                              title: Nom
+                              type: string
+                              nullable: true
+                              example: DUPONT
+                            prenom:
+                              title: Prénom
+                              type: string
+                              nullable: true
+                              example: Marie
+                            fonction:
+                              title: Fonction exercée
+                              description: 'Valeurs servies à ce jour : Président,
+                                Vice président, Trésorier, Secrétaire, Administrateur.
+                                Null pour les personnes exerçant des fonctions de
+                                direction, dont la qualité suffit à décrire le rôle.'
+                              type: string
+                              nullable: true
+                              example: Président
+                            qualite:
+                              title: Qualité au titre de laquelle la personne siège
+                              description: 'Valeurs servies à ce jour : Membre du
+                                conseil d''administration, Membre du conseil de surveillance,
+                                Membre du directoire, Personne exerçant des fonctions
+                                de direction.'
+                              type: string
+                              nullable: true
+                              example: Membre du conseil d'administration
+                            date_naissance:
+                              title: Date de naissance
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '1975-04-12'
+                            nationalite:
+                              title: Nationalité
+                              type: string
+                              nullable: true
+                              example: France
+                            pays_residence:
+                              title: Pays de résidence
+                              type: string
+                              nullable: true
+                              example: France
+                            profession:
+                              title: Profession
+                              type: string
+                              nullable: true
+                              example: Juriste
+                            date_entree_fonction:
+                              title: Date d'entrée dans les fonctions
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2018-06-23'
+                            date_sortie_fonction:
+                              title: Date de sortie des fonctions
+                              description: Null tant que la personne est en fonction.
+                              type: string
+                              format: date
+                              nullable: true
+                              example:
+                            fondateur:
+                              title: Statut de fondateur
+                              type: boolean
+                              nullable: true
+                              example: false
+                            adresse_domiciliation:
+                              title: Adresse de domiciliation
+                              type: object
+                              properties:
+                                adresse_complete:
+                                  title: Adresse complète sur une ligne
+                                  type: string
+                                  nullable: true
+                                  example: 20 Rue Exemple 75001 Paris
+                                pays:
+                                  title: Pays
+                                  type: string
+                                  nullable: true
+                                  example: France
+                        x-scope: associations_mi_siaf_beneficiaires_effectifs
+                      personnes_morales_liees:
+                        title: Personnes morales liées à l'association
+                        description: 'Personnes morales fondées par l''association,
+                          et personnes morales siégeant dans ses organes de gouvernance.
+                          Pas encore alimenté, sujet à changement : liste vide.'
+                        type: object
+                        properties:
+                          fondees:
+                            title: Personnes morales fondées par l'association
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                type:
+                                  title: Type de personne morale
+                                  type: string
+                                  nullable: true
+                                  example: Association
+                                identifiant:
+                                  title: Identifiant de la personne morale
+                                  description: RNA, RNF ou SIRET.
+                                  type: string
+                                  nullable: true
+                                  example: W987654321
+                                nom:
+                                  title: Nom de la personne morale
+                                  type: string
+                                  nullable: true
+                                  example: ASSOCIATION FILLE
+                          siegeant:
+                            title: Personnes morales siégeant dans les organes de
+                              gouvernance
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                type:
+                                  title: Type de personne morale
+                                  type: string
+                                  nullable: true
+                                  example: Entreprise
+                                identifiant:
+                                  title: Identifiant de la personne morale
+                                  description: RNA, RNF ou SIRET.
+                                  type: string
+                                  nullable: true
+                                  example: '98765432100012'
+                                nom:
+                                  title: Nom de la personne morale
+                                  type: string
+                                  nullable: true
+                                  example: ENTREPRISE EXEMPLE
+                                adresse_complete:
+                                  title: Adresse sur une ligne
+                                  type: string
+                                  nullable: true
+                                  example: 1 Place Exemple 69001 Lyon
+                        x-scope: associations_mi_siaf_comptes
+                        required:
+                        - fondees
+                        - siegeant
+                      etablissements:
+                        title: Établissements de l'association
+                        description: 'Établissements ouverts par l''association, hors
+                          siège. Pas encore alimenté, sujet à changement : liste vide.'
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            nom:
+                              title: Nom de l'établissement
+                              type: string
+                              nullable: true
+                              example: Centre d'action sociale
+                            date_ouverture:
+                              title: Date d'ouverture
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2000-01-01'
+                            adresse_complete:
+                              title: Adresse sur une ligne
+                              type: string
+                              nullable: true
+                              example: 118 avenue du Général 75000 Paris
+                            siret:
+                              title: SIRET de l'établissement
+                              type: string
+                              nullable: true
+                              example: '44261581100019'
+                      situation_financiere:
+                        title: Situation financière déclarative
+                        description: 'Données déclarées par l''association via des
+                          démarches dédiées, servies selon les scopes du jeton : elles
+                          ne sont renseignées que lorsque l''association a effectué
+                          la démarche correspondante.'
+                        type: object
+                        properties:
+                          annees_subventions_publiques:
+                            title: Années pendant lesquelles l'association a reçu
+                              des subventions publiques
+                            type: array
+                            items:
+                              type: integer
+                            example: []
+                          annees_liberalites:
+                            title: Années pendant lesquelles l'association a bénéficié
+                              de libéralités
+                            description: 'Pas encore alimenté, sujet à changement
+                              : liste vide.'
+                            type: array
+                            items:
+                              type: integer
+                            example: []
+                          periodes_autorisation_appel_generosite_publique:
+                            title: Périodes d'autorisation de faire appel à la générosité
+                              du public
+                            description: 'Pas encore alimenté, sujet à changement
+                              : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                date_debut:
+                                  title: Début de la période
+                                  type: string
+                                  format: date
+                                  nullable: true
+                                  example: '2023-01-01'
+                                date_fin:
+                                  title: Fin de la période
+                                  type: string
+                                  format: date
+                                  nullable: true
+                                  example: '2023-12-01'
+                            x-scope: associations_mi_siaf_comptes
+                          comptes_annuels:
+                            title: Comptes annuels, par exercice
+                            description: 'Renseignés pour une association reconnue
+                              d''utilité publique. Pas encore alimenté, sujet à changement
+                              : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Exercice
+                                  type: integer
+                                  example: 2024
+                                total_actif_immobilise:
+                                  title: Montant total des actifs immobilisés, en
+                                    euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                fonds_propres:
+                                  title: Montant total des fonds propres, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_bilan:
+                                  title: Montant total du bilan, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                concours_publics_subventions_exploitation:
+                                  title: Montant total des concours publics et subventions
+                                    d'exploitation, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                subventions_publiques:
+                                  title: Montant total des subventions publiques,
+                                    en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_produits:
+                                  title: Montant total des produits, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_charges:
+                                  title: Montant total des charges, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                resultat:
+                                  title: Résultat, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 0
+                                observation_commissaire_aux_comptes:
+                                  title: Présence d'une observation du commissaire
+                                    aux comptes
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                                nature_information_commissaire_aux_comptes:
+                                  title: Nature de l'information du commissaire aux
+                                    comptes
+                                  description: Observation, réserve ou refus de certification.
+                                  type: string
+                                  nullable: true
+                                  example:
+                                detention_parts_societes:
+                                  title: Détention de parts de sociétés ou d'actions
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                            x-scope: associations_mi_siaf_comptes
+                          annees_appel_generosite_publique:
+                            title: Années pendant lesquelles l'association a fait
+                              appel à la générosité du public
+                            type: array
+                            items:
+                              type: integer
+                            example: []
+                            x-scope: associations_mi_siaf_controle
+                          appels_generosite_publique:
+                            title: Appels à la générosité du public, par année
+                            description: 'Pas encore alimenté, sujet à changement
+                              : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Année
+                                  type: integer
+                                  example: 2024
+                                montant_ressources:
+                                  title: Montant des ressources liées à la générosité
+                                    du public, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                montant_ressources_appel:
+                                  title: Montant des ressources issues de l'appel
+                                    à la générosité du public, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                causes:
+                                  title: Causes poursuivies
+                                  type: array
+                                  items:
+                                    type: string
+                                    example: Humanitaire
+                                modalites:
+                                  title: Modalités de collecte
+                                  type: array
+                                  items:
+                                    type: string
+                                    example: Internet
+                                objectifs:
+                                  title: Objectifs poursuivis
+                                  type: string
+                                  nullable: true
+                                  example:
+                                motif_declaration:
+                                  title: Motif de la déclaration
+                                  type: string
+                                  nullable: true
+                                  example: Dépassement du seuil sur l'un des deux
+                                    exercices précédents
+                                collecte_pour_autres_organismes:
+                                  title: Collecte pour le compte d'autres organismes
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                            x-scope: associations_mi_siaf_controle
+                          annees_financements_etrangers:
+                            title: Années pendant lesquelles l'association a reçu
+                              un financement étranger
+                            type: array
+                            items:
+                              type: integer
+                            example: []
+                            x-scope: associations_mi_siaf_controle
+                          financements_etrangers:
+                            title: Financements étrangers, par année
+                            description: 'Pas encore alimenté, sujet à changement
+                              : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Année
+                                  type: integer
+                                  example: 2024
+                                pays:
+                                  title: Montants par pays d'origine
+                                  type: array
+                                  items:
+                                    type: object
+                                    properties:
+                                      pays:
+                                        title: Pays
+                                        type: string
+                                        nullable: true
+                                        example: Allemagne
+                                      montant:
+                                        title: Montant, en euros
+                                        type: number
+                                        nullable: true
+                                        example: 10000
+                            x-scope: associations_mi_siaf_controle
+                          activites_internationales:
+                            title: Activités à l'international, par exercice
+                            description: 'Activités réalisées ou financées à l''étranger.
+                              Pas encore alimenté, sujet à changement : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Exercice
+                                  type: integer
+                                  example: 2024
+                                montant:
+                                  title: Montant des financements vers l'étranger,
+                                    en euros
+                                  type: number
+                                  nullable: true
+                                  example: 10000
+                                pays:
+                                  title: Pays de réalisation ou de financement
+                                  type: array
+                                  items:
+                                    type: string
+                                    example: Sénégal
+                            x-scope: associations_mi_siaf_controle
+                        required:
+                        - annees_subventions_publiques
+                        - annees_liberalites
+                        - periodes_autorisation_appel_generosite_publique
+                        - comptes_annuels
+                        - annees_appel_generosite_publique
+                        - appels_generosite_publique
+                        - annees_financements_etrangers
+                        - financements_etrangers
+                        - activites_internationales
+                      patrimoine:
+                        title: Patrimoine de l'association
+                        description: 'Libéralités reçues et biens immobiliers détenus.
+                          Pas encore alimenté, sujet à changement : liste vide.'
+                        type: object
+                        properties:
+                          liberalites:
+                            title: Libéralités reçues
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Année
+                                  type: integer
+                                  example: 2024
+                                type:
+                                  title: Type de libéralité
+                                  description: Legs ou donation.
+                                  type: string
+                                  nullable: true
+                                  example: Legs
+                                valeur:
+                                  title: Valeur, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 103890
+                          biens_immobiliers:
+                            title: Biens immobiliers
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                description:
+                                  title: Description du bien
+                                  type: string
+                                  nullable: true
+                                  example: Immeuble
+                                adresse_complete:
+                                  title: Adresse sur une ligne
+                                  type: string
+                                  nullable: true
+                                  example: 18 rue Exemple 54000 Nancy
+                                valeur:
+                                  title: Valeur, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 1000000
+                                type_acquisition:
+                                  title: Type d'acquisition
+                                  description: Onéreux ou gratuit.
+                                  type: string
+                                  nullable: true
+                                  example: Onéreux
+                                finalite:
+                                  title: Finalité du bien acquis à titre onéreux
+                                  description: Administration ou objet social.
+                                  type: string
+                                  nullable: true
+                                  example: Objet social
+                        x-scope: associations_mi_siaf_controle
+                        required:
+                        - liberalites
+                        - biens_immobiliers
+                      conformite_comptable:
+                        title: Conformité comptable
+                        description: 'État de transmission des comptes et exercices
+                          transmis, pour une association reconnue d''utilité publique
+                          : valeur nulle et liste vide pour les autres. Pas encore
+                          alimenté, sujet à changement : valeur nulle et liste vide.'
+                        type: object
+                        properties:
+                          en_regle:
+                            title: Comptes transmis dans les délais
+                            type: boolean
+                            nullable: true
+                            example: true
+                          exercices_transmis:
+                            title: Exercices comptables transmis
+                            type: array
+                            items:
+                              type: integer
+                            example:
+                            - 2023
+                            - 2024
+                        required:
+                        - en_regle
+                        - exercices_transmis
+                      documents:
+                        title: Pièces jointes déposées par l'association
+                        description: |
+                          Pièces déposées par l'association dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+                          - avec le scope socle `associations_mi_siaf` : statuts et règlement intérieur ;
+                          - avec le scope `associations_mi_siaf_comptes` en plus : comptes et rapports d'activité ;
+                          - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux, listes des dirigeants, des établissements et des biens immobiliers. Les récépissés délivrés par les préfectures ne sont servis à aucun cas d'usage.
+                          La nature d'une pièce se lit sur son type, la rubrique de la démarche dans laquelle l'usager l'a déposée, et sur son emplacement dans cette rubrique : les statuts sont servis sous le type Décision administrative. Une pièce dont la nature n'est pas prévue par le tableau des droits du ministère n'est servie à aucun cas d'usage, lutte contre la fraude comprise, tant qu'elle n'y a pas été ajoutée. Le contenu du fichier n'est pas contrôlé : une pièce déposée au mauvais endroit est servie comme la pièce attendue à cet endroit.
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id:
+                              title: Identifiant de la pièce
+                              type: string
+                              example: 7e7867b6-8fe0-11f1-a424-f28dce965a41
+                            type:
+                              title: Type de pièce
+                              description: 'Rubrique de la démarche. Valeurs servies
+                                à ce jour : Statuts, Règlement intérieur, Rapport
+                                d''activité, Comptes, Procès verbal, Décision administrative,
+                                Décision juridictionnelle, Patrimoine, Dirigeants,
+                                Etablissements.'
+                              type: string
+                              example: Statuts
+                            nom_original:
+                              title: Nom du fichier déposé par la fondation
+                              type: string
+                              nullable: true
+                              example: Statuts 2024.pdf
+                            type_mime:
+                              title: Type MIME déclaré du fichier
+                              description: Majoritairement application/pdf ; des documents
+                                bureautiques, images et archives sont aussi déposés.
+                              type: string
+                              nullable: true
+                              example: application/pdf
+                            taille:
+                              title: Taille du fichier, en octets
+                              type: integer
+                              nullable: true
+                              example: 120000
+                            date_effet:
+                              title: Date d'effet de la pièce
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2024-03-12'
+                            date_depot:
+                              title: Date de dépôt de la pièce
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2026-07-22'
+                            url:
+                              title: Lien de téléchargement de la pièce
+                              description: Lien servi par API Entreprise, valable
+                                1 heure et lié au jeton qui l'a obtenu, dont les scopes
+                                sont revérifiés à l'appel. Il renvoie une URL de téléchargement
+                                du fichier (document_url), valable 24 heures. Sur
+                                l'environnement de test, il pointe directement vers
+                                un document d'exemple.
+                              type: string
+                              example: https://entreprise.api.gouv.fr/proxy/siaf/associations/download/%2FV+svyVVJGVCJroamyqjOrECaXHorkxJ39vZH1IMHz4N+6gvit9zgoQ=--rJ1ss+Brc7oVhloH--huyvWA83YgMFqOnjyKDmXQ==
                     required:
                     - identifiants
                     - identite
                     - activites
+                    - utilite_publique
+                    - grande_capacite_juridique
+                    - filiation
+                    - union
+                    - liquidateur
+                    - dirigeants
+                    - beneficiaires_effectifs
+                    - personnes_morales_liees
+                    - etablissements
+                    - situation_financiere
+                    - patrimoine
+                    - conformite_comptable
+                    - documents
                     additionalProperties: false
                   links:
                     type: object
@@ -36154,29 +36999,21 @@ paths:
           curl -X GET \
             -H "Authorization: Bearer $token" \
             --url "https://entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
-  "/v3/ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}":
+  "/v3/ministere_interieur/siaf/associations/{rna}/dossiers":
     get:
-      summary: Données associations en open data
+      summary: Journal des démarches d'une association
       tags:
       - Informations générales
       parameters:
-      - name: siren_or_siret_or_rna
+      - name: rna
         in: path
-        description: 'SIREN ou SIRET de l''association, ou son identifiant au Répertoire
-          National des Associations (RNA). Toutes les associations ne sont pas immatriculées
-          au répertoire Sirene : elles ne sont alors accessibles que par leur identifiant
-          RNA.'
+        description: Identifiant de l'association au Répertoire National des Associations
+          (RNA).
         examples:
           randonnee_pedestre_rna:
             value: W442001747
             summary: Identifiant RNA du comité départemental de la randonnée pédestre
               de Loire-Atlantique
-          randonnee_pedestre_siren:
-            value: '388916678'
-            summary: SIREN du comité départemental de la randonnée pédestre de Loire-Atlantique
-          randonnee_pedestre_siret:
-            value: '38891667800039'
-            summary: SIRET du comité départemental de la randonnée pédestre de Loire-Atlantique
         required: true
         schema:
           type: string
@@ -36222,15 +37059,17 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: 'Données publiques de référence d''une association issues du Répertoire
+      description: 'Journal des démarches déposées par une association au Répertoire
         National des Associations (RNA), opéré par le Ministère de l''Intérieur via
-        le SIAF : identifiants, identité, adresse du siège et activités.'
+        le SIAF : création, modifications et dissolution, avec leur instruction et
+        leur publication au Journal officiel des associations et fondations d''entreprise
+        (JOAFE).'
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36251,8 +37090,8 @@ paths:
         '403':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36275,8 +37114,8 @@ paths:
         '429':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36294,7 +37133,7 @@ paths:
                 "$ref": "#/components/schemas/Error"
           x-summary: Trop de requêtes
         '200':
-          description: Association trouvée
+          description: Dossiers trouvés
           headers:
             RateLimit-Limit:
               schema:
@@ -36313,7 +37152,7 @@ paths:
                 type: integer
               description: La fin de la période courante (en format timestamp)
               example: 1637223155
-          x-operationId: api_entreprise_v3_mi_siaf_associations_open_data
+          x-operationId: api_entreprise_v3_mi_siaf_associations_dossiers
           content:
             application/json:
               schema:
@@ -36322,215 +37161,104 @@ paths:
                   data:
                     type: object
                     properties:
-                      identifiants:
-                        title: Identifiants de l'association
-                        type: object
-                        properties:
-                          rna:
-                            title: Identifiant au Répertoire National des Associations
-                            description: Identifiant officiel de l'association, au
-                              format W suivi de 9 caractères dont les 3 premiers encodent
-                              le département de déclaration.
-                            type: string
-                            example: W123456789
-                          siren:
-                            title: SIREN de l'association
-                            description: 'Déduit du SIRET présent dans le référentiel.
-                              Toutes les associations ne sont pas immatriculées au
-                              répertoire Sirene : l''immatriculation n''est obligatoire
-                              que lorsque l''association emploie, perçoit des subventions
-                              ou exerce une activité économique. La valeur est alors
-                              null.'
-                            type: string
-                            nullable: true
-                            example: '123456789'
-                          siret_siege:
-                            title: SIRET du siège de l'association
-                            type: string
-                            nullable: true
-                            example: '12345678900012'
-                        required:
-                        - rna
-                        - siren
-                        - siret_siege
-                      identite:
-                        title: Identité de l'association
-                        type: object
-                        properties:
-                          nom:
-                            title: Nom de l'association
-                            type: string
-                            example: ASSOCIATION EXEMPLE
-                          etat:
-                            title: État de l'association
-                            description: 'Valeurs servies à ce jour : Active et Dissoute.
-                              Le référentiel métier en prévoit d''autres (suspendue,
-                              transformée, fusionnée, scindée), jamais observées ;
-                              le vocabulaire n''est donc pas figé en enum.'
-                            type: string
-                            example: Active
-                          service_instructeur:
-                            title: Service instructeur
-                            description: Département du service instructeur, préfecture
-                              ou sous-préfecture ayant instruit la déclaration.
-                            type: object
-                            nullable: true
-                            properties:
-                              code:
-                                title: Code du département
-                                type: string
-                                nullable: true
-                                example: '21'
-                              libelle:
-                                title: Libellé du département
-                                type: string
-                                nullable: true
-                                example: Côte-d'Or
-                            required:
-                            - code
-                            - libelle
-                          date_creation:
-                            title: Date de création de l'association
-                            type: string
-                            format: date
-                            nullable: true
-                            example: '2010-05-12'
-                          date_dissolution:
-                            title: Date de dissolution de l'association
-                            description: Renseignée uniquement lorsque l'association
-                              est dissoute.
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
-                          adresse_siege:
-                            title: Adresse du siège de l'association
-                            type: object
-                            properties:
-                              adresse_complete:
-                                title: Adresse complète sur une ligne
-                                type: string
-                                nullable: true
-                                example: 10 RUE DE LA REPUBLIQUE 21000 DIJON
-                              complement:
-                                title: Complément d'adresse
-                                type: string
-                                nullable: true
-                                example:
-                              numero_voie:
-                                title: Numéro de voie
-                                description: Numéro suivi, le cas échéant, de l'indice
-                                  de répétition (B pour bis, T pour ter…).
-                                type: string
-                                nullable: true
-                                example: '10'
-                              type_voie:
-                                title: Code du type de voie
-                                description: Code du type de voie tel que saisi au
-                                  RNA (RUE, AV, BD, PL, CHEM…), sans libellé ni normalisation.
-                                type: string
-                                nullable: true
-                                example: RUE
-                              libelle_voie:
-                                title: Libellé de la voie
-                                type: string
-                                nullable: true
-                                example: DE LA REPUBLIQUE
-                              distribution:
-                                title: Mention de distribution spéciale
-                                description: Lieu-dit, hameau ou boîte postale.
-                                type: string
-                                nullable: true
-                                example:
-                              code_insee:
-                                title: Code INSEE de la commune
-                                type: string
-                                nullable: true
-                                example: '21231'
-                              code_postal:
-                                title: Code postal
-                                type: string
-                                nullable: true
-                                example: '21000'
-                              commune:
-                                title: Commune
-                                type: string
-                                nullable: true
-                                example: DIJON
-                            required:
-                            - adresse_complete
-                            - complement
-                            - numero_voie
-                            - type_voie
-                            - libelle_voie
-                            - distribution
-                            - code_insee
-                            - code_postal
-                            - commune
-                        required:
-                        - nom
-                        - etat
-                        - service_instructeur
-                        - date_creation
-                        - date_dissolution
-                        - adresse_siege
-                      activites:
-                        title: Activités de l'association
-                        type: object
-                        properties:
-                          objet:
-                            title: Objet de l'association
-                            description: Objet de l'association tel que rédigé dans
-                              ses statuts.
-                            type: string
-                            nullable: true
-                            example: Promouvoir les activités culturelles...
-                          objet_social1:
-                            title: Objet social principal
-                            description: L'objet social suit la nomenclature nationale
-                              Waldec et rattache l'objet de l'association à une catégorie.
-                              La liste exhaustive est disponible sur https://www.data.gouv.fr/fr/datasets/repertoire-national-des-associations-nomenclature-waldec
-                              (environ 300 entrées). La clé garde le nom qu'elle porte
-                              sur l'API Données association de la DJEPVA ; le référentiel
-                              SIAF ne sert qu'un objet social, objet_social2 sera
-                              ajouté s'il vient à l'alimenter.
-                            type: object
-                            properties:
-                              code:
-                                title: Code de l'objet social
-                                type: string
-                                nullable: true
-                                example: '006000'
-                              libelle:
-                                title: Libellé de l'objet social
-                                type: string
-                                nullable: true
-                                example: Culture et pratiques artistiques
-                            required:
-                            - code
-                            - libelle
-                        required:
-                        - objet
-                        - objet_social1
+                      rna:
+                        title: Identifiant RNA de l'association
+                        type: string
+                        example: W442001747
+                      dossiers:
+                        title: Démarches déposées
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            type:
+                              title: Type de dossier
+                              description: 'Valeurs servies à ce jour : Création,
+                                Modification, Dissolution.'
+                              type: string
+                              nullable: true
+                              example: Modification
+                            demarche:
+                              title: Démarche
+                              description: Intitulé de la démarche, qui précise le
+                                type de modification statutaire.
+                              type: string
+                              nullable: true
+                              example: Modification d'une association loi 1901 (numérique)
+                            statut:
+                              title: Statut d'instruction du dossier
+                              type: string
+                              nullable: true
+                              example: accepté
+                            date_depot:
+                              title: Date de dépôt du dossier
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2023-01-19'
+                            date_decision:
+                              title: Date de décision sur le dossier
+                              description: Date d'effet de la modification ou de la
+                                dissolution. Null tant que le dossier n'est pas instruit.
+                              type: string
+                              format: date
+                              nullable: true
+                              example: '2023-01-30'
+                            publication_joafe:
+                              title: Publication au JOAFE
+                              description: Valeurs nulles lorsque le dossier n'a pas
+                                été publié.
+                              type: object
+                              properties:
+                                date:
+                                  title: Date de publication
+                                  type: string
+                                  format: date
+                                  nullable: true
+                                  example: '2023-02-07'
+                                numero_parution:
+                                  title: Numéro de parution
+                                  type: string
+                                  nullable: true
+                                  example: '20230006'
+                                numero_annonce:
+                                  title: Numéro d'annonce dans la parution
+                                  type: string
+                                  nullable: true
+                                  example: '2'
+                            type_dissolution:
+                              title: Type de dissolution
+                              description: 'Arrivée du terme, volontaire, judiciaire
+                                ou administrative. Pas encore alimenté, sujet à changement
+                                : servi null.'
+                              type: string
+                              nullable: true
+                              example:
+                            date_decision_administrative:
+                              title: Date de décision administrative
+                              description: 'Pas encore alimenté, sujet à changement
+                                : servi null.'
+                              type: string
+                              format: date
+                              nullable: true
+                              example:
+                            date_decision_repressive:
+                              title: Date de décision répressive
+                              description: 'Date du courrier adressé par l''administration.
+                                Pas encore alimenté, sujet à changement : servi null.'
+                              type: string
+                              format: date
+                              nullable: true
+                              example:
+                              x-scope: associations_mi_siaf_comptes
                     required:
-                    - identifiants
-                    - identite
-                    - activites
+                    - rna
+                    - dossiers
                     additionalProperties: false
                   links:
                     type: object
                   meta:
                     type: object
-                    properties:
-                      date_derniere_mise_a_jour:
-                        title: Date de dernière mise à jour de l'association
-                        type: string
-                        format: date
-                        nullable: true
-                        example: '2024-05-15'
-                    required:
-                    - date_derniere_mise_a_jour
-                    additionalProperties: false
                 required:
                 - data
                 - links
@@ -36538,32 +37266,32 @@ paths:
         '422':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
                 unprocessable_content_error:
                   value:
                     errors:
-                    - code: '00330'
+                    - code: '00332'
                       title: Entité non traitable
-                      detail: Le numéro de siren ou le numéro de siret ou le numéro
-                        d'association indiqué n'est pas correctement formatté
+                      detail: Le numéro d'association (RNA) indiqué n'est pas correctement
+                        formatté
                       source:
                         parameter: id
                       meta: {}
                   summary: Entité non traitable
-                  description: Le numéro de siren ou le numéro de siret ou le numéro
-                    d'association indiqué n'est pas correctement formatté
+                  description: Le numéro d'association (RNA) indiqué n'est pas correctement
+                    formatté
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Paramètre(s) invalide(s)
         '404':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36590,8 +37318,8 @@ paths:
         '502':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36616,8 +37344,8 @@ paths:
         '504':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36640,8 +37368,8 @@ paths:
         '409':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36665,8 +37393,8 @@ paths:
         '503':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36687,8 +37415,8 @@ paths:
         '400':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_open_data),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_open_data#erreurs).'
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_mi_siaf_associations_dossiers),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/siaf/associations_dossiers#erreurs).'
           content:
             application/json:
               examples:
@@ -36711,7 +37439,7 @@ paths:
         source: |-
           curl -X GET \
             -H "Authorization: Bearer $token" \
-            --url "https://entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/open_data/13002526500013?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
+            --url "https://entreprise.api.gouv.fr/v3/ministere_interieur/siaf/associations/W751212517/dossiers?context=Test+de+l%27API&object=Test+de+l%27API&recipient=10000001700010"
   "/v3/ministere_interieur/siaf/fondations/{siren_or_siret_or_rnf}":
     get:
       summary: Données fondations
@@ -37333,7 +38061,8 @@ paths:
                               description: 'Rubrique de la démarche. Valeurs servies
                                 à ce jour : Statuts, Règlement intérieur, Rapport
                                 d''activité, Comptes, Procès verbal, Décision administrative,
-                                Décision juridictionnelle, Patrimoine.'
+                                Décision juridictionnelle, Patrimoine, Dirigeants,
+                                Etablissements.'
                               type: string
                               example: Statuts
                             nom_original:

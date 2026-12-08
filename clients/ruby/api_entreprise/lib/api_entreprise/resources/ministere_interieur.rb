@@ -40,16 +40,16 @@ module ApiEntreprise
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "context" => context, "object" => object }.compact)
       end
 
-      # Données associations en open data
-      # Logical endpoint: /ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}
+      # Journal des démarches d'une association
+      # Logical endpoint: /ministere_interieur/siaf/associations/{rna}/dossiers
       # Versions available: [3] — default: 3
-      def open_data(siren_or_siret_or_rna, version: nil, recipient: nil, delegation_id: nil, context: nil, object: nil)
+      def dossiers(rna, version: nil, recipient: nil, delegation_id: nil, context: nil, object: nil)
         path =
           case version || 3
           when 3
-          "/v3/ministere_interieur/siaf/associations/open_data/#{siren_or_siret_or_rna}"
+          "/v3/ministere_interieur/siaf/associations/#{rna}/dossiers"
           else
-            raise ArgumentError, "version #{version.inspect} not available for /ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}; supported: [3]"
+            raise ArgumentError, "version #{version.inspect} not available for /ministere_interieur/siaf/associations/{rna}/dossiers; supported: [3]"
           end
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "context" => context, "object" => object }.compact)
       end
