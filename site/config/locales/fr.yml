@@ -401,6 +401,7 @@ fr:
           Pour transmettre ce jeton, <strong>merci d'utiliser la fonctionnalité prévue ci-dessous :</strong>"
         token_label: "Jeton d'accès (identifiant technique :<strong>%{token_id}</strong>)"
         cta: Copier le jeton
+        copied: Jeton copié
         status:
           color:
             revoked: pink-tuile

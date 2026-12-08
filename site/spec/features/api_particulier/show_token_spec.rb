@@ -75,6 +75,12 @@ RSpec.describe 'displays the token', app: :api_particulier do
       expect(page).to have_css("[id='#{field['aria-labelledby']}']", text: "Jeton d'accès (identifiant technique :#{token.id})")
     end
 
+    it 'says the token is copied', :js do
+      click_on 'Copier le jeton'
+
+      expect(page).to have_css('[role="status"]', text: 'Jeton copié')
+    end
+
     it 'emits a token reveal by the demandeur' do
       expect { visit api_particulier_token_path(id: token.id) }.to emit_security_event('token.api_token.revealed').with(
         actor: { email: authenticated_user.email, role: 'user' },

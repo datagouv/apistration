@@ -2,7 +2,7 @@ document.addEventListener("turbo:load", function () {
   window.Stimulus.register(
     "clipboard",
     class extends window.StimulusController {
-      static targets = ["source"];
+      static targets = ["source", "status"];
       static values = {
         alertMessage: String,
       };
@@ -24,7 +24,9 @@ document.addEventListener("turbo:load", function () {
           }
         }
 
-        if (this.hasAlertMessageValue) {
+        if (this.hasStatusTarget) {
+          this.statusTarget.textContent = this.alertMessageValue;
+        } else if (this.hasAlertMessageValue) {
           alert(this.alertMessageValue);
         }
       }

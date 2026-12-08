@@ -71,6 +71,14 @@ RSpec.shared_examples 'a show token from magic link feature' do |magic_link_path
 
           expect(page.evaluate_script('window.copiedText')).to eq(token.rehash)
         end
+
+        it 'says the token is copied' do
+          subject
+
+          click_on dom_id(token, :copy_token_button)
+
+          expect(page).to have_css('[role="status"]', text: 'Jeton copié')
+        end
       end
     end
 
