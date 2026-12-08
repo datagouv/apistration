@@ -512,6 +512,7 @@ fr:
         index: Habilitations
         current_page: Habilitation n°%{datapass_id}
       summary:
+        title: Sommaire
         access: Droits d'accès
         active_tokens: Jetons
         contacts: Contacts

@@ -188,6 +188,13 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
               expect(page).to have_link("Droits d'accès", href: '#habilitation_access_infos')
               expect(page).to have_css('#habilitation_access_infos', count: 1)
             end
+
+            it 'names the summary landmark and keeps the breadcrumb out of it' do
+              summary = find('nav#summary')
+
+              expect(page).to have_css("[id='#{summary['aria-labelledby']}']", text: 'Sommaire')
+              expect(page).to have_no_css('nav nav')
+            end
           end
 
           describe 'when the user is contact technique' do
