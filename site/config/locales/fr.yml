@@ -476,7 +476,7 @@ fr:
       show:
         datapass_cta: "Voir sur DataPass n°%{external_id}"
         delegations:
-          title: "Délégations&nbsp;:"
+          title: Délégations
           description: "Vous pouvez déléguer la gestion technique de votre habilitation à un éditeur de logiciel. Il appellera l'API pour votre compte, avec ses propres accès et dans le cadre de votre habilitation : vous restez responsable de l'usage des données. Choisissez uniquement l'éditeur avec lequel vous avez un contrat ; en cas d'erreur, retirez la délégation, l'accès de l'éditeur est coupé aussitôt."
           editor: Éditeur
           status: Statut
