@@ -1,0 +1,15 @@
+@media (max-width: 575.98px) {
+  .authorization-requests-table .fr-table__content {
+    thead {
+      display: none;
+    }
+
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
+    }
+  }
+}

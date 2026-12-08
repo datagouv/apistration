@@ -501,6 +501,7 @@ fr:
           to_datapass_html: "Datapass n°%{external_id}"
           profile: Vos informations
         table:
+          caption: Liste de vos habilitations
           head:
             authorization_request: "Habilitation"
             organization: Organisation
