@@ -1,13 +1,14 @@
 <turbo-frame id="main-modal-content">
-  <div class="single-page" data-controller="clipboard">
+  <div class="single-page" data-controller="clipboard" data-clipboard-copied-message-value="<%= t('.copied') %>" data-clipboard-copy-failed-message-value="<%= t('.copy_failed') %>">
     <%= render 'shared/modal_title', id: dom_id(@token, :token_content_title), title: t('.title') %>
     <blockquote class="fr-highlight fr-highlight--caution fr-m-0">
       <p><%= t('.warning').html_safe %></p>
     </blockquote>
-    <p class="fr-mb-1v">
-      <%= t('.token_label', token_id: @token.id).html_safe %>
+    <div class="fr-input-group fr-mb-1v">
+      <label class="fr-label" for="<%= dom_id(@token, :token_hash) %>"><%= t('.token_label', token_id: @token.id).html_safe %></label>
       <%= render partial: 'shared/tokens/hashed_value_input', locals: { token: @token } %>
-    </p>
+      <p class="fr-message fr-message--valid" role="status" data-clipboard-target="status"></p>
+    </div>
 
     <div>
       <ul class="fr-btns-group fr-btns-group--right fr-btns-group--inline-reverse fr-btns-group--inline-lg fr-btns-group--icon-left">

@@ -308,6 +308,8 @@ fr:
           Pour transmettre ce jeton, <strong>merci d'utiliser la fonctionnalité prévue ci-dessous :</strong>"
         token_label: "Jeton d'accès (identifiant technique :<strong>%{token_id}</strong>)"
         cta: Copier le jeton
+        copied: "Jeton copié : collez-le dans le champ prévu de votre logiciel."
+        copy_failed: "Le jeton n'a pas pu être copié : sélectionnez-le dans le champ puis copiez-le avec Ctrl+C (Cmd+C sur Mac)."
         status:
           color:
             revoked: pink-tuile
