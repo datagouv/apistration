@@ -30,7 +30,7 @@ const SPECS: Record<string, Spec> = {
 
 const VERSION_PATH_RE = /^\/v(\d+)\//;
 const MIN_SUPPORTED_VERSION = 3;
-const STOP_WORDS = ['identite', 'identifiant', 'france_connect'];
+const STOP_WORDS = ['identite', 'identifiant', 'france_connect', 'nir'];
 const SIRET_PARAMS = ['siret'];
 const SIREN_PARAMS = ['siren'];
 
