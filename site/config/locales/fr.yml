@@ -588,6 +588,11 @@ fr:
             (<code>GET /editeur/api/v1/delegations</code>), authentifiée par jeton éditeur.
       current_status:
         title: "Statuts des API"
+        states:
+          up: "tous les services fonctionnent"
+          has_issues: "incident en cours"
+          maintenance: "maintenance"
+          undefined: "état inconnu"
     endpoints:
       use_cases:
         main:

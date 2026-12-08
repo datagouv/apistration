@@ -1,0 +1,42 @@
+<section id="section-access" class="fr-background-default-white fr-pt-6w">
+  <div class="fr-container">
+    <div class="fr-grid-row">
+
+      <div class="infos-left fr-col-md-8 fr-col-lg-8 fr-col-xl-8">
+        <h2 class="fr-mb-0 fr-h4">
+          <%= t("#{namespace}.pages.home.section_access.title_access") %>&nbsp;:
+        </h2>
+        <%= link_to faq_index_path(anchor: 'qu-est-ce-qu-une-api'), class: "fr-link fr-link--sm fr-text--base fr-mb-5w" do %>
+          <%= t("#{namespace}.pages.home.section_access.link_faq") %>&nbsp;<span class="" aria-hidden="true"></span>
+        <% end %>
+        <% { data: 'donnees-certifiees', provider: 'fournisseur-donnees', account: 'un-seul-compte', technical: 'interfacage' }.each_with_index do |(info, picto), index| %>
+          <div class="info fr-mb-3w<%= ' fr-mt-5w' if index.zero? %>">
+            <%= image_tag("api_entreprise/home/pictos/#{picto}.svg", class: %w(info--icon fr-icon--huge), alt: '') %>
+            <div class="info--text">
+              <h3 class="fr-h6 fr-mb-1w"><%= t("#{namespace}.pages.home.section_access.info_#{info}_title") %></h3>
+              <p class="fr-text--alt fr-text--lg">
+                <%= t("#{namespace}.pages.home.section_access.info_#{info}_description") %></p>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="cards-right fr-col-md-4 fr-col-lg-4 fr-col-xl-4">
+        <div class="fr-grid-row">
+          <% { documentation: endpoints_path, developers: developers_path }.each do |card, path| %>
+            <div class="fr-card fr-m-5v fr-enlarge-link fr-col-11">
+              <div class="fr-card__body">
+                <div class="fr-card__content">
+                  <h3 class="fr-card__title">
+                    <%= link_to t("#{namespace}.pages.home.section_access.card_#{card}_title"), path %>
+                  </h3>
+                  <p class="fr-card__desc"><%= t("#{namespace}.pages.home.section_access.card_#{card}_description").html_safe %></p>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
