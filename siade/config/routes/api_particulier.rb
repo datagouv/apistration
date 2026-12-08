@@ -26,33 +26,42 @@ scope path: 'v:api_version', constraints: APIParticulierDomainConstraint.new(v3_
 
   get 'dss/revenu_solidarite_active/france_connect', to: 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_france_connect#show'
   get 'dss/revenu_solidarite_active/identite', to: 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_civility#show'
+  get 'dss/revenu_solidarite_active/nir', to: 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_nir#show'
 
   get 'dss/prime_activite/identite', to: 'api_particulier/v3_and_more/cnav/prime_activite_with_civility#show'
   get 'dss/prime_activite/france_connect', to: 'api_particulier/v3_and_more/cnav/prime_activite_with_france_connect#show'
+  get 'dss/prime_activite/nir', to: 'api_particulier/v3_and_more/cnav/prime_activite_with_nir#show'
 
   get 'dss/allocation_soutien_familial/identite', to: 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_civility#show'
   get 'dss/allocation_soutien_familial/france_connect', to: 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_france_connect#show'
+  get 'dss/allocation_soutien_familial/nir', to: 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_nir#show'
 
   get 'dss/allocation_adulte_handicape/identite', to: 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_civility#show'
   get 'dss/allocation_adulte_handicape/france_connect', to: 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_france_connect#show'
+  get 'dss/allocation_adulte_handicape/nir', to: 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_nir#show'
 
   get 'dss/complementaire_sante_solidaire/identite', to: 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_civility#show'
   get 'dss/complementaire_sante_solidaire/france_connect', to: 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_france_connect#show'
+  get 'dss/complementaire_sante_solidaire/nir', to: 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_nir#show'
 
   get 'dss/quotient_familial/identite', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility#show'
   get 'dss/quotient_familial/france_connect', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect#show'
+  get 'dss/quotient_familial/nir', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir#show'
 
   get 'dss/participation_familiale_eaje/identite', to: 'api_particulier/v3_and_more/cnav/participation_familiale_eaje_with_civility#show'
   get 'dss/participation_familiale_eaje/france_connect', to: 'api_particulier/v3_and_more/cnav/participation_familiale_eaje_with_france_connect#show'
 
   get 'dss/allocation_enfant_handicape/identite', to: 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_civility#show'
   get 'dss/allocation_enfant_handicape/france_connect', to: 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_france_connect#show'
+  get 'dss/allocation_enfant_handicape/nir', to: 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_nir#show'
 
   get 'dss/allocation_rentree_scolaire/identite', to: 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_civility#show'
   get 'dss/allocation_rentree_scolaire/france_connect', to: 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_france_connect#show'
+  get 'dss/allocation_rentree_scolaire/nir', to: 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_nir#show'
 
   get 'dss/foyer_rsa/identite', to: 'api_particulier/v3_and_more/cnav/foyer_rsa_with_civility#show'
   get 'dss/foyer_rsa/france_connect', to: 'api_particulier/v3_and_more/cnav/foyer_rsa_with_france_connect#show'
+  get 'dss/foyer_rsa/nir', to: 'api_particulier/v3_and_more/cnav/foyer_rsa_with_nir#show'
 
   get 'france_travail/statut/identifiant', to: 'api_particulier/v3_and_more/france_travail/statut_with_identifiant#show'
 

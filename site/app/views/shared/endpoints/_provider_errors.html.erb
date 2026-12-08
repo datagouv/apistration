@@ -27,3 +27,11 @@
 
   <%= render 'shared/endpoints/provider_errors_by_status', errors_by_status: endpoint.ine_provider_errors %>
 <% end %>
+
+<% if endpoint.nir_provider_errors.any? %>
+  <h3 id="erreurs-nir"><%= t('shared.endpoints.provider_errors.nir.title') %></h3>
+
+  <p><%= t('shared.endpoints.provider_errors.nir.description') %></p>
+
+  <%= render 'shared/endpoints/provider_errors_by_status', errors_by_status: endpoint.nir_provider_errors %>
+<% end %>

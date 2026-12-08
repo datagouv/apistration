@@ -236,6 +236,8 @@ fr:
         scope:
           cnaf_quotient_familial:
             label: CNAF & MSA || API Quotient familial || QF
+          cnaf_quotient_familial_modalite_appel_nir:
+            label: CNAF & MSA || API Quotient familial || Modalité d'appel NIR
           cnaf_allocataires:
             label: CNAF & MSA || API Quotient familial || Identités allocataire et conjoint
           cnaf_enfants:
@@ -286,18 +288,28 @@ fr:
             label: Cnous || API Statut étudiant boursier || Ville d'études et établissement
           complementaire_sante_solidaire:
             label: Sécurité sociale || API Complémentaire santé solidaire
+          complementaire_sante_solidaire_modalite_appel_nir:
+            label: Sécurité sociale || API Complémentaire santé solidaire || Modalité d'appel NIR
           prime_activite:
             label: CNAF & MSA || API Prime activité || Statut Prime activité
           prime_activite_majoration:
             label: CNAF & MSA || API Prime activité || Prime activité majoration
+          prime_activite_modalite_appel_nir:
+            label: CNAF & MSA || API Prime activité || Modalité d'appel NIR
           allocation_adulte_handicape:
             label: CNAF & MSA || API Allocation adulte handicape (AAH) || Statut Allocation adulte handicape
+          allocation_adulte_handicape_modalite_appel_nir:
+            label: CNAF & MSA || API Allocation adulte handicape (AAH) || Modalité d'appel NIR
           allocation_soutien_familial:
             label: CNAF & MSA || API Allocation soutien familial (ASF) || Statut Allocation Allocation soutien familial
+          allocation_soutien_familial_modalite_appel_nir:
+            label: CNAF & MSA || API Allocation soutien familial (ASF) || Modalité d'appel NIR
           revenu_solidarite_active:
             label: CNAF & MSA || API Revenu solidarite active || Statut Revenu solidarite active
           revenu_solidarite_active_majoration:
             label: CNAF & MSA || API Revenu solidarite active || Revenu solidarite active majoration
+          revenu_solidarite_active_modalite_appel_nir:
+            label: CNAF & MSA || API Revenu solidarite active || Modalité d'appel NIR
           dsnj_statut_service_national:
             label: DSNJ || API Service national || Statut service national
           cnav_participation_familiale_eaje_dossier_allocataire:
@@ -314,10 +326,16 @@ fr:
             label: CNAV || API Composition Foyer RSA || Bénéficiaires du foyer
           cnav_foyer_rsa_personnes_a_charge:
             label: CNAV || API Composition Foyer RSA || Personnes à charge du foyer
+          cnav_foyer_rsa_modalite_appel_nir:
+            label: CNAV || API Composition Foyer RSA || Modalité d'appel NIR
           cnav_allocation_enfant_handicape:
             label: CNAV || API Allocation enfant handicapé || Statut Allocation enfant handicapé
+          cnav_allocation_enfant_handicape_modalite_appel_nir:
+            label: CNAV || API Allocation enfant handicapé || Modalité d'appel NIR
           cnav_allocation_rentree_scolaire:
             label: CNAV || API Allocation de rentrée scolaire || Statut Allocation de rentrée scolaire
+          cnav_allocation_rentree_scolaire_modalite_appel_nir:
+            label: CNAV || API Allocation de rentrée scolaire || Modalité d'appel NIR
           ants_extrait_immatriculation_vehicule_identite_particulier:
             label: ANTS || API Extrait d'immatriculation véhicule || Identité du particulier
           ants_extrait_immatriculation_vehicule_adresse_particulier:

@@ -10,29 +10,38 @@ fr:
           - cnaf_attestation_droits
           - cnaf_enfants
           - cnaf_quotient_familial
+          - cnaf_quotient_familial_modalite_appel_nir
 
           - allocation_adulte_handicape
+          - allocation_adulte_handicape_modalite_appel_nir
           - allocation_soutien_familial
+          - allocation_soutien_familial_modalite_appel_nir
           - prime_activite
+          - prime_activite_modalite_appel_nir
           - prime_activite_majoration
           - revenu_solidarite_active
+          - revenu_solidarite_active_modalite_appel_nir
           - revenu_solidarite_active_majoration
         routes_or_uid_to_match:
           - 'api_particulier/v2/cnav/allocation_adulte_handicape'
           - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_civility'
           - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_france_connect'
+          - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_nir'
 
           - 'api_particulier/v2/cnav/allocation_soutien_familial'
           - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_civility'
           - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_france_connect'
+          - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_nir'
 
           - 'api_particulier/v2/cnav/quotient_familial_v2'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect'
+          - 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir'
 
           - 'api_particulier/v2/cnav/revenu_solidarite_active'
           - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_france_connect'
           - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_civility'
+          - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_nir'
       - uid: 'cnaf'
         name: 'CNAF'
         scopes:
@@ -46,10 +55,12 @@ fr:
         name: 'CCMSA, CNAM, CPRPSNCF, CRPCEN, CNMSS & CNAV'
         scopes:
           - complementaire_sante_solidaire
+          - complementaire_sante_solidaire_modalite_appel_nir
         routes_or_uid_to_match:
           - 'api_particulier/v2/cnav/complementaire_sante_solidaire'
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_civility'
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_france_connect'
+          - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_nir'
       - uid: 'mesri'
         name: 'MESRI'
         external_link: 'https://www.enseignementsup-recherche.gouv.fr/fr'

@@ -26,7 +26,7 @@ SPECS = {
 VERSION_PATH_RE = %r{\A/v(\d+)/}.freeze
 MIN_SUPPORTED_VERSION = 3
 
-STOP_WORDS = %w[identite identifiant france_connect].freeze
+STOP_WORDS = %w[identite identifiant france_connect nir].freeze
 SIRET_PARAMS = %w[siret].freeze
 SIREN_PARAMS = %w[siren].freeze
 AUDIT_PARAMS = %w[recipient context object].freeze

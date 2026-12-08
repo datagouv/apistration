@@ -27,6 +27,26 @@ module ProviderStubs::CNAV
     )
   end
 
+  def stub_cnav_valid_with_nir(api, siret: valid_siret, extra_params: {})
+    stub_request(:get, cnav_url(api)).with(
+      query: hash_including({
+        numAssure: '1800675123456',
+        nomNaissance: 'CHAMPION',
+        listePrenoms: 'JEAN-PASCAL'
+      }.merge(extra_params)),
+      headers: {
+        'Authorization' => 'Bearer super_valid_token',
+        'X-APIPART-FSFINAL' => siret
+      }
+    ).to_return(
+      status: 200,
+      body: read_payload_file("cnav/#{api}/make_request_valid.json"),
+      headers: {
+        'X-APISECU-FD' => '00810011'
+      }
+    )
+  end
+
   def stub_cnav_valid_with_transcogage(api, siret: valid_siret, extra_params: {})
     stub_request(:get, cnav_url(api)).with(
       query: hash_including({

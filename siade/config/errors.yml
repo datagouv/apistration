@@ -479,6 +479,10 @@
   title: 'Entité non traitable'
   detail: "La période demandée est antérieure de plus de 23 mois. Le quotient familial n'est disponible que pour le mois en cours et les 23 mois précédents."
 
+- code: '00357'
+  title: 'Entité non traitable'
+  detail: "Le NIR n'est pas correctement formaté : 13 caractères attendus, sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse)."
+
 ## BDF
 
 - code: '17501'

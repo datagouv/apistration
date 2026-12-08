@@ -38,6 +38,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
   }
 
+  /** [NIR] Statut allocation adulte handicapé (AAH) */
+  async allocation_adulte_handicape_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/allocation_adulte_handicape/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/allocation_adulte_handicape/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
+  }
+
   /** [FranceConnect] Statut allocation d'éducation de l'enfant handicapé (AEEH) */
   async allocation_enfant_handicape(options: { version?: number; recipient?: string; delegation_id?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
@@ -64,6 +78,20 @@ export class Dss {
       }
     })();
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
+  }
+
+  /** [NIR] Statut allocation d'éducation de l'enfant handicapé (AEEH) */
+  async allocation_enfant_handicape_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/allocation_enfant_handicape/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/allocation_enfant_handicape/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
   }
 
   /** [FranceConnect] Statut allocation de rentrée scolaire (ARS) */
@@ -94,6 +122,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
   }
 
+  /** [NIR] Statut allocation de rentrée scolaire (ARS) */
+  async allocation_rentree_scolaire_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/allocation_rentree_scolaire/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/allocation_rentree_scolaire/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
+  }
+
   /** [FranceConnect] Statut allocation de soutien familial (ASF) */
   async allocation_soutien_familial(options: { version?: number; recipient?: string; delegation_id?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
@@ -120,6 +162,20 @@ export class Dss {
       }
     })();
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
+  }
+
+  /** [NIR] Statut allocation de soutien familial (ASF) */
+  async allocation_soutien_familial_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/allocation_soutien_familial/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/allocation_soutien_familial/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
   }
 
   /** [FranceConnect] Statut complémentaire santé solidaire (C2S) */
@@ -150,6 +206,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
   }
 
+  /** [NIR] Statut complémentaire santé solidaire (C2S) */
+  async complementaire_sante_solidaire_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/complementaire_sante_solidaire/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/complementaire_sante_solidaire/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
+  }
+
   /** [FranceConnect] Composition du foyer RSA */
   async foyer_rsa(options: { version?: number; recipient?: string; delegation_id?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
@@ -176,6 +246,20 @@ export class Dss {
       }
     })();
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
+  }
+
+  /** [NIR] Composition du foyer RSA */
+  async foyer_rsa_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/foyer_rsa/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/foyer_rsa/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
   }
 
   /** [FranceConnect] Participation familiale EAJE */
@@ -235,6 +319,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
   }
 
+  /** [NIR] Statut prime d'activité */
+  async prime_activite_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/prime_activite/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/prime_activite/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
+  }
+
   /** [FranceConnect] Quotient familial CAF & MSA */
   async quotient_familial(options: { version?: number; recipient?: string; delegation_id?: string; annee?: string; mois?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
@@ -263,6 +361,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance, 'annee': options.annee, 'mois': options.mois } });
   }
 
+  /** [NIR] Quotient familial CAF & MSA */
+  async quotient_familial_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[]; annee?: string; mois?: string }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/quotient_familial/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/quotient_familial/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms, 'annee': options.annee, 'mois': options.mois } });
+  }
+
   /** [FranceConnect] Statut revenu de solidarité active (RSA) */
   async revenu_solidarite_active(options: { version?: number; recipient?: string; delegation_id?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
@@ -289,5 +401,19 @@ export class Dss {
       }
     })();
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance } });
+  }
+
+  /** [NIR] Statut revenu de solidarité active (RSA) */
+  async revenu_solidarite_active_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[] }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/revenu_solidarite_active/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/revenu_solidarite_active/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms } });
   }
 }

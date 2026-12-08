@@ -303,32 +303,55 @@ shared:
   api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_civility:
     - revenu_solidarite_active
     - revenu_solidarite_active_majoration
+  api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_nir:
+    - revenu_solidarite_active
+    - revenu_solidarite_active_majoration
+    - revenu_solidarite_active_modalite_appel_nir
   api_particulier/v3_and_more/cnav/prime_activite_with_france_connect:
     - prime_activite
     - prime_activite_majoration
   api_particulier/v3_and_more/cnav/prime_activite_with_civility:
     - prime_activite
     - prime_activite_majoration
+  api_particulier/v3_and_more/cnav/prime_activite_with_nir:
+    - prime_activite
+    - prime_activite_majoration
+    - prime_activite_modalite_appel_nir
   api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_civility:
     - allocation_soutien_familial
   api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_france_connect:
     - allocation_soutien_familial
+  api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_nir:
+    - allocation_soutien_familial
+    - allocation_soutien_familial_modalite_appel_nir
   api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_civility:
     - allocation_adulte_handicape
   api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_france_connect:
     - allocation_adulte_handicape
+  api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_nir:
+    - allocation_adulte_handicape
+    - allocation_adulte_handicape_modalite_appel_nir
   api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_civility:
     - cnav_allocation_enfant_handicape
   api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_france_connect:
     - cnav_allocation_enfant_handicape
+  api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_nir:
+    - cnav_allocation_enfant_handicape
+    - cnav_allocation_enfant_handicape_modalite_appel_nir
   api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_civility:
     - cnav_allocation_rentree_scolaire
   api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_france_connect:
     - cnav_allocation_rentree_scolaire
+  api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_nir:
+    - cnav_allocation_rentree_scolaire
+    - cnav_allocation_rentree_scolaire_modalite_appel_nir
   api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_civility:
     - complementaire_sante_solidaire
   api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_france_connect:
     - complementaire_sante_solidaire
+  api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_nir:
+    - complementaire_sante_solidaire
+    - complementaire_sante_solidaire_modalite_appel_nir
   api_particulier/v3_and_more/cnav/quotient_familial_with_civility:
     - cnaf_quotient_familial
     - cnaf_allocataires
@@ -339,6 +362,12 @@ shared:
     - cnaf_allocataires
     - cnaf_enfants
     - cnaf_adresse
+  api_particulier/v3_and_more/cnav/quotient_familial_with_nir:
+    - cnaf_quotient_familial
+    - cnaf_allocataires
+    - cnaf_enfants
+    - cnaf_adresse
+    - cnaf_quotient_familial_modalite_appel_nir
   api_particulier/v3_and_more/cnous/etudiant_boursier_with_ine:
     - cnous_statut_boursier
     - cnous_echelon_bourse
@@ -387,6 +416,10 @@ shared:
   api_particulier/v3_and_more/cnav/foyer_rsa_with_france_connect:
     - cnav_foyer_rsa_beneficiaires
     - cnav_foyer_rsa_personnes_a_charge
+  api_particulier/v3_and_more/cnav/foyer_rsa_with_nir:
+    - cnav_foyer_rsa_beneficiaires
+    - cnav_foyer_rsa_personnes_a_charge
+    - cnav_foyer_rsa_modalite_appel_nir
   api_particulier/v3_and_more/sdh/statut_sportif_with_identifiant:
     - sdh_statut_sportif_identite
     - sdh_statut_sportif_est_sportif_de_haut_niveau

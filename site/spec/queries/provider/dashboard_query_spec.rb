@@ -486,7 +486,8 @@ RSpec.describe Provider::DashboardQuery do
     it 'sums each modality over the endpoints' do
       expect(query.success_per_modality).to match([
         include(modality: 'civility', total: 2, success: 1, not_found: 1),
-        include(modality: 'france_connect', total: 1, success: 0, not_found: 1)
+        include(modality: 'france_connect', total: 1, success: 0, not_found: 1),
+        include(modality: 'nir', total: 0)
       ])
     end
 
@@ -497,9 +498,10 @@ RSpec.describe Provider::DashboardQuery do
         ['Quotient familial CAF & MSA', 'civility', 1],
         ['Quotient familial CAF & MSA', 'france_connect', 1],
         ["Statut prime d'activité", 'civility', 1],
-        ["Statut prime d'activité", 'france_connect', 0]
+        ["Statut prime d'activité", 'france_connect', 0],
+        ['Quotient familial CAF & MSA', 'nir', 0]
       )
-      expect(rows).to eq(rows.sort_by { |endpoint, modality, _| [endpoint, %w[civility france_connect].index(modality)] })
+      expect(rows).to eq(rows.sort_by { |endpoint, modality, _| [endpoint, %w[civility france_connect nir].index(modality)] })
     end
 
     it 'keeps to the endpoints selected in the filter' do
@@ -507,7 +509,8 @@ RSpec.describe Provider::DashboardQuery do
 
       expect(described_class.new(provider, narrow).success_per_endpoint_and_modality.map { |row| row.values_at(:endpoint, :modality, :total) }).to eq([
         ["Statut prime d'activité", 'civility', 1],
-        ["Statut prime d'activité", 'france_connect', 0]
+        ["Statut prime d'activité", 'france_connect', 0],
+        ["Statut prime d'activité", 'nir', 0]
       ])
     end
   end

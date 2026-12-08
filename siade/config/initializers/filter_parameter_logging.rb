@@ -24,6 +24,7 @@ Rails.application.config.filter_parameters += %i[
   codeCogInseeCommuneNaissance
 
   ine
+  nir
 
   numeroFiscal
   referenceAvis

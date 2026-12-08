@@ -1,3 +1,9 @@
+- date: 2026-12-08
+  scope: api_particulier
+  title: "API CNAF & MSA : appel avec le NIR"
+  description: |
+    Les API [quotient familial](<%= endpoint_path(uid: 'cnav/quotient_familial') %>), [RSA](<%= endpoint_path(uid: 'cnav/revenu_solidarite_active') %>), [composition du foyer RSA](<%= endpoint_path(uid: 'cnav/foyer_rsa') %>), [prime d'activité](<%= endpoint_path(uid: 'cnav/prime_activite') %>), [AAH](<%= endpoint_path(uid: 'cnav/allocation_adulte_handicape') %>), [AEEH](<%= endpoint_path(uid: 'cnav/aeeh') %>), [ASF](<%= endpoint_path(uid: 'cnav/allocation_soutien_familial') %>), [ARS](<%= endpoint_path(uid: 'cnav/allocation_rentree_scolaire') %>) et [complémentaire santé solidaire](<%= endpoint_path(uid: 'cnav/complementaire_sante_solidaire') %>) sont désormais appelables avec le NIR (13 caractères, sans la clé de contrôle) et le nom de naissance, sur une route `/nir` dédiée. Cette modalité est réservée aux administrations autorisées à traiter le NIR par le décret n° 2019-341 du 19 avril 2019 : elle nécessite un scope propre à chaque API, à demander dans l'habilitation. Un NIR mal formaté est refusé avec une erreur `422` (code `00357`).
+
 - date: 2026-11-26
   scope: api_particulier
   title: "Nouvelle API : composition du foyer RSA (CNAV)"

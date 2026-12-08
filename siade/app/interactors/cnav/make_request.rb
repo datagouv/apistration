@@ -15,6 +15,8 @@ class CNAV::MakeRequest < MakeRequest::Get
 
   # rubocop:disable Metrics/AbcSize
   def mocking_params
+    return nir_mocking_params if nir_mode?
+
     {
       nomNaissance: context.params[:nom_naissance],
       nomUsage: context.params[:nom_usage],
@@ -31,6 +33,8 @@ class CNAV::MakeRequest < MakeRequest::Get
   end
 
   def mocking_params_v2
+    return nir_mocking_params if nir_mode?
+
     {
       nomUsage: context.params[:nom_usage],
       nomNaissance: context.params[:nom_naissance],
@@ -56,6 +60,8 @@ class CNAV::MakeRequest < MakeRequest::Get
 
   # rubocop:disable-next Metrics/AbcSize
   def request_params
+    return nir_request_params if nir_mode?
+
     {
       nomUsage: transliterate(context.params[:nom_usage]),
       nomNaissance: transliterate(context.params[:nom_naissance]),
@@ -70,6 +76,26 @@ class CNAV::MakeRequest < MakeRequest::Get
   end
 
   private
+
+  def nir_mode?
+    context.params[:nir].present?
+  end
+
+  def nir_request_params
+    {
+      numAssure: context.params[:nir].upcase,
+      nomNaissance: transliterate(context.params[:nom_naissance]),
+      listePrenoms: transliterate(liste_prenoms)
+    }.compact
+  end
+
+  def nir_mocking_params
+    {
+      nir: context.params[:nir],
+      nomNaissance: context.params[:nom_naissance],
+      prenoms: context.params[:prenoms]
+    }.compact_blank
+  end
 
   def token
     context.token

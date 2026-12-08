@@ -41,6 +41,7 @@ class UnprocessableEntityError < ApplicationError
       annee_cnav: '00356',
       mois: '00354',
       periode_cnav: '00355',
+      nir: '00357',
       # MESRI / MEN / CNOUS
       ine: '00360',
       first_names: '00367',

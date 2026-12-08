@@ -126,6 +126,7 @@ test:
         routes:
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_nir#show'
           - 'api_particulier/v2/cnav/complementaire_sante_solidaire#show'
 
     with_documents_proxy:
@@ -305,6 +306,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir#show'
           - 'api_particulier/v2/cnav/quotient_familial_v2#show'
 
     securite_sociale_complementaire_sante_solidaire:
@@ -318,6 +320,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/complementaire_sante_solidaire_with_nir#show'
           - 'api_particulier/v2/cnav/complementaire_sante_solidaire#show'
 
     cnaf_msa_revenu_solidarite_active:
@@ -331,6 +334,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_nir#show'
           - 'api_particulier/v2/cnav/revenu_solidarite_active#show'
 
     cnaf_msa_allocation_soutien_familial:
@@ -344,6 +348,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/allocation_soutien_familial_with_nir#show'
           - 'api_particulier/v2/cnav/allocation_soutien_familial#show'
 
     cnaf_msa_allocation_adulte_handicape:
@@ -357,6 +362,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/allocation_adulte_handicape_with_nir#show'
           - 'api_particulier/v2/cnav/allocation_adulte_handicape#show'
 
     cnaf_msa_prime_activite:
@@ -370,6 +376,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/prime_activite_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/prime_activite_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/prime_activite_with_nir#show'
           - 'api_particulier/v2/cnav/prime_activite#show'
 
     cnaf_msa_participation_familiale_eaje:
@@ -395,6 +402,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/allocation_enfant_handicape_with_nir#show'
 
     cnav_allocation_rentree_scolaire:
       kind: 'cnav'
@@ -407,6 +415,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/allocation_rentree_scolaire_with_nir#show'
 
     sdh_statut_sportif:
       kind: 'make_request'

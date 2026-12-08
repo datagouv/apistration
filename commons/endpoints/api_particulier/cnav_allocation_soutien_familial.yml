@@ -30,7 +30,7 @@ fiche:
         {:.fr-highlight.fr-highlight--caution}
         > ⚠️ Les enfants en garde partagée (résidence alternée) ne sont pas couverts&nbsp;: l'API ne peut pas être appelée avec leur identité.
 
-        Cette API propose deux modalités d'appel :
+        Cette API propose trois modalités d'appel :
         <p class="fr-badge fr-badge--blue-ecume">![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="20px"} FranceConnect</p>
         **Avec la [modalité d'appel FranceConnect](<%= cas_usage_path('modalite_appel_france_connect') %>)**.
 
@@ -51,6 +51,16 @@ fiche:
         <sup>4</sup> Fortement recommandé pour optimiser l'identification du particulier.
         </span>
 
+        <p class="fr-badge fr-badge--purple-glycine">NIR</p>
+        **Avec le numéro d'inscription au répertoire (NIR)**, réservée aux administrations autorisées à traiter le NIR par le décret n° 2019-341 du 19 avril 2019. Cette modalité nécessite un scope dédié, à demander dans l'habilitation&nbsp;:
+        - NIR de la personne, **sans la clé de contrôle** (13 caractères ; `2A` ou `2B` pour un département de naissance en Corse)<sup>1</sup>&nbsp;;
+        - Nom de naissance<sup>1</sup>, à transmettre exactement tel qu'enregistré : un nom composé doit être complet. Les accents sont ignorés&nbsp;;
+        - Prénoms, facultatifs.
+
+        <span class="fr-text--xs fr-m-0">
+        <sup>1</sup> Obligatoire
+        </span>
+
        
     data:
       description: |+
@@ -66,9 +76,11 @@ fiche:
     call_id: 
       - Identité pivot
       - FranceConnect
+      - NIR
     parameters: 
       - Identité pivot
       - FranceConnect
+      - NIR
     faq:
       - q: <a name="poids-parametres-identification"></a> Quels paramètres ont le plus de poids dans l'algorithme d'identification ?
         a: |+
@@ -106,6 +118,10 @@ fiche:
           `meta.origin` et `meta.provider` coexistent car ils ne disent pas la même chose : `meta.provider` reste l'émetteur du code d'erreur dans la nomenclature des erreurs, qui ne désigne pas toujours l'organisme qui a répondu (un allocataire non référencé porte par exemple le fournisseur `CNAF & MSA` et l'origine `RNCPS`).
 
     historique: |+
+      **08/12/2026 — Appel avec le NIR**
+
+      L'API est appelable avec le NIR et le nom de naissance sur `/v3/dss/allocation_soutien_familial/nir`, pour les administrations autorisées à traiter le NIR et disposant du scope dédié. [En savoir plus](#parameters_details).
+
       **15/10/2026 — Origine des erreurs 404**
 
       Les erreurs `404` précisent désormais dans `meta.origin` l'organisme qui a répondu (RNCPS, CNAF ou MSA). [En savoir plus](#origine-erreur-404).

@@ -38,6 +38,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
       end
 
+      # [NIR] Statut allocation adulte handicapé (AAH)
+      # Logical endpoint: /dss/allocation_adulte_handicape/nir
+      # Versions available: [3] — default: 3
+      def allocation_adulte_handicape_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/allocation_adulte_handicape/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_adulte_handicape/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
+      end
+
       # [FranceConnect] Statut allocation d'éducation de l'enfant handicapé (AEEH)
       # Logical endpoint: /dss/allocation_enfant_handicape/france_connect
       # Versions available: [3] — default: 3
@@ -64,6 +78,20 @@ module ApiParticulier
             raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_enfant_handicape/identite; supported: [3]"
           end
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
+      end
+
+      # [NIR] Statut allocation d'éducation de l'enfant handicapé (AEEH)
+      # Logical endpoint: /dss/allocation_enfant_handicape/nir
+      # Versions available: [3] — default: 3
+      def allocation_enfant_handicape_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/allocation_enfant_handicape/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_enfant_handicape/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
       end
 
       # [FranceConnect] Statut allocation de rentrée scolaire (ARS)
@@ -94,6 +122,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
       end
 
+      # [NIR] Statut allocation de rentrée scolaire (ARS)
+      # Logical endpoint: /dss/allocation_rentree_scolaire/nir
+      # Versions available: [3] — default: 3
+      def allocation_rentree_scolaire_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/allocation_rentree_scolaire/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_rentree_scolaire/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
+      end
+
       # [FranceConnect] Statut allocation de soutien familial (ASF)
       # Logical endpoint: /dss/allocation_soutien_familial/france_connect
       # Versions available: [3] — default: 3
@@ -120,6 +162,20 @@ module ApiParticulier
             raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_soutien_familial/identite; supported: [3]"
           end
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
+      end
+
+      # [NIR] Statut allocation de soutien familial (ASF)
+      # Logical endpoint: /dss/allocation_soutien_familial/nir
+      # Versions available: [3] — default: 3
+      def allocation_soutien_familial_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/allocation_soutien_familial/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/allocation_soutien_familial/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
       end
 
       # [FranceConnect] Statut complémentaire santé solidaire (C2S)
@@ -150,6 +206,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
       end
 
+      # [NIR] Statut complémentaire santé solidaire (C2S)
+      # Logical endpoint: /dss/complementaire_sante_solidaire/nir
+      # Versions available: [3] — default: 3
+      def complementaire_sante_solidaire_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/complementaire_sante_solidaire/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/complementaire_sante_solidaire/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
+      end
+
       # [FranceConnect] Composition du foyer RSA
       # Logical endpoint: /dss/foyer_rsa/france_connect
       # Versions available: [3] — default: 3
@@ -176,6 +246,20 @@ module ApiParticulier
             raise ArgumentError, "version #{version.inspect} not available for /dss/foyer_rsa/identite; supported: [3]"
           end
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
+      end
+
+      # [NIR] Composition du foyer RSA
+      # Logical endpoint: /dss/foyer_rsa/nir
+      # Versions available: [3] — default: 3
+      def foyer_rsa_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/foyer_rsa/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/foyer_rsa/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
       end
 
       # [FranceConnect] Participation familiale EAJE
@@ -234,6 +318,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
       end
 
+      # [NIR] Statut prime d'activité
+      # Logical endpoint: /dss/prime_activite/nir
+      # Versions available: [3] — default: 3
+      def prime_activite_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/prime_activite/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/prime_activite/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
+      end
+
       # [FranceConnect] Quotient familial CAF & MSA
       # Logical endpoint: /dss/quotient_familial/france_connect
       # Versions available: [3] — default: 3
@@ -262,6 +360,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance, "annee" => annee, "mois" => mois }.compact)
       end
 
+      # [NIR] Quotient familial CAF & MSA
+      # Logical endpoint: /dss/quotient_familial/nir
+      # Versions available: [3] — default: 3
+      def quotient_familial_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil, annee: nil, mois: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/quotient_familial/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/quotient_familial/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms, "annee" => annee, "mois" => mois }.compact)
+      end
+
       # [FranceConnect] Statut revenu de solidarité active (RSA)
       # Logical endpoint: /dss/revenu_solidarite_active/france_connect
       # Versions available: [3] — default: 3
@@ -288,6 +400,20 @@ module ApiParticulier
             raise ArgumentError, "version #{version.inspect} not available for /dss/revenu_solidarite_active/identite; supported: [3]"
           end
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance }.compact)
+      end
+
+      # [NIR] Statut revenu de solidarité active (RSA)
+      # Logical endpoint: /dss/revenu_solidarite_active/nir
+      # Versions available: [3] — default: 3
+      def revenu_solidarite_active_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/revenu_solidarite_active/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/revenu_solidarite_active/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms }.compact)
       end
     end
   end
