@@ -305,6 +305,7 @@ shared:
         routes:
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility#show'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect#show'
+          - 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir#show'
           - 'api_particulier/v2/cnav/quotient_familial_v2#show'
 
     securite_sociale_complementaire_sante_solidaire:

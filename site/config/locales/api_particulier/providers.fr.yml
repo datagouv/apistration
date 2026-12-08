@@ -10,6 +10,7 @@ fr:
           - cnaf_attestation_droits
           - cnaf_enfants
           - cnaf_quotient_familial
+          - cnaf_quotient_familial_modalite_appel_nir
 
           - allocation_adulte_handicape
           - allocation_soutien_familial
@@ -29,6 +30,7 @@ fr:
           - 'api_particulier/v2/cnav/quotient_familial_v2'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility'
           - 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect'
+          - 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir'
 
           - 'api_particulier/v2/cnav/revenu_solidarite_active'
           - 'api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_france_connect'

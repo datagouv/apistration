@@ -236,6 +236,8 @@ fr:
         scope:
           cnaf_quotient_familial:
             label: CNAF & MSA || API Quotient familial || QF
+          cnaf_quotient_familial_modalite_appel_nir:
+            label: CNAF & MSA || API Quotient familial || Modalité d'appel NIR
           cnaf_allocataires:
             label: CNAF & MSA || API Quotient familial || Identités allocataire et conjoint
           cnaf_enfants:
