@@ -578,7 +578,7 @@ fr:
         title: Documentation OpenAPI (Swagger)
         description: |-
           Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
+          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc<span class='fr-sr-only'> (nouvelle fenêtre)</span></a> et se base sur le fichier OpenAPI.
         editor:
           title: Swagger — API Éditeur
           intro_html: |-
