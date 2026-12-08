@@ -35,14 +35,14 @@ class APIEntreprise::PagesController < APIEntrepriseController
   end
 
   def redoc_editor
-    render 'shared/pages/redoc_editor'
+    render 'shared/pages/redoc', locals: { title: t('shared.pages.redoc.editor.title'), intro: t('shared.pages.redoc.editor.intro_html') }
   end
 
   private
 
   def page_layout
     case action_name
-    when 'home', 'newsletter', 'redoc_editor'
+    when 'home', 'newsletter'
       'api_entreprise/no_container'
     end
   end

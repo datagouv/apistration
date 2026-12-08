@@ -1,13 +1,8 @@
+<%# locals: (title: nil, intro: nil) -%>
 <div class="fr-container">
-  <div class="">
-    <h1>
-      <%= t('.title') %>
-    </h1>
+  <h1><%= title || t('.title') %></h1>
 
-    <p>
-      <%= t('.description', api_name: api_name).html_safe %>
-    </p>
-  </div>
+  <p><%= intro || t('.description', api_name:).html_safe %></p>
 </div>
 
 <div class="fr-mt-5w" id="redoc_container">
@@ -15,10 +10,8 @@
 
 <script>
   function initRedoc() {
-    var uri = '<%= namespace == "api_particulier" ? openapi_definition_path : openapi_without_deprecated_definition_path %>';
-
     Redoc.init(
-      uri,
+      '<%= redoc_spec_path %>',
       {
         jsonSampleExpandLevel: 'all',
         expandResponses: '200',
@@ -39,4 +32,3 @@
 
   document.documentElement.firstChild.appendChild(redocScript);
 </script>
-
