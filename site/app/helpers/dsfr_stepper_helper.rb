@@ -2,7 +2,7 @@ module DsfrStepperHelper
   def dsfr_stepper(current_step:, steps:)
     content_tag(:div, class: 'fr-stepper') do
       [
-        dsfr_stepper_title(current_step),
+        dsfr_stepper_title(current_step, steps),
         dsfr_stepper_steps(current_step, steps),
         dsfr_stepper_details(current_step, steps)
       ].join(' ').html_safe
@@ -11,11 +11,15 @@ module DsfrStepperHelper
 
   private
 
-  def dsfr_stepper_title(current_step)
+  def dsfr_stepper_title(current_step, steps)
     content_tag(:h2, class: 'fr-stepper__title') do
-      [
-        current_step
-      ].join(' ').html_safe
+      safe_join(
+        [
+          current_step,
+          content_tag(:span, I18n.t('shared.wizard.state', current: stepper_step_number(current_step, steps), total: steps.size), class: 'fr-stepper__state')
+        ],
+        ' '
+      )
     end
   end
 

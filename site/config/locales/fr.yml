@@ -241,6 +241,7 @@ fr:
             confirm: Êtes-vous sûr de vouloir transférer votre jeton à cette adresse ?
     wizard:
       next_step: "Étape suivante :"
+      state: Étape %{current} sur %{total}
     prolong_token_wizard:
       display_cta: Prolonger le jeton
       requires_update_cta: Terminer la mise à jour pour prolonger votre jeton
