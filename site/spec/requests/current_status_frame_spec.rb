@@ -24,6 +24,19 @@ RSpec.describe 'Current status frame' do
         expect(response.body).to include('<turbo-frame id="current_status-mobile">')
       end
 
+      it 'answers a scanner sending non UTF-8 bytes in the Turbo-Frame header with the default frame' do
+        get path, headers: { 'Turbo-Frame' => "\xC3\xA9\xFF".b }
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include('<turbo-frame id="current_status">')
+      end
+
+      it 'does not reflect a frame id the header never asks for' do
+        get path, headers: { 'Turbo-Frame' => 'injected' }
+
+        expect(response.body).to include('<turbo-frame id="current_status">')
+      end
+
       it 'keeps the default frame id when the page is opened directly' do
         get path
 

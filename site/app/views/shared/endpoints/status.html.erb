@@ -1,4 +1,4 @@
-<turbo-frame id="<%= turbo_frame_request_id.presence || 'endpoint_status' %>">
+<turbo-frame id="<%= requested_turbo_frame_id('endpoint_status', 'details_mobile_status', 'details_desktop_status') %>">
   <% if @endpoint.ping_url %>
     <div class="fr-pb-1w">
       <%= t('.real_time') %> :
