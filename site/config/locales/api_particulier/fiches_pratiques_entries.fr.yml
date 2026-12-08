@@ -71,7 +71,7 @@ fr:
             {:.fr-h6}
             ### <a name="liste-api-particulier-franceconnectees"></a>Liste des API FranceConnectées
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Liste des API FranceConnectées" row-headers="true"}
             |  API du bouquet API Particulier |   Modalité d'appel <br/>Identité pivot ou Indentifiant   | Modalité d'appel <br/>FranceConnect |
             | :--------------- | :--------------------------------: | :-----------: |
             |  **Quotient familial MSA & CAF** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
@@ -239,7 +239,7 @@ fr:
             {:.fr-h3}
             ## <a name="4-synthese"></a>Synthèse : FranceConnect VS les autres modalités
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Synthèse : FranceConnect et les autres modalités d'appel" row-headers="true"}
             |   |   Modalité d'appel <br/>Identité pivot ou Indentifiant   | Modalité d'appel <br/>FranceConnect |
             | :--------------- | :--------------------------------: | :-----------: |
             |  **Action de l'usager** | L'usager renseigne ses informations identifiantes | L'usager se connecte à FranceConnect |

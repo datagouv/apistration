@@ -113,7 +113,7 @@ fr:
             {:.fr-h5}
             ### Parfois au travers d’un éditeur de logiciel :
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Éditeurs ayant intégré l'API Entreprise" row-headers="true"}
             | Éditeurs ayant intégré l'API Entreprise                                             |                                          Solution                                                                            |                     Cas d'usage                       |
             | ----------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------:|
             | **Démarches Simplifiées** <br> Service opéré par l'État (DINUM)                                               | [demarches-simplifiees.fr](www.demarches-simplifiees.fr/){:target="_blank"}                 |        Application en ligne de création de formulaire, prête à l'emploi, et mise à disposition de l'ensemble des organismes publics.      |

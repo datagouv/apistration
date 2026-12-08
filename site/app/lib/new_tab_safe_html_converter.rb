@@ -1,6 +1,8 @@
 require 'kramdown'
 
 class NewTabSafeHtmlConverter < Kramdown::Converter::Html
+  DSFR_TABLE_OPTIONS = %w[class caption row-headers].freeze
+
   def convert_a(element, indent)
     protect_window_opener(element)
     super
@@ -14,16 +16,37 @@ class NewTabSafeHtmlConverter < Kramdown::Converter::Html
   def convert_table(element, indent)
     return super unless dsfr_table?(element)
 
-    classes = element.attr.delete('class')
-    caption = element.attr.delete('caption')
-    table = with_caption(super, caption)
-    element.attr['class'] = classes
-    element.attr['caption'] = caption if caption
+    options = element.attr.dup
+    element.attr.except!(*DSFR_TABLE_OPTIONS)
+    element.options[:dsfr] = { row_headers: options['row-headers'] == 'true' }
+    table = with_caption(super, options['caption'])
+    element.attr.replace(options)
 
-    dsfr_table_block(classes, table)
+    dsfr_table_block(options['class'], table)
+  end
+
+  def convert_td(element, indent)
+    table, section, row = @stack.last(3)
+    return super unless table.options[:dsfr]
+
+    if section.type == :thead
+      element.children.empty? ? dsfr_cell(:td, nil, element, indent) : dsfr_cell(:th, 'col', element, indent)
+    elsif table.options[:dsfr][:row_headers] && row.children.first.equal?(element)
+      dsfr_cell(:th, 'row', element, indent)
+    else
+      super
+    end
   end
 
   private
+
+  def dsfr_cell(name, scope, element, indent)
+    table, _section, row = @stack.last(3)
+    attributes = element.attr.merge('scope' => scope).compact
+    alignment = table.options[:alignment][row.children.index(element)]
+    attributes['style'] = "text-align: #{alignment}" unless alignment == :default
+    format_as_block_html(name, attributes, inner(element, indent), indent)
+  end
 
   def dsfr_table_block(classes, table)
     <<~HTML
