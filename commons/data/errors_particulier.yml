@@ -664,6 +664,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_allocation_adulte_handicape_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_allocation_enfant_handicape_with_civility:
     provider: Sécurité sociale
     errors:
@@ -1004,6 +1115,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_allocation_enfant_handicape_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_allocation_rentree_scolaire_with_civility:
     provider: Sécurité sociale
     errors:
@@ -1344,6 +1566,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_allocation_rentree_scolaire_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_allocation_soutien_familial_with_civility:
     provider: Sécurité sociale
     errors:
@@ -1684,6 +2017,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_allocation_soutien_familial_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_complementaire_sante_solidaire_with_civility:
     provider: Sécurité sociale
     errors:
@@ -2024,6 +2468,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_complementaire_sante_solidaire_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_foyer_rsa_with_civility:
     provider: Sécurité sociale
     errors:
@@ -2376,6 +2931,123 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_foyer_rsa_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '37003'
+        title: Absence de droit au RSA
+        detail: La personne a été identifiée mais aucun droit au revenu de solidarité
+          active n'a été trouvé pour son foyer.
+        meta:
+          provider: CNAV
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_participation_familiale_eaje_with_civility:
     provider: Sécurité sociale
     errors:
@@ -3068,6 +3740,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_prime_activite_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnav_quotient_familial_with_civility:
     provider: CNAF & MSA
     errors:
@@ -3925,6 +4708,117 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: FranceConnect
+  api_particulier_v3_cnav_revenu_solidarite_active_with_nir:
+    provider: Sécurité sociale
+    errors:
+      '422':
+      - code: '00357'
+        title: Entité non traitable
+        detail: 'Le NIR n''est pas correctement formaté : 13 caractères attendus,
+          sans la clé de contrôle (ex : 1800675123456, 2A et 2B acceptés pour la Corse).'
+      - code: '00367'
+        title: Entité non traitable
+        detail: Le ou les prénoms sont manquants.
+      - code: '00405'
+        title: Entité non traitable
+        detail: 'Le request_id n''est pas correctement formaté : l''en-tête X-Request-Id,
+          s''il est fourni, doit être un UUID v4'
+      - code: '00420'
+        title: Entité non traitable
+        detail: Le nom de naissance est manquant
+      - code: '36560'
+        title: Identité non reconnue par le fournisseur de données
+        detail: Les paramètres d'identité fournis ne correspondent à aucune personne
+          connue du fournisseur de données.
+        meta:
+          provider: Sécurité sociale
+      - code: '36561'
+        title: Paramètres de civilité refusés par le fournisseur de données
+        detail: Un ou plusieurs paramètres de civilité ont été refusés par le fournisseur
+          de données.
+        meta:
+          provider: Sécurité sociale
+      '404':
+      - code: '10003'
+        title: Dossier allocataire absent MSA
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la MSA.
+        meta:
+          provider: MSA
+          origin: MSA
+      - code: '23003'
+        title: Dossier allocataire absent CNAF
+        detail: Le dossier allocataire n'a pas été trouvé auprès de la CNAF.
+        meta:
+          provider: CNAF
+          origin: CNAF
+      - code: '35003'
+        title: Allocataire non référencé
+        detail: L'allocataire n'est pas référencé auprès des caisses éligibles
+        meta:
+          provider: CNAF & MSA
+          origin: RNCPS
+      - code: '40003'
+        title: Dossier allocataire absent RNCPS
+        detail: Le dossier allocataire n'a pas été trouvé auprès du RNCPS.
+        meta:
+          provider: RNCPS
+          origin: RNCPS
+      '502':
+      - code: '36000'
+        title: Erreur interne du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          a été identifié comme étant une erreur interne. Si le problème persiste,
+          consultez la page de status ou contactez nous sur le support.
+        meta:
+          provider: Sécurité sociale
+      - code: '36001'
+        title: Service non disponible
+        detail: Service du fournisseur de données temporairement indisponible ou en
+          maintenance.
+        meta:
+          provider: Sécurité sociale
+      - code: '36004'
+        title: Erreur de résolution DNS
+        detail: Problème de résolution DNS de l'adresse du serveur
+        meta:
+          provider: Sécurité sociale
+      - code: '36008'
+        title: 'Erreur auprès du fournisseur de données : trop de requêtes'
+        detail: 'Erreur de fournisseur de donnée : Trop de requêtes effectuées, veuillez
+          réessayer plus tard.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36009'
+        title: Erreur de connexion sécurisée (TLS) avec le fournisseur de données
+        detail: 'La connexion sécurisée avec le fournisseur de données n''a pas pu
+          être établie : certificat invalide ou expiré, ou échec de la négociation
+          TLS. L''équipe technique a été notifiée de cette erreur pour investigation.'
+        meta:
+          provider: Sécurité sociale
+      - code: '36011'
+        title: Erreur temporaire du fournisseur de données
+        detail: Merci de réessayer dans quelques instants
+        meta:
+          provider: Sécurité sociale
+      - code: '36999'
+        title: Erreur inconnue du fournisseur de données
+        detail: La réponse retournée par le fournisseur de données est invalide et
+          inconnue de notre service. L'équipe technique a été notifiée de cette erreur
+          pour investigation.
+        meta:
+          provider: Sécurité sociale
+      '503':
+      - code: '36020'
+        title: Maintenance du fournisseur de données
+        detail: Le fournisseur de données semble être en maintenance
+        meta:
+          provider: Sécurité sociale
+      '504':
+      - code: '36002'
+        title: Intermédiaire hors-délai
+        detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
+        meta:
+          provider: Sécurité sociale
   api_particulier_v3_cnous_etudiant_boursier_with_civility:
     provider: CNOUS
     errors:
