@@ -17,7 +17,9 @@ class CNAV::QuotientFamilialV2::BuildResource < BuildResource
       annee: annee_demande.to_i,
       mois: mois_demande.to_i,
       annee_calcul:,
-      mois_calcul:
+      mois_calcul:,
+      annee_validite:,
+      mois_validite:
     }
   end
 
@@ -74,15 +76,19 @@ class CNAV::QuotientFamilialV2::BuildResource < BuildResource
   end
 
   def annee_calcul
-    return Time.zone.now.year if msa?
-
-    json_body['annee']
+    Time.zone.now.year if msa?
   end
 
   def mois_calcul
-    return Time.zone.now.month if msa?
+    Time.zone.now.month if msa?
+  end
 
-    json_body['mois']
+  def annee_validite
+    json_body['annee'] unless msa?
+  end
+
+  def mois_validite
+    json_body['mois'] unless msa?
   end
 
   def msa?

@@ -87,8 +87,10 @@ RSpec.describe CNAV::QuotientFamilialV2::BuildResource, type: :build_resource do
             valeur: 464,
             annee: 2023,
             mois: 6,
-            annee_calcul: 2021,
-            mois_calcul: 3
+            annee_calcul: nil,
+            mois_calcul: nil,
+            annee_validite: 2021,
+            mois_validite: 3
           }
         }
       )
@@ -141,8 +143,10 @@ RSpec.describe CNAV::QuotientFamilialV2::BuildResource, type: :build_resource do
             valeur: 464,
             annee: 2023,
             mois: 6,
-            annee_calcul: 2021,
-            mois_calcul: 3
+            annee_calcul: nil,
+            mois_calcul: nil,
+            annee_validite: 2021,
+            mois_validite: 3
           }
         }
       )
@@ -218,8 +222,10 @@ RSpec.describe CNAV::QuotientFamilialV2::BuildResource, type: :build_resource do
             valeur: 464,
             annee: Time.zone.today.year.to_i,
             mois: Time.zone.today.month.to_i,
-            annee_calcul: 2021,
-            mois_calcul: 3
+            annee_calcul: nil,
+            mois_calcul: nil,
+            annee_validite: 2021,
+            mois_validite: 3
           }
         }
       )
