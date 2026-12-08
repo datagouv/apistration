@@ -41,6 +41,7 @@ scope path: 'v:api_version', constraints: APIParticulierDomainConstraint.new(v3_
 
   get 'dss/quotient_familial/identite', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility#show'
   get 'dss/quotient_familial/france_connect', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect#show'
+  get 'dss/quotient_familial/nir', to: 'api_particulier/v3_and_more/cnav/quotient_familial_with_nir#show'
 
   get 'dss/participation_familiale_eaje/identite', to: 'api_particulier/v3_and_more/cnav/participation_familiale_eaje_with_civility#show'
   get 'dss/participation_familiale_eaje/france_connect', to: 'api_particulier/v3_and_more/cnav/participation_familiale_eaje_with_france_connect#show'

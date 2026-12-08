@@ -1,6 +1,15 @@
 cnav:
   commons:
     cache_duration: "La durée du cache est de 1 heure."
+    parameters:
+      nir:
+        description: "**Numéro d'inscription au répertoire (NIR)** de la personne, sans la clé de contrôle : 13 caractères. Pour une personne née en Corse, le département s'écrit `2A` ou `2B`. L'appel avec le NIR est réservé aux habilitations disposant du scope de modalité d'appel NIR de l'API."
+        example: '1800675123456'
+        pattern: '^[1-478][0-9]{4}([0-9]{2}|2[AaBb])[0-9]{6}$'
+      nir_nom_naissance:
+        description: "**Nom de naissance** de la personne, exactement tel qu'enregistré : un nom composé doit être transmis en entier. Les accents sont ignorés."
+      nir_prenoms:
+        description: "**Liste des prénoms** de la personne. Facultatif avec le NIR."
   eaje:
     title: Participation familiale EAJE
     description: "Participation familiale EAJE"

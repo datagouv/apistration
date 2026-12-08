@@ -10016,6 +10016,608 @@ paths:
                   description: Votre requête est invalide
               schema:
                 "$ref": "#/components/schemas/Error"
+  "/v3/dss/quotient_familial/nir":
+    get:
+      summary: "[NIR] Quotient familial CAF & MSA"
+      tags:
+      - Quotient familial CAF & MSA
+      parameters:
+      - name: recipient
+        in: query
+        description: |-
+          "**Bénéficiaire de l’appel**
+
+          SIRET de l’administration destinatrice des données."
+        example: '13002526500013'
+        required: true
+        schema:
+          type: string
+      - name: delegation_id
+        in: query
+        description: |-
+          "**Identifiant de la délégation éditeur**
+
+          UUID d’une délégation précise, réservé aux jetons éditeur. Optionnel : requis uniquement lorsque plusieurs délégations actives existent pour le même `recipient`, afin de lever l’ambiguïté (cf. erreur 00212)."
+        example: 6f3c8d9a-1b2c-4d5e-8f90-abcdef012345
+        required: false
+        schema:
+          type: string
+      - name: Cache-Control
+        in: header
+        description: Si cette valeur est fixée à "no-cache", le système de cache est
+          alors ignoré et la donnée est directement récupérée depuis le fournisseur
+          de données.
+        schema:
+          type: string
+      - name: nir
+        in: query
+        description: "**Numéro d'inscription au répertoire (NIR)** de la personne,
+          sans la clé de contrôle : 13 caractères. Pour une personne née en Corse,
+          le département s'écrit `2A` ou `2B`. L'appel avec le NIR est réservé aux
+          habilitations disposant du scope de modalité d'appel NIR de l'API."
+        example: '1800675123456'
+        schema:
+          type: string
+          pattern: "^[1-478][0-9]{4}([0-9]{2}|2[AaBb])[0-9]{6}$"
+        required: true
+      - name: nomNaissance
+        in: query
+        description: "**Nom de naissance** de la personne, exactement tel qu'enregistré
+          : un nom composé doit être transmis en entier. Les accents sont ignorés."
+        example: CHAMPION
+        schema:
+          type: string
+        required: true
+      - name: prenoms[]
+        in: query
+        description: "**Liste des prénoms** de la personne. Facultatif avec le NIR."
+        schema:
+          type: array
+          items:
+            type: string
+        style: form
+        explode: true
+        required: false
+      - name: annee
+        in: query
+        description: Année du quotient familial recherché. Si l'année n'est pas renseignée,
+          l'année utilisée par défaut est celle en cours. Le quotient familial est
+          disponible pour le mois en cours et les 23 mois précédents ; une période
+          plus ancienne est refusée avant tout appel au fournisseur.
+        example: 2023
+        required: false
+        schema:
+          type: integer
+      - name: mois
+        in: query
+        description: Mois du quotient familial recherché. Si le mois n'est pas renseigné,
+          le mois utilisé par défaut est celui en cours.
+        example: 12
+        required: false
+        schema:
+          type: integer
+      security:
+      - jwt_bearer_token: []
+      description: "Quotient familial délivré par la CAF ou la MSA et composition
+        de la famille de l'allocataire. \n Pour plus d'informations sur cette API
+        et obtenir un accès en avant-première, veuillez contacter l'équipe API Particulier.
+        \n **Données disponibles en bac à sable :** [liste](https://github.com/datagouv/apistration/blob/develop/mocks/payloads/api_particulier_v2_cnav_quotient_familial_v2)"
+      responses:
+        '401':
+          description: |-
+            Non autorisé
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                invalid_token_error:
+                  value:
+                    errors:
+                    - code: '00101'
+                      title: Interdit
+                      detail: Votre token n'est pas valide
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Interdit
+                  description: Votre token n'est pas valide
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '403':
+          description: |-
+            Accès interdit
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                insufficient_privileges_error:
+                  value:
+                    errors:
+                    - code: '00100'
+                      title: Privilèges insuffisants
+                      detail: Votre token est valide mais vos privilèges sont insuffisants.
+                        Listez vos privilèges sur /api/introspect
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Privilèges insuffisants
+                  description: Votre token est valide mais vos privilèges sont insuffisants.
+                    Listez vos privilèges sur /api/introspect
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '429':
+          description: |-
+            Trop de requêtes
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                too_many_requests_error:
+                  value:
+                    errors:
+                    - code: '00429'
+                      title: Trop de requêtes
+                      detail: Vous avez effectué trop de requêtes
+                      source:
+                      meta: {}
+                  summary: Trop de requêtes
+                  description: Vous avez effectué trop de requêtes
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '200':
+          description: Quotient Familial trouvé
+          headers:
+            X-Response-Cached:
+              schema:
+                type: boolean
+                example: true
+                enum:
+                - true
+                - false
+                default: false
+              description: Indique si la réponse a été caché.
+            X-Cache-Expires-in:
+              schema:
+                type: number
+                nullable: true
+                example: 9001
+              description: Secondes avant que le cache n'expire. Si le cache est vide,
+                ce header est vide (mais présent). La durée du cache est de 24 heure.
+          x-operationId: api_particulier_v3_cnav_quotient_familial_with_nir
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      allocataires:
+                        title: Données d'identité de l'allocataire et du conjoint
+                        type: array
+                        minItems: 1
+                        description: Liste des données d'identité de l'allocataire
+                          appelé et de celles du conjoint le cas échéant. La provenance
+                          de ces données n'est pas sourcée précisément et diffère
+                          selon la CAF ou la MSA. Les membres de la famille listés
+                          sont toujours ceux du mois en cours, y compris en cas d'appel
+                          sur une date antérieure.
+                        items:
+                          type: object
+                          properties:
+                            nom_naissance:
+                              title: Nom de naissance
+                              type: string
+                              description: Nom de naissance de l'allocataire ou du
+                                conjoint.
+                              example: JACQUES
+                            nom_usage:
+                              title: Nom d'usage
+                              type: string
+                              description: Nom d'usage de l'allocataire ou du conjoint.
+                              example: DUPONT
+                              nullable: true
+                            prenoms:
+                              title: Prénoms
+                              type: string
+                              description: Prénoms de l'allocataire ou du conjoint.
+                              example: JEAN-PIERRE THOMAS
+                            date_naissance:
+                              title: Date de naissance
+                              description: Date de naissance de l'allocataire ou du
+                                conjoint au format AAAA-MM-JJ.
+                              type: string
+                              example: '2000-01-20'
+                            sexe:
+                              title: Sexe
+                              type: string
+                              description: Sexe de l'allocataire ou du conjoint.
+                              example: M
+                              enum:
+                              - F
+                              - M
+                        x-scope: cnaf_allocataires
+                      enfants:
+                        title: Données d'identité des enfants
+                        type: array
+                        description: Liste des données d'identité des enfants composant
+                          la famille, le cas échéant. La provenance de ces données
+                          n'est pas sourcée précisément et diffère selon la CAF ou
+                          la MSA. Les membres de la famille listés sont toujours ceux
+                          du mois en cours, y compris en cas d'appel sur une date
+                          antérieure.
+                        items:
+                          type: object
+                          properties:
+                            nom_naissance:
+                              title: Nom de naissance
+                              type: string
+                              description: Nom de naissance de l'enfant.
+                              example: DUPONT
+                            nom_usage:
+                              title: Nom d'usage
+                              type: string
+                              description: Nom d'usage de l'enfant.
+                              example:
+                              nullable: true
+                            prenoms:
+                              title: Prénoms
+                              type: string
+                              description: Prénoms de l'enfant.
+                              example: JEAN-PIERRE THOMAS JUNIOR
+                            date_naissance:
+                              title: Date de naissance
+                              description: Date de naissance de l'enfant au format
+                                AAAA-MM-JJ.
+                              type: string
+                              example: '2000-01-20'
+                            sexe:
+                              title: Sexe
+                              type: string
+                              description: Sexe de l'enfant.
+                              example: M
+                              enum:
+                              - F
+                              - M
+                        x-scope: cnaf_enfants
+                      adresse:
+                        title: Adresse de la famille
+                        type: object
+                        description: Adresse de la famille au format de La Poste.
+                          Cette adresse est déclarative. Si l'usager a changé d'adresse
+                          et n'a pas actualisé son adresse auprès de la CAF ou de
+                          la MSA, l'information sera donc obsolète.
+                        properties:
+                          destinataire:
+                            title: Destinataire
+                            type: string
+                            example: Monsieur JEAN JACQUES
+                            description: Civilité, titre ou qualité, nom et prénom
+                              du destinataire.
+                          complement_information:
+                            title: Complément d'information du destinataire ou point
+                              de remise
+                            type: string
+                            nullable: true
+                            example:
+                          complement_information_geographique:
+                            title: Complément d'information du point géographique
+                            type: string
+                            nullable: true
+                            example:
+                          numero_libelle_voie:
+                            title: Voie
+                            type: string
+                            description: Numéro et libellé de la voie.
+                            example: 1 RUE DE LA GARE
+                            nullable: true
+                          lieu_dit:
+                            title: Lieu-dit
+                            type: string
+                            nullable: true
+                            example:
+                            description: 'Lieu-dit ou service particulier de distribution
+                              : poste restante, boîte postale.'
+                          code_postal_ville:
+                            title: Code postal
+                            type: string
+                            description: Code postal et localité de destination.
+                            example: '75002'
+                          pays:
+                            title: Pays
+                            type: string
+                            example: FRANCE
+                        x-scope: cnaf_adresse
+                        required:
+                        - destinataire
+                        - complement_information
+                        - complement_information_geographique
+                        - numero_libelle_voie
+                        - lieu_dit
+                        - code_postal_ville
+                        - pays
+                      quotient_familial:
+                        title: Informations du quotient familial (QF)
+                        type: object
+                        description: Données relatives à l'attribution du quotient
+                          familial CAF ou MSA.
+                        properties:
+                          fournisseur:
+                            title: Fournisseur du QF
+                            type: string
+                            description: Indique si le quotient familial de l'allocataire
+                              provient de la CAF ou de la MSA.
+                            example: MSA
+                            enum:
+                            - CNAF
+                            - MSA
+                          valeur:
+                            title: Valeur du QF
+                            type: integer
+                            description: Valeur du quotient familial calculée par
+                              la CAF ou la MSA.
+                            example: 1045
+                          annee:
+                            title: Année effective du QF
+                            type: integer
+                            description: "Ce champ indique l'année effective du quotient
+                              familial appelé. C'est-à-dire l'année à laquelle s'applique
+                              le quotient familial. Cette année peut être différente
+                              de l'année de calcul du quotient si ce dernier a été
+                              recalculé suite à la réception d'informations rectifiant
+                              la situation de l'allocataire. \n\n - Si aucune année
+                              et aucun mois n'ont été renseignés en paramètres d'appel,
+                              le quotient familial retourné sera celui du mois de
+                              l'année en cours. - Si aucune année n'a été renseignée
+                              et que le mois est renseigné, le quotient familial retourné
+                              sera celui du mois spécifié pour l'année en cours. En
+                              revanche, si la date finalement composée avec cette
+                              règle s'avère dans le futur (mois postérieur au moins
+                              en cours), l'API renvoie un erreur 400. "
+                            example: 2023
+                          mois:
+                            title: Mois effectif du QF
+                            type: integer
+                            description: "Mois effectif du quotient familial. C'est-à-dire
+                              le mois auquel s'applique le quotient familial. Ce mois
+                              peut être différent du mois de calcul du quotient si
+                              ce dernier a été recalculé suite à la réception d'informations
+                              rectifiant la situation de l'allocataire. \n\n - Si
+                              aucun mois et aucune année n'ont été renseignés en paramètres
+                              d'appel, le quotient familial retourné sera celui du
+                              mois de l'année en cours. - Si le mois est renseigné
+                              mais qu'aucune année n'est saisie, le quotient familial
+                              retourné sera celui du mois spécifié pour l'année en
+                              cours. En revanche, si la date finalement composée avec
+                              cette règle s'avère dans le futur (mois postérieur au
+                              moins en cours), l'API renvoie un erreur 400. - Si aucun
+                              mois n'a été renseigné mais que l'année a été spécifiée
+                              en paramètres d'appel, le quotient familial retourné
+                              sera celui du mois en cours pour l'année spécifiée."
+                            example: 6
+                          annee_calcul:
+                            title: Année du calcul du QF
+                            type: integer
+                            description: "Année lors de laquelle le calcul du quotient
+                              familial demandé a été effectué. Cette année peut différer
+                              de l'année effective du quotient familial. \n\n Pour
+                              la CAF, le quotient familial est recalculé uniquement
+                              si de nouvelles informations sont venues rectifier la
+                              situation de l'allocataire. \n Pour la MSA, le quotient
+                              familial est systématiquement recalculé ; l'année correspond
+                              donc toujours à l'année courante."
+                            example: 2023
+                          mois_calcul:
+                            title: Mois du calcul du QF
+                            type: integer
+                            description: "Mois lors duquel le calcul du quotient familial
+                              demandé a été effectué. Ce mois peut différer du mois
+                              effectif du quotient familial. \n\n Pour la CAF, le
+                              quotient familial est recalculé uniquement si de nouvelles
+                              informations sont venues rectifier la situation de l'allocataire.
+                              \n Pour la MSA, le quotient familial est systématiquement
+                              recalculé ; le mois correspond donc toujours au mois
+                              en cours."
+                            example: 9
+                        x-scope: cnaf_quotient_familial
+                        required:
+                        - fournisseur
+                        - valeur
+                        - annee
+                        - mois
+                        - annee_calcul
+                        - mois_calcul
+                    required:
+                    - allocataires
+                    - enfants
+                    - adresse
+                    - quotient_familial
+                    additionalProperties: false
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+                - links
+                - meta
+        '422':
+          description: |-
+            NIR invalide
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                identite_non_reconnue_par_le_fournisseur_de_donnees_35560:
+                  value:
+                    errors:
+                    - code: '35560'
+                      title: Identité non reconnue par le fournisseur de données
+                      detail: Les paramètres d'identité fournis ne correspondent à
+                        aucune personne connue du fournisseur de données.
+                      source:
+                      meta:
+                        provider: CNAF & MSA
+                  summary: Identité non reconnue par le fournisseur de données
+                  description: Les paramètres d'identité fournis ne correspondent
+                    à aucune personne connue du fournisseur de données.
+                nir:
+                  value:
+                    errors:
+                    - code: '00357'
+                      title: Entité non traitable
+                      detail: 'Le NIR n''est pas correctement formaté : 13 caractères
+                        attendus, sans la clé de contrôle (ex : 1800675123456, 2A
+                        et 2B acceptés pour la Corse).'
+                      source:
+                      meta: {}
+                  summary: Entité non traitable
+                  description: 'Le NIR n''est pas correctement formaté : 13 caractères
+                    attendus, sans la clé de contrôle (ex : 1800675123456, 2A et 2B
+                    acceptés pour la Corse).'
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '409':
+          description: |-
+            Conflit
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                conflict_error:
+                  value:
+                    errors:
+                    - code: '00015'
+                      title: Conflit
+                      detail: Une requête associé à votre jeton est déjà en cours
+                        de traitement pour ces paramètres. Veuillez attendre la fin
+                        du traitement avant d'effectuer une nouvelle requête.
+                      source:
+                      meta: {}
+                  summary: Conflit
+                  description: Une requête associé à votre jeton est déjà en cours
+                    de traitement pour ces paramètres. Veuillez attendre la fin du
+                    traitement avant d'effectuer une nouvelle requête.
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '502':
+          description: |-
+            Erreur du fournisseur
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                provider_unknown_error:
+                  value:
+                    errors:
+                    - code: '35999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: CNAF & MSA
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '503':
+          description: |-
+            Fournisseur de données en maintenance
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                maintenance_error:
+                  value:
+                    errors:
+                    - code: '35020'
+                      title: Maintenance du fournisseur de données
+                      detail: Le fournisseur de données semble être en maintenance
+                      source:
+                      meta:
+                        provider: CNAF & MSA
+                  summary: Maintenance du fournisseur de données
+                  description: Le fournisseur de données semble être en maintenance
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '504':
+          description: |-
+            Erreur d'intermédiaire
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                timeout_error:
+                  value:
+                    errors:
+                    - code: '35002'
+                      title: Intermédiaire hors-délai
+                      detail: Temps d’attente d’une réponse du fournisseur de données
+                        écoulé.
+                      source:
+                      meta:
+                        provider: CNAF & MSA
+                  summary: Intermédiaire hors-délai
+                  description: Temps d’attente d’une réponse du fournisseur de données
+                    écoulé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '404':
+          description: |-
+            Dossier allocataire absent MSA
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                error_10003:
+                  value:
+                    errors:
+                    - code: '10003'
+                      title: Dossier allocataire absent MSA
+                      detail: Le dossier allocataire n'a pas été trouvé auprès de
+                        la MSA.
+                      source:
+                      meta:
+                        provider: MSA
+                        origin: MSA
+                  summary: Dossier allocataire absent MSA
+                  description: Le dossier allocataire n'a pas été trouvé auprès de
+                    la MSA.
+              schema:
+                "$ref": "#/components/schemas/Error"
+        '400':
+          description: |-
+            Mauvaise requête
+
+            L'exemple ci-dessous n'en est qu'un parmi d'autres : la liste complète des codes erreurs de cet endpoint est disponible sur https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_quotient_familial_with_nir.
+          content:
+            application/json:
+              examples:
+                error_00401:
+                  value:
+                    errors:
+                    - code: '00401'
+                      title: Mauvaise requête
+                      detail: Votre requête est invalide
+                      source:
+                      meta: {}
+                  summary: Mauvaise requête
+                  description: Votre requête est invalide
+              schema:
+                "$ref": "#/components/schemas/Error"
   "/v3/dss/revenu_solidarite_active/identite":
     get:
       summary: "[Identité] Statut revenu de solidarité active (RSA)"
