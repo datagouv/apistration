@@ -1,16 +1,14 @@
-<% content_for :title, t('.title', title: @token&.intitule || 'Jeton') %>
 <div class="fr-grid-row">
   <div class="fr-col-12 fr-pb-2w">
     <div class="fr-card fr-card--horizontal fr-card--no-arrow">
       <div class="fr-card__body">
         <div class="fr-card__content">
-          <h2 class="fr-card__title">
+          <span class="fr-text--sm fr-m-0 pull-right">
+            <%= link_to t('.links.user_tokens', external_id: @token.authorization_request.external_id).html_safe, authorization_request_path(id: @token.authorization_request.id), id: :user_tokens_link, class: %w(fr-link fr-link--sm fr-icon-arrow-right-line fr-link--icon-right) %>
+          </span>
+          <h1 class="fr-card__title">
             <%= t('.title', title: @token.intitule) %>
-
-            <span class="fr-text--sm fr-m-0 pull-right">
-              <%= link_to t('.links.user_tokens', external_id: @token.authorization_request.external_id).html_safe, authorization_request_path(id: @token.authorization_request.id), id: :user_tokens_link, class: %w(fr-link fr-link--sm fr-icon-arrow-right-line fr-link--icon-right) %>
-            </span>
-          </h2>
+          </h1>
 
           <div class="fr-card__desc">
             <ul>
@@ -26,7 +24,7 @@
 
   <div class="fr-col-12 fr-pb-2w">
     <div class="fr-tabs">
-      <ul class="fr-tabs__list" role="tablist" aria-label="stats-for-period-tabs">
+      <ul class="fr-tabs__list" role="tablist" aria-label="<%= t('.tabs.label') %>">
         <% TokenStatsFacade::PERIODS.keys.each_with_index do |period, index| %>
           <li role="presentation">
           <button id="tabpanel-<%= period %>" class="fr-tabs__tab fr-icon-checkbox-line fr-tabs__tab--icon-left" tabindex="<%= index == 0 ? '0' : '-1' %>" role="tab" aria-selected="<%= index == 0 ? "true" : "false" %>" aria-controls="tabpanel-<%= period %>-panel">

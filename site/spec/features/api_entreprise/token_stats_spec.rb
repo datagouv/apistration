@@ -19,6 +19,13 @@ RSpec.describe 'Stats page for a token', app: :api_entreprise do
     expect(page).to have_text(token.id)
   end
 
+  it 'opens on a level-one heading that names the token, and names its period tabs in French' do
+    visit token_stats_path(token)
+
+    expect(page).to have_css('h1', exact_text: "Statistiques du jeton — #{token.intitule}")
+    expect(page).to have_css('[role="tablist"][aria-label="Période"]')
+  end
+
   it 'loads only the visible period and the latest calls on opening, another period when its tab is opened', :js do
     log_call(status: '200', timestamp: 2.hours.ago)
 
