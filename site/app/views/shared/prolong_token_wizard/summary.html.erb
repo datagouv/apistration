@@ -27,7 +27,7 @@
       </li>
     </ul>
   <% else %>
-    <p>
+    <div>
       <%= t('.requires_update.description').html_safe %>
       <ul>
         <% if @prolong_token_wizard.owner == 'not_in_charge' %>
@@ -51,7 +51,7 @@
           </li>
         <% end %>
       </ul>
-    </p>
+    </div>
 
     <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--right">
       <% if !current_page?(previous_wizard_path) %>
