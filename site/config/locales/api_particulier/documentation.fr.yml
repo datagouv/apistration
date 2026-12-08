@@ -3,7 +3,7 @@ fr:
   api_particulier:
     documentation_pages:
       guide_migration:
-        title: Guide de migration&nbsp;📋
+        title: Guide de migration&nbsp;<span aria-hidden="true">📋</span>
         sections:
           - anchor: 'introduction'
             title: Introduction
@@ -17,9 +17,11 @@ fr:
               - clarifier, documenter les réponses et les rendre actionnables par vos logiciels ;
               - faire converger l'architecture technique de l'API Particulier avec celle de l'API Entreprise.
 
-              {:.fr-highlight.fr}
-              > **Votre jeton d'accès reste identique 🔑**
-              > Pour accéder à la version 3 de l'API&nbsp;Particulier, utilisez le même token qu'en V.2. En effet, tant que votre jeton est valide, il est inutile de refaire une demande d'accès car la migration vers la V.3 ne change pas les droits que vous avez déjà obtenu.
+              <div class="fr-highlight" markdown="1">
+              **Votre jeton d'accès reste identique 🔑**
+
+              Pour accéder à la version 3 de l'API&nbsp;Particulier, utilisez le même token qu'en V.2. En effet, tant que votre jeton est valide, il est inutile de refaire une demande d'accès car la migration vers la V.3 ne change pas les droits que vous avez déjà obtenu.
+              </div>
           - anchor: 'evolutions-generales'
             title: Évolutions générales
             subsections:
@@ -28,8 +30,9 @@ fr:
                 content: |+
                   **🚀 Avec la V.3 :** Le jeton est à paramétrer uniquement dans le header de l’appel.
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Avant** : Le jeton JWT pouvait être un paramètre de l’URL d’appel (query parameter).
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Avant** : Le jeton JWT pouvait être un paramètre de l’URL d’appel (query parameter).
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - Respecter les standards de sécurité ;
@@ -45,16 +48,19 @@ fr:
                 content: |+
                   **🚀 Avec la V.3 :** Le paramètre obligatoire `recipient` de l’URL d’appel devra obligatoirement être complété par votre numéro de SIRET.
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Avant** : Ce paramètre obligatoire n’était pas contraint en termes de syntaxe.
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Avant** : Ce paramètre obligatoire n’était pas contraint en termes de syntaxe.
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - Pour garantir la traçabilité de l’appel jusqu’au bénéficiaire ayant obtenu l’habilitation à appeler l’API&nbsp;Particulier et respecter nos engagements auprès des fournisseurs de données ;
                   - Nous avions trop d’utilisateurs inscrivant le numéro de SIRET ou RNA de l’entreprise/association recherchée.
 
-                  {:.fr-highlight.fr-highlight--caution}
-                  > **⚠️ Cas particulier**, _vous êtes un éditeur ?_
-                  > Ce n’est pas votre numéro de SIRET mais celui de votre client public qu’il s’agira de renseigner. API&nbsp;Particulier doit pouvoir tracer pour quelle entité publique l'appel a été passé.
+                  <div class="fr-highlight fr-highlight--caution" markdown="1">
+                  **⚠️ Cas particulier**, _vous êtes un éditeur ?_
+
+                  Ce n’est pas votre numéro de SIRET mais celui de votre client public qu’il s’agira de renseigner. API&nbsp;Particulier doit pouvoir tracer pour quelle entité publique l'appel a été passé.
+                  </div>
 
                   Pour en savoir plus sur les paramètres obligatoires d'appel, consultez les [spécifications techniques](<%= developers_path(anchor: 'renseigner-les-paramètres-dappel-et-de-traçabilité') %>).
 
@@ -85,16 +91,17 @@ fr:
                   }
                   ```
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > Avant : Seul le code HTTP standard vous était fourni. Il pouvait correspondre à de nombreuses situations.
-                  > ###### Exemple de payload d’un code HTTP 502 :
-                  > ```
-                  > {
-                  >   "errors": [
-                  >     "L'ACOSS ne peut répondre à votre requête, réessayez ultérieurement  (erreur: Analyse de la situation du compte en cours)"
-                  >   ]
-                  > }
-                  > ```
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  Avant : Seul le code HTTP standard vous était fourni. Il pouvait correspondre à de nombreuses situations.
+                  ###### Exemple de payload d’un code HTTP 502 :
+                  ```
+                  {
+                    "errors": [
+                      "L'ACOSS ne peut répondre à votre requête, réessayez ultérieurement  (erreur: Analyse de la situation du compte en cours)"
+                    ]
+                  }
+                  ```
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - Pour préciser la nature de l’erreur et vous aider à la comprendre ;
@@ -120,8 +127,9 @@ fr:
                   - `/france_connect`, pour les appels avec FranceConnect ;
                   - `/identifiant`, pour les appels avec un numéro unique spécifique à l'API.
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Avant** : Dans la V.2., une seule route existait par API, ce qui signifiait que les différentes modalités d'appel étaient toutes documentées au même endroit, entrainant plusieurs difficultés, dont notamment le fait de ne pas pouvoir rendre obligatoires certains paramètre pourtant obligatoires dans les faits.
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Avant** : Dans la V.2., une seule route existait par API, ce qui signifiait que les différentes modalités d'appel étaient toutes documentées au même endroit, entrainant plusieurs difficultés, dont notamment le fait de ne pas pouvoir rendre obligatoires certains paramètre pourtant obligatoires dans les faits.
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - Clarifier la documentation des paramètres d'appel ;
@@ -186,8 +194,9 @@ fr:
                     }
                   ```
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > Avant : Les droits d'accès pouvait couvrir une ou plusieurs clés dans la payload, il n'y avait pas de règles. Dans certains cas, un scope pouvait même indiquer un périmètre de particuliers concernés.
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  Avant : Les droits d'accès pouvait couvrir une ou plusieurs clés dans la payload, il n'y avait pas de règles. Dans certains cas, un scope pouvait même indiquer un périmètre de particuliers concernés.
+                  </div>
 
                   > ###### Exemple avec la payload V.2. de l'API Étudiant boursier :
                   > ```
@@ -226,8 +235,9 @@ fr:
                   - API Statut étudiant : Les scopes de cette API ont été largement transformés car ils étaient incompréhensibles. Les scopes `mesri_inscription_etudiant`, `mesri_inscription_autre` et  `mesri_admission` ont donc été supprimés et remplacés par un seul et même scope : `mesri_admissions`. Le scope `mesri_regime` a été créé. Par conséquent, le régime de formation de l'élève n'est plus donné par défaut.
                   XXXX TODO => Mieux comprendre les scopes
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Avant** : Dans la V.2.,
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Avant** : Dans la V.2.,
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - De nouveaux scopes ont été créés afin de répondre aux exigences de l'[article 4 de la loi informatique et libertés](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037822953/){:target="_blank"} qui stipule que seules les données strictement nécessaires à la réalisation des missions peuvent être manipulées. La création de nouveaux scopes permet une meilleure granularité
@@ -255,8 +265,9 @@ fr:
                   **🚀 Avec la V.3 :** Toutes les API pourront évoluer indépendamment les unes des autres. Les anciennes versions resteront disponibles si le fournisseur de la donnée continue de nous transmettre les informations. Le numéro de version devient donc un paramètre de l’appel et non plus une valeur fixe pour toutes les API.
                   📩 Une infolettre annoncera systématiquement les nouvelles évolutions.
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Avant** : L’évolution d’un endpoint exigeait la montée en version de toute l’API.
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Avant** : L’évolution d’un endpoint exigeait la montée en version de toute l’API.
+                  </div>
 
                   **🤔 Pourquoi ?**
                   - Permettre l’ajout de nouvelles informations sans forcer les fournisseurs de service à monter de version ;
@@ -269,28 +280,27 @@ fr:
                   ```
 
       developers:
-        title: Espace développeurs&nbsp;🛠
+        title: Espace développeurs&nbsp;<span aria-hidden="true">🛠</span>
         sections:
           - anchor: 'prerequis-techniques'
             title: Prérequis techniques
             content: |+
               Voici la liste des **fondamentaux techniques à mettre en place pour le bon fonctionnement de l’API&nbsp;Particulier**&nbsp;:
 
-              - ☑️ Être en mesure de gérer le protocole HTTPS ;
-              - ☑️ Avoir une version de langage récente. Si vous utilisez Java, une version >= 1.8 est nécessaire (pour la gestion des certificats de +1024 bit, du TLS 1.2 minimum et des suites cryptographiques - ciphers) ;
-              - ☑️ S’assurer que nos Autorités de Certification (AC) pour les certificats SSL sont autorisées par vos systèmes ;
-              - ☑️ L'API&nbsp;Particulier est uniquement accessible par internet. Si vous avez un pare-feu, il faut donc prévoir de whitelister l'adresse IP du service API&nbsp;Particulier ;
-              - ☑️ Il est interdit d'interroger l'API&nbsp;Particulier depuis un site web en front-end, car le jeton d'accès serait alors divulgué. Il vous faut donc interroger nos API depuis une application en back-end. Nous n'autoriserons pas le CORS (CORS - Cross Origin Ressource Sharing) ;
-              - ☑️ Prévoir non seulement les coûts de développement mais également les coûts de maintenance ;
-              - ☑️ Être en capacité de gérer les mises à jour de l'API&nbsp;Particulier.
+              - Être en mesure de gérer le protocole HTTPS ;
+              - Avoir une version de langage récente. Si vous utilisez Java, une version >= 1.8 est nécessaire (pour la gestion des certificats de +1024 bit, du TLS 1.2 minimum et des suites cryptographiques - ciphers) ;
+              - S’assurer que nos Autorités de Certification (AC) pour les certificats SSL sont autorisées par vos systèmes ;
+              - L'API&nbsp;Particulier est uniquement accessible par internet. Si vous avez un pare-feu, il faut donc prévoir de whitelister l'adresse IP du service API&nbsp;Particulier ;
+              - Il est interdit d'interroger l'API&nbsp;Particulier depuis un site web en front-end, car le jeton d'accès serait alors divulgué. Il vous faut donc interroger nos API depuis une application en back-end. Nous n'autoriserons pas le CORS (CORS - Cross Origin Ressource Sharing) ;
+              - Prévoir non seulement les coûts de développement mais également les coûts de maintenance ;
+              - Être en capacité de gérer les mises à jour de l'API&nbsp;Particulier.
 
-              <br>
-
-              {:.fr-highlight}
-              > 💡 Pour mieux comprendre l'API&nbsp;Particulier avant de demander un accès, **vous pouvez utiliser [notre environnement de test](<%= developers_path(anchor: 'tester-api-preproduction') %>)**.
+              <div class="fr-highlight" markdown="1">
+              💡 Pour mieux comprendre l'API&nbsp;Particulier avant de demander un accès, **vous pouvez utiliser [notre environnement de test](<%= developers_path(anchor: 'tester-api-preproduction') %>)**.
+              </div>
 
           - anchor: 'specifications-generales'
-            title: Spécifications générales&nbsp;🎛
+            title: Spécifications générales&nbsp;<span aria-hidden="true">🎛</span>
             subsections:
               - title: Respecter la volumétrie
                 anchor: 'respecter-la-volumétrie'
@@ -305,8 +315,9 @@ fr:
 
                   - **Sur l'ancienne API v2 (`/api/v2/...`)&nbsp;:** 60 requêtes/minute par jeton. Pour bénéficier de la volumétrie complète, migrez vers les versions actuelles de l'API.
 
-                  {:.fr-highlight}
-                  > ℹ️ Si une habilitation possède **plusieurs jetons** (par exemple un jeton classique et un jeton éditeur délégué), **la limite est partagée** entre tous&nbsp;: les appels de chaque jeton s'additionnent sur un même compteur.
+                  <div class="fr-highlight" markdown="1">
+                  ℹ️ Si une habilitation possède **plusieurs jetons** (par exemple un jeton classique et un jeton éditeur délégué), **la limite est partagée** entre tous&nbsp;: les appels de chaque jeton s'additionnent sur un même compteur.
+                  </div>
 
                   #### Informations volumétrie dans le header
 
@@ -314,22 +325,25 @@ fr:
 
                   Dans toutes les réponses de nos API, le header vous transmet des informations sur la volumétrie&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header de volumétrie, dans toutes les réponses"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `RateLimit-Limit` |La **limite** concernant l'endpoint appelé, soit le nombre de requête/minute. | Nombre|
                   | `RateLimit-Remaining` |Le **nombre d'appels restants** durant la période courante d'une minute. | Nombre |
                   | `RateLimit-Reset` |La **fin de la période** courante. | Timestamp |
 
-                  {:.fr-highlight.fr-highlight--example}
-                  > **Exemple&nbsp;:**
-                  > Considérons un endpoint ayant une limite de 50 appels /minute.
-                  > Vous faîtes un premier appel à 10h00 pile, et effectuez un second appel 20 secondes plus tard, puis un troisième 10 secondes plus tard, vous aurez les valeurs suivantes :
-                  > - `RateLimit-Limit` : 50 ;
-                  > - `RateLimit-Remaining` : 47 (50 moins les 3 appels effectués) ;
-                  > - `RateLimit-Reset` : [*Timestamp correspondant au jour présent à 10h01*]. Le premier appel initialise le compteur (à 10h00 pile), la période se termine 1min plus tard.
-                  >
-                  > Vous pouvez donc jusqu'à 10h01 pile effectuer 47 appels, le compteur sera réinitialisé à 50 à ce moment-là.
+                  <div class="fr-highlight fr-highlight--example" markdown="1">
+                  **Exemple&nbsp;:**
+
+                  Considérons un endpoint ayant une limite de 50 appels /minute.
+
+                  Vous faîtes un premier appel à 10h00 pile, et effectuez un second appel 20 secondes plus tard, puis un troisième 10 secondes plus tard, vous aurez les valeurs suivantes :
+                  - `RateLimit-Limit` : 50 ;
+                  - `RateLimit-Remaining` : 47 (50 moins les 3 appels effectués) ;
+                  - `RateLimit-Reset` : [*Timestamp correspondant au jour présent à 10h01*]. Le premier appel initialise le compteur (à 10h00 pile), la période se termine 1min plus tard.
+
+                  Vous pouvez donc jusqu'à 10h01 pile effectuer 47 appels, le compteur sera réinitialisé à 50 à ce moment-là.
+                  </div>
 
                   ##### En cas de dépassement :
 
@@ -339,7 +353,7 @@ fr:
                   - des trois champs précédents ;
                   - d'un champ supplémentaire indiquant le temps à attendre avant de pouvoir effectuer des nouveaux appels.
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header en cas de dépassement de la volumétrie"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `RateLimit-Limit` |La **limite** concernant l'endpoint appelé, soit le nombre de requête/minute. | Nombre|
@@ -355,8 +369,9 @@ fr:
 
                   Les appels depuis une IP bannie ne renvoient pas de codes HTTP, le serveur ne répond tout simplement pas.
 
-                  {:.fr-highlight}
-                  > ℹ️ Au bout de ces 12 heures, vos accès sont automatiquement rétablis ; **il est donc inutile d'écrire au support**.
+                  <div class="fr-highlight" markdown="1">
+                  ℹ️ Au bout de ces 12 heures, vos accès sont automatiquement rétablis ; **il est donc inutile d'écrire au support**.
+                  </div>
 
                   Nous vous invitons à prendre les mesures nécessaires car le dépassement intervient généralement chez nos utilisateurs lorsque leur programme n'a pas été correctement configuré.
 
@@ -390,14 +405,14 @@ fr:
 
                   ##### En cas de succès, le code HTTP commence par 2 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP de succès"}
                   | Code HTTPS                                       |      Signification                 |
                   |--------------------------------------------------|------------------------------------|
                   |`200` | **Tout va bien.**|
 
                   ##### En cas d’échec, si l’erreur vient de votre côté, le code HTTP commence par 4 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP d’échec dont l’erreur vient de votre côté"}
                   | Code HTTP                       |      Signification                     |
                   |---------------------------------|----------------------------------------|
                   |`400` | **Mauvaise requête** – La syntaxe de votre requête est erronée: les paramètres ne sont pas valides.|
@@ -407,9 +422,9 @@ fr:
                   |`409` | **Conflit** – Une requête associée à votre jeton est déjà en cours de traitement pour ces paramètres. Veuillez attendre la fin du traitement avant d'effectuer une nouvelle requête.|
 
 
-                  ###### En cas d’échec, si l’erreur provient d’API&nbsp;Particulier ou bien des fournisseurs de données, le code HTTP commence par 5 :
+                  ##### En cas d’échec, si l’erreur provient d’API&nbsp;Particulier ou bien des fournisseurs de données, le code HTTP commence par 5 :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Codes HTTP d’échec dont l’erreur vient d’API Particulier ou des fournisseurs de données"}
                   | Code HTTP                        |      Signification                     |
                   |----------------------------------|----------------------------------------|
                   |`500` | **Erreur interne à API&nbsp;Particulier** – Une erreur interne du serveur d’API&nbsp;Particulier est survenue.
@@ -430,12 +445,13 @@ fr:
                   API&nbsp;Particulier vous permet d’accéder à des données protégées. C’est pourquoi, dans un **objectif de traçabilité**, nous vous demandons de renseigner dans chacune de vos requêtes, non seulement un jeton d’accès, mais aussi **certaines informations qualifiant votre requête**.
 
 
-                  {:.fr-highlight.fr-highlight--caution}
-                  > ⚠️ **Ces paramètres sont obligatoires pour les API FranceConnectées. Les appels ne comportant pas ces paramètres sont rejetés, et un code erreur vous est renvoyé. Ces paramètres sont optionnels pour les API non FranceConnectées. Le caractère requis de ce champ est précisé dans le [swagger](https://particulier.api.gouv.fr/developpeurs/openapi#section/Bienvenue-sur-la-documentation-interactive-d'API-Particulier.).**.
+                  <div class="fr-highlight fr-highlight--caution" markdown="1">
+                  ⚠️ **Ces paramètres sont obligatoires pour les API FranceConnectées. Les appels ne comportant pas ces paramètres sont rejetés, et un code erreur vous est renvoyé. Ces paramètres sont optionnels pour les API non FranceConnectées. Le caractère requis de ce champ est précisé dans le [swagger](https://particulier.api.gouv.fr/developpeurs/openapi#section/Bienvenue-sur-la-documentation-interactive-d'API-Particulier.).**.
+                  </div>
 
                   Pour chaque endpoint, nous précisons dans le [swagger, rubrique "Query parameters"](<%= developers_openapi_path %>){:target="_blank"} les paramètres obligatoires spécifiques, ci-dessous une explication détaillée des éléments à fournir pour chaque paramètre de traçabilité :
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Paramètres de traçabilité obligatoires"}
                   | Paramètre                                                  |      Information à renseigner           |
                   |:----------------------------------------------------------:|-----------------------------------------|
                   |`&recipient=BénéficaireDeL'Appel`|**Le bénéficiaire de l'appel** <br><br>Ce paramètre permet la traçabilité de l'appel et doit correspondre au _SIRET de l'organisation publique habilitée à utiliser la donnée_. <br><br>Si vous êtes une collectivité ou une administration, ce paramètre doit donc être votre numéro de SIRET. Si vous êtes un éditeur, il s'agit du SIRET de l'organisation publique cliente demandant la donnée.<br><br>Une vérification est effectuée par API Particulier pour refuser tout format qui ne serait pas un numéro de SIRET.
@@ -452,18 +468,21 @@ fr:
                   Les montés de version d'une API interviennent pour toute évolution, c'est-à-dire :
                   - l'ajout d'un nouveau champ par le fournisseur de la donnée ;
 
-                    {:.fr-highlight.fr-highlight--example}
-                    > Exemple fictif : Ajout d'un champ "catégorie de formation" par le Cnous.
+                    <div class="fr-highlight fr-highlight--example" markdown="1">
+                    Exemple fictif : Ajout d'un champ "catégorie de formation" par le Cnous.
+                    </div>
 
                   - la transformation de la structure de l'API par le fournisseur de la donnée ;
 
-                    {:.fr-highlight.fr-highlight--example}
-                    > Par exemple : Sortie d'une évolution majeure chez le fournisseur donnée.
+                    <div class="fr-highlight fr-highlight--example" markdown="1">
+                    Par exemple : Sortie d'une évolution majeure chez le fournisseur donnée.
+                    </div>
 
                   - l'ajout d'une fonctionnalité par API&nbsp;Particulier
 
-                    {:.fr-highlight.fr-highlight--example}
-                    > Par exemple : Délivrance d'un nouveau champ "Certification valide" pour une API qui ne renvoyait avant que l'URL de téléchargement de l'attestation.
+                    <div class="fr-highlight fr-highlight--example" markdown="1">
+                    Par exemple : Délivrance d'un nouveau champ "Certification valide" pour une API qui ne renvoyait avant que l'URL de téléchargement de l'attestation.
+                    </div>
 
                   Pour comprendre comment monter en version, [consultez la rubrique suivante](#changer-de-version).
 
@@ -485,10 +504,11 @@ fr:
                   > Imaginons un exemple fictif : l'API documents, cette API est disponible en v.3 et une nouvelle version est sortie, la V.4.
                   > Pour appeler la version souhaitée, il vous faudra directement inscrire le numéro de la version dans l'URL : `https://particulier.api.gouv.fr/v3/...` pour la V.3 ou `https://particulier.api.gouv.fr/v4/...` pour la V.4.
 
-                  {:.fr-highlight}
+                  <div class="fr-highlight" markdown="1">
                   📩 Une lettre d'information annonce systématiquement les nouvelles évolutions. Vous pouvez vous abonner [ici](<%= newsletter_path %>).
-                  >
-                  > 🆕 Pour retrouver l'historique complet des évolutions (nouvelles API, montées de version, dépréciations, changements de paramètres...), consultez la page [Nouveautés](<%= changelogs_path %>).
+
+                  🆕 Pour retrouver l'historique complet des évolutions (nouvelles API, montées de version, dépréciations, changements de paramètres...), consultez la page [Nouveautés](<%= changelogs_path %>).
+                  </div>
               - title: Surveiller l'état des fournisseurs
                 anchor: 'surveillance-etat-fournisseurs'
                 content: |+
@@ -496,8 +516,9 @@ fr:
                   L'ensemble des routes est disponible à l'adresse suivante : [Routes de pings (format JSON)](https://particulier.api.gouv.fr/api/pings).
                   L'état courant de chaque fournisseur est consultable sur la page [état des fournisseurs de données](<%= api_particulier_provider_pings_path %>).
 
-                  {:.fr-highlight}
-                  > **Privilégiez les routes de ping** plutôt que des appels récurrents sur les véritables endpoints pour surveiller la disponibilité des fournisseurs. Les routes de ping sont spécifiquement conçues pour le monitoring, sans limitation d'appels, et ne consomment pas vos quotas.
+                  <div class="fr-highlight" markdown="1">
+                  **Privilégiez les routes de ping** plutôt que des appels récurrents sur les véritables endpoints pour surveiller la disponibilité des fournisseurs. Les routes de ping sont spécifiquement conçues pour le monitoring, sans limitation d'appels, et ne consomment pas vos quotas.
+                  </div>
 
                   {:.fr-h5}
                   #### Mécanismes de vérification
@@ -604,12 +625,12 @@ fr:
 
                   Comme sur les endpoints de données, l'appel échoue en `422` (code `00212`) si plusieurs délégations correspondent et qu'aucun `delegation_id` n'est fourni, et en `403` (code `00213`) si aucune délégation ne correspond.
 
-                  La liste des scopes renvoyée correspond aux API et aux champs autorisés. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"}.
+                  La liste des scopes renvoyée correspond aux API et aux champs autorisés. Retrouvez leurs spécifications techniques dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"}.
 
                   L'ancien endpoint v2 `https://particulier.api.gouv.fr/api/introspect?token=LeTokenATester`, qui ne renvoie que les scopes, reste disponible.
 
           - anchor: 'scopes-et-perimetres'
-            title: "Scopes&nbsp;: périmètres et données distribuées&nbsp;🎯"
+            title: "Scopes&nbsp;: périmètres et données distribuées&nbsp;<span aria-hidden='true'>🎯</span>"
             subsections:
               - title: "Pourquoi des scopes&nbsp;?"
                 anchor: 'pourquoi-des-scopes'
@@ -637,16 +658,17 @@ fr:
                   À distinguer côté intégration&nbsp;: `401 Unauthorized` signale un jeton absent, invalide ou expiré (à rafraîchir)&nbsp;; `403 Forbidden` signale un jeton valide mais des droits insuffisants (à compléter via une réouverture de votre habilitation sur [datapass](https://datapass.api.gouv.fr){:target="_blank"}).
 
           - anchor: 'sdks-officiels'
-            title: SDKs officiels&nbsp;📦
+            title: SDKs officiels&nbsp;<span aria-hidden="true">📦</span>
             content: |+
               Des **SDKs officiels** construits sur le [Swagger](<%= developers_openapi_path %>) sont publiés dans le dossier [`clients/`](https://github.com/datagouv/apistration/tree/develop/clients){:target="_blank"} du dépôt. Ils encapsulent l'authentification, l'enveloppe JSON:API, la hiérarchie d'erreurs, le rate-limit (avec retry opt-in sur 429&nbsp;/ 502&nbsp;/ 503) et les validateurs SIRET&nbsp;/ SIREN&nbsp;: vous écrivez du code métier, le SDK gère la plomberie HTTP.
 
-              {:.fr-highlight}
-              > Le contrat normatif langage-agnostique est décrit dans [`SPECS.md`](https://github.com/datagouv/apistration/blob/develop/clients/SPECS.md){:target="_blank"}. Les implémentations qui le suivent sont garanties iso-comportementales d'un langage à l'autre.
+              <div class="fr-highlight" markdown="1">
+              Le contrat normatif langage-agnostique est décrit dans [`SPECS.md`](https://github.com/datagouv/apistration/blob/develop/clients/SPECS.md){:target="_blank"}. Les implémentations qui le suivent sont garanties iso-comportementales d'un langage à l'autre.
+              </div>
 
               **Implémentations disponibles&nbsp;:**
 
-              {:.fr-table}
+              {:.fr-table .fr-table--no-caption caption="SDKs officiels disponibles"}
               | Langage | Statut | Lien |
               |---|---|---|
               | Ruby | ✅ Disponible — implémentation de référence | [`clients/ruby/api_particulier`](https://github.com/datagouv/apistration/tree/develop/clients/ruby/api_particulier){:target="_blank"} |
@@ -656,7 +678,7 @@ fr:
               Vous souhaitez contribuer un port dans un autre langage&nbsp;? Suivez la checklist de conformité de [`SPECS.md`](https://github.com/datagouv/apistration/blob/develop/clients/SPECS.md){:target="_blank"} et inspirez-vous de l'implémentation Ruby.
 
           - anchor: 'integration-editeur'
-            title: Intégration éditeur&nbsp;🤝
+            title: Intégration éditeur&nbsp;<span aria-hidden="true">🤝</span>
             content: |+
               Un **éditeur de logiciel** intègre l'API&nbsp;Particulier pour le compte de ses administrations clientes. Le modèle historique — un jeton d'accès par administration cliente — impose à l'éditeur de collecter, stocker et faire tourner autant de secrets qu'il a de clients&nbsp;: coûteux à opérer et fragile.
 
@@ -669,7 +691,7 @@ fr:
                 content: |+
                   Un **éditeur de logiciel** intègre l'API&nbsp;Particulier pour le compte de ses administrations clientes. Plutôt que de gérer un jeton par client, il peut utiliser un jeton dit «&nbsp;**éditeur**&nbsp;» unique et permanent et **agir pour le compte d'un client** grâce à la **délégation**.
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Notions du jeton éditeur et de la délégation"}
                   | Notion | Description |
                   |---|---|
                   | **Jeton éditeur** | Un jeton **JWT** unique, fourni à l'éditeur. Il ne porte aucune habilitation en propre&nbsp;: les droits sont résolus à chaque appel via la délégation. |
@@ -677,11 +699,12 @@ fr:
                   | **`recipient`** | Le **SIRET de l'administration cliente** pour laquelle l'appel est effectué. Il détermine l'habilitation — et donc les droits — appliquée à la requête. |
                   | **`delegation_id`** | L'**identifiant (UUID) d'une délégation précise**. Optionnel&nbsp;: nécessaire uniquement lorsque l'éditeur dispose de **plusieurs délégations actives sur le même `recipient`** (voir [contrat d'erreurs](<%= developers_path(anchor: 'editeur-contrat-erreurs') %>)). |
 
-                  {:.fr-highlight}
-                  > ℹ️ À chaque appel, l'API résout l'habilitation effective à partir du jeton éditeur et du `recipient`. Le rate-limit et les scopes appliqués sont ceux de l'habilitation cliente résolue.
+                  <div class="fr-highlight" markdown="1">
+                  ℹ️ À chaque appel, l'API résout l'habilitation effective à partir du jeton éditeur et du `recipient`. Le rate-limit et les scopes appliqués sont ceux de l'habilitation cliente résolue.
+                  </div>
 
                   {:.fr-h6}
-                  ##### Comment les délégations sont créées&nbsp;?
+                  #### Comment les délégations sont créées&nbsp;?
 
                   Par défaut, les délégations sont **automatiquement liées aux formulaires d'habilitation portés par l'éditeur**&nbsp;: lorsqu'une administration cliente valide un formulaire déposé par un éditeur référencé, l'habilitation obtenue devient déléguée à cet éditeur.
 
@@ -698,11 +721,13 @@ fr:
                   - gérer les **jetons éditeur** (génération, rotation, révocation, restriction par IP)&nbsp;;
                   - visualiser les **habilitations** rattachées aux formulaires portés par l'éditeur.
 
-                  {:.fr-highlight}
-                  > ⚠️ Les **plages d'IP autorisées** ne sont pas paramétrables depuis l'espace éditeur&nbsp;: elles sont configurées par l'équipe API&nbsp;Particulier. Leur transmission est un **prérequis à l'obtention d'un jeton éditeur**&nbsp;: contactez l'équipe depuis [votre espace éditeur](<%= editor_settings_path %>){:target="_blank"} pour les transmettre ou les faire modifier.
+                  <div class="fr-highlight" markdown="1">
+                  ⚠️ Les **plages d'IP autorisées** ne sont pas paramétrables depuis l'espace éditeur&nbsp;: elles sont configurées par l'équipe API&nbsp;Particulier. Leur transmission est un **prérequis à l'obtention d'un jeton éditeur**&nbsp;: contactez l'équipe depuis [votre espace éditeur](<%= editor_settings_path %>){:target="_blank"} pour les transmettre ou les faire modifier.
+                  </div>
 
-                  {:.fr-highlight}
-                  > ℹ️ L'accès à l'espace éditeur est réservé aux éditeurs **référencés** par l'équipe API&nbsp;Particulier. Pour être référencé, écrivez à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr)&nbsp;: nous rattacherons votre compte à la fiche éditeur correspondante.
+                  <div class="fr-highlight" markdown="1">
+                  ℹ️ L'accès à l'espace éditeur est réservé aux éditeurs **référencés** par l'équipe API&nbsp;Particulier. Pour être référencé, écrivez à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr)&nbsp;: nous rattacherons votre compte à la fiche éditeur correspondante.
+                  </div>
 
                   Une fois référencé, [connectez-vous à votre espace éditeur](<%= editor_path %>){:target="_blank"}.
 
@@ -712,7 +737,7 @@ fr:
                   L'endpoint **`GET /editeur/api/v1/delegations`** renvoie la liste des délégations dont dispose l'éditeur authentifié sur l'API courante (déterminée par le domaine appelé). Authentifiez-vous avec votre **jeton éditeur** via l'en-tête `Authorization: Bearer`.
 
                   {:.fr-h6}
-                  ##### Exemple de requête&nbsp;:
+                  #### Exemple de requête&nbsp;:
 
                   ```
                   curl https://particulier.api.gouv.fr/editeur/api/v1/delegations \
@@ -721,7 +746,7 @@ fr:
 
                   La réponse est paginée (`meta`) et chaque délégation (`data`) expose&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs d’une délégation"}
                   | Champ | Description |
                   |---|---|
                   | `id` | UUID de la délégation, à transmettre en `delegation_id` lors d'un appel de consommation. |
@@ -740,7 +765,7 @@ fr:
                   Pour interroger un endpoint de consommation au nom d'une administration cliente, ajoutez le paramètre **`recipient`** (SIRET du client) à votre requête, authentifiée avec votre **jeton éditeur**. Les paramètres d'identité propres à l'endpoint restent inchangés.
 
                   {:.fr-h6}
-                  ##### Exemple — une seule délégation sur ce client&nbsp;:
+                  #### Exemple — une seule délégation sur ce client&nbsp;:
 
                   ```
                   curl "https://particulier.api.gouv.fr/v3/dss/quotient_familial/identite?recipient=13002526500013" \
@@ -750,7 +775,7 @@ fr:
                   Lorsque l'éditeur dispose de **plusieurs délégations actives sur le même `recipient`**, l'appel doit préciser **`delegation_id`** (l'`id` obtenu via le listing des délégations) pour lever l'ambiguïté&nbsp;:
 
                   {:.fr-h6}
-                  ##### Exemple — plusieurs délégations sur ce client&nbsp;:
+                  #### Exemple — plusieurs délégations sur ce client&nbsp;:
 
                   ```
                   curl "https://particulier.api.gouv.fr/v3/dss/quotient_familial/identite?recipient=13002526500013&delegation_id=6f3c8d9a-1b2c-4d5e-8f90-abcdef012345" \
@@ -762,7 +787,7 @@ fr:
                 content: |+
                   La résolution de la délégation peut renvoyer les erreurs suivantes&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Erreurs de résolution de la délégation"}
                   | Situation | Réponse |
                   |---|---|
                   | `recipient` absent ou SIRET invalide | `422` — paramètre invalide. |
@@ -770,11 +795,12 @@ fr:
                   | Délégation absente, `delegation_id` inconnu, invalide ou révoqué, ou accès non autorisé | `401`&nbsp;/&nbsp;`403` — réponse volontairement opaque. |
                   | Appel depuis une adresse IP hors des IPs autorisées du jeton, de la plage IP de l'éditeur ou de l'habilitation déléguée | `403` — IP non autorisée (code `00107`). Chaque liste non vide doit autoriser l'adresse. |
 
-                  {:.fr-highlight}
-                  > 🔒 Par choix de sécurité, les cas «&nbsp;délégation manquante&nbsp;», «&nbsp;`delegation_id` invalide ou révoqué&nbsp;» et «&nbsp;accès non autorisé&nbsp;» renvoient une **réponse 401&nbsp;/&nbsp;403 indifférenciée**&nbsp;: l'API ne révèle jamais l'existence d'une délégation à un appelant qui n'y a pas droit.
+                  <div class="fr-highlight" markdown="1">
+                  🔒 Par choix de sécurité, les cas «&nbsp;délégation manquante&nbsp;», «&nbsp;`delegation_id` invalide ou révoqué&nbsp;» et «&nbsp;accès non autorisé&nbsp;» renvoient une **réponse 401&nbsp;/&nbsp;403 indifférenciée**&nbsp;: l'API ne révèle jamais l'existence d'une délégation à un appelant qui n'y a pas droit.
+                  </div>
 
           - anchor: 'kit-de-mise-en-production'
-            title: Kit de mise en production&nbsp;🚀
+            title: Kit de mise en production&nbsp;<span aria-hidden="true">🚀</span>
             subsections:
               - title: Tester l'API en préproduction
                 anchor: 'tester-api-preproduction'
@@ -782,8 +808,9 @@ fr:
                   {:.fr-text--lg}
                   L'API&nbsp;Particulier propose un environnement de test ou bac à sable pour vous permettre de tester le branchement de l'API avec votre système d'informations.
 
-                  {:.fr-highlight}
-                  > 💡 L'environnement de test est une fonctionnalité à destination des usagers techniques. Si vous êtes un profil métier, veuillez vous référer aux fiches métier de chaque API disponibles depuis le [catalogue](<%= endpoints_path %>).
+                  <div class="fr-highlight" markdown="1">
+                  💡 L'environnement de test est une fonctionnalité à destination des usagers techniques. Si vous êtes un profil métier, veuillez vous référer aux fiches métier de chaque API disponibles depuis le [catalogue](<%= endpoints_path %>).
+                  </div>
 
                   {:.fr-text--lg}
                   **Les informations essentielles du bac à sable :**
@@ -801,7 +828,7 @@ fr:
                   **Pour en savoir plus, veuillez consulter le [README du dépôt Github](https://github.com/datagouv/apistration/tree/develop/mocks){:target="_blank"}.**
 
 
-              - title: Récupérer le jeton JWT&nbsp;🔑
+              - title: Récupérer le jeton JWT&nbsp;<span aria-hidden="true">🔑</span>
                 anchor: 'récupérer-le-jeton-jwt'
                 content: |+
                   Seule la personne ayant fait la demande d'habilitation a accès au token, au travers du [compte utilisateur API&nbsp;Particulier](<%= api_particulier_user_profile_path %>){:target="_blank"}.
@@ -820,7 +847,7 @@ fr:
 
                   #### Éléments constitutifs de la requête HTTP d'API&nbsp;Particulier
 
-                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank_"}.
+                  Chaque URL de requête est spécifiée dans le [Swagger](<%= developers_openapi_path %>){:target="_blank"}.
 
                   #### Constatez votre première trace d’appel depuis le compte utilisateur
 
@@ -839,7 +866,7 @@ fr:
                   - abonnez-vous aux incidents et opérations de maintenance directement depuis notre [page de statut](https://status.entreprise.api.gouv.fr/){:target="_blank"}.
 
           - anchor: 'incidents-et-maintenances'
-            title: Incidents et maintenances&nbsp;🚧
+            title: Incidents et maintenances&nbsp;<span aria-hidden="true">🚧</span>
             subsections:
               - title: Que faire en cas de rupture de service ?
                 anchor: 'que-faire-en-cas-de-rupture-de-service-'
@@ -865,8 +892,9 @@ fr:
                   - le code HTTP renvoyé par l'API
                   - Toute information complémentaire qui vous semble utile (heure de l'appel, payload renvoyée, etc.)
 
-                  {:.fr-highlight}
-                  > 💡Pour des soucis de traçabilité, nous vous recommandons de bien logger le header `X-Request-ID` de chaque appel que vous faites à l'API.
+                  <div class="fr-highlight" markdown="1">
+                  💡Pour des soucis de traçabilité, nous vous recommandons de bien logger le header `X-Request-ID` de chaque appel que vous faites à l'API.
+                  </div>
 
           - anchor: 'gestion-du-cache'
             title: Gestion du cache
@@ -878,7 +906,7 @@ fr:
 
                   1. Dans toutes les réponses de nos APIs, l'entête vous transmet des informations sur le cache&nbsp;:
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champs du header de cache, dans toutes les réponses"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|:------------:|
                   | `X-Response-Cached` |Indique si la réponse a été caché. | Booléen|
@@ -886,7 +914,7 @@ fr:
 
                   2. Il est possible de forcer un appel sans utiliser le cache
 
-                  {:.fr-table}
+                  {:.fr-table .fr-table--no-caption caption="Champ du header pour forcer un appel sans cache"}
                   | Champs du header    |   Signification    |     Format           |
                   |:------------------------------|:------------------|
                   | `Cache-Control` | Si cette valeur est fixée à "no-cache", le système de cache est alors ignoré et la donnée est directement récupérée depuis le fournisseur de données. |
@@ -896,11 +924,11 @@ fr:
                   Non, l'activation et la durée du cache est fonction de l'API et dépend de la fréquence de rafraichissement de la données chez le fournisseur. Pour plus d'informations, veuillez vous référer à la documentation de l'API en question.
 
           - anchor: 'prolongation-du-jwt'
-            title: Prolongation de la durée de vie du JWT&nbsp;🔑
+            title: Prolongation de la durée de vie du JWT&nbsp;<span aria-hidden="true">🔑</span>
             content: >-
               Pour comprendre comment prolonger votre jeton, consultez [cette rubrique de notre FAQ](<%= faq_index_path(anchor: 'comment-prolonger-mon-jeton-arrivant-a-expiration') %>){:target="_blank"}
           - anchor: 'guide-migration-v3'
-            title: 🔄 Guide de migration V.3
+            title: <span aria-hidden="true">🔄</span> Guide de migration V.3
             content: >-
               Pour les utilistaeurs de la V.2 de l'API Particulier, [ce guide de migration V.3](/blog/migration-api-particulier-v3) permet de comprendre les changements proposés par cette nouvelle version.
 

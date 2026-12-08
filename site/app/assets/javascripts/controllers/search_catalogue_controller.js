@@ -4,7 +4,8 @@ function registerSearchCatalogueController() {
   window.Stimulus.register(
     "search-catalogue",
     class extends window.StimulusController {
-      static targets = ["input", "card", "noResults", "title", "description", "matchingKeywords", "matchingAttributeKeys"];
+      static targets = ["input", "card", "status", "title", "description", "matchingKeywords", "matchingAttributeKeys"];
+      static values = { noResults: String, oneResult: String, manyResults: String };
 
       connect() {
         const params = new URLSearchParams(window.location.search);
@@ -27,9 +28,7 @@ function registerSearchCatalogueController() {
             this._updateMatchingKeywords(index, "", []);
             this._updateMatchingAttributeKeys(index, "", []);
           });
-          if (this.hasNoResultsTarget) {
-            this.noResultsTarget.style.display = "none";
-          }
+          this._announce(null);
           return;
         }
 
@@ -55,9 +54,25 @@ function registerSearchCatalogueController() {
           this._updateMatchingAttributeKeys(index, query, matchingAttributeKeys);
         });
 
-        if (this.hasNoResultsTarget) {
-          this.noResultsTarget.style.display = visibleCount === 0 ? "" : "none";
+        this._announce(visibleCount);
+      }
+
+      _announce(visibleCount) {
+        if (visibleCount === null) {
+          this.statusTarget.className = "";
+          this.statusTarget.replaceChildren();
+          return;
         }
+
+        const text = visibleCount === 0
+          ? this.noResultsValue
+          : `${visibleCount} ${visibleCount === 1 ? this.oneResultValue : this.manyResultsValue}`;
+        if (this.statusTarget.textContent === text) return;
+
+        const message = document.createElement("p");
+        message.textContent = text;
+        this.statusTarget.className = visibleCount === 0 ? "fr-alert fr-alert--info fr-mt-4v" : "fr-sr-only";
+        this.statusTarget.replaceChildren(message);
       }
 
       _normalize(text) {

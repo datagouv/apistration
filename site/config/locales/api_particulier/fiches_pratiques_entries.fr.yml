@@ -36,7 +36,7 @@ fr:
             </nav>
 
             {:.fr-h3}
-            ## <a name="1-modalite-appel-majeure"></a>Une modalité d'appel majeure aux données API Particulier
+            ## <span id="1-modalite-appel-majeure"></span>Une modalité d'appel majeure aux données API Particulier
 
             {:.fr-h6}
             ### Qu'est-ce qu'une modalité d'appel ?
@@ -46,9 +46,9 @@ fr:
             _Du côté de l'usager qui utilise votre service_, cela signifie qu'il va devoir communiquer des informations le concernant, pour bénéficier de l'accès à ses données personnelles par le biais de l'API Particulier.
 
             **Les données d'API Particulier peuvent être appelées par le biais de trois modalités d'appel&nbsp;:**
-            - **L'identité pivot** : <br/> ✒️ L'usager saisit son nom, son prénom, sa date et son lieu de naissance. <br/> ⚙️ Ces informations sont renseignées en paramètre d'appel de l'API par votre SI.
-            - **Un identifiant spécifique** :<br/>  ✒️ Pour certaines API, l'usager saisit un numéro d'identification propre aux données demandées (par exemple l'identifiant France Travail). <br/> ⚙️ Cet identifiant est renseigné en paramètre d'appel de l'API par votre SI.
-            - **FranceConnect** : <br/> ✒️ L'usager se connecte à FranceConnect pour la transmission de ses données. <br/> ⚙️ Votre SI interagit avec FranceConnect. L'appel est effectué sans aucun paramètre renseigné par l'usager.
+            - **L'identité pivot** : <br/> <span aria-hidden="true">✒️</span> L'usager saisit son nom, son prénom, sa date et son lieu de naissance. <br/> <span aria-hidden="true">⚙️</span> Ces informations sont renseignées en paramètre d'appel de l'API par votre SI.
+            - **Un identifiant spécifique** :<br/>  <span aria-hidden="true">✒️</span> Pour certaines API, l'usager saisit un numéro d'identification propre aux données demandées (par exemple l'identifiant France Travail). <br/> <span aria-hidden="true">⚙️</span> Cet identifiant est renseigné en paramètre d'appel de l'API par votre SI.
+            - **FranceConnect** : <br/> <span aria-hidden="true">✒️</span> L'usager se connecte à FranceConnect pour la transmission de ses données. <br/> <span aria-hidden="true">⚙️</span> Votre SI interagit avec FranceConnect. L'appel est effectué sans aucun paramètre renseigné par l'usager.
 
             {:.fr-text--lg}
             **Par conséquent, dans le cas de la modalité d'appel FranceConnect**, l'usager, en cliquant sur le bouton FranceConnect, permet à FranceConnect de transmettre ses informations pour appeler l'API. L'identité pivot de l'usager ne transitera pas par votre système d'information, ce qui constitue un avantage d'un point de vue de la sécurité des données personnelles.
@@ -69,61 +69,61 @@ fr:
             Par ailleurs, toutes les API du bouquet API Particulier ne bénéficient pas de la modalité d'appel FranceConnect :
 
             {:.fr-h6}
-            ### <a name="liste-api-particulier-franceconnectees"></a>Liste des API FranceConnectées
+            ### <span id="liste-api-particulier-franceconnectees"></span>Liste des API FranceConnectées
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Liste des API FranceConnectées" row-headers="true"}
             |  API du bouquet API Particulier |   Modalité d'appel <br/>Identité pivot ou Indentifiant   | Modalité d'appel <br/>FranceConnect |
             | :--------------- | :--------------------------------: | :-----------: |
-            |  **Quotient familial MSA & CAF** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Allocation d'éducation de l'enfant handicapé (AEEH)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/aeeh') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Prestation de service unique (PSU)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/psu') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Allocation adulte handicapé (AAH)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_adulte_handicape') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Allocation de rentrée scolaire (ARS)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_rentree_scolaire') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Allocation de soutien familial (ASF)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_soutien_familial') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Prime d'activité** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/prime_activite') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Revenu de solidarité active (RSA)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/revenu_solidarite_active') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Complémentaire santé solidaire** - La sécurité sociale<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/complementaire_sante_solidaire') %>) | Identité pivot | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Statut étudiant** - MESRI<br/> [Fiche métier](<%= endpoint_path(uid: 'mesri/statut_etudiant') %>) |  Identité pivot & Identifiant INE | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Statut étudiant boursier** - CNOUS<br/> [Fiche métier](<%= endpoint_path(uid: 'cnous/statut_etudiant_boursier') %>) | Identité pivot & Identifiant INE | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Attestation de service national** - DSNJ<br/> [Fiche métier](<%= endpoint_path(uid: 'dsnj/service_national') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} |
-            |  **Extrait d'immatriculation de véhicule (SIV)** - ANTS<br/> [Fiche métier](<%= endpoint_path(uid: 'ants/extrait_immatriculation_vehicule') %>) | ❌ Non disponible seule, uniquement combinée à FranceConnect | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40px"} FranceConnect obligatoire + identifiant d'immatriculation |
+            |  **Quotient familial MSA & CAF** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Allocation d'éducation de l'enfant handicapé (AEEH)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/aeeh') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Prestation de service unique (PSU)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/psu') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Allocation adulte handicapé (AAH)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_adulte_handicape') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Allocation de rentrée scolaire (ARS)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_rentree_scolaire') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Allocation de soutien familial (ASF)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/allocation_soutien_familial') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Prime d'activité** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/prime_activite') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Revenu de solidarité active (RSA)** - CNAF & MSA<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/revenu_solidarite_active') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Complémentaire santé solidaire** - La sécurité sociale<br/> [Fiche métier](<%= endpoint_path(uid: 'cnav/complementaire_sante_solidaire') %>) | Identité pivot | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Statut étudiant** - MESRI<br/> [Fiche métier](<%= endpoint_path(uid: 'mesri/statut_etudiant') %>) |  Identité pivot & Identifiant INE | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Statut étudiant boursier** - CNOUS<br/> [Fiche métier](<%= endpoint_path(uid: 'cnous/statut_etudiant_boursier') %>) | Identité pivot & Identifiant INE | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Attestation de service national** - DSNJ<br/> [Fiche métier](<%= endpoint_path(uid: 'dsnj/service_national') %>) |  Identité pivot |   ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} |
+            |  **Extrait d'immatriculation de véhicule (SIV)** - ANTS<br/> [Fiche métier](<%= endpoint_path(uid: 'ants/extrait_immatriculation_vehicule') %>) | ❌ Non disponible seule, uniquement combinée à FranceConnect | ![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="40"} FranceConnect obligatoire + identifiant d'immatriculation |
             |  **Statut élève scolarisé et boursier** - Ministère de l'éducation nationale<br/> [Fiche métier](<%= endpoint_path(uid: 'education_nationale/statut_eleve_scolarise') %>) | Identité pivot | ❌ N'est pas FranceConnectée |
             |  **Statut demandeur d'emploi** - France Travail<br/> [Fiche métier](<%= endpoint_path(uid: 'pole_emploi/situation') %>) | Identifiant France Travail | ❌ FranceConnect sur API Particulier <br/> ✅ FranceConnect en dehors du bouquet avec l'[API statut demandeur d'emploi](https://www.data.gouv.fr/dataservices/api-statut-demandeur-demploi/){:target="_blank"} |
             |  **Paiements versés par France Travail** - France Travail<br/> [Fiche métier](<%= endpoint_path(uid: 'pole_emploi/indemnites') %>) | Identifiant France Travail | ❌ FranceConnect sur API Particulier <br/> ✅ FranceConnect en dehors du bouquet avec l'[API Indemnisation France Travail](https://www.data.gouv.fr/dataservices/api-liste-des-paiements/){:target="_blank"} |
 
 
             {:.fr-h3}
-            ## <a name="2-ce-que-cela-change-pour-vous"></a>Ce que cela change pour vous et vos usagers
+            ## <span id="2-ce-que-cela-change-pour-vous"></span>Ce que cela change pour vous et vos usagers
 
             {:.fr-h6}
             ### Pour vos usagers : un accès simple et instantané aux données API&nbsp;Particulier
 
             **Pour vos usagers, proposer la modalité d'appel FranceConnect, c'est&nbsp;:**
 
-            - **⭐️ un mode de connexion répandu et populaire**. Vos usagers en sont familiers et l'utiliseront facilement ;
-            - **🔐 aucun nouveau mot de passe** ; l'usager se connecte avec l'identifiant et le mot de passe d'un service administratif qu'il choisit&nbsp;: le compte impots.gouv.fr, ameli.fr, l'Identité Numérique La Poste, msa.fr et Yris. Pour en savoir plus sur les étapes de connection à FranceConnect pour vos usagers, veuillez lire [ce guide FranceConnect](https://franceconnect.gouv.fr/franceconnect){:target="_blank"}.
-            - **🎯 un traitement instantané de la démarche**. L'usager étant authentifié par FranceConnect, il n'y a pas de temps de traitement manuel à effectuer par vos agents. Par conséquent, les données API Particulier peuvent être versées instantanément dans la démarche, ce qui permet à l'usager de la terminer dans la foulée.
+            - **<span aria-hidden="true">⭐️</span> un mode de connexion répandu et populaire**. Vos usagers en sont familiers et l'utiliseront facilement ;
+            - **<span aria-hidden="true">🔐</span> aucun nouveau mot de passe** ; l'usager se connecte avec l'identifiant et le mot de passe d'un service administratif qu'il choisit&nbsp;: le compte impots.gouv.fr, ameli.fr, l'Identité Numérique La Poste, msa.fr et Yris. Pour en savoir plus sur les étapes de connection à FranceConnect pour vos usagers, veuillez lire [ce guide FranceConnect](https://franceconnect.gouv.fr/franceconnect){:target="_blank"}.
+            - **<span aria-hidden="true">🎯</span> un traitement instantané de la démarche**. L'usager étant authentifié par FranceConnect, il n'y a pas de temps de traitement manuel à effectuer par vos agents. Par conséquent, les données API Particulier peuvent être versées instantanément dans la démarche, ce qui permet à l'usager de la terminer dans la foulée.
 
             {:.fr-h6}
             ### Pour votre service : moins de traitement pour vos agents
 
             **Pour votre service et vos agents, proposer la modalité d'appel FranceConnect, c'est&nbsp;:**
 
-            - **🔎 aucune identification à effectuer** : FranceConnect s'assure que les données retournées par l'API sont bien celles de l'internaute connecté. Contrairement aux autres modalités d'appel, vos agents n'ont donc pas besoin de vérifier cette adéquation.
-            - **🎢 une augmentation des démarches accomplies** : La simplification du parcours pour les usagers évite les erreurs de saisie, les arrêts de parcours et les besoins de relance.
-            - **⚙️ une intégration moins contraignante dans votre SI** qui n'aura pas à gérer le formatage des données personnelles en appel qui peut être fastidieux (accents, tirets, etc.).
+            - **<span aria-hidden="true">🔎</span> aucune identification à effectuer** : FranceConnect s'assure que les données retournées par l'API sont bien celles de l'internaute connecté. Contrairement aux autres modalités d'appel, vos agents n'ont donc pas besoin de vérifier cette adéquation.
+            - **<span aria-hidden="true">🎢</span> une augmentation des démarches accomplies** : La simplification du parcours pour les usagers évite les erreurs de saisie, les arrêts de parcours et les besoins de relance.
+            - **<span aria-hidden="true">⚙️</span> une intégration moins contraignante dans votre SI** qui n'aura pas à gérer le formatage des données personnelles en appel qui peut être fastidieux (accents, tirets, etc.).
 
 
             {:.fr-h3}
-            ## <a name="3-fonctionnement-api-franceconnectees"></a>Fonctionnement des API FranceConnectées
+            ## <span id="3-fonctionnement-api-franceconnectees"></span>Fonctionnement des API FranceConnectées
 
             {:.fr-h6}
             ### Du côté de l'usager : le bouton FranceConnect
 
-            <button class="fr-connect fr-mt-2w">
-                <span class="fr-connect__login">S’identifier avec</span>
-                <span class="fr-connect__brand">FranceConnect</span>
-            </button>
+            <div class="fr-connect fr-mt-2w" role="img" aria-label="Exemple : bouton « S’identifier avec FranceConnect »" markdown="0">
+                <span class="fr-connect__login" aria-hidden="true">S’identifier avec</span>
+                <span class="fr-connect__brand" aria-hidden="true">FranceConnect</span>
+            </div>
 
             {:.fr-text--lg}
             Plutôt que de renseigner ses données personnelles dans différents champs de saisie, vos usagers auront simplement à utiliser le bouton FranceConnect pour récupérer leurs données API Particulier. L'appel aux données de l'API Particulier par le biais de FranceConnect peut se faire à deux moments différents de la démarche en ligne :
@@ -183,8 +183,7 @@ fr:
             </div>
 
 
-            <br/>
-            📟 **D'un point de vue technique**, ces deux boutons sont identiques et nécessitent la même intégration. [Consulter la documentation technique de FranceConnect](https://docs.partenaires.franceconnect.gouv.fr/fs/){:target="_blank"}
+            <span aria-hidden="true">📟</span> **D'un point de vue technique**, ces deux boutons sont identiques et nécessitent la même intégration. [Consulter la documentation technique de FranceConnect](https://docs.partenaires.franceconnect.gouv.fr/fs/){:target="_blank"}
 
 
             {:.fr-h6}
@@ -237,9 +236,9 @@ fr:
             </section>
 
             {:.fr-h3}
-            ## <a name="4-synthese"></a>Synthèse : FranceConnect VS les autres modalités
+            ## <span id="4-synthese"></span>Synthèse : FranceConnect VS les autres modalités
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Synthèse : FranceConnect et les autres modalités d'appel" row-headers="true"}
             |   |   Modalité d'appel <br/>Identité pivot ou Indentifiant   | Modalité d'appel <br/>FranceConnect |
             | :--------------- | :--------------------------------: | :-----------: |
             |  **Action de l'usager** | L'usager renseigne ses informations identifiantes | L'usager se connecte à FranceConnect |
@@ -251,7 +250,7 @@ fr:
 
 
             {:.fr-h3}
-            ## <a name="5-acces-implementation"></a>Étapes d'accès et d'intégration
+            ## <span id="5-acces-implementation"></span>Étapes d'accès et d'intégration
 
             {:.fr-h4}
             ### Je suis un acteur public
@@ -264,31 +263,27 @@ fr:
 
             Si votre éditeur a déjà intégré la modalité d'appel FranceConnect pour API Particulier, cela signifie que l'intégration technique est déjà disponible et que le logiciel de votre éditeur a déjà été certifié par FranceConnect. Il ne manque que les droits d'accès aux données, que votre service (et non votre éditeur) doit demander :
             1. **Habilitation FranceConnect**&nbsp;: Soumettez une [demande d’habilitation FranceConnect avec le formulaire de votre éditeur](https://datapass.api.gouv.fr/demandes/france-connect/nouveau){:target="_blank"}{:rel="noopener external"}. L'instruction est de 7 jours ouvrés en moyenne. ⚠️ Le contact technique doit être le responsable technique de votre éditeur et non de votre organisation.
-            > {:.fr-highlight.fr-highlight--example}
-            > ☑️ **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.
+               <p class="fr-highlight fr-highlight--example" markdown="1"><span aria-hidden="true">☑️</span> **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.</p>
             2. **Habilitation API Particulier** : Soumettez votre [demande d'accès API Particulier avec le formulaire de votre éditeur](https://datapass.api.gouv.fr/api-particulier){:target="_blank"}{:rel="noopener external"}. Une fois la validation reçue, écrivez à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr){:target="_blank"}{:rel="noopener external"} pour demander la modalité FranceConnect. Vous serez recontacté par le service API Particulier effectuera l'appariemment de vos deux demandes.
             3. **Mise en production** : Une fois l'appariemment effectué, votre éditeur, qui aura été mentionné en tant que contact technique dans chacune des deux demandes recevra le jeton API Particulier et les accès FranceConnect pour les intégrer dans votre SI.
-
-            <br/>
 
             {:.fr-text--lg}
             **Cas n°2 : Mon éditeur n'a pas encore intégré les API Particulier FranceConnectées :**
 
             Contactez-nous à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr){:target="_blank"}{:rel="noopener external"} en mentionnant le nom de votre éditeur et ses coordonnées, nous prendrons attache avec lui.
 
-            {:.fr-h6 }
-            ### Sans éditeur
+            {:.fr-h6}
+            #### Sans éditeur
 
             _Votre service implémente lui-même les API Particulier FranceConnectée ?_ Pour y accéder, vous devez être habilité à FranceConnect et à API Particulier. Voici les étapes :
 
             1. **Habilitation FranceConnect**&nbsp;: Soumettez une [demande d’habilitation FranceConnect](https://datapass.api.gouv.fr/demandes/france-connect/nouveau){:target="_blank"}{:rel="noopener external"}, en mentionnant pour cadre juridique l’[arrêté du 8 novembre 2018 relatif à FranceConnect](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037611479){:target="_blank"}{:rel="noopener external"} qui confirme que toute administration publique peut utiliser FranceConnect.
-            > {:.fr-highlight.fr-highlight--example}
-            > ☑️ **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.
+               <p class="fr-highlight fr-highlight--example" markdown="1"><span aria-hidden="true">☑️</span> **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.</p>
             2. **Habilitation API Particulier** : Soumettez votre [demande d'accès API Particulier](https://datapass.api.gouv.fr/api-particulier){:target="_blank"}{:rel="noopener external"}. Une fois la validation reçue, écrivez à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr){:target="_blank"}{:rel="noopener external"} pour demander la modalité FranceConnect. Vous serez recontacté par le service API Particulier effectuera l'appariemment de vos deux demandes.
             3. **Mise en production**&nbsp;: la mise en production des API FranceConnectées nécessite d'effectuer l'intégration côté FranceConnect et l'intégration du côté d'API Particulier.
                 - **Mise en production API Particulier** : Consultez notre [Kit d'intégration](<%= developers_path(anchor: 'kit-de-mise-en-production') %>).
                 - **Mise en production FranceConnect** :
-                      1. **Intégration et tests** : Accéder à votre [espace partenaire](https://partenaires.franceconnect.gouv.fr/login){:target="_blank"}{:rel="noopener external"} avec le mail de confirmation envoyé par FranceConnect au contact technique renseigné dans la demande. Vous pouvez mettre en place les développements nécessaires dont l'intégration du ou des [boutons FranceConnect](#du-côté-de-lusager--les-boutons-franceconnect) grâce aux ressources et environnement de test disponibles.
+                      1. **Intégration et tests** : Accéder à votre [espace partenaire](https://partenaires.franceconnect.gouv.fr/login){:target="_blank"}{:rel="noopener external"} avec le mail de confirmation envoyé par FranceConnect au contact technique renseigné dans la demande. Vous pouvez mettre en place les développements nécessaires dont l'intégration du ou des [boutons FranceConnect](#du-côté-de-lusager--le-bouton-franceconnect) grâce aux ressources et environnement de test disponibles.
                       2. **Certification de votre intégration** : Présentez vos développements à FranceConnect pour une qualification en complétant ce [formulaire](https://www.demarches-simplifiees.fr/commencer/demande-qualification-fs){:target="_blank"}{:rel="noopener external"}
                       3. **Demande de mise en production**&nbsp;: Votre implémentation est validée par notre équipe. Remplissez le [formulaire de demande de mise en production](https://partenaires.franceconnect.gouv.fr/){:target="_blank"}{:rel="noopener external"} sur votre espace partenaire à l'onglet « Paramétrer mon FS en Production ».
                       4. **Mise en production**&nbsp;: Après 7 jours ouvrés, vous recevez vos secrets pour passer en production. Le responsable technique reçoit le `client_id` par mail et le `client_secret` par SMS.
@@ -305,13 +300,12 @@ fr:
             1. **Demande FranceConnect**&nbsp;: Soumettez une [demande FranceConnect](https://datapass.api.gouv.fr/demandes/france-connect/nouveau){:target="_blank"}{:rel="noopener external"} en précisant dans la description à FranceConnect qu'il s'agit d'une demande :
             - pour FranceConnecter API Particulier ;
             - en vue d'une qualification seulement (les accès pour la mise en production seront demandés par vos clients publics).
-            > {:.fr-highlight.fr-highlight--example}
-            > ☑️ **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.
+               <p class="fr-highlight fr-highlight--example" markdown="1"><span aria-hidden="true">☑️</span> **Données à demander :** Pour que l'appel aux API FranceConnectées soit possible, il est impératif de cocher l'ensemble des données de la section _Identité Pivot_, c'est-à-dire : _Nom de famille_, _Prénoms_, _Date de naissance_, _Ville de naissance_, _Pays de naissance_ et _Sexe_.</p>
             2. **Demande API Particulier** : Complétez le [formulaire de prise de contact](https://datapass.api.gouv.fr/api-particulier){:target="_blank"}{:rel="noopener external"} dans l'objectif d'être référencé par API Particulier et de pouvoir proposer un formulaire d'habilitation rapide pour vos clients.
             3. **Configuration de votre logiciel** :
                 - **Développement API Particulier** : Consultez notre [Kit d'intégration](<%= developers_path(anchor: 'kit-de-mise-en-production') %>).
                 - **Développement FranceConnect** :
-                      1. **Intégration et tests** : Accéder à votre [espace partenaire](https://partenaires.franceconnect.gouv.fr/login){:target="_blank"}{:rel="noopener external"} avec le mail de confirmation envoyé par FranceConnect. Vous pouvez mettre en place les développements nécessaires dont l'intégration du ou des [boutons FranceConnect](#du-côté-de-lusager--les-boutons-franceconnect) grâce aux ressources et environnement de test disponibles.
+                      1. **Intégration et tests** : Accéder à votre [espace partenaire](https://partenaires.franceconnect.gouv.fr/login){:target="_blank"}{:rel="noopener external"} avec le mail de confirmation envoyé par FranceConnect. Vous pouvez mettre en place les développements nécessaires dont l'intégration du ou des [boutons FranceConnect](#du-côté-de-lusager--le-bouton-franceconnect) grâce aux ressources et environnement de test disponibles.
                       2. **Certification de votre intégration** : Présentez vos développements à FranceConnect pour une qualification en complétant ce [formulaire](https://www.demarches-simplifiees.fr/commencer/demande-qualification-fs){:target="_blank"}{:rel="noopener external"}
             4. **Mise en production pour vos clients** : vos clients publics devront effectuer les demandes d'habiliation API Particulier et FranceConnect en utilisant les formulaires configurés pour votre logiciel, [en savoir plus sur les étapes pour vos clients](#avec-un-éditeur). Une fois leur habilitation délivrée, les accès techniques vous seront transmis.
       modalite_formulaire_qf:
@@ -342,11 +336,14 @@ fr:
             {:.fr-text--lg}
             Cette solution interroge l'[API quotient familial MSA & CAF](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) et FranceConnect pour récupérer les informations de l'usager, à savoir son identité pivot, celles des membres de sa famille et son quotient familial. La collectivité pourra ensuite utiliser l'identité pivot pour mettre à jour les quotients familiaux.
 
-            Cette solution permet ainsi à la collectvité d'interroger l'[API quotient familial MSA & CAF](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) avec une identité pivot vérifiée, sans avoir à intégrer tout de suite la [modalité d'appel FranceConnect](<%= cas_usage_path('modalite-appel-franceconnect') %>).
+            Cette solution permet ainsi à la collectvité d'interroger l'[API quotient familial MSA & CAF](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) avec une identité pivot vérifiée, sans avoir à intégrer tout de suite la [modalité d'appel FranceConnect](<%= cas_usage_path('modalite_appel_france_connect') %>).
 
 
 
-            ## <a name="kit-communication"></a>Kit de communication auprès des particuliers
+
+
+
+            ## <span id="kit-communication"></span>Kit de communication auprès des particuliers
 
 
             <div class="fr-card fr-enlarge-link fr-card--download">
@@ -354,26 +351,28 @@ fr:
              <div class="fr-card__content">
               <p class="fr-card__title">
                <a download href="/files/modalite_formulaire_qf_kit_communication.pptx">
-                  Télécharger le kit de communication
+                  Télécharger le kit de communication<span class="fr-sr-only"> (PowerPoint, 1,4 Mo)</span>
                </a>
               </p>
               <p class="fr-card__desc">Ce kit vous donne accès à des modèles textuels de présentation pour vos sites mails et affiches</p>
               <div class="fr-card__end">
-               <p class="fr-card__detail">PowerPoint .pptx – 1,7 Mo</p>
+               <p class="fr-card__detail">PowerPoint .pptx – 1,4 Mo</p>
               </div>
              </div>
             </div>
             </div>
 
 
-            ## <a name="guide-utilisation-collectivites"></a>Guide d'utilisation pour les collectivités
+
+
+            ## <span id="guide-utilisation-collectivites"></span>Guide d'utilisation pour les collectivités
 
             <div class="fr-card fr-enlarge-link fr-card--download">
             <div class="fr-card__body">
              <div class="fr-card__content">
               <p class="fr-card__title">
                <a download href="/files/modalite_formulaire_qf_guide_collectivites.pdf">
-                  Télécharger le guide d'utilisation - Collectivités
+                  Télécharger le guide d'utilisation - Collectivités<span class="fr-sr-only"> (PDF, 2,3 Mo)</span>
                </a>
               </p>
               <p class="fr-card__desc">Ce guide est à destination des collectivités qui souhaitent accéder au service.</p>
@@ -384,26 +383,29 @@ fr:
             </div>
             </div>
 
-            ## <a name="guide-integration-editeur"></a>Guide d'intégration pour les éditeurs
+
+            ## <span id="guide-integration-editeur"></span>Guide d'intégration pour les éditeurs
 
             <div class="fr-card fr-enlarge-link fr-card--download">
             <div class="fr-card__body">
              <div class="fr-card__content">
               <p class="fr-card__title">
                <a download href="/files/modalite_formulaire_qf_guide_editeurs.pdf">
-                  Télécharger le guide d'intégration - Éditeurs
+                  Télécharger le guide d'intégration - Éditeurs<span class="fr-sr-only"> (PDF, 2,5 Mo)</span>
                </a>
               </p>
               <p class="fr-card__desc">Ce guide est à destination des éditeurs souhaitant proposer cette solution à leurs collectivités clientes.</p>
               <div class="fr-card__end">
-               <p class="fr-card__detail">PDF – 2,4 Mo</p>
+               <p class="fr-card__detail">PDF – 2,5 Mo</p>
               </div>
              </div>
             </div>
             </div>
 
 
-            ## <a name="cgu"></a>Conditions d'utilisation du service
+
+
+            ## <span id="cgu"></span>Conditions d'utilisation du service
 
             En utilisant cette solution, l'administration s'engage à respecter les conditions générales d'utilisation (CGU) des services suivants&nbsp;:
 

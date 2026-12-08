@@ -1,11 +1,11 @@
-<% if endpoint.provider_errors.any? %>
+<% if sections.key?('erreurs') %>
   <%= render 'shared/endpoints/provider_errors', endpoint: endpoint %>
 <% end %>
 
-<% if endpoint.faq.any? %>
+<% if sections.key?('faq') %>
   <%= render 'shared/endpoints/faq', endpoint: endpoint %>
 <% end %>
 
-<% if endpoint.historicized? %>
+<% if sections.key?('historique') %>
   <%= render 'shared/endpoints/historique', endpoint: endpoint %>
 <% end %>

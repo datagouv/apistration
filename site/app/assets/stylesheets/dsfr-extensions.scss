@@ -72,18 +72,13 @@
 }
 
 .fr-copy-anchor-btn {
-  margin-right: 5px;
+  margin-right: .25rem;
+  vertical-align: middle;
 
-  color: #7f7fc8;
-  cursor: pointer;
-  &:hover {
-    color:  #cbcbe9;
-  }
-  &:active {
-    color: #cfe2f3;
-  }
-  &:before {
-    width: 1.2rem;
+  + h1, + h2, + h3, + h4, + h5, + h6 {
+    display: inline-block;
+    max-width: calc(100% - 2.5rem);
+    vertical-align: middle;
   }
 }
 

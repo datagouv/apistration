@@ -11,7 +11,9 @@
         <h1 class="fr-h2 introduction_text--title fr-mt-1v"><%= @fiche_pratique.introduction[:title] %></h1>
         <div class="introduction_text--content"><%= markdown_to_html(@fiche_pratique.introduction[:content]) %></div>
         <div class="introduction_text--links">
-          <%= link_to t('.link_access'), anchor: 'request-access' %><span class="icon fr-icon-arrow-down-line fr-mr-3w" aria-hidden="true"></span>
+          <% if @fiche_pratique.request_access.present? %>
+            <%= link_to t('.link_access'), anchor: 'request-access' %><span class="icon fr-icon-arrow-down-line fr-mr-3w" aria-hidden="true"></span>
+          <% end %>
           <% if @fiche_pratique.list_api.present? %>
             <%= link_to t('.link_list_api'), anchor: 'list-api' %><span class="icon fr-icon-arrow-down-line" aria-hidden="true"></span>
           <% end %>

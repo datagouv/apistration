@@ -34,10 +34,10 @@ fr:
           catalogue: "<strong>Catalogue des API</strong><br> & documentation des données"
           usages: "<strong>Cas d'usages</strong><br> Fiches pratiques"
           developer: "<strong>Espace développeur</strong><br> & spécifications techniques"
-          ask_access: "<strong>Demander un accès</strong><br>🔑 Vérifier votre éligibilité"
+          ask_access: "<strong>Demander un accès</strong><br><span aria-hidden='true'>🔑</span> Vérifier votre éligibilité"
           banner:
-            default: "<strong>Bureau ouvert</strong> <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert ➜</a><br><a href='/faq#quand-et-pourquoi-un-bureau-ouvert'>En savoir plus ➜</a>"
-            tech: "<strong>Une question ?</strong> Un tech et un métier vous répondent au bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert ➜</a><br><a href='/faq#quand-et-pourquoi-un-bureau-ouvert'>En savoir plus ➜</a>"
+            default: "<strong>Bureau ouvert</strong> <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert <span aria-hidden='true'>➜</span></a><br><a href='/faq#quand-et-pourquoi-un-bureau-ouvert'>En savoir plus <span aria-hidden='true'>➜</span></a>"
+            tech: "<strong>Une question ?</strong> Un tech et un métier vous répondent au bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert <span aria-hidden='true'>➜</span></a><br><a href='/faq#quand-et-pourquoi-un-bureau-ouvert'>En savoir plus <span aria-hidden='true'>➜</span></a>"
       footer:
         tagline: API Entreprise, un <strong>service de l'écosystème des API et de la circulation des données</strong> au sein des administrations.
         external_links:
@@ -229,8 +229,9 @@ fr:
         search:
           label: "Rechercher une API"
           placeholder: "Rechercher par nom, description ou fournisseur..."
-          button: "Rechercher"
           no_results: "Aucune API ne correspond à votre recherche."
+          one_result: "API trouvée"
+          many_results: "API trouvées"
       endpoint:
         cta:
           documentation: "Documentation"
@@ -242,10 +243,8 @@ fr:
         not_implemented:
           title: "Cette API n'est pas encore implémentée en V.3."
         deprecated:
-          title: "Cette API est dépréciée"
-          description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
           link_documentation: |-
-            Plus d'informations sur la gestion de version API&nbsp;Entreprise dans cette <a href='https://entreprise.api.gouv.fr/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation</a>.
+            Plus d'informations sur la gestion de version API&nbsp;Entreprise dans cette <a href='https://entreprise.api.gouv.fr/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         incoming:
           title: "Cette API est bientôt disponible, testez-là !"
           description: "Cette API est en cours de conception et va bientôt rejoindre le catalogue d'API Entreprise."
@@ -277,7 +276,7 @@ fr:
         historique:
           old_endpoints:
             link_documentation_html: |-
-              Plus d'informations sur la gestion de version API&nbsp;Entreprise dans cette <a href='https://entreprise.api.gouv.fr/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation</a>.
+              Plus d'informations sur la gestion de version API&nbsp;Entreprise dans cette <a href='https://entreprise.api.gouv.fr/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         cgu:
           main_title_opening: "Utilisation possible de la donnée :"
           general_conditions_intro: "Cette API et l'utilisation de ses données est soumise aux CGU générales d'API Entreprise, dont voici les principaux éléments auxquels vous vous engagez :"
@@ -286,24 +285,10 @@ fr:
         title: "Détails de l'API"
         format:
           title: "Format de l'information"
-        availability:
-          title: "Disponibilité"
-          link: "Page de statut des API"
-          maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
-          no_maintenance: "Disponible 24h/24 et 7j/7"
         parameters:
           title:
             one: "Identifiant d'appel"
             other: "Identifiants d'appel"
-        rate_limiting:
-          title: "Limite d'appels"
-          len_per_second:
-            one: "%{count} requête / seconde"
-            other: "%{count} requêtes / seconde"
-          len_per_minute:
-            one: "%{count} requête / minute"
-            other: "%{count} requêtes / minute"
-          shared: "(partagé entre API du groupe)"
         technical_specifications:
           title: "Spécifications techniques :"
           cta: "Consulter le swagger"
@@ -335,15 +320,15 @@ fr:
         page_title: Lettres d'information
         main:
           title: Abonnez-vous à nos lettres d'infos&nbsp;!
-          newsletter_title: 💌 Actualités et guides pratiques&nbsp;:&nbsp;
+          newsletter_title: <span aria-hidden="true">💌</span> Actualités et guides pratiques&nbsp;:&nbsp;
           newsletter_description: Restez informé des dernières API disponibles, des nouvelles fonctionnalités et en cas de rupture de service majeure&nbsp;:&nbsp;
-          operations_title: 🚧 Maintenance & incidents&nbsp;:&nbsp;
+          operations_title: <span aria-hidden="true">🚧</span> Maintenance & incidents&nbsp;:&nbsp;
           operations_description: Soyez notifié des incidents et opérations de maintenance des API de votre choix&nbsp;:&nbsp;
           operations_button: S'abonner aux incidents
-          changelog_title: "📋 Nouveautés / <span lang=\"en\">changelog</span>&nbsp;:&nbsp;"
+          changelog_title: "<span aria-hidden='true'>📋</span> Nouveautés / <span lang=\"en\">changelog</span>&nbsp;:&nbsp;"
           changelog_description: Retrouvez l'historique des évolutions du service (nouvelles API, montées de version, dépréciations) et abonnez-vous pour recevoir un récapitulatif hebdomadaire&nbsp;:&nbsp;
           changelog_button: Voir les nouveautés
-          archives_title: 🕰 Archives de toutes nos communication&nbsp;:&nbsp;
+          archives_title: <span aria-hidden="true">🕰</span> Archives de toutes nos communication&nbsp;:&nbsp;
           archives_description: Nous archivons toutes nos communications dans <a href="https://v2.entreprise.api.gouv.fr/infolettres/" target="_blank" rel="noopener noreferrer">notre page infolettre<span class="fr-sr-only"> (nouvelle fenêtre)</span></a>
         banner:
           title: Lettres d'information
@@ -352,7 +337,7 @@ fr:
         page_title: ""
         section_welcome:
           title: <strong>Vous êtes un acteur public ?</strong><br>Gagnez du temps dans vos démarches<br> entreprises & associations&nbsp;!
-          subtitle: <br><strong>Intégrez l'API&nbsp;Entreprise👇</strong>
+          subtitle: <br><strong>Intégrez l'API&nbsp;Entreprise<span aria-hidden="true">👇</span></strong>
           button_endpoints: Les données disponibles
           button_developers: Kit d'intégration
           link_faq: API Entreprise, c'est quoi ?
@@ -381,13 +366,13 @@ fr:
           link: "Tous les cas d'usages"
         section_howto:
           title: Comment obtenir un accès ?
-          description: Seules les entités administratives sont éligibles ✅.<br>Les éditeurs de solutions logicielles à destination des administrations peuvent également l’être.
+          description: Seules les entités administratives sont éligibles <span aria-hidden="true">✅</span>.<br>Les éditeurs de solutions logicielles à destination des administrations peuvent également l’être.
           check_eligibity: Vérifier son éligibilité et demander un accès
           cgu_link: Conditions détaillées d'utilisation du service
           cgu_description: Votre administration est-elle éligible ? Quels sont les prérequis techniques ? Quels sont vos engagements ?
           annuaire_data_link: Vous n’êtes pas une administration ?
           annuaire_data_description: Retrouvez certaines informations sur les entreprises et les associations sur un autre site&nbsp;:&nbsp;l’Annuaire des entreprises.
-          access_account_title: Accéder à mon compte et aux jetons 🔑
+          access_account_title: Accéder à mon compte et aux jetons <span aria-hidden="true">🔑</span>
           access_account_description: Votre demande d’accès à l’API Entreprise a été acceptée par notre pôle juridique, connectez-vous pour&nbsp;:&nbsp;
           access_account_list_token: Récupérer et prolonger les <strong>jetons d’accès</strong> ;
           access_account_list_stats: Consulter les <strong>statistiques d’utilisation</strong> ;
@@ -402,7 +387,7 @@ fr:
           title: De nombreuses données sur les entreprises et associations&nbsp;:&nbsp;
           link_endpoints: Consulter le catalogue des données
         section_developers:
-          title: Un espace développeur 🛠 <br>pour intégrer et maintenir l’API
+          title: Un espace développeur <span aria-hidden="true">🛠</span> <br>pour intégrer et maintenir l’API
           description: Une documentation technique précise dédiée aux équipes d’intégration.
           prerequisites_link: Les prérequis techniques
           prerequisites_description: La liste des fondamentaux techniques à maitriser, avant de demander un d’accès à l’API Entreprise.
@@ -424,7 +409,7 @@ fr:
       current_status:
         page_title: Statut des API
       redoc:
-        page_title: ""
+        page_title: Documentation OpenAPI (Swagger)
       redoc_editor:
         page_title: Swagger — API Éditeur
     documentation:

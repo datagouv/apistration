@@ -16,8 +16,8 @@ function addTooltip(id, text) {
 }
 
 function changeTextTooltip(text) {
-  const tooltipText = document.getElementById('tooltip-text');
-  tooltipText.textContent = text;
+  document.getElementById('tooltip-text').textContent = text;
+  document.getElementById('copy-status').textContent = text;
 }
 
 function addHideEventsTooltip(target) {
@@ -30,5 +30,6 @@ function addHideEventsTooltip(target) {
 
 function hideTooltip(tooltip) {
   tooltip.removeAttribute('data-show');
+  document.getElementById('copy-status').textContent = '';
 }
 

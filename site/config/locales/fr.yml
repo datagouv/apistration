@@ -575,22 +575,24 @@ fr:
           add_submit: Ajouter
     pages:
       redoc:
-        title: "Swagger 📟"
+        title: Documentation OpenAPI (Swagger)
         description: |-
           Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
-      redoc_v2:
-        title: "Swagger 📟"
-        description: |-
-          Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
+          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc<span class='fr-sr-only'> (nouvelle fenêtre)</span></a> et se base sur le fichier OpenAPI.
+        download: Télécharger la spécification OpenAPI (YAML)
+        catalogue: Consulter les fiches du catalogue des API
+        editor:
+          title: Swagger — API Éditeur
+          intro_html: |-
+            Documentation technique de l'API de délégation destinée aux éditeurs
+            (<code>GET /editeur/api/v1/delegations</code>), authentifiée par jeton éditeur.
       current_status:
         title: "Statuts des API"
-      redoc_v3:
-        title: "Swagger 📟"
-        description: |-
-          Cette documentation technique recense les spécifications techniques des différents endpoints de l'%{api_name}.
-          Elle est propulsée par <a href='https://github.com/Redocly/redoc' target='_blank' rel='noopener noreferrer'>Redoc</a> et se base sur le fichier OpenAPI.
+        states:
+          up: "tous les services fonctionnent"
+          has_issues: "incident en cours"
+          maintenance: "maintenance"
+          undefined: "état inconnu"
     endpoints:
       use_cases:
         main:
@@ -600,6 +602,23 @@ fr:
           see_less: "Voir moins"
       status:
         real_time: "Temps réel"
+      availability:
+        title: "Disponibilité"
+        link: "Page de statut des API"
+        maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
+        no_maintenance: "Disponible 24h/24 et 7j/7"
+        rate_limiting:
+          title: "Limite d'appels"
+          len_per_second:
+            one: "%{count} requête / seconde"
+            other: "%{count} requêtes / seconde"
+          len_per_minute:
+            one: "%{count} requête / minute"
+            other: "%{count} requêtes / minute"
+          shared: "(partagé entre API du groupe)"
+      deprecated_alert:
+        title: "Cette API est dépréciée"
+        description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
       property:
         array:
           label: "Cette propriété contient 1 ou plusieurs éléments ayant les spécifications suivantes :"
@@ -608,6 +627,8 @@ fr:
         scope_badge: "%{name}"
       example:
         title: "Exemple de réponse (JSON)"
+        page_title: "Exemple de réponse — %{endpoint}"
+        code_label: "Exemple de réponse JSON"
       cgu:
         title: "Conditions d'utilisation des données"
         api_cgu_title: "Conditions spécifiques à cette API :"
@@ -625,7 +646,8 @@ fr:
         title: "Erreurs"
         description_html: "Lorsque cette API ne peut pas retourner les informations demandées, elle renvoie un code erreur. Les erreurs communes à toutes les API (jeton, paramètres obligatoires, quotas) sont décrites dans la %{link} ; celles qui suivent sont celles que cet endpoint peut renvoyer, y compris les erreurs génériques de son fournisseur de données."
         nomenclature_link: "nomenclature des codes erreurs"
-        json_html: "Cette liste est aussi servie au format JSON, sans jeton, sur %{link}."
+        json_html: "Cette liste est aussi servie au format JSON, sans jeton : %{link}."
+        json_link: "erreurs de cette API au format JSON"
         code: "Code"
         meaning: "Signification"
         retry_in: "Réessayez dans %{seconds} secondes."

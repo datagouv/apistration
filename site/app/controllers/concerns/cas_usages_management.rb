@@ -6,7 +6,7 @@ module CasUsagesManagement
 
   def show
     @fiche_pratique = fiche_pratique_klass.find(params.expect(:uid))
-    @other_fiches_pratiques = fiche_pratique_klass.all - [@fiche_pratique]
+    @other_fiches_pratiques = fiche_pratique_klass.all.reject { |fiche_pratique| fiche_pratique.uid == @fiche_pratique.uid }
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path
   end

@@ -1,0 +1,30 @@
+<h3 class="fr-h6 <%= heading_spacing %> fr-mb-1v">
+  <%= t('.title') %>
+</h3>
+<turbo-frame id="<%= id %>_status" src="<%= endpoint_status_path(uid: endpoint.uid) %>">
+  <div class="fr-pb-1w">Chargement…</div>
+</turbo-frame>
+<%= external_link_to t('.link'), status_page_url, class: link_class %>
+<div class="fr-pt-1w">
+  <% if endpoint.maintenances.present? %>
+    <%= t('.maintenance', from_hour: endpoint.maintenances['from_hour'], to_hour: endpoint.maintenances['to_hour']) %>
+  <% else %>
+    <%= t('.no_maintenance') %>
+  <% end %>
+</div>
+
+<% if endpoint.throttle %>
+  <h3 class="fr-h6 <%= heading_spacing %> fr-mb-1v">
+    <%= t('.rate_limiting.title') %>
+  </h3>
+  <div>
+    <% if endpoint.throttle[:period] >= 60 %>
+      <%= t('.rate_limiting.len_per_minute', count: endpoint.throttle[:limit]) %>
+    <% else %>
+      <%= t('.rate_limiting.len_per_second', count: endpoint.throttle[:limit]) %>
+    <% end %>
+    <% if endpoint.throttle[:throttle_type] == 'by_group_of_endpoints' %>
+      <br><span class="fr-text--xs fr-text--light"><%= t('.rate_limiting.shared') %></span>
+    <% end %>
+  </div>
+<% end %>

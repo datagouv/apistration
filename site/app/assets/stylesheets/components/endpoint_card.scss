@@ -15,7 +15,7 @@
     min-height: 150px;
   }
 
-  header h3 {
+  header h2, header h3 {
     $h-size: 1.1rem;
     font-size: $h-size;
     line-height: $h-size + 0.2rem;

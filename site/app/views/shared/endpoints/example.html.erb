@@ -1,12 +1,12 @@
-<% content_for :page_title, @endpoint.title %>
+<% content_for :page_title, t('.page_title', endpoint: @endpoint.title) %>
 <turbo-frame id="main-modal-content">
   <div class="single-page">
-    <h3 class="center">
+    <h1 class="fr-modal__title">
       <%= t('.title') %>
-    </h3>
+    </h1>
 
     <div class="keep-within-block">
-      <pre>
+      <pre role="region" tabindex="0" aria-label="<%= t('.code_label') %>">
         <code><%= JSON.pretty_generate(@endpoint.example_payload) %></code>
       </pre>
     </div>

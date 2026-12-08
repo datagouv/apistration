@@ -19,26 +19,26 @@ fr:
             {:.fr-text--lg}
             Administrations et collectivités, en intégrant la brique API Entreprise dans votre site ou portail usager :
 
-            - 🗄 **Vous accédez facilement aux données de base** utiles pour mettre en oeuvre le «&nbsp;Dites-le-nous une fois&nbsp;» pour la plupart des démarches :
+            - <span aria-hidden="true">🗄</span> **Vous accédez facilement aux données de base** utiles pour mettre en oeuvre le «&nbsp;Dites-le-nous une fois&nbsp;» pour la plupart des démarches :
               - Données publiques : données des répertoires Sirene, RNE et RNA ; actes et bilans de l'Inpi ; numéros TVA et EORI ; certifications Bio, RGE, OPQIBI, Qualifelec, Qualibat et carte professionnelle de travaux public de la FNTP.
-              - Données protégées 🔐 : données des unités en diffusion partielle des répertoire RNE et RNA ; montant des subventions et documents administratifs complémentaires (DAC) des associations.
+              - Données protégées <span aria-hidden="true">🔐</span> : données des unités en diffusion partielle des répertoire RNE et RNA ; montant des subventions et documents administratifs complémentaires (DAC) des associations.
 
-            - ⏰ **Vous accélérez le traitement des démarches** car vos agents instructeurs n'ont pas de vérifications supplémentaires à réaliser, **les informations obtenues de l'API Entreprise étant certifiées 🔎** ;
+            - <span aria-hidden="true">⏰</span> **Vous accélérez le traitement des démarches** car vos agents instructeurs n'ont pas de vérifications supplémentaires à réaliser, **les informations obtenues de l'API Entreprise étant certifiées <span aria-hidden="true">🔎</span>** ;
 
-            - 🎢 **Vous augmentez le pourcentage des démarches finalisées** car vous faites gagner du temps à l'usager ;
+            - <span aria-hidden="true">🎢</span> **Vous augmentez le pourcentage des démarches finalisées** car vous faites gagner du temps à l'usager ;
 
-            - 🎯 **Enfin, vous participez activement à la simplification des démarches pour les citoyens**, en mettant en place le [«&nbsp;Dites-le-nous une fois&nbsp;»](https://www.numerique.gouv.fr/services/guichet-dites-le-nous-une-fois/){:target="_blank"} : vous ne demandez plus à une entreprise/association une information qu'elle a déjà donnée ou que l'administration connaît déjà. <br>Vous vous mettez ainsi **en conformité avec la législation** et l'[Article L113-12 du Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037313155){:target="_blank"}.
+            - <span aria-hidden="true">🎯</span> **Enfin, vous participez activement à la simplification des démarches pour les citoyens**, en mettant en place le [«&nbsp;Dites-le-nous une fois&nbsp;»](https://www.numerique.gouv.fr/services/guichet-dites-le-nous-une-fois/){:target="_blank"} : vous ne demandez plus à une entreprise/association une information qu'elle a déjà donnée ou que l'administration connaît déjà. <br>Vous vous mettez ainsi **en conformité avec la législation** et l'[Article L113-12 du Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037313155){:target="_blank"}.
         list_api:
           content: |+
             {:.fr-text--xl}
             Ce tableau dresse la liste des API accessibles pour ce cadre juridique via ce [formulaire d'habilitation](#request-access). Toute administration ou assimilé est autorisée à y accéder pour mettre en œuvre le principe du « Dites-le nous une fois ».
 
             {:.fr-highlight.fr-highlight--caution}
-            ⚠️ **Les données protégées 🔐 doivent uniquement être utilisées par un agent habilité ou après authentification de l'usager.** Elles ne doivent pas être diffusées en ligne ou à des tiers non-autorisés.
+            ⚠️ **Les données protégées <span aria-hidden="true">🔐</span> doivent uniquement être utilisées par un agent habilité ou après authentification de l'usager.** Elles ne doivent pas être diffusées en ligne ou à des tiers non-autorisés.
 
             {:.fr-highlight}
-            > 💡 **Votre service concerne les marchés publics ? la délivrance d'aides ou de subventions ?**
-            > Des cas d'usages spécifiques existent et permettent d'accéder au socle de données de base ainsi qu'à d'autres données protégées : marchés publics, aides et subventions publiques ou subventions des associations.
+            💡 **Votre service concerne les marchés publics ? la délivrance d'aides ou de subventions ?**
+            Des cas d'usages spécifiques existent et permettent d'accéder au socle de données de base ainsi qu'à d'autres données protégées : marchés publics, aides et subventions publiques ou subventions des associations.
 
 
         use_case_examples:
@@ -53,7 +53,7 @@ fr:
                {:.fr-highlight.fr-highlight--example}
                ⚙️ **En arrière-plan** : Un appel à l'API Entreprise est effectué.
 
-               ![Image de présentation de l'article sur le numéro de TVA intracommunautaire](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1a.png') %>){:width="600px"}
+               ![Exemple de formulaire « Commencer la démarche » : l'usager saisit son numéro SIRET ou RNA, puis clique sur « Suivant »](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1a.png') %>){:width="600"}
 
 
             2. **Les informations administratives en open data la concernant sont pré-remplies automatiquement**. Elle les corrige si besoin et poursuit sa démarche :
@@ -62,7 +62,7 @@ fr:
                ⚙️ **En arrière-plan** : À partir du format structuré (.json) transmis par l'API Entreprise, vous choisissez la façon d'afficher l'information sur votre site.
                ⚠️ Si votre démarche ne permet pas d'authentifier l'usager, seule de la donnée ouverte peut être pré-remplie. Les données protégées ne doivent jamais être accessibles sans authentification au préalable.
 
-               ![Image de présentation de l'article sur le numéro de TVA intracommunautaire](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1b.png') %>){:width="600px"}
+               ![Exemple de formulaire prérempli : raison sociale, adresse, activité, effectif et date de création de l'entreprise, avec les boutons « Modifier » et « Suivant »](<%= image_path('api_entreprise/cas_usages/pictos/use_case_examples/portail-gru-use_case_example_1b.png') %>){:width="600"}
 
             {:.fr-h4}
             ### Un exemple avec Laurent, mandataire d'une association :
@@ -78,7 +78,7 @@ fr:
             {:.fr-h4}
             ### Un exemple avec Camille, agricultrice et Nicolas, agent territorial :
 
-            <span class='fr-badge fr-badge--sm fr-badge--new'>Données publiques & protégées 🔐 </span>
+            <span class='fr-badge fr-badge--sm fr-badge--new'>Données publiques & protégées <span aria-hidden="true">🔐</span> </span>
 
             {:.fr-text--regular.fr-text--alt.fr-text--lg}
             _Camille a besoin d'un emplacement sur le marché de sa ville pour vendre sa production_. Elle s'est rendue sur le portail informatique de la commune, a sélectionné la démarche, entré son numéro de Siret. Toutes les informations publiques de son entreprise ont été automatiquement pré-remplies, elle peut les modifier si elle repère une erreur.
@@ -113,10 +113,10 @@ fr:
             {:.fr-h5}
             ### Parfois au travers d’un éditeur de logiciel :
 
-            {:.fr-table}
+            {:.fr-table .fr-table--no-caption caption="Éditeurs ayant intégré l'API Entreprise" row-headers="true"}
             | Éditeurs ayant intégré l'API Entreprise                                             |                                          Solution                                                                            |                     Cas d'usage                       |
             | ----------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------: | :----------------------------------------------------:|
-            | **Démarches Simplifiées** <br> Service opéré par l'État (DINUM)                                               | [demarches-simplifiees.fr](www.demarches-simplifiees.fr/){:target="_blank"}                 |        Application en ligne de création de formulaire, prête à l'emploi, et mise à disposition de l'ensemble des organismes publics.      |
+            | **Démarches Simplifiées** <br> Service opéré par l'État (DINUM)                                               | [demarches-simplifiees.fr](https://www.demarches-simplifiees.fr/){:target="_blank"}                 |        Application en ligne de création de formulaire, prête à l'emploi, et mise à disposition de l'ensemble des organismes publics.      |
             | **Efalia** <br> Entreprise privée                                                   | [efalia.com](https://www.efalia.com/) <br> [Solution 6Tzen](https://www.6tzen.fr/){:target="_blank"}                 |                   Portail gestion relation usager       |
             | **Entr’ouvert** <br> Coopérative                                                    | [entrouvert.com](https://www.entrouvert.com) <br> [Publik](https://publik.entrouvert.com/){:target="_blank"}                 |                   Portail de démarches en ligne       |
             | **Lanteas** <br> Entreprise privée                                                    |    [OpenGRU](https://lanteas.com/gestion-relation-usager-open-gru-crm/){:target="_blank"}                     |                  Portail gestion relation usager      |
@@ -137,7 +137,7 @@ fr:
             Les données accessibles via le socle de base de l'API Entreprise ont des conditions d'exploitation différentes, certaines sont publiques, d'autres protégées.
 
             {:.fr-highlight.fr-highlight--caution}
-            > ⚠️ Les données protégées doivent uniquement être utilisées par un agent habilité ou après authentification de l'usager. Elles ne doivent pas être diffusées en ligne ou à des tiers non-autorisés.
+            ⚠️ Les données protégées doivent uniquement être utilisées par un agent habilité ou après authentification de l'usager. Elles ne doivent pas être diffusées en ligne ou à des tiers non-autorisés.
         request_access:
           url: "<%= datapass_base_url %>/demandes/api-entreprise/nouveau?use_case=socle_de_base"
           content: "**💡 Votre service concerne les marchés publics ? la délivrance d'aides ou de subventions ?**
@@ -172,16 +172,12 @@ fr:
             {:.fr-text--lg}
             Éditeurs, en intégrant la brique API Entreprise dans votre logiciel, les administrations et les collectivités :
 
-            - 🗄 **accèdent facilement aux données publiques et protégées 🔐** de l'Insee, d'Infogreffe, de la DGFIP, de l'Urssaf... ;
-            - 🎢 **augmentent le pourcentage des démarches finalisées**, en accélérant les procédures pour les entreprises et les associations grâce au préremplissage des champs avec de la donnée ouverte ;
-            - ⏰ **instruisent plus rapidement les dossiers** car elles n'ont pas de vérifications supplémentaires à réaliser, **les informations obtenues de l'API Entreprise étant certifiées 🔎** ;
-            - 🔄 **suivent plus facilement les prestataires** car vous pouvez automatiser la mise à jour des documents, _telle que l'attestation de vigilance_ ;
-            - 🎯 **participent activement à la simplification des démarches pour les citoyens**, en mettant en place le [«&nbsp;Dites-le-nous une fois&nbsp;»](https://www.numerique.gouv.fr/services/guichet-dites-le-nous-une-fois/){:target="_blank"} : vous ne demandez plus à une entreprise/association une information qu'elle a déjà donnée ou que l'administration connaît déjà. <br>Elles se mettent ainsi **en conformité avec la législation** et, plus particulièrement l'[Article L113-12 du Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037313155){:target="_blank"}.
+            - <span aria-hidden="true">🗄</span> **accèdent facilement aux données publiques et protégées <span aria-hidden="true">🔐</span>** de l'Insee, d'Infogreffe, de la DGFIP, de l'Urssaf... ;
+            - <span aria-hidden="true">🎢</span> **augmentent le pourcentage des démarches finalisées**, en accélérant les procédures pour les entreprises et les associations grâce au préremplissage des champs avec de la donnée ouverte ;
+            - <span aria-hidden="true">⏰</span> **instruisent plus rapidement les dossiers** car elles n'ont pas de vérifications supplémentaires à réaliser, **les informations obtenues de l'API Entreprise étant certifiées <span aria-hidden="true">🔎</span>** ;
+            - <span aria-hidden="true">🔄</span> **suivent plus facilement les prestataires** car vous pouvez automatiser la mise à jour des documents, _telle que l'attestation de vigilance_ ;
+            - <span aria-hidden="true">🎯</span> **participent activement à la simplification des démarches pour les citoyens**, en mettant en place le [«&nbsp;Dites-le-nous une fois&nbsp;»](https://www.numerique.gouv.fr/services/guichet-dites-le-nous-une-fois/){:target="_blank"} : vous ne demandez plus à une entreprise/association une information qu'elle a déjà donnée ou que l'administration connaît déjà. <br>Elles se mettent ainsi **en conformité avec la législation** et, plus particulièrement l'[Article L113-12 du Code des relations entre le public et l'administration](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037313155){:target="_blank"}.
 
-        use_case_examples:
-          title: null
-          anchor: null
-          content: null
         request_access:
           url: "https://form.typeform.com/to/aDFr3Cg9"
           description: "Ce cas d’utilisation correspond à votre besoin ? Complétez le questionnaire de qualification éditeurs pour effectuer votre demande d'habilitation :"

@@ -26,10 +26,10 @@ fr:
           catalogue: "<strong>Catalogue des API</strong><br> & documentation des données"
           usages: "<strong>Cas d'usages</strong><br> & modalités d'appel"
           developer: "<strong>Espace développeur</strong><br> & spécifications techniques"
-          ask_access: "<strong>Demander un accès</strong><br>🔑 Vérifier votre éligibilité"
+          ask_access: "<strong>Demander un accès</strong><br><span aria-hidden='true'>🔑</span> Vérifier votre éligibilité"
           banner:
-            default: "<strong>Nouvelle API quotient familial CAF & MSA</strong> : Bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert ➜</a>"
-            tech: "<strong>La V.3 est disponible !</strong> Bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert ➜</a><br><strong>🔄 <a href='/blog/migration-api-particulier-v3'>Guide de migration V.3</a></strong>"
+            default: "<strong>Nouvelle API quotient familial CAF & MSA</strong> : Bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert <span aria-hidden='true'>➜</span></a>"
+            tech: "<strong>La V.3 est disponible !</strong> Bureau ouvert <a href='https://visio.numerique.gouv.fr/shn-vmzq-afy'>en visio</a> le %{date} à 10 heures. <a href='https://grist.numerique.gouv.fr/o/docs/forms/h4F1HENZYjAf7ch4Df88M1/4'>S'inscrire au prochain bureau ouvert <span aria-hidden='true'>➜</span></a><br><strong><span aria-hidden='true'>🔄</span> <a href='/blog/migration-api-particulier-v3'>Guide de migration V.3</a></strong>"
 
       footer:
         tagline: Accédez aux données familiales, aux statuts élève, étudiant, boursier, complémentaire santé solidaire et demandeur d'emploi des particuliers pour simplifier leurs démarches administratives.
@@ -45,7 +45,7 @@ fr:
         page_title: ""
         section_welcome:
           title: <strong>Vous êtes un acteur public ?</strong><br />Gagnez du temps dans vos démarches<br />auprès des particuliers !
-          subtitle: Intégrez l'API Particulier 👇
+          subtitle: Intégrez l'API Particulier <span aria-hidden="true">👇</span>
           button_endpoints: Les données disponibles
           button_developers: Kit d'intégration
         section_access:
@@ -65,10 +65,10 @@ fr:
           link_faq: "Qu'est-ce qu'une API ?"
         section_use_cases:
           title: Cas d'usages
-          description: <strong>Une fois l'API Particulier intégrée dans votre système d'information</strong>&nbsp;:&nbsp;<br>Avec l'identité pivot du particulier, un identifiant ou via FranceConnect, les informations sont automatiquement saisies dans les formulaires de vos usagers et en back-office pour vos agents. Cet accès direct aux données administratives facilite de nombreux cas d'usages&nbsp;:&nbsp;
+          description: <strong>Une fois l'API Particulier intégrée dans votre système d'information</strong>&nbsp;:&nbsp;<br>Avec l'identité pivot du particulier, un identifiant ou via FranceConnect, les informations sont automatiquement saisies dans les formulaires de vos usagers et en <span lang="en">back-office</span> pour vos agents. Cet accès direct aux données administratives facilite de nombreux cas d'usages&nbsp;:&nbsp;
           link: "Tous les cas d'usages"
         section_demonstrateur:
-          demo_title: Inspirez-vous avec le démonstrateur API Particulier 💡
+          demo_title: Inspirez-vous avec le démonstrateur API Particulier <span aria-hidden="true">💡</span>
           demo_description: |-
               Parcourez des exemples d'interfaces fictives pour comprendre comment API Particulier peut simplifier vos démarches en ligne :
           demo_link: https://demonstrateur.particulier.api.gouv.fr
@@ -79,7 +79,7 @@ fr:
           link_endpoints: Consulter toutes les API
           link_new_api: Proposer une nouvelle API
         section_developers:
-          title: Un espace développeur 🛠 <br>pour intégrer et maintenir l’API
+          title: Un espace développeur <span aria-hidden="true">🛠</span> <br>pour intégrer et maintenir l’API
           description: Une documentation technique précise dédiée aux équipes d’intégration.
           prerequisites_link: Les prérequis techniques
           prerequisites_description: La liste des fondamentaux techniques à maitriser, avant de demander un d’accès à l’API Particulier.
@@ -93,12 +93,13 @@ fr:
           title: Restez informé des nouveautés de l'API Particulier
           description: Recevez les dernières actualités de l'API Particulier et des informations sur les nouvelles API disponibles.
         main:
+          title: Abonnez-vous à nos lettres d'infos&nbsp;!
           newsletter_description: Recevez les dernières actualités de l'API Particulier et des informations sur les nouvelles API disponibles.
           newsletter_title: Inscrivez-vous à notre lettre d'information
-          operations_title: 🚧 Maintenance & incidents&nbsp;:&nbsp;
+          operations_title: <span aria-hidden="true">🚧</span> Maintenance & incidents&nbsp;:&nbsp;
           operations_description: Soyez notifié des incidents et opérations de maintenance des API de votre choix&nbsp;:&nbsp;
           operations_button: S'abonner aux incidents
-          changelog_title: "📋 Nouveautés / <span lang=\"en\">changelog</span>&nbsp;:&nbsp;"
+          changelog_title: "<span aria-hidden='true'>📋</span> Nouveautés / <span lang=\"en\">changelog</span>&nbsp;:&nbsp;"
           changelog_description: Retrouvez l'historique des évolutions du service (nouvelles API, montées de version, dépréciations) et abonnez-vous pour recevoir un récapitulatif hebdomadaire&nbsp;:&nbsp;
           changelog_button: Voir les nouveautés
       cgu:
@@ -114,7 +115,7 @@ fr:
       current_status:
         page_title: Statut des API
       redoc:
-        page_title: ""
+        page_title: Documentation OpenAPI (Swagger)
       redoc_v2:
         page_title: Documentation OpenAPI v2
       redoc_v3:
@@ -129,8 +130,9 @@ fr:
         search:
           label: "Rechercher une API"
           placeholder: "Rechercher par nom, description ou fournisseur..."
-          button: "Rechercher"
           no_results: "Aucune API ne correspond à votre recherche."
+          one_result: "API trouvée"
+          many_results: "API trouvées"
       endpoint:
         cta:
           swagger: Swagger
@@ -138,9 +140,6 @@ fr:
       show:
         error:
           record_not_found: "L'API que vous essayez d'accéder est introuvable."
-        deprecated:
-          title: "Cette API est dépréciée"
-          description: "Cette API est une ancienne version, nous vous invitons à utiliser ces API les plus récentes :"
         incoming:
           title: "Cette API est bientôt disponible, testez-là !"
           description: "Cette API est en cours de conception et va bientôt rejoindre le catalogue d'API Particulier."
@@ -169,34 +168,20 @@ fr:
         historique:
           old_endpoints:
             link_documentation_html: |-
-              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation</a>.
+              Plus d'informations sur la gestion de version API&nbsp;Particulier dans cette <a href='/developpeurs#gerer-les-evolutions-de-version' target='_blank' rel='noopener noreferrer'>documentation<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         cgu:
           main_title_opening: "Ouverture de la donnée :"
           general_conditions_intro: "Cette API et l'utilisation de ses données sont soumises aux CGU générales d'API Particulier, dont voici les principaux éléments auxquels vous vous engagez :"
-          cta: "CGU API Particulier"
+          cta: "CGU API Particulier (PDF, 76 Ko)"
       details:
         title: "Spécifications de l'API"
         format:
           title: "Format de l'information"
-        availability:
-          title: "Disponibilité"
-          link: "Page de statut des API"
-          maintenance: "En maintenance tous les jours de %{from_hour} à %{to_hour}"
-          no_maintenance: "Disponible 24h/24 et 7j/7"
         parameters:
           title:
             one: "Modalité d'appel"
             other: "Modalités d'appel"
           link: "Détails des modalités"
-        rate_limiting:
-          title: "Limite d'appels"
-          len_per_second:
-            one: "%{count} requête / seconde"
-            other: "%{count} requêtes / seconde"
-          len_per_minute:
-            one: "%{count} requête / minute"
-            other: "%{count} requêtes / minute"
-          shared: "(partagé entre API du groupe)"
         technical_specifications:
           title: "Spécifications techniques :"
           cta: "Consulter le swagger"
@@ -594,21 +579,16 @@ fr:
           in_progress: En cours
   beta:
     label: Version beta
-    title: Cette API est disponible dans une version non-définitive
     color: purple-glycine
   incoming:
     label: prochainement
-    title: Cette API arrivera prochainement dans le catalogue, dites-nous ce que vous pensez de la structure proposée
     color: yellow-moutarde
   novelty:
     label: Nouveauté
-    title: Cette API est nouvelle dans le catalogue
     color: blue-ecume
   new_version:
     label: Nouvelle version
-    title: Une nouvelle version de cette API est disponible
     color: blue-ecume
   deprecated:
     label: Déprécié
-    title: Cette API est dépréciée
     color: pink-macaron

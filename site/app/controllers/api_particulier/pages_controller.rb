@@ -28,15 +28,15 @@ class APIParticulier::PagesController < APIParticulierController
   end
 
   def redoc_editor
-    render 'shared/pages/redoc_editor'
+    render 'shared/pages/redoc', locals: { title: t('shared.pages.redoc.editor.title'), intro: t('shared.pages.redoc.editor.intro_html'), catalogue: false }
   end
 
   def redoc_v2
-    render 'shared/pages/redoc_v2'
+    render 'shared/pages/redoc'
   end
 
   def redoc_v3
-    render 'shared/pages/redoc_v3'
+    render 'shared/pages/redoc'
   end
 
   def mentions
@@ -57,7 +57,7 @@ class APIParticulier::PagesController < APIParticulierController
 
   def page_layout
     case action_name
-    when 'home', 'newsletter', 'redoc_editor'
+    when 'home', 'newsletter'
       'api_particulier/no_container'
     end
   end
