@@ -19,6 +19,10 @@ module ApplicationHelper
     end
   end
 
+  def requested_turbo_frame_id(default, *other_known_ids)
+    [default, *other_known_ids].find { |id| id == turbo_frame_request_id } || default
+  end
+
   def main_site?
     request.subdomain.split('.')[0] != 'dashboard'
   end
