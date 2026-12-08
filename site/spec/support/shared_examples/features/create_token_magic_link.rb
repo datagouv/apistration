@@ -67,6 +67,12 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
 
         it_behaves_like 'it creates a magic link'
 
+        it 'says which links of the transfer page open a new window' do
+          visit send(token_transfer_path_helper, token)
+
+          expect(page).to announce_every_new_window
+        end
+
         it 'titles the transfer page after the modal it shows' do
           visit send(token_transfer_path_helper, token)
 

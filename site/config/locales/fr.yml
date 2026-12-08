@@ -233,7 +233,7 @@ fr:
             description: Cette fonctionnalité vous permet d'envoyer un e-mail contenant un lien d'accès au jeton. L'URL transmise a une durée limitée de 4 heures.
               <br>
               <br>
-              Attention, nos <a href="https://entreprise.api.gouv.fr/cgu/">CGU</a> vous engagent ! Vous ne devez pas divulguer cet accès à des tiers non-habilités. Pour en savoir plus, consultez <a href='https://entreprise.api.gouv.fr/faq#comment-transmettre-le-jeton-d-acces-en-toute-securite' target='_blank' rel='noopener noreferrer'>cette rubrique de notre FAQ</a>.
+              Attention, nos <a href="https://entreprise.api.gouv.fr/cgu/">CGU</a> vous engagent ! Vous ne devez pas divulguer cet accès à des tiers non-habilités. Pour en savoir plus, consultez <a href='https://entreprise.api.gouv.fr/faq#comment-transmettre-le-jeton-d-acces-en-toute-securite' target='_blank' rel='noopener noreferrer'>cette rubrique de notre FAQ<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
             email:
               label: Adresse e-mail du destinataire
               placeholder: jean@dupont.fr
@@ -346,7 +346,7 @@ fr:
           <br>
           <strong>En cliquant sur "Continuer" vous serez transféré sur le site DataPass</strong>.
           <br>
-          Pour en savoir plus, consultez <a href='https://%{api}.api.gouv.fr/faq#comment-elargir-le-perimetre-des-api-disponibles-avec-mon-jeton-obtenir-de-nouvelles-donnees' target='_blank' rel='noopener noreferrer'>cette rubrique de notre FAQ</a>.
+          Pour en savoir plus, consultez <a href='https://%{api}.api.gouv.fr/faq#comment-elargir-le-perimetre-des-api-disponibles-avec-mon-jeton-obtenir-de-nouvelles-donnees' target='_blank' rel='noopener noreferrer'>cette rubrique de notre FAQ<span class='fr-sr-only'>(nouvelle fenêtre)</span></a>.
         continue: ⬜ Continuer
       stats:
         title: "Statistiques du jeton — %{title}"

@@ -172,6 +172,12 @@ RSpec.describe 'displays authorization requests', app: :api_particulier do
         end
       end
 
+      it 'says which links open a new window' do
+        go_to_authorization_requests_index
+
+        expect(page).to announce_every_new_window
+      end
+
       it 'lists the authorization requests in a table whose column headers name each cell' do
         go_to_authorization_requests_index
 

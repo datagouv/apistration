@@ -27,13 +27,11 @@
     </p>
     <p>
       <%= t('.authorization_request_link').html_safe %>
-      <%= link_to(
+      <%= external_link_to(
             t('shared.links.to_datapass_html', external_id: @token.authorization_request.external_id),
-            datapass_authorization_request_url(@token.authorization_request), 
+            datapass_authorization_request_url(@token.authorization_request),
             id: :authorization_request_link,
-            class: %w(fr-link),
-            target: '_blank',
-            rel: 'noopener noreferrer')
+            class: %w(fr-link))
           %>
     </p>
   </div>
