@@ -213,7 +213,7 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
             end
 
             context 'with access rights nested in accordions' do
-              let(:scopes) { %w[cnaf_quotient_familial cnaf_allocataires] }
+              let(:scopes) { %w[cnaf_quotient_familial cnaf_allocataires dgfip_declarant1_nom] }
 
               it 'gives each accordion an id its button can point to' do
                 buttons = all('#habilitation_access_infos .fr-accordion__btn')
@@ -223,6 +223,13 @@ RSpec.describe 'displays show of authorization request', app: :api_particulier d
                   expect(button['aria-controls']).not_to match(/\s/)
                   expect(page).to have_css("[id='#{button['aria-controls']}']", count: 1)
                 end
+              end
+
+              it 'titles each accordion one level below what holds it' do
+                expect(page).to have_css('#habilitation_access_infos .fr-card__title')
+                expect(page).to have_css('#habilitation_access_infos h4.fr-accordion__title')
+                expect(page).to have_css('#habilitation_access_infos h4.fr-accordion__title ~ .fr-collapse h5.fr-accordion__title ~ .fr-collapse h6.fr-accordion__title')
+                expect(page).to have_no_css('#habilitation_access_infos h3.fr-accordion__title')
               end
             end
           end

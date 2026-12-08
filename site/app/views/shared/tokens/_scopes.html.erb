@@ -7,17 +7,19 @@
   <% else %>
     <% scopes.each_pair do |key, values| %>
       <% accordion_id = "accordion-#{[scope_type, key].join('-').parameterize}" %>
+      <% heading_level = local_assigns.fetch(:heading_level, 4) %>
       <section class="fr-accordion">
-        <h3 class="fr-accordion__title">
+        <%= content_tag "h#{heading_level}", class: 'fr-accordion__title' do %>
           <button class="fr-accordion__btn" aria-expanded="false" aria-controls="<%= accordion_id %>">
             <%= key %>
           </button>
-        </h3>
+        <% end %>
         <div class="fr-collapse" id="<%= accordion_id %>">
           <%= render partial: 'shared/tokens/scopes',
             locals: {
               scopes: values,
               scope_type: key,
+              heading_level: [heading_level + 1, 6].min,
             }
           %>
         </div>
