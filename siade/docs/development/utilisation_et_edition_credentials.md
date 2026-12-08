@@ -14,6 +14,31 @@ le dépôt `very_ansible`.
 Le staging a son propre fichier de credentials, également géré dans
 `very_ansible`.
 
+## Stockage des documents dans S3 (sandbox Kubernetes)
+
+Les documents que SIADE met en miroir (`Documents::Upload`) partent par défaut
+sur Swift (`fog_credentials`, `public_storage_url`). Si la clé optionnelle
+`s3_credentials` est présente, ils partent dans un bucket S3 à la place :
+
+```yaml
+s3_credentials:
+  endpoint: <URL de l'endpoint S3>
+  region: <région>
+  bucket: <nom du bucket>
+  access_key_id: <clé d'accès>
+  secret_access_key: <secret>
+```
+
+La clé ne doit être lue que par la sandbox : présente dans les
+credentials de production, elle y basculerait le stockage. `fog_credentials` doit rester présente, même
+factice, car `config/initializers/fog.rb` la lit au démarrage.
+
+Le bucket reste privé : SIADE renvoie une URL présignée qui expire avec le
+document (`expires_in`). Droits nécessaires : `s3:PutObject` et
+`s3:GetObject`. S3 n'a pas d'équivalent à `X-Delete-After` : poser sur le
+bucket une règle de cycle de vie qui expire les objets après 1 jour, sans
+quoi rien n'est purgé.
+
 ## Développement et test
 
 Il n'y a pas de fichier de credentials pour dev/test. Le dossier
