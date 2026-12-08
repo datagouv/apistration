@@ -23,8 +23,20 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
 
     it { is_expected.to be_a_success }
 
-    it 'serves only the identifiers, the identity and the activities, the other blocks not being fed by the referential' do
-      expect(association.to_h.keys).to eq(%i[identifiants identite activites date_derniere_mise_a_jour])
+    it 'serves the blocks the referential does not feed yet empty, so that the signature stays when they are fed' do
+      expect(association.to_h).to include(
+        utilite_publique: [],
+        grande_capacite_juridique: [],
+        union: { type: nil, date_entree: nil, associations_membres: [] },
+        liquidateur: { nom: nil, prenom: nil },
+        dirigeants: [],
+        beneficiaires_effectifs: [],
+        personnes_morales_liees: { fondees: [], siegeant: [] },
+        etablissements: [],
+        patrimoine: { liberalites: [], biens_immobiliers: [] },
+        conformite_comptable: { en_regle: nil, exercices_transmis: [] }
+      )
+      expect(association.identite).to include(association_etrangere: nil, adresse_siege_etranger: nil, cloture_exercice: { mois: nil, jour: nil })
     end
 
     it 'deduces the siren from the siret' do
@@ -91,8 +103,8 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
       stub_association_with('department' => nil)
     end
 
-    it 'serves no instructing department' do
-      expect(association.identite[:service_instructeur]).to be_nil
+    it 'serves the instructing department with null values' do
+      expect(association.identite[:service_instructeur]).to eq(code: nil, libelle: nil)
     end
   end
 

@@ -4,6 +4,17 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
   BLANK_SIRET = /\A0+\z/
   RNA_EMPTY_FIELD_MARKER = '_'.freeze
 
+  SCOPE_SOCLE = 'associations_mi_siaf'.freeze
+  SCOPE_COMPTES = 'associations_mi_siaf_comptes'.freeze
+  SCOPE_FRAUDE = 'associations_mi_siaf_controle'.freeze
+
+  SCOPE_PAR_TYPE_DE_PIECE = {
+    'Statuts' => SCOPE_SOCLE,
+    'Règlement intérieur' => SCOPE_SOCLE,
+    'Comptes' => SCOPE_COMPTES,
+    "Rapport d'activité" => SCOPE_COMPTES
+  }.freeze
+
   RNA_ADDRESS_FIELDS = {
     type_voie: 'typevoie',
     libelle_voie: 'libvoie',
@@ -20,6 +31,19 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       identifiants:,
       identite:,
       activites:,
+      utilite_publique: [],
+      grande_capacite_juridique: [],
+      filiation:,
+      union: { type: nil, date_entree: nil, associations_membres: [] },
+      liquidateur: { nom: nil, prenom: nil },
+      dirigeants:,
+      beneficiaires_effectifs:,
+      personnes_morales_liees:,
+      etablissements: [],
+      situation_financiere:,
+      patrimoine:,
+      conformite_comptable: { en_regle: nil, exercices_transmis: [] },
+      documents:,
       date_derniere_mise_a_jour: date(association['updatedAt'])
     }
   end
@@ -47,14 +71,25 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       service_instructeur:,
       date_creation: date(association['creationAt']),
       date_dissolution:,
+      **duree_et_exercice,
       adresse_siege:,
+      association_etrangere: nil,
+      adresse_siege_etranger: nil,
       courriel: association['email'].presence,
       telephone: association['phone'].presence
     }
   end
 
-  def service_instructeur
-    super if association['department'].present?
+  def duree_et_exercice
+    {
+      duree_determinee: association['dueDate'].present?,
+      date_terme: date(association['dueDate']),
+      cloture_exercice:
+    }
+  end
+
+  def cloture_exercice
+    super || { mois: nil, jour: nil }
   end
 
   def date_dissolution
@@ -106,8 +141,42 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       objet_social1: {
         code: association['activityDomainCode'],
         libelle: association['activityDomainDescription']&.squish
-      }
+      },
+      domaines_interet_general:,
+      activite_internationale_prevue_par_statuts: association['hasInternationalActivity']
     }
+  end
+
+  def personnes_morales_liees
+    {
+      fondees: [],
+      siegeant: []
+    }
+  end
+
+  def situation_financiere
+    {
+      annees_subventions_publiques: association['publicSubsidyYears'] || [],
+      annees_liberalites: [],
+      periodes_autorisation_appel_generosite_publique: [],
+      comptes_annuels: [],
+      annees_appel_generosite_publique: association['publicGenerosityYears'] || [],
+      appels_generosite_publique: [],
+      annees_financements_etrangers: association['foreignFinancingYears'] || [],
+      financements_etrangers: [],
+      activites_internationales: []
+    }
+  end
+
+  def patrimoine
+    {
+      liberalites: [],
+      biens_immobiliers: []
+    }
+  end
+
+  def scope_document(type_file)
+    SCOPE_PAR_TYPE_DE_PIECE.fetch(type_file, SCOPE_FRAUDE)
   end
 
   def association

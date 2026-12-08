@@ -4,6 +4,14 @@
   description: |
     Nouvelle version v4 de la fiche [statut étudiant](<%= endpoint_path(uid: 'mesri/statut_etudiant') %>) : chaque admission peut contenir un objet `formation` (cursus, diplôme préparé avec son libellé BCN, année dans la formation), couvert par le nouveau scope « Formation suivie ». Ces données sont transmises par les établissements sans contrôle du ministère et ne sont pas renseignées pour toutes les inscriptions. La [v3](<%= endpoint_path(uid: 'mesri/statut_etudiant_v3') %>) reste accessible, mais est dépréciée.
 
+- date: 2026-12-10
+  scope: api_entreprise
+  title: "Nouvelle API : Données associations (SIAF)"
+  description: |
+    Mise en service en production de l'API [Données associations](<%= endpoint_path(uid: 'siaf/associations') %>), qui expose les données du **Répertoire National des Associations (RNA)** tenu par le Ministère de l'Intérieur. Elle s'appelle avec un SIREN, un SIRET ou un identifiant RNA.
+
+    La réponse expose dès maintenant toutes les données que le ministère prévoit de diffuser, servies selon les scopes du jeton comme pour l'API Données fondations. La plupart ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides d'ici là, et leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées. L'endpoint open data proposé en environnement de test est supprimé. La fiche détaille ce qui a changé par rapport à la version de test.
+
 - date: 2026-12-09
   scope: api_particulier
   title: "Statut élève scolarisé v5 : `regime_pensionnat` toujours présent"
@@ -33,14 +41,6 @@
   title: "Quotient familial v4 : période de calcul (MSA) et période de validité (CAF) séparées"
   description: |
     La v4 de l'API [quotient familial CAF & MSA](<%= endpoint_path(uid: 'cnav/quotient_familial') %>) distingue les deux périodes que transmettent les caisses : `annee_calcul` et `mois_calcul` portent la période de calcul, remplie pour la MSA et `null` pour la CAF ; les nouveaux champs `annee_validite` et `mois_validite` portent la période de validité, remplie pour la CAF et `null` pour la MSA. En [v3](<%= endpoint_path(uid: 'cnav/quotient_familial_v3') %>), qui reste accessible, `annee_calcul` et `mois_calcul` contiennent la période de validité pour la CAF : la CNAF ne dispose pas de la date de calcul du quotient familial.
-
-- date: 2026-12-08
-  scope: api_entreprise
-  title: "Nouvelle API : Données associations (SIAF)"
-  description: |
-    Mise en service en production des API [Données associations](<%= endpoint_path(uid: 'siaf/associations') %>) et [Données associations en open data](<%= endpoint_path(uid: 'siaf/associations_open_data') %>), qui exposent les données du **Répertoire National des Associations (RNA)** tenu par le Ministère de l'Intérieur : identifiants, identité, adresse du siège et activités de l'association, ainsi que son courriel et son téléphone pour les administrations habilitées. Elles s'appellent avec un SIREN, un SIRET ou un identifiant RNA.
-
-    Les dirigeants, la reconnaissance d'utilité publique, les établissements, le groupement, la filiation, la conformité comptable et les pièces justificatives, proposés en environnement de test, ne sont pas encore servis : le référentiel ne les alimente pas à ce jour. Ils seront ajoutés au fur et à mesure de leur alimentation. La fiche détaille ce qui a changé par rapport à la version de test.
 
 - date: 2026-12-07
   scope: both

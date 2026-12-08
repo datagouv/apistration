@@ -39,17 +39,35 @@ fiche:
       - 'SIAF'
     data:
       description: |+
+        <div class="fr-alert fr-alert--warning fr-mb-3w">
+          <h3 class="fr-alert__title">Des clés peuvent encore changer d'ici février-mars 2027</h3>
+          <p>
+            La plupart des données de cette API ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides (<code>null</code> ou liste vide) d'ici là. Leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées : chacune est signalée « Pas encore alimenté, sujet à changement » dans la description des données. Les données déjà alimentées ne changeront pas.
+          </p>
+        </div>
+
+        <div class="fr-alert fr-alert--warning fr-mb-3w">
+          <h3 class="fr-alert__title">Pièces jointes servies à la seule lutte contre la fraude</h3>
+          <p>
+            À ce jour, le référentiel ne classe aucune pièce jointe d'association en statuts, règlement intérieur, comptes ou rapport d'activité : les pièces jointes ne sont servies qu'avec le scope de la lutte contre la fraude.
+          </p>
+        </div>
+
         Cette API délivre les données de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
 
-        - **ses identifiants** : identifiant RNA, SIREN et SIRET du siège ;
-        - **son identité** : nom, état, service instructeur, dates de création et de dissolution, adresse du siège, courriel et téléphone ;
-        - **ses activités** : objet, objet social selon la nomenclature Waldec.
+        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, service instructeur, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
+        - **ses activités et agréments** : objet, objet social selon la nomenclature Waldec, domaines d'intérêt général, activité internationale, reconnaissance d'utilité publique, grande capacité juridique ;
+        - **sa filiation**, son **union ou fédération** et son **liquidateur** ;
+        - **ses dirigeants en fonction** : nom, prénom, fonction et qualité ;
+        - **ses établissements** et sa **conformité comptable** ;
+        - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques ou des libéralités** ;
+        - **ses statuts et son règlement intérieur**, à télécharger.
 
-        {:.fr-highlight}
-        > Les dirigeants, la reconnaissance d'utilité publique, les établissements, le
-        > groupement, la filiation, la conformité comptable et les pièces justificatives
-        > ne sont pas encore alimentés par le référentiel. Ils seront ajoutés au fur et à
-        > mesure de leur alimentation.
+        Selon les données cochées dans la demande d'habilitation, la réponse sert en plus :
+
+        - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
+        - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes et rapports d'activité à télécharger ;
+        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, et toutes les autres pièces jointes.
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -79,59 +97,65 @@ fiche:
           à l'économie sociale et solidaire) restent disponibles sur les endpoints
           [unités légales](/catalogue/insee/unites_legales) et
           [établissements](/catalogue/insee/etablissements) de l'Insee.
-      - q: "Puis-je télécharger les pièces justificatives ?"
+      - q: "Quelle différence entre dirigeants et bénéficiaires effectifs ?"
         a: |+
-          Pas encore. Les pièces déposées par l'association (statuts, procès verbaux,
-          listes de dirigeants…) seront servies lorsque les règles d'accès par type de
-          pièce et par cas d'usage auront été fixées avec le Ministère de l'Intérieur.
-          En attendant, elles restent disponibles via l'[API Données association](/catalogue/djepva/associations).
-      - q: "Pourquoi certaines données sont-elles vides ?"
+          Ce sont les mêmes personnes : toute personne exerçant des fonctions
+          d'administration ou de direction de l'association est regardée comme
+          bénéficiaire effectif. Seules les données communicables changent selon le cas
+          d'usage : nom, prénom, fonction et qualité des dirigeants en fonction pour
+          tous, identité complète et historique des fonctions pour les marchés publics
+          et la lutte contre la fraude.
+      - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
+          Les pièces sont servies selon leur **type** et les scopes de votre jeton :
+          statuts et règlement intérieur pour tous, comptes et rapports d'activité à
+          partir des subventions publiques, toutes les autres pièces pour la lutte contre
+          la fraude. À ce jour, le référentiel classe les pièces des associations en
+          procès-verbaux, décisions administratives et listes de dirigeants : elles ne
+          sont donc servies qu'à la lutte contre la fraude.
+
+          Chaque pièce porte un lien `url`, valable **1 heure** et lié au jeton qui
+          l'a obtenu, dont les scopes sont vérifiés à nouveau à l'appel. Ce lien
+          renvoie un `document_url`, valable 24 heures, d'où télécharger le fichier.
+      - q: "L'environnement de test applique-t-il les scopes ?"
+        a: |+
+          Non : l'environnement de test sert toujours la réponse complète, avec des
+          données fictives. En production, les blocs auxquels votre jeton n'a pas
+          droit sont absents de la réponse.
+      - q: "Pourquoi tant de données sont-elles vides ?"
+        a: |+
+          La réponse expose dès maintenant toutes les données que le Ministère de
+          l'Intérieur prévoit de diffuser. La plupart dépendent de démarches en ligne
+          qui ouvrent en **février-mars 2027** (dirigeants, utilité publique,
+          établissements, comptes, patrimoine…) : d'ici là, elles sont servies `null`
+          ou en liste vide, et une valeur vide ne signifie pas que l'association n'est
+          pas concernée. Ces clés peuvent encore changer de nom ou de forme lorsqu'elles
+          seront alimentées : évitez d'en dépendre avant février-mars 2027.
+
           Le courriel et le téléphone sont **déclaratifs** : ils ne sont renseignés que
           lorsque l'association les a communiqués au greffe des associations, soit pour
           environ la moitié d'entre elles. Le SIREN et le SIRET sont nuls lorsque
-          l'association n'est pas immatriculée au répertoire Sirene. Une valeur nulle
-          signifie que l'information n'est pas connue du référentiel.
-    historique: &siaf_associations_historique |+
+          l'association n'est pas immatriculée au répertoire Sirene.
+      - q: "Pourquoi la qualité cultuelle et les associations politiques ne sont-elles pas servies ?"
+        a: |+
+          Le Ministère de l'Intérieur les ouvre au « Dites-le-nous une fois » et aux
+          subventions publiques, mais pas à la lutte contre la fraude. Elles seront
+          ajoutées avec un scope dédié lorsque le référentiel les alimentera.
+    historique: |+
       **Ce qui change par rapport à la version proposée en environnement de test :**
-      la version de production ne sert que les données alimentées par le
-      référentiel. Ont été retirés :
-      - la reconnaissance d'utilité publique (`utilite_publique`), les dirigeants
-        (`dirigeants`), la filiation (`filiation`), le groupement (`groupement`),
-        les établissements (`etablissements`) et la conformité comptable
-        (`conformite_comptable`) : le référentiel ne les alimente pas encore ;
-      - les pièces justificatives (`documents`) : les pièces diffusables dépendent
-        de leur type et du cas d'usage ;
-      - `identite.duree_determinee`, `identite.date_terme` et
-        `identite.cloture_exercice` : le référentiel ne sert ni date de terme ni
-        date de clôture ;
-      - `activites.activite_internationale_prevue_par_statuts` : toujours servie à
-        faux, elle ne distinguait pas une absence d'activité internationale d'une
-        information non renseignée ;
-      - `identite.adresse_siege.pays`, que le référentiel ne sert pas.
-  - uid: 'siaf/associations_open_data'
-    path: '/v3/ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}'
-    controller: 'api_entreprise/v3_and_more/mi/siaf/associations_open_data'
-    ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations'
-    position: 157
-    novelty: true
-    perimeter: *siaf_associations_perimeter
-    call_id: *siaf_associations_call_id
-    provider_uids: *siaf_associations_provider_uids
-    keywords: *siaf_associations_keywords
-    data:
-      description: |+
-        Cette API délivre les données **publiques** de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
-
-        - **ses identifiants** : identifiant RNA, SIREN et SIRET du siège ;
-        - **son identité** : nom, état, service instructeur, dates de création et de dissolution, adresse du siège ;
-        - **ses activités** : objet, objet social selon la nomenclature Waldec.
-
-        Les coordonnées de l'association ne sont pas exposées ici : elles relèvent de
-        l'[API Données associations](/catalogue/siaf/associations), réservée aux
-        administrations habilitées.
-    opening: public
-    parameters: *siaf_associations_parameters
-    format: *siaf_associations_format
-    faq: *siaf_associations_faq
-    historique: *siaf_associations_historique
+      la réponse expose toutes les données que le Ministère de l'Intérieur prévoit de
+      diffuser, réparties en scopes comme pour l'[API Données fondations](/catalogue/siaf/fondations),
+      et servies vides tant que le référentiel ne les alimente pas.
+      - `dirigeants` ne garde que les dirigeants en fonction, avec leur nom, prénom,
+        fonction et qualité ; leur identité complète est servie dans
+        `beneficiaires_effectifs`, réservé aux marchés publics et à la lutte contre la
+        fraude ; la personne morale représentée n'est plus servie par dirigeant, mais
+        dans `personnes_morales_liees` ;
+      - `groupement` devient `union` ; `utilite_publique` devient une liste de
+        périodes de reconnaissance ; `conformite_comptable` change de forme ;
+      - `grande_capacite_juridique`, `liquidateur`, `personnes_morales_liees`,
+        `situation_financiere` et `patrimoine` sont ajoutés ;
+      - `documents` est servi selon le type de pièce et les scopes du jeton, avec un
+        lien de téléchargement ;
+      - l'endpoint open data (`/v3/ministere_interieur/siaf/associations/open_data/…`)
+        est supprimé : l'endpoint unique sert à chaque jeton les données de ses scopes.

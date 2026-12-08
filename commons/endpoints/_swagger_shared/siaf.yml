@@ -178,7 +178,7 @@ siaf:
         title: "Filiation de la fondation"
         description: "Organismes dont la fondation est issue, avec le type de l'opération qui l'a créée. La liste est vide lorsque la fondation n'est issue d'aucune opération. Seule la transformation (d'une association ou d'un fonds de dotation en fondation) est servie à ce jour ; le vocabulaire n'est donc pas figé en enum."
         type: "array"
-        items:
+        items: &siaf_filiation_item
           type: "object"
           properties:
             type_operation:
@@ -225,7 +225,7 @@ siaf:
         scope: fondations_mi_siaf_beneficiaires_effectifs
         description: "Identité complète des personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, y compris celles sorties de leurs fonctions. Au sens de l'article R561-3 du code monétaire et financier, toutes ces personnes sont regardées comme bénéficiaires effectifs d'une fondation."
         type: "array"
-        items:
+        items: &siaf_beneficiaire_effectif_item
           type: "object"
           properties:
             <<: *siaf_fondation_dirigeant_properties
@@ -318,7 +318,7 @@ siaf:
         type: "array"
         items:
           type: "object"
-          properties:
+          properties: &siaf_document_properties
             id:
               title: "Identifiant de la pièce"
               type: "string"
@@ -364,7 +364,7 @@ siaf:
 
   associations:
     title: "Données associations"
-    description: "Données de référence d'une association issues du Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : identifiants, identité, adresse du siège, coordonnées et activités."
+    description: "Données de référence d'une association issues du Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : identité, activités et agréments, dirigeants, personnes morales liées, situation financière, patrimoine, établissements et pièces jointes, servis selon les scopes du jeton. Une partie des blocs n'est pas encore alimentée par le référentiel : ils sont servis vides (null ou liste vide) jusqu'à l'ouverture des démarches correspondantes, prévue en février-mars 2027."
     tags:
       - "Informations générales"
     meta: &siaf_association_meta
@@ -408,11 +408,10 @@ siaf:
             description: "Valeurs servies à ce jour : Active et Dissoute. Le référentiel métier en prévoit d'autres (suspendue, transformée, fusionnée, scindée), jamais observées ; le vocabulaire n'est donc pas figé en enum."
             type: "string"
             example: "Active"
-          service_instructeur: &siaf_service_instructeur
+          service_instructeur:
             title: "Service instructeur"
-            description: "Département du service instructeur, préfecture ou sous-préfecture ayant instruit la déclaration."
+            description: "Département du service instructeur, préfecture ou sous-préfecture ayant instruit la déclaration. Valeurs nulles lorsque le référentiel ne le sert pas."
             type: "object"
-            nullable: true
             properties:
               code:
                 title: "Code du département"
@@ -437,6 +436,23 @@ siaf:
             format: "date"
             nullable: true
             example: null
+          duree_determinee: *siaf_duree_determinee
+          date_terme: *siaf_date_terme
+          cloture_exercice:
+            title: "Clôture de l'exercice comptable"
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Valeurs nulles lorsque le référentiel ne la sert pas."
+            type: "object"
+            properties:
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                nullable: true
+                example: 12
+              jour:
+                title: "Jour de clôture"
+                type: "integer"
+                nullable: true
+                example: 31
           adresse_siege: &siaf_association_adresse_siege
             title: "Adresse du siège de l'association"
             type: "object"
@@ -489,6 +505,18 @@ siaf:
                 type: "string"
                 nullable: true
                 example: "DIJON"
+          association_etrangere:
+            title: "Association étrangère"
+            description: "Association dont l'un des établissements est en France et le siège à l'étranger. Pas encore alimenté, sujet à changement : servi null."
+            type: "boolean"
+            nullable: true
+            example: null
+          adresse_siege_etranger:
+            title: "Adresse du siège de l'association étrangère, à l'étranger"
+            description: "Adresse sur une ligne. Pas encore alimenté, sujet à changement : servi null."
+            type: "string"
+            nullable: true
+            example: null
           courriel:
             title: "Courriel de l'association"
             description: "Renseigné pour environ la moitié des associations."
@@ -526,28 +554,509 @@ siaf:
                 type: "string"
                 nullable: true
                 example: "Culture et pratiques artistiques"
-
-  associations_open_data:
-    title: "Données associations en open data"
-    description: "Données publiques de référence d'une association issues du Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : identifiants, identité, adresse du siège et activités."
-    tags:
-      - "Informations générales"
-    meta: *siaf_association_meta
-    attributes:
-      identifiants: *siaf_association_identifiants
-      identite:
-        title: "Identité de l'association"
+          domaines_interet_general:
+            title: "Domaines d'intérêt général"
+            description: "Renseignés pour une association reconnue d'utilité publique ou d'intérêt général, une fois la démarche de reconnaissance validée. Un libellé peut contenir une virgule : chaque élément de la liste est un domaine entier."
+            type: "array"
+            items:
+              type: "string"
+              example: "Social"
+            example: []
+          activite_internationale_prevue_par_statuts:
+            title: "Activité internationale prévue par les statuts"
+            description: "Renseignée pour une association reconnue d'utilité publique ou d'intérêt général. Servie à false par le référentiel pour toutes les associations à ce jour, sans distinguer « non » de « non renseigné »."
+            type: "boolean"
+            nullable: true
+            example: false
+      utilite_publique:
+        title: "Reconnaissance d'utilité publique"
+        description: "Périodes de reconnaissance d'utilité publique. Liste vide lorsque l'association n'est pas reconnue d'utilité publique. Pas encore alimenté, sujet à changement : liste vide."
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            date_reconnaissance:
+              title: "Date de reconnaissance"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2018-04-10"
+            date_fin:
+              title: "Date de fin"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: null
+        example: []
+      grande_capacite_juridique:
+        title: "Grande capacité juridique"
+        description: "Périodes pendant lesquelles l'association bénéficie de la grande capacité juridique. Pas encore alimenté, sujet à changement : liste vide."
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            date_reconnaissance:
+              title: "Date de reconnaissance"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2018-04-10"
+            date_fin:
+              title: "Date de fin"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: null
+        example: []
+      filiation:
+        title: "Filiation de l'association"
+        description: "Organismes dont l'association est issue, avec le type de l'opération (transformation, fusion, scission). La liste est vide lorsque l'association n'est issue d'aucune opération."
+        type: "array"
+        items: *siaf_filiation_item
+      union:
+        title: "Union ou fédération"
+        description: "Union ou fédération d'associations dont l'association est membre. Valeurs nulles et liste vide lorsqu'elle n'est membre d'aucune union. Pas encore alimenté, sujet à changement : valeurs nulles."
         type: "object"
         properties:
-          nom: *siaf_association_nom
-          etat: *siaf_association_etat
-          service_instructeur: *siaf_service_instructeur
-          date_creation: *siaf_association_date_creation
-          date_dissolution: *siaf_association_date_dissolution
-          adresse_siege: *siaf_association_adresse_siege
-      activites:
-        title: "Activités de l'association"
+          type:
+            title: "Type de groupement"
+            type: "string"
+            nullable: true
+            example: "Union"
+          date_entree:
+            title: "Date d'entrée de l'association dans l'union ou la fédération"
+            type: "string"
+            format: "date"
+            nullable: true
+            example: "2015-01-01"
+          associations_membres:
+            title: "Identifiants RNA des associations membres de l'union"
+            type: "array"
+            items:
+              type: "string"
+              example: "W987654321"
+      liquidateur:
+        title: "Liquidateur"
+        description: "Personne chargée de la liquidation de l'association dissoute. Valeurs nulles lorsque l'association n'est pas en liquidation. Pas encore alimenté, sujet à changement : valeurs nulles."
         type: "object"
         properties:
-          objet: *siaf_association_objet
-          objet_social1: *siaf_association_objet_social1
+          nom:
+            title: "Nom"
+            type: "string"
+            nullable: true
+            example: "DUPONT"
+          prenom:
+            title: "Prénom"
+            type: "string"
+            nullable: true
+            example: "Jean"
+      dirigeants:
+        title: "Dirigeants en fonction"
+        description: "Personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, encore en fonction. Le référentiel ne distingue pas dirigeants, représentants légaux et bénéficiaires effectifs : ce sont les mêmes personnes, dont seuls les champs communicables varient selon le cas d'usage. Non alimenté à ce jour pour les associations : liste vide."
+        type: "array"
+        items:
+          type: "object"
+          properties: *siaf_fondation_dirigeant_properties
+      beneficiaires_effectifs:
+        title: "Bénéficiaires effectifs"
+        scope: associations_mi_siaf_beneficiaires_effectifs
+        description: "Identité complète des personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, y compris celles sorties de leurs fonctions. Non alimenté à ce jour : liste vide."
+        type: "array"
+        items: *siaf_beneficiaire_effectif_item
+      personnes_morales_liees:
+        title: "Personnes morales liées à l'association"
+        scope: associations_mi_siaf_comptes
+        description: "Personnes morales fondées par l'association, et personnes morales siégeant dans ses organes de gouvernance. Pas encore alimenté, sujet à changement : liste vide."
+        type: "object"
+        properties:
+          fondees:
+            title: "Personnes morales fondées par l'association"
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                type:
+                  title: "Type de personne morale"
+                  type: "string"
+                  nullable: true
+                  example: "Association"
+                identifiant:
+                  title: "Identifiant de la personne morale"
+                  description: "RNA, RNF ou SIRET."
+                  type: "string"
+                  nullable: true
+                  example: "W987654321"
+                nom:
+                  title: "Nom de la personne morale"
+                  type: "string"
+                  nullable: true
+                  example: "ASSOCIATION FILLE"
+          siegeant:
+            title: "Personnes morales siégeant dans les organes de gouvernance"
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                type:
+                  title: "Type de personne morale"
+                  type: "string"
+                  nullable: true
+                  example: "Entreprise"
+                identifiant:
+                  title: "Identifiant de la personne morale"
+                  description: "RNA, RNF ou SIRET."
+                  type: "string"
+                  nullable: true
+                  example: "98765432100012"
+                nom:
+                  title: "Nom de la personne morale"
+                  type: "string"
+                  nullable: true
+                  example: "ENTREPRISE EXEMPLE"
+                adresse_complete:
+                  title: "Adresse sur une ligne"
+                  type: "string"
+                  nullable: true
+                  example: "1 Place Exemple 69001 Lyon"
+      etablissements:
+        title: "Établissements de l'association"
+        description: "Établissements ouverts par l'association, hors siège. Pas encore alimenté, sujet à changement : liste vide."
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            nom:
+              title: "Nom de l'établissement"
+              type: "string"
+              nullable: true
+              example: "Centre d'action sociale"
+            date_ouverture:
+              title: "Date d'ouverture"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2000-01-01"
+            adresse_complete:
+              title: "Adresse sur une ligne"
+              type: "string"
+              nullable: true
+              example: "118 avenue du Général 75000 Paris"
+            siret:
+              title: "SIRET de l'établissement"
+              type: "string"
+              nullable: true
+              example: "44261581100019"
+      situation_financiere:
+        title: "Situation financière déclarative"
+        description: "Données déclarées par l'association via des démarches dédiées, servies selon les scopes du jeton : elles ne sont renseignées que lorsque l'association a effectué la démarche correspondante."
+        type: "object"
+        properties:
+          annees_subventions_publiques:
+            title: "Années pendant lesquelles l'association a reçu des subventions publiques"
+            type: "array"
+            items:
+              type: "integer"
+            example: []
+          annees_liberalites:
+            title: "Années pendant lesquelles l'association a bénéficié de libéralités"
+            description: "Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "integer"
+            example: []
+          periodes_autorisation_appel_generosite_publique:
+            title: "Périodes d'autorisation de faire appel à la générosité du public"
+            scope: associations_mi_siaf_comptes
+            description: "Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                date_debut:
+                  title: "Début de la période"
+                  type: "string"
+                  format: "date"
+                  nullable: true
+                  example: "2023-01-01"
+                date_fin:
+                  title: "Fin de la période"
+                  type: "string"
+                  format: "date"
+                  nullable: true
+                  example: "2023-12-01"
+          comptes_annuels:
+            title: "Comptes annuels, par exercice"
+            scope: associations_mi_siaf_comptes
+            description: "Renseignés pour une association reconnue d'utilité publique. Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                annee:
+                  title: "Exercice"
+                  type: "integer"
+                  example: 2024
+                total_actif_immobilise:
+                  title: "Montant total des actifs immobilisés, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                fonds_propres:
+                  title: "Montant total des fonds propres, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                total_bilan:
+                  title: "Montant total du bilan, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                concours_publics_subventions_exploitation:
+                  title: "Montant total des concours publics et subventions d'exploitation, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                subventions_publiques:
+                  title: "Montant total des subventions publiques, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                total_produits:
+                  title: "Montant total des produits, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                total_charges:
+                  title: "Montant total des charges, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                resultat:
+                  title: "Résultat, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 0
+                observation_commissaire_aux_comptes:
+                  title: "Présence d'une observation du commissaire aux comptes"
+                  type: "boolean"
+                  nullable: true
+                  example: false
+                nature_information_commissaire_aux_comptes:
+                  title: "Nature de l'information du commissaire aux comptes"
+                  description: "Observation, réserve ou refus de certification."
+                  type: "string"
+                  nullable: true
+                  example: null
+                detention_parts_societes:
+                  title: "Détention de parts de sociétés ou d'actions"
+                  type: "boolean"
+                  nullable: true
+                  example: false
+          annees_appel_generosite_publique:
+            title: "Années pendant lesquelles l'association a fait appel à la générosité du public"
+            scope: associations_mi_siaf_controle
+            type: "array"
+            items:
+              type: "integer"
+            example: []
+          appels_generosite_publique:
+            title: "Appels à la générosité du public, par année"
+            scope: associations_mi_siaf_controle
+            description: "Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                annee:
+                  title: "Année"
+                  type: "integer"
+                  example: 2024
+                montant_ressources:
+                  title: "Montant des ressources liées à la générosité du public, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                montant_ressources_appel:
+                  title: "Montant des ressources issues de l'appel à la générosité du public, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 100000
+                causes:
+                  title: "Causes poursuivies"
+                  type: "array"
+                  items:
+                    type: "string"
+                    example: "Humanitaire"
+                modalites:
+                  title: "Modalités de collecte"
+                  type: "array"
+                  items:
+                    type: "string"
+                    example: "Internet"
+                objectifs:
+                  title: "Objectifs poursuivis"
+                  type: "string"
+                  nullable: true
+                  example: null
+                motif_declaration:
+                  title: "Motif de la déclaration"
+                  type: "string"
+                  nullable: true
+                  example: "Dépassement du seuil sur l'un des deux exercices précédents"
+                collecte_pour_autres_organismes:
+                  title: "Collecte pour le compte d'autres organismes"
+                  type: "boolean"
+                  nullable: true
+                  example: false
+          annees_financements_etrangers:
+            title: "Années pendant lesquelles l'association a reçu un financement étranger"
+            scope: associations_mi_siaf_controle
+            type: "array"
+            items:
+              type: "integer"
+            example: []
+          financements_etrangers:
+            title: "Financements étrangers, par année"
+            scope: associations_mi_siaf_controle
+            description: "Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                annee:
+                  title: "Année"
+                  type: "integer"
+                  example: 2024
+                pays:
+                  title: "Montants par pays d'origine"
+                  type: "array"
+                  items:
+                    type: "object"
+                    properties:
+                      pays:
+                        title: "Pays"
+                        type: "string"
+                        nullable: true
+                        example: "Allemagne"
+                      montant:
+                        title: "Montant, en euros"
+                        type: "number"
+                        nullable: true
+                        example: 10000
+          activites_internationales:
+            title: "Activités à l'international, par exercice"
+            scope: associations_mi_siaf_controle
+            description: "Activités réalisées ou financées à l'étranger. Pas encore alimenté, sujet à changement : liste vide."
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                annee:
+                  title: "Exercice"
+                  type: "integer"
+                  example: 2024
+                montant:
+                  title: "Montant des financements vers l'étranger, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 10000
+                pays:
+                  title: "Pays de réalisation ou de financement"
+                  type: "array"
+                  items:
+                    type: "string"
+                    example: "Sénégal"
+      patrimoine:
+        title: "Patrimoine de l'association"
+        scope: associations_mi_siaf_controle
+        description: "Libéralités reçues et biens immobiliers détenus. Pas encore alimenté, sujet à changement : liste vide."
+        type: "object"
+        properties:
+          liberalites:
+            title: "Libéralités reçues"
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                annee:
+                  title: "Année"
+                  type: "integer"
+                  example: 2024
+                type:
+                  title: "Type de libéralité"
+                  description: "Legs ou donation."
+                  type: "string"
+                  nullable: true
+                  example: "Legs"
+                valeur:
+                  title: "Valeur, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 103890
+          biens_immobiliers:
+            title: "Biens immobiliers"
+            type: "array"
+            items:
+              type: "object"
+              properties:
+                description:
+                  title: "Description du bien"
+                  type: "string"
+                  nullable: true
+                  example: "Immeuble"
+                adresse_complete:
+                  title: "Adresse sur une ligne"
+                  type: "string"
+                  nullable: true
+                  example: "18 rue Exemple 54000 Nancy"
+                valeur:
+                  title: "Valeur, en euros"
+                  type: "number"
+                  nullable: true
+                  example: 1000000
+                type_acquisition:
+                  title: "Type d'acquisition"
+                  description: "Onéreux ou gratuit."
+                  type: "string"
+                  nullable: true
+                  example: "Onéreux"
+                finalite:
+                  title: "Finalité du bien acquis à titre onéreux"
+                  description: "Administration ou objet social."
+                  type: "string"
+                  nullable: true
+                  example: "Objet social"
+      conformite_comptable:
+        title: "Conformité comptable"
+        description: "État de transmission des comptes et exercices transmis, pour une association reconnue d'utilité publique : valeur nulle et liste vide pour les autres. Pas encore alimenté, sujet à changement : valeur nulle et liste vide."
+        type: "object"
+        properties:
+          en_regle:
+            title: "Comptes transmis dans les délais"
+            type: "boolean"
+            nullable: true
+            example: true
+          exercices_transmis:
+            title: "Exercices comptables transmis"
+            type: "array"
+            items:
+              type: "integer"
+            example: [2023, 2024]
+      documents:
+        title: "Pièces jointes déposées par l'association"
+        description: |
+          Pièces déposées par l'association dans ses démarches, filtrées selon leur type et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+          - avec le scope socle `associations_mi_siaf` : statuts et règlement intérieur ;
+          - avec le scope `associations_mi_siaf_comptes` en plus : comptes et rapports d'activité ;
+          - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : toutes les autres pièces, dont procès-verbaux, décisions administratives, listes de dirigeants, et tout type de pièce ajouté depuis par le ministère.
+          À ce jour, le référentiel sert les pièces des associations sous les types Procès verbal, Décision administrative et Dirigeants : elles ne sont donc servies qu'avec le scope `associations_mi_siaf_controle`.
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            <<: *siaf_document_properties
+            url:
+              title: "Lien de téléchargement de la pièce"
+              description: "Lien servi par API Entreprise, valable 1 heure et lié au jeton qui l'a obtenu, dont les scopes sont revérifiés à l'appel. Il renvoie une URL de téléchargement du fichier (document_url), valable 24 heures. Sur l'environnement de test, il pointe directement vers un document d'exemple."
+              type: "string"
+              example: "https://entreprise.api.gouv.fr/proxy/siaf/associations/download/%2FV+svyVVJGVCJroamyqjOrECaXHorkxJ39vZH1IMHz4N+6gvit9zgoQ=--rJ1ss+Brc7oVhloH--huyvWA83YgMFqOnjyKDmXQ=="

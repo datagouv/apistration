@@ -51,6 +51,20 @@ RSpec.describe MI::SIAF::Associations::ValidateResponse, type: :validate_respons
     its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
   end
 
+  context 'when an attachment comes without its id or its type' do
+    let(:response_class) { Net::HTTPOK }
+    let(:code) { '200' }
+    let(:body) do
+      payload = JSON.parse(read_payload_file('mi/siaf/associations/valid.json'))
+      payload['files'] = [payload['files'].first.except('id')]
+      payload.to_json
+    end
+
+    it 'is a provider error rather than a document without download link' do
+      expect(subject.errors).to include(instance_of(ProviderUnknownError))
+    end
+  end
+
   context 'when a 200 does not carry an association' do
     let(:response_class) { Net::HTTPOK }
     let(:code) { '200' }

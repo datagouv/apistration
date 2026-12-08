@@ -39,7 +39,10 @@ RSpec.describe 'MI - SIAF : Associations', api: :entreprise, type: %i[request sw
           end
 
           run_test! do
-            expect(key_paths(response_json[:data])).to match_array(documented_key_paths(SwaggerData.get('siaf.associations.attributes')))
+            attributes = SwaggerData.get('siaf.associations.attributes')
+
+            expect(response_json[:data].keys).to match_array(attributes.keys.map(&:to_sym))
+            expect(key_paths(response_json[:data]) - documented_key_paths(attributes)).to be_empty
             expect(response_json[:meta]).to eq(date_derniere_mise_a_jour: '2026-12-05')
           end
         end

@@ -10,14 +10,7 @@ RSpec.describe 'OpenAPI nullable objects', type: :acceptance do
 
   let(:declared_exceptions) do
     [
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1data_subvention~1associations~1{siren_or_siret_or_rna}~1subventions/get/responses/200/content/application~1json/schema/properties/data/items/properties/data/properties/demande_subvention',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/identite/properties/service_instructeur',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/identite/properties/cloture_exercice',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/dirigeants/items/properties/personne_morale',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/groupement',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1open_data~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/identite/properties/service_instructeur',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1open_data~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/identite/properties/cloture_exercice',
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1associations~1open_data~1{siren_or_siret_or_rna}/get/responses/200/content/application~1json/schema/properties/data/properties/groupement'
+      'swagger/openapi-entreprise.yaml#/paths/~1v3~1data_subvention~1associations~1{siren_or_siret_or_rna}~1subventions/get/responses/200/content/application~1json/schema/properties/data/items/properties/data/properties/demande_subvention'
     ]
   end
 
