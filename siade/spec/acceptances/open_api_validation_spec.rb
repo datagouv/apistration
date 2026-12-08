@@ -142,4 +142,16 @@ RSpec.describe 'OpenAPI file', type: :acceptance do
       expect(errors).to be_empty, errors.join("\n")
     end
   end
+
+  %w[swagger/openapi-entreprise.yaml swagger/openapi-particulier.yaml].each do |definition_path|
+    it "gives each tag of #{definition_path} its own Redoc menu entry" do
+      definition = YAML.load_file(definition_path)
+      declared_tags = definition.fetch('tags', []).pluck('name')
+      operation_tags = definition['paths'].values.flat_map { |data| data.dig('get', 'tags') || [] }
+      tags = (declared_tags + operation_tags).uniq
+      spellings_by_anchor = tags.group_by { |tag| tag.gsub('&', 'and').parameterize(separator: '-', preserve_case: true) }
+
+      expect(spellings_by_anchor.values.select { |spellings| spellings.size > 1 }).to be_empty
+    end
+  end
 end

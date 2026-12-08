@@ -25,7 +25,8 @@
       <nav class="fr-container" role="navigation" aria-label="Accès rapide">
         <ul class="fr-skiplinks__list">
           <li><a class="fr-link" href="#contenu">Contenu</a></li>
-          <li><a class="fr-link" href="#navigation-header-menu">Menu</a></li>
+          <li class="fr-hidden fr-unhidden-lg"><a class="fr-link" href="#navigation-header-menu">Menu</a></li>
+          <li class="fr-hidden-lg"><a class="fr-link" href="#fr-btn-menu-mobile-1">Menu</a></li>
           <li><a class="fr-link" href="#footer">Pied de page</a></li>
         </ul>
       </nav>
@@ -40,7 +41,7 @@
       <% if content_for?(:no_container) %>
         <%= yield(:no_container) %>
       <% else %>
-        <%= render partial: 'shared/api_entreprise/containerized_body' %>
+        <%= render partial: 'shared/containerized_body' %>
       <% end %>
     </main>
 

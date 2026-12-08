@@ -33,6 +33,17 @@ RSpec.describe 'Simple pages', app: :api_particulier do
     end
   end
 
+  it 'leads « Qu’est-ce qu’une API ? » of the home page to its answer in the FAQ' do
+    visit root_path
+    link = find_by_id('section-access').find_link("Qu'est-ce qu'une API ?")
+    anchor = URI(link[:href]).fragment
+
+    link.click
+
+    expect(page).to have_current_path(faq_index_path, ignore_query: true)
+    expect(page).to have_css("##{anchor}.faq-entry", text: 'Qu’est-ce qu’une API ?')
+  end
+
   context 'with the footer brand block' do
     before { visit root_path }
 

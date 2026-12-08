@@ -1,5 +1,6 @@
 <section id="section-newsletter" class="fr-background-default-white fr-pt-6w">
   <div class="fr-container">
+    <%= render 'shared/newsletter/title' if local_assigns.fetch(:with_title, true) %>
     <div class="fr-grid-row">
       <%= render 'shared/newsletter/subscription_form' %>
       <div class="fr-col-xs-12 fr-col-sm-12 fr-col-md-5 fr-col-lg-5 fr-col-xl-5 fr-col-offset-md-1 fr-col-offset-lg-1 fr-col-offset-xl-1">
