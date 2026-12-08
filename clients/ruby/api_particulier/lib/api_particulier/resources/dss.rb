@@ -262,6 +262,20 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance, "annee" => annee, "mois" => mois }.compact)
       end
 
+      # [NIR] Quotient familial CAF & MSA
+      # Logical endpoint: /dss/quotient_familial/nir
+      # Versions available: [3] — default: 3
+      def quotient_familial_nir(version: nil, recipient: nil, delegation_id: nil, nir:, nom_naissance:, prenoms: nil, annee: nil, mois: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/quotient_familial/nir"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/quotient_familial/nir; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nir" => nir, "nomNaissance" => nom_naissance, "prenoms" => prenoms, "annee" => annee, "mois" => mois }.compact)
+      end
+
       # [FranceConnect] Statut revenu de solidarité active (RSA)
       # Logical endpoint: /dss/revenu_solidarite_active/france_connect
       # Versions available: [3] — default: 3

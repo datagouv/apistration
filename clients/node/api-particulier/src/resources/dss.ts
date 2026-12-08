@@ -263,6 +263,20 @@ export class Dss {
     return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nomNaissance': options.nom_naissance, 'nomUsage': options.nom_usage, 'prenoms': options.prenoms, 'anneeDateNaissance': options.annee_date_naissance, 'moisDateNaissance': options.mois_date_naissance, 'jourDateNaissance': options.jour_date_naissance, 'sexeEtatCivil': options.sexe_etat_civil, 'codeCogInseePaysNaissance': options.code_cog_insee_pays_naissance, 'codeCogInseeCommuneNaissance': options.code_cog_insee_commune_naissance, 'nomCommuneNaissance': options.nom_commune_naissance, 'codeCogInseeDepartementNaissance': options.code_cog_insee_departement_naissance, 'annee': options.annee, 'mois': options.mois } });
   }
 
+  /** [NIR] Quotient familial CAF & MSA */
+  async quotient_familial_nir(options: { version?: number; recipient?: string; delegation_id?: string; nir: string; nom_naissance: string; prenoms?: string[]; annee?: string; mois?: string }) {
+    const resolvedVersion = options.version ?? 3;
+    const path = (() => {
+      switch (resolvedVersion) {
+      case 3:
+        return `/v3/dss/quotient_familial/nir`;
+        default:
+          throw new Error(`version ${resolvedVersion} not available for /dss/quotient_familial/nir; supported: [3]`);
+      }
+    })();
+    return this.client.get(path, { params: { 'recipient': options.recipient, 'delegation_id': options.delegation_id, 'nir': options.nir, 'nomNaissance': options.nom_naissance, 'prenoms': options.prenoms, 'annee': options.annee, 'mois': options.mois } });
+  }
+
   /** [FranceConnect] Statut revenu de solidarité active (RSA) */
   async revenu_solidarite_active(options: { version?: number; recipient?: string; delegation_id?: string } = {}) {
     const resolvedVersion = options.version ?? 3;
