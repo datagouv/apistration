@@ -47,7 +47,17 @@ fr:
 
                 API Particulier **récupère pour vous les informations administratives des particuliers** auprès des différentes administrations et les restitue sous format standardisé.
 
-                ![Fonctionnement API Particulier](<%= image_path('api_particulier/fonctionnement-api-particulier.png') %>)
+                ![Fonctionnement API Particulier : description détaillée ci-dessous](<%= image_path('api_particulier/fonctionnement-api-particulier.png') %>)
+
+                <details class="fr-details">
+                <summary markdown="span">Description du schéma</summary>
+
+                - Une administration a besoin d’une information administrative sur un particulier : elle interroge API Particulier (particulier.api.gouv.fr).
+                - API Particulier transmet la demande aux administrations qui partagent les données, puis reçoit leurs réponses.
+                - API Particulier restitue ces informations à l’administration qui les a demandées.
+                - Les administrations qui partagent les données sont les Allocations familiales, la MSA, la Sécurité sociale, Pôle emploi, le ministère de l’Éducation nationale et de la Jeunesse, le ministère de l’Enseignement supérieur et de la Recherche, et les Crous.
+                - Les particuliers transmettent une seule fois leurs informations aux administrations qui partagent les données.
+                </details>
 
                 API Particulier facilite plusieurs types de démarches, pour en savoir plus, consultez nos [cas d’usage et leurs fiches pratiques](<%= cas_usages_path %>).
 

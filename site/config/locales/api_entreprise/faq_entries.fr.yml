@@ -48,7 +48,16 @@ fr:
               answer: |+
                 API Entreprise **récupère pour vous les informations des entreprises et associations** auprès des différentes administrations et les restitue sous format standardisé.
 
-                ![Fonctionnement API Entreprise](<%= image_path('api_entreprise/fonctionnement-api-entreprise.png') %>)
+                ![Fonctionnement API Entreprise : description détaillée ci-dessous](<%= image_path('api_entreprise/fonctionnement-api-entreprise.png') %>)
+
+                <details class="fr-details">
+                <summary markdown="span">Description du schéma</summary>
+
+                - Une administration a besoin d’une information administrative sur une entreprise ou une association : elle interroge API Entreprise (entreprise.api.gouv.fr).
+                - API Entreprise transmet la demande aux administrations qui partagent les données, puis reçoit leurs réponses.
+                - API Entreprise restitue ces informations à l’administration qui les a demandées.
+                - Les entreprises et les associations transmettent une seule fois leurs informations aux administrations qui partagent les données.
+                </details>
 
                 API Entreprise répond à deux catégories d’utilisation :
 
