@@ -377,6 +377,41 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
     end
   end
 
+  describe 'expiration notices of a token issued for 3 months' do
+    before { login_as(contact_metier) }
+
+    def sweep_expiration_notices
+      ActionMailer::Base.deliveries.clear
+      perform_enqueued_jobs { TokenExpirationNoticeJob.perform_now }
+      ActionMailer::Base.deliveries.map(&:subject)
+    end
+
+    it 'skips the 90 days notice right after the creation, then sends the 60 days one' do
+      travel_to(Time.zone.local(2026, 12, 1, 10)) do
+        create_token(name: 'Recette', lifetime: '3 mois')
+
+        expect(sweep_expiration_notices).to be_empty
+      end
+
+      travel_to(Time.zone.local(2027, 1, 1, 10)) do
+        expect(sweep_expiration_notices).to be_present.and all(include('60 jours'))
+      end
+    end
+
+    it 'skips the 90 days notice right after an extension' do
+      token = create(:token, authorization_request:, name: 'Production', exp: Time.zone.local(2026, 12, 20).to_i, days_left_notification_sent: [30])
+
+      travel_to(Time.zone.local(2026, 12, 1, 10)) do
+        visit authorization_request_path(authorization_request)
+        find("##{dom_id(token, :extension_link)}").click
+        select '3 mois', from: "Nouvelle durée de validité, à partir d'aujourd'hui"
+        perform_enqueued_jobs { click_on 'Prolonger le jeton' }
+
+        expect(sweep_expiration_notices).to be_empty
+      end
+    end
+  end
+
   describe 'a demande where tokens cannot be created' do
     before { login_as(demandeur) }
 

@@ -4,6 +4,7 @@ class Token < ApplicationRecord
   LIFETIMES_IN_MONTHS = [3, 6, 12, 18].freeze
   NAME_MAX_LENGTH = 50
   EXTENSION_WINDOW = 90.days
+  EXPIRATION_NOTICE_GRACE = 7.days
 
   self.ignored_columns += %w[authorization_request_id]
 
@@ -56,7 +57,7 @@ class Token < ApplicationRecord
         exp: lifetime_in_months.to_i.months.from_now.to_i,
         scopes: authorization_request.scopes
       )
-    )
+    ).tap(&:skip_expiration_notices_due_at_issue)
   end
 
   def access_scopes
@@ -116,8 +117,14 @@ class Token < ApplicationRecord
   def extend_by!(lifetime_in_months)
     self.lifetime_in_months = lifetime_in_months
     self.exp = lifetime_in_months.to_i.months.from_now.to_i
-    self.days_left_notification_sent = []
+    skip_expiration_notices_due_at_issue
     save!(context: :extension)
+  end
+
+  def skip_expiration_notices_due_at_issue
+    self.days_left_notification_sent = ScheduleExpirationNoticeEmailJob::NOTICE_DAYS.select do |days|
+      exp <= (days.days + EXPIRATION_NOTICE_GRACE).from_now.to_i
+    end
   end
 
   private

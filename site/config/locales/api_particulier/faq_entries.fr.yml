@@ -272,7 +272,7 @@ fr:
 
             - question: "Comment prolonger mon jeton arrivant à expiration ?"
               answer: |+
-                Un jeton a une durée de validité de 3 à 18 mois, choisie à sa création. Tous les contacts de la demande (demandeur, contact technique, contact métier) reçoivent un rappel par e-mail 30 jours et 7 jours avant son expiration, puis le jour de son expiration. Si aucun rappel n'est arrivé, vérifiez vos "spams" 🗑.
+                Un jeton a une durée de validité de 3 à 18 mois, choisie à sa création. Tous les contacts de la demande (demandeur, contact technique, contact métier) reçoivent un rappel par e-mail 90, 60, 30, 15 et 7 jours avant son expiration, puis le jour de son expiration. Si aucun rappel n'est arrivé, vérifiez vos "spams" 🗑.
 
                 Depuis la page de la demande, dans votre [compte utilisateur](<%= user_profile_path %>), deux possibilités :
 

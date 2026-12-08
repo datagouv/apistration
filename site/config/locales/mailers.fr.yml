@@ -20,7 +20,10 @@ fr:
 
     token_mailer:
       expiration_notice:
+        subject_90: 🔑 Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 90 jours
+        subject_60: 🔑 Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 60 jours
         subject_30: 🔑 Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 30 jours
+        subject_15: 🔑⚠️ Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 15 jours
         subject_7: 🔑⚠️ Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 7 jours
         subject_0: 🔒 Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} a expiré
       magic_link:

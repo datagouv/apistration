@@ -1,5 +1,5 @@
 class APIParticulier::TokenMailerPreview < ActionMailer::Preview
-  [30, 7, 0].each do |days|
+  [90, 60, 30, 15, 7, 0].each do |days|
     define_method("expiration_notice_#{days}_days") do
       APIParticulier::TokenMailer.with(token:, days:).expiration_notice
     end

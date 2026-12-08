@@ -3,8 +3,7 @@ class ScheduleExpirationNoticeEmailJob < ApplicationJob
 
   attr_reader :token_id, :expires_in
 
-  NOTICE_DAYS = [0, 7, 30].freeze
-  REMOVED_NOTICE_DAYS = [15, 60, 90].freeze
+  NOTICE_DAYS = [0, 7, 15, 30, 60, 90].freeze
 
   queue_as :default
 
@@ -12,7 +11,6 @@ class ScheduleExpirationNoticeEmailJob < ApplicationJob
     @token_id = token_id
     @expires_in = expires_in
 
-    return if REMOVED_NOTICE_DAYS.include?(expires_in)
     raise ArgumentError, "No expiration notice #{expires_in} days before expiration" if NOTICE_DAYS.exclude?(expires_in)
     return if token.nil? || token.authorization_request.nil?
     return unless still_due?

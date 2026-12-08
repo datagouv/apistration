@@ -21,11 +21,13 @@ RSpec.describe ScheduleExpirationNoticeEmailJob do
       end
     end
 
-    context 'when the job was enqueued for a notice removed at the switch' do
-      let(:expires_in) { 90 }
+    [90, 60, 15].each do |notice_day|
+      context "when the #{notice_day}-day notice is due" do
+        let(:expires_in) { notice_day }
 
-      it 'is dropped' do
-        expect { subject }.not_to have_enqueued_mail(APIEntreprise::TokenMailer)
+        it 'sends it' do
+          expect { subject }.to have_enqueued_mail(APIEntreprise::TokenMailer, :expiration_notice).with(params: { token:, days: notice_day }, args: [])
+        end
       end
     end
 

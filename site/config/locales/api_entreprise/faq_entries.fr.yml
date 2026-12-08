@@ -28,7 +28,7 @@ fr:
 
                 #### Un token a une fin de vie
 
-                La durée de vie d’un token est limitée, elle est de **3 à 18 mois**, choisie à sa création. La date d’expiration de votre jeton est indiquée dans votre [espace personnel](<%= user_profile_path %>). 30 jours avant l'expiration du jeton, vous serez notifié par e-mail et pourrez [le prolonger ou en créer un nouveau](<%= faq_index_path(anchor: 'comment-prolonger-mon-jeton-arrivant-a-expiration') %>).
+                La durée de vie d’un token est limitée, elle est de **3 à 18 mois**, choisie à sa création. La date d’expiration de votre jeton est indiquée dans votre [espace personnel](<%= user_profile_path %>). 90 jours avant l'expiration du jeton, vous serez notifié par e-mail et pourrez [le prolonger ou en créer un nouveau](<%= faq_index_path(anchor: 'comment-prolonger-mon-jeton-arrivant-a-expiration') %>).
 
                 Un token peut également être supprimé s’il a été diffusé par mégarde. Le renouvellement d’un token est très facile et rapide. C’est pourquoi, si vous avez divulgué votre token par erreur, n’hésitez pas à écrire rapidement à [support@entreprise.api.gouv.fr](mailto:support@entreprise.api.gouv.fr).
 
@@ -295,7 +295,7 @@ fr:
 
             - question: "Comment prolonger mon jeton arrivant à expiration ?"
               answer: |+
-                Un jeton a une durée de validité de 3 à 18 mois, choisie à sa création. Tous les contacts de la demande (demandeur, contact technique, contact métier) reçoivent un rappel par e-mail 30 jours et 7 jours avant son expiration, puis le jour de son expiration. Si aucun rappel n'est arrivé, vérifiez vos "spams" 🗑.
+                Un jeton a une durée de validité de 3 à 18 mois, choisie à sa création. Tous les contacts de la demande (demandeur, contact technique, contact métier) reçoivent un rappel par e-mail 90, 60, 30, 15 et 7 jours avant son expiration, puis le jour de son expiration. Si aucun rappel n'est arrivé, vérifiez vos "spams" 🗑.
 
                 Depuis la page de la demande, dans votre [compte utilisateur](<%= user_profile_path %>), deux possibilités :
 

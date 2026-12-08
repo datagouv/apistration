@@ -12,7 +12,7 @@ RSpec.shared_examples 'a token mailer' do |api_name, prolong_path_method|
   describe '#expiration_notice' do
     before { token.update!(name: 'Production') }
 
-    [30, 7, 0].each do |days|
+    [90, 60, 30, 15, 7, 0].each do |days|
       context "#{days} days before expiration" do
         subject(:generate_email) { described_class.with(token:, days:).expiration_notice }
 
