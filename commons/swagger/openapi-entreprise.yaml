@@ -25738,7 +25738,7 @@ paths:
     get:
       summary: Données siège social en open data
       tags:
-      - Informations generales
+      - Informations générales
       parameters:
       - name: siren
         in: path
@@ -28582,7 +28582,7 @@ paths:
     get:
       summary: Données siège social
       tags:
-      - Informations generales
+      - Informations générales
       parameters:
       - name: siren
         in: path
