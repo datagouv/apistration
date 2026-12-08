@@ -1,8 +1,7 @@
 class DocumentStorage::Swift
   HOSTING_ERRORS = [
-    Excon::Error::InternalServerError,
+    Excon::Error::Server,
     Excon::Error::Socket,
-    Excon::Error::ServiceUnavailable,
     Excon::Error::Timeout
   ].freeze
 
