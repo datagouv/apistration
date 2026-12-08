@@ -20,30 +20,37 @@ RSpec.describe Openapi::ErrorsNomenclatureLinker do
     }
   end
 
-  def not_found_description
-    open_api.dig('paths', path, 'get', 'responses', '404', 'description')
+  def not_found
+    open_api.dig('paths', path, 'get', 'responses', '404')
+  end
+
+  it 'keeps the error label as the response summary, so Redoc renders the links outside the response button' do
+    link
+
+    expect(not_found['x-summary']).to eq('Établissement non trouvé')
   end
 
   it 'links each error response to the operation errors, each link named by its destination' do
     link
 
-    expect(not_found_description).to start_with('Établissement non trouvé')
-    expect(not_found_description).to include(
+    expect(not_found['description']).to include(
       "[nomenclature des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=#{operation_id})",
       '[section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/insee/etablissements_diffusibles_v3#erreurs)'
     )
+    expect(not_found['description']).not_to include('Établissement non trouvé')
   end
 
   it 'leaves the 200 response untouched' do
     link
 
-    expect(open_api.dig('paths', path, 'get', 'responses', '200', 'description')).to eq('Success')
+    expect(open_api.dig('paths', path, 'get', 'responses', '200')).to eq('description' => 'Success', 'x-operationId' => operation_id)
   end
 
   it 'links an already linked response only once' do
     link
+    linked = not_found.deep_dup
     described_class.new(open_api, api: :entreprise).perform
 
-    expect(not_found_description.scan('operation_id=').size).to eq(1)
+    expect(not_found).to eq(linked)
   end
 end

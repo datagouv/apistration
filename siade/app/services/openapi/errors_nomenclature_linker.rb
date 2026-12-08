@@ -30,14 +30,15 @@ class Openapi::ErrorsNomenclatureLinker
 
   attr_reader :open_api, :api
 
+  # Redoc renders a response's description inside its <button> unless an x-summary takes that place:
+  # the label goes there and the links in the description, rendered below the button.
   def link_error_responses(operation, operation_id, path)
     operation['responses'].each do |status, response|
       next unless status.to_s.match?(ERROR_STATUS)
+      next if response.key?('x-summary')
 
-      reference = reference(operation_id, path)
-      next if response['description'].to_s.include?(reference)
-
-      response['description'] = "#{response['description']}\n\n#{reference}"
+      response['x-summary'] = response['description']
+      response['description'] = reference(operation_id, path)
     end
   end
 
