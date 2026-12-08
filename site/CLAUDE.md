@@ -122,8 +122,9 @@ depuis un contrôleur ni un modèle.
 - Mails MJML : pas d'`external_link_to`, `fr-sr-only` n'existe pas dans
   leur CSS et le libellé y serait visible.
 - Icône décorative : `aria-hidden="true"`.
-- Nouvelle page, publique ou d'un espace connecté : sa ligne dans le
-  plan du site, `shared/pages/sitemap.html.erb` (RGAA 12.1).
+- Plan du site (`shared/pages/sitemap.html.erb`, RGAA 12.1) : garde-fou
+  `spec/features/sitemap_spec.rb`, qui échoue si une route GET sans
+  paramètre d'un site n'y est pas liée et n'est pas dans ses exclusions.
 - Specs feature : `expect(page).not_to expose_window_opener` vérifie
   qu'aucun lien de la page ne s'ouvre dans un nouvel onglet sans
   `rel="noopener"`.
