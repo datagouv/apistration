@@ -3,6 +3,7 @@ require_relative 'commons'
 # <scaffold:requires:begin>
 require_relative 'resources/ants'
 require_relative 'resources/cnous'
+require_relative 'resources/dgefp'
 require_relative 'resources/dsnj'
 require_relative 'resources/dss'
 require_relative 'resources/france_travail'
@@ -66,6 +67,9 @@ module ApiParticulier
     end
     def cnous
       @cnous ||= Resources::Cnous.new(self)
+    end
+    def dgefp
+      @dgefp ||= Resources::Dgefp.new(self)
     end
     def dsnj
       @dsnj ||= Resources::Dsnj.new(self)

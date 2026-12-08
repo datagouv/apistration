@@ -1,5 +1,6 @@
 export { Ants } from './ants.js';
 export { Cnous } from './cnous.js';
+export { Dgefp } from './dgefp.js';
 export { Dsnj } from './dsnj.js';
 export { Dss } from './dss.js';
 export { FranceTravail } from './france_travail.js';

@@ -1,0 +1,81 @@
+dgefp:
+  diplomes_certifications:
+    title: API Diplômes et certifications
+    tags:
+      - Diplômes et certifications
+      - Prochainement
+    description: Liste des diplômes et certifications professionnelles obtenus par une personne, issus du système d'information du compte personnel de formation (DGEFP).
+    attributes:
+      diplomes_et_certifications:
+        title: Diplômes et certifications
+        scope: dgefp_diplomes_certifications
+        description: Liste des diplômes et certifications obtenus par la personne. Chaque entrée correspond à une certification délivrée par un organisme certificateur.
+        type: array
+        items:
+          type: object
+          properties:
+            code_certification:
+              title: Code de la certification
+              description: Code de la certification, tel que transmis par l'organisme certificateur.
+              type: string
+              example: RNCP37805
+            libelle_certification:
+              title: Libellé de la certification
+              type: string
+              nullable: true
+              example: Développeur web et web mobile
+            type_certification:
+              title: Type de la certification
+              type: string
+              nullable: true
+              example: RNCP
+            niveau_certification:
+              title: Niveau de la certification
+              description: Niveau de la certification, tel que transmis par l'organisme certificateur.
+              type: string
+              nullable: true
+              example: '5'
+            type_diplome:
+              title: Type du diplôme
+              type: string
+              nullable: true
+              example: Titre professionnel
+            libelle_diplome:
+              title: Libellé du diplôme
+              type: string
+              nullable: true
+              example: Titre professionnel développeur web et web mobile
+            date_debut_validite:
+              title: Date de début de validité
+              description: Date de début de validité de la certification, au format ISO 8601 (AAAA-MM-JJ).
+              type: string
+              format: date
+              nullable: true
+              example: '2023-06-30'
+            date_fin_validite:
+              title: Date de fin de validité
+              description: Date de fin de validité de la certification, au format ISO 8601 (AAAA-MM-JJ). Null pour une certification sans limite de validité.
+              type: string
+              format: date
+              nullable: true
+              example: null
+            mention:
+              title: Mention
+              description: Mention obtenue, telle que transmise par l'organisme certificateur.
+              type: string
+              nullable: true
+              example: Admis
+            certificateur:
+              title: Organisme certificateur
+              type: object
+              properties:
+                siret:
+                  title: SIRET de l'organisme certificateur
+                  type: string
+                  nullable: true
+                  example: '13002526500013'
+                raison_sociale:
+                  title: Raison sociale de l'organisme certificateur
+                  type: string
+                  nullable: true
+                  example: DIRECTION INTERMINISTERIELLE DU NUMERIQUE
