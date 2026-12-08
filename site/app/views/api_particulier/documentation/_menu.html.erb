@@ -6,7 +6,7 @@
         <% @documentation_page.sections.each do |section| %>
           <li class="fr-sidemenu__item">
             <a class="fr-sidemenu__link" href="#<%= section[:introduction].anchor %>" target="_self">
-              <%= section[:introduction].title.html_safe %>
+              <span><%= section[:introduction].title.html_safe %></span>
             </a>
           </li>
         <% end %>

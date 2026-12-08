@@ -1,20 +1,5 @@
 .faq-entry {
-  .fr-copy-anchor-btn {
-    @media (max-width: 1224px) {
-      display: none;
-    }
-
-    position: relative;
-    left: 8px;
-    top: 2px;
-
-    &:before {
-      width: 1rem;
-    }
-  }
-
-  .fr-accordion__title {
-    display: inline-block;
-    min-width: 96%;
+  .fr-copy-anchor-btn + .fr-accordion__title {
+    width: calc(100% - 2.5rem);
   }
 }

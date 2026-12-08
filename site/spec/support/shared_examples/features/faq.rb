@@ -10,7 +10,7 @@ RSpec.shared_examples 'a faq feature' do |api_module_class|
   it 'has a button to copy anchors on titles', :js do
     visit faq_index_path
 
-    api_module_class::FAQEntry.all do |entry|
+    api_module_class::FAQEntry.all.each do |entry|
       expect(page).to have_css("#button-anchor-#{entry.category.parameterize}"),
         "Missing button copy-anchor on #{entry.category}"
     end

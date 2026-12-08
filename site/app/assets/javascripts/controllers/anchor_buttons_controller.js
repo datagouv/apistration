@@ -1,9 +1,9 @@
-function copyAnchor(self) {
+function copyAnchor(button) {
   const pageURLNoAnchor = document.URL.replace(/\?.*$/, "").replace(/#.*$/, "")
-  const pageURLWithAnchor = pageURLNoAnchor + '#' + self.id.replace('button-anchor-', '')
+  const pageURLWithAnchor = pageURLNoAnchor + '#' + button.id.replace('button-anchor-', '')
 
   navigator.clipboard.writeText(pageURLWithAnchor)
-    .then(addTooltip(self.id, 'Lien copié !'));
+    .then(() => addTooltip(button.id, 'Lien copié !'));
 }
 
 document.addEventListener("turbo:load", function () {
@@ -19,21 +19,19 @@ document.addEventListener("turbo:load", function () {
       };
 
       addAllAnchorCopyButtons() {
-        const bigTitles = document.querySelectorAll(this.tagsValue)
-        let controller = this
-
-        bigTitles.forEach(function(title) {
-          controller.addAnchorCopyButton(title, controller);
-        })
+        document.querySelectorAll(this.tagsValue).forEach((title) => this.addAnchorCopyButton(title))
       }
 
-      addAnchorCopyButton(title, controller) {
-        if (!title || !title.id || controller._anchorExist(title.id))
+      addAnchorCopyButton(title) {
+        if (!title || !title.id || this._anchorExist(title.id))
           return
 
-        const anchorCopyButton = this._buildAnchorCopyButton(title.id);
+        const headings = 'h1, h2, h3, h4, h5, h6'
+        const heading = title.matches(headings) ? title : title.querySelector(headings)
+        if (!heading)
+          return
 
-        title.prepend(anchorCopyButton)
+        heading.before(this._buildAnchorCopyButton(title.id, heading));
       };
 
       // private
@@ -42,19 +40,24 @@ document.addEventListener("turbo:load", function () {
         return document.getElementById(`button-anchor-${id}`) != null;
       }
 
-      _buildAnchorCopyButton(id) {
-        const anchorCopyButton = document.createElement('span');
+      _buildAnchorCopyButton(id, heading) {
+        const anchorCopyButton = document.createElement('button');
 
-        anchorCopyButton.classList.add('fr-icon-links-line', 'fr-copy-anchor-btn');
-        anchorCopyButton.setAttribute('id', `button-anchor-${id}`)
-        anchorCopyButton.setAttribute('aria-hidden', 'true');
-
-        const copyFunctionString = `copyAnchor(this);`
-        anchorCopyButton.setAttribute("onclick", copyFunctionString);
+        anchorCopyButton.type = 'button';
+        anchorCopyButton.id = `button-anchor-${id}`;
+        anchorCopyButton.classList.add('fr-btn', 'fr-btn--tertiary-no-outline', 'fr-btn--sm', 'fr-icon-links-line', 'fr-copy-anchor-btn');
+        anchorCopyButton.textContent = `Copier le lien vers la section « ${this._spokenText(heading)} »`;
+        anchorCopyButton.addEventListener('click', () => copyAnchor(anchorCopyButton));
 
         return anchorCopyButton;
+      };
+
+      _spokenText(heading) {
+        const copy = heading.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
+
+        return copy.textContent.replace(/\s+/g, ' ').trim();
       };
     }
   )
 });
-

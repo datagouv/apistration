@@ -21,6 +21,50 @@ RSpec.describe MarkdownInterpolator do
     end
   end
 
+  context 'with a DSFR Markdown table given a caption' do
+    let(:content) { "{:.fr-table caption=\"Plafonds & seuils\"}\n| A | B |\n| - | - |\n| 1 | 2 |\n" }
+
+    it 'titles the table with that caption, for screen readers listing the tables' do
+      expect(html).to match(%r{<table>\s*<caption>Plafonds &amp; seuils</caption>})
+    end
+  end
+
+  context 'with a DSFR Markdown table' do
+    let(:content) { "{:.fr-table}\n| API | Modalité |\n| - | :-: |\n| **AAH** | Identité pivot |\n" }
+
+    it 'ties each column header to its column' do
+      expect(html).to include('<th scope="col">API</th>', '<th scope="col" style="text-align: center">Modalité</th>')
+    end
+
+    it 'keeps the first cell of each row a data cell' do
+      expect(html).to include('<td><strong>AAH</strong></td>')
+    end
+  end
+
+  context 'with a DSFR Markdown table whose top-left cell is empty' do
+    let(:content) { "{:.fr-table}\n|   | FranceConnect |\n| - | - |\n| **Action** | Connexion |\n" }
+
+    it 'leaves the corner out of the headers, since it heads nothing' do
+      expect(html).to match(%r{<thead>\s*<tr>\s*<td></td>\s*<th scope="col">FranceConnect</th>})
+    end
+  end
+
+  context 'with a DSFR Markdown table given row headers' do
+    let(:content) { "{:.fr-table row-headers=\"true\"}\n| Critère | FranceConnect |\n| :- | - |\n| **Action** | Connexion |\n| **Délai** | Immédiat |\n" }
+
+    it 'heads each row with its first cell, so every value is read with its row' do
+      expect(html).to include(
+        '<th scope="row" style="text-align: left"><strong>Action</strong></th>',
+        '<th scope="row" style="text-align: left"><strong>Délai</strong></th>',
+        '<td>Connexion</td>'
+      )
+    end
+
+    it 'keeps the option out of the page' do
+      expect(html).not_to include('row-headers')
+    end
+  end
+
   context 'with an untagged Markdown table' do
     let(:content) { "| A | B |\n| - | - |\n| 1 | 2 |\n" }
 
