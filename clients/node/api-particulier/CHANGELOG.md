@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.7.0
+
+### Added
+- Quotient familial CAF & MSA: version 4 (new default) splitting the calcul
+  period (`annee_calcul` / `mois_calcul`, filled for the MSA, `null` for the
+  CAF) from the validity period (`annee_validite` / `mois_validite`, filled
+  for the CAF, `null` for the MSA). v3 stays callable with `version: 3`.
+
+### Changed
+- `dss.quotient_familial` and `dss.quotient_familial_identite` call v4 by
+  default: without `version`, `annee_calcul` / `mois_calcul` are `null` for
+  a CAF allocataire, whose period comes in `annee_validite` /
+  `mois_validite`.
+
 ## 0.6.0
 
 ### Changed

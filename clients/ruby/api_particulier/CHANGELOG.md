@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-08
+
+### Added
+- Quotient familial CAF & MSA : version 4 (défaut) qui sépare la période de
+  calcul (`annee_calcul` / `mois_calcul`, remplie pour la MSA, `null` pour la
+  CAF) de la période de validité (`annee_validite` / `mois_validite`, remplie
+  pour la CAF, `null` pour la MSA). La v3 reste appelable avec `version: 3`.
+
+### Changed
+- `dss.quotient_familial` et `dss.quotient_familial_identite` appellent la v4
+  par défaut : sans `version:`, `annee_calcul` / `mois_calcul` valent `null`
+  pour un allocataire CAF, dont la période arrive dans `annee_validite` /
+  `mois_validite`.
+
 ## [0.5.0] - 2026-10-13
 
 ### Added
