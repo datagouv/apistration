@@ -8629,6 +8629,7 @@ paths:
       summary: "[Identité] Quotient familial CAF & MSA"
       tags:
       - Quotient familial CAF & MSA
+      deprecated: true
       parameters:
       - name: recipient
         in: query
@@ -10198,6 +10199,7 @@ paths:
       summary: "[FranceConnect] Quotient familial CAF & MSA"
       tags:
       - Quotient familial CAF & MSA
+      deprecated: true
       parameters:
       - name: recipient
         in: query

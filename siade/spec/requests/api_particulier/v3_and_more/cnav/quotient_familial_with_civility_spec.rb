@@ -5,6 +5,7 @@ require 'swagger_helper'
     path "/v#{version}/dss/quotient_familial/identite" do
       get "[Identité] #{SwaggerData.get('cnav.quotient_familial_v2.title')}" do
         tags(*SwaggerData.get('cnav.quotient_familial_v2.tags'))
+        deprecated true if version == 3
 
         common_action_attributes
 
