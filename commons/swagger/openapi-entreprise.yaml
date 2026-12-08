@@ -6,7 +6,7 @@ info:
   description: "Cette page contient la documentation technique pour accéder à API
     Entreprise. Les API étant accessible uniquement sous habilitation, l'interaction
     avec l'environnement de production n'est possible que si vous êtes **en possession
-    d'une clé d'accès (jeton).\n\n### Comment tester l'API ?\n\nIl est possible de
+    d'une clé d'accès (jeton)**.\n\n## Comment tester l'API ?\n\nIl est possible de
     tester les API via notre environnement de **staging** qui vous retournera systématiquement
     des données fictives. Référez vous à la [documentation](https://entreprise.api.gouv.fr/developpeurs#tester-api-preproduction).\n\nIl
     est nécessaire d'utiliser un jeton de staging. Plus d'infos ici: https://github.com/datagouv/apistration/tree/develop/mocks/tokens\n
