@@ -37,41 +37,23 @@ fiche:
       - 'associations'
       - 'RNA'
       - 'loi 1901'
-      - 'utilité publique'
-      - 'RUP'
-      - 'dirigeants'
       - 'objet social'
       - 'waldec'
-      - 'journal officiel'
-      - 'JOAFE'
-      - 'union'
-      - 'fédération'
-      - 'établissements'
-      - 'comptes'
-      - 'subventions'
-      - 'statuts'
       - 'ministère intérieur'
       - 'SIAF'
     data:
       description: |+
         Cette API délivre les données de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
 
-        - **son identité** : identifiant RNA, SIREN/SIRET du siège, nom, état, dates de création et de dissolution, durée, adresse du siège, contacts ;
-        - **sa reconnaissance d'utilité publique** : dates de publication et de fin ;
-        - **ses activités** : objet, objet social selon la nomenclature Waldec, activité internationale prévue par les statuts ;
-        - **ses dirigeants** : identité, fonction, qualité, dates de fonctions, adresse de domiciliation, y compris les personnes morales représentées ;
-        - **sa filiation** : transformation, fusion, scission ;
-        - **le groupement qu'elle constitue** : union ou fédération, et les associations qui en sont membres ;
-        - **ses établissements** : nom et adresse ;
-        - **sa conformité comptable** : état de transmission des comptes et exercices transmis ;
-        - **ses pièces justificatives** : statuts, listes de dirigeants, procès verbaux, comptes — métadonnées et lien de téléchargement.
+        - **ses identifiants** : identifiant RNA, SIREN et SIRET du siège ;
+        - **son identité** : nom, état, service instructeur, dates de création et de dissolution, adresse du siège, courriel et téléphone ;
+        - **ses activités** : objet, objet social selon la nomenclature Waldec.
 
         {:.fr-highlight}
-        > Le périmètre de données sera progressivement enrichi au fur et à mesure de
-        > l'alimentation du référentiel : données comptables chiffrées (bilan, produits,
-        > charges, résultat), période d'appel à la générosité publique, qualités cultuelle
-        > et politique, liquidateur, forme juridique, publications au Journal officiel,
-        > dossiers déposés et leur instruction, SIRET des établissements.
+        > Les dirigeants, la reconnaissance d'utilité publique, les établissements, le
+        > groupement, la filiation, la conformité comptable et les pièces justificatives
+        > ne sont pas encore alimentés par le référentiel. Ils seront ajoutés au fur et à
+        > mesure de leur alimentation.
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -96,29 +78,41 @@ fiche:
           L'[API Données association](/catalogue/djepva/associations) distribue les données
           du RNA enrichies par le répertoire Sirene et par les démarches déposées dans
           Le Compte Asso. Cette API-ci distribue les données du RNA telles que tenues par
-          le Ministère de l'Intérieur, avec un volume documentaire nettement plus important.
+          le Ministère de l'Intérieur.
           Les données Sirene (sigle, activité principale NAF, tranche d'effectif, appartenance
           à l'économie sociale et solidaire) restent disponibles sur les endpoints
           [unités légales](/catalogue/insee/unites_legales) et
           [établissements](/catalogue/insee/etablissements) de l'Insee.
       - q: "Puis-je télécharger les pièces justificatives ?"
         a: |+
-          Chaque entrée de `documents` porte une `url` de téléchargement servie par
-          API Entreprise, qui relaie le fichier du fournisseur sans exposer ses accès —
-          le même mécanisme que les documents de l'[API Données association](/catalogue/djepva/associations).
-          Le lien est valable 24 heures.
-
-          Sur l'environnement de test, l'API est simulée et ces liens ne servent aucun
-          fichier. Le bac à sable du fournisseur sert désormais un document factice pour
-          chaque pièce : le téléchargement sera validé de bout en bout lors du raccordement
-          réel. Le volume documentaire du RNA étant le principal apport de cette API, c'est
-          le point que nous suivons en priorité avec le Ministère de l'Intérieur.
+          Pas encore. Les pièces déposées par l'association (statuts, procès verbaux,
+          listes de dirigeants…) seront servies lorsque les règles d'accès par type de
+          pièce et par cas d'usage auront été fixées avec le Ministère de l'Intérieur.
+          En attendant, elles restent disponibles via l'[API Données association](/catalogue/djepva/associations).
       - q: "Pourquoi certaines données sont-elles vides ?"
         a: |+
-          Une partie des informations est **déclarative** : elle n'est renseignée que
-          lorsque l'association a effectué la démarche correspondante auprès du greffe des
-          associations. Une valeur nulle ou une liste vide signifie qu'aucune déclaration
-          n'a été enregistrée, pas nécessairement que l'association n'est pas concernée.
+          Le courriel et le téléphone sont **déclaratifs** : ils ne sont renseignés que
+          lorsque l'association les a communiqués au greffe des associations, soit pour
+          environ la moitié d'entre elles. Le SIREN et le SIRET sont nuls lorsque
+          l'association n'est pas immatriculée au répertoire Sirene. Une valeur nulle
+          signifie que l'information n'est pas connue du référentiel.
+    historique: &siaf_associations_historique |+
+      **Ce qui change par rapport à la version proposée en environnement de test :**
+      la version de production ne sert que les données alimentées par le
+      référentiel. Ont été retirés :
+      - la reconnaissance d'utilité publique (`utilite_publique`), les dirigeants
+        (`dirigeants`), la filiation (`filiation`), le groupement (`groupement`),
+        les établissements (`etablissements`) et la conformité comptable
+        (`conformite_comptable`) : le référentiel ne les alimente pas encore ;
+      - les pièces justificatives (`documents`) : les pièces diffusables dépendent
+        de leur type et du cas d'usage ;
+      - `identite.duree_determinee`, `identite.date_terme` et
+        `identite.cloture_exercice` : le référentiel ne sert ni date de terme ni
+        date de clôture ;
+      - `activites.activite_internationale_prevue_par_statuts` : toujours servie à
+        faux, elle ne distinguait pas une absence d'activité internationale d'une
+        information non renseignée ;
+      - `identite.adresse_siege.pays`, que le référentiel ne sert pas.
   - uid: 'siaf/associations_open_data'
     path: '/v3/ministere_interieur/siaf/associations/open_data/{siren_or_siret_or_rna}'
     controller: 'api_entreprise/v3_and_more/mi/siaf/associations_open_data'
@@ -132,18 +126,15 @@ fiche:
       description: |+
         Cette API délivre les données **publiques** de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
 
-        - **son identité** : identifiant RNA, SIREN/SIRET du siège, nom, état, dates de création et de dissolution, durée, adresse du siège ;
-        - **sa reconnaissance d'utilité publique** : dates de publication et de fin ;
-        - **ses activités** : objet, objet social selon la nomenclature Waldec ;
-        - **sa filiation** : transformation, fusion, scission ;
-        - **le groupement qu'elle constitue** : union ou fédération, et les associations qui en sont membres ;
-        - **ses établissements** : nom et adresse ;
-        - **sa conformité comptable** : état de transmission des comptes et exercices transmis.
+        - **ses identifiants** : identifiant RNA, SIREN et SIRET du siège ;
+        - **son identité** : nom, état, service instructeur, dates de création et de dissolution, adresse du siège ;
+        - **ses activités** : objet, objet social selon la nomenclature Waldec.
 
-        Les données personnelles des dirigeants, les coordonnées de l'association et ses
-        pièces justificatives ne sont pas exposées ici : elles relèvent de l'[API Données
-        associations](/catalogue/siaf/associations), réservée aux administrations habilitées.
+        Les coordonnées de l'association ne sont pas exposées ici : elles relèvent de
+        l'[API Données associations](/catalogue/siaf/associations), réservée aux
+        administrations habilitées.
     opening: public
     parameters: *siaf_associations_parameters
     format: *siaf_associations_format
     faq: *siaf_associations_faq
+    historique: *siaf_associations_historique

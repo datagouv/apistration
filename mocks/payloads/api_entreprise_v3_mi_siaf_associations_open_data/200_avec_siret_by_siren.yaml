@@ -20,12 +20,6 @@ payload: |-
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
-        "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -35,14 +29,8 @@ payload: |-
           "distribution": null,
           "code_insee": "44109",
           "code_postal": "44300",
-          "commune": "NANTES",
-          "pays": "France"
+          "commune": "NANTES"
         }
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -50,33 +38,6 @@ payload: |-
           "code": "011020",
           "libelle": "Athlétisme (triathlon, pentathlon, footing, jogging)"
         }
-      },
-      "filiation": [],
-      "groupement": null,
-      "etablissements": [
-        {
-          "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-          "adresse": {
-            "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
-            "complement": null,
-            "numero_voie": "19",
-            "type_voie": "AV",
-            "libelle_voie": "DU CLOS DU CENS",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
-            "pays": "France"
-          }
-        }
-      ],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": [
-          2023,
-          2024,
-          2025
-        ]
       }
     },
     "links": {},

@@ -37,12 +37,6 @@
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
-        "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -52,14 +46,8 @@
           "distribution": null,
           "code_insee": "44109",
           "code_postal": "44300",
-          "commune": "NANTES",
-          "pays": "France"
+          "commune": "NANTES"
         }
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -67,33 +55,6 @@
           "code": "011020",
           "libelle": "Athlétisme (triathlon, pentathlon, footing, jogging)"
         }
-      },
-      "filiation": [],
-      "groupement": null,
-      "etablissements": [
-        {
-          "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-          "adresse": {
-            "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
-            "complement": null,
-            "numero_voie": "19",
-            "type_voie": "AV",
-            "libelle_voie": "DU CLOS DU CENS",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
-            "pays": "France"
-          }
-        }
-      ],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": [
-          2023,
-          2024,
-          2025
-        ]
       }
     },
     "links": {},
@@ -155,12 +116,6 @@
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
-        "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -170,14 +125,8 @@
           "distribution": null,
           "code_insee": "44109",
           "code_postal": "44300",
-          "commune": "NANTES",
-          "pays": "France"
+          "commune": "NANTES"
         }
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -185,33 +134,6 @@
           "code": "011020",
           "libelle": "Athlétisme (triathlon, pentathlon, footing, jogging)"
         }
-      },
-      "filiation": [],
-      "groupement": null,
-      "etablissements": [
-        {
-          "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-          "adresse": {
-            "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
-            "complement": null,
-            "numero_voie": "19",
-            "type_voie": "AV",
-            "libelle_voie": "DU CLOS DU CENS",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
-            "pays": "France"
-          }
-        }
-      ],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": [
-          2023,
-          2024,
-          2025
-        ]
       }
     },
     "links": {},
@@ -273,12 +195,6 @@
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
-        "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -288,14 +204,8 @@
           "distribution": null,
           "code_insee": "44109",
           "code_postal": "44300",
-          "commune": "NANTES",
-          "pays": "France"
+          "commune": "NANTES"
         }
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -303,33 +213,6 @@
           "code": "011020",
           "libelle": "Athlétisme (triathlon, pentathlon, footing, jogging)"
         }
-      },
-      "filiation": [],
-      "groupement": null,
-      "etablissements": [
-        {
-          "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-          "adresse": {
-            "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
-            "complement": null,
-            "numero_voie": "19",
-            "type_voie": "AV",
-            "libelle_voie": "DU CLOS DU CENS",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
-            "pays": "France"
-          }
-        }
-      ],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": [
-          2023,
-          2024,
-          2025
-        ]
       }
     },
     "links": {},
@@ -357,7 +240,7 @@
 
   Status `200`
 
-  Association dissoute, reconnue d'utilité publique, issue d'une fusion et en défaut de dépôt des comptes
+  Association dissoute
 
   <details><summary>Paramètres</summary>
   <p>
@@ -391,12 +274,6 @@
         },
         "date_creation": "1998-02-11",
         "date_dissolution": "2024-11-08",
-        "duree_determinee": true,
-        "date_terme": "2024-11-08",
-        "cloture_exercice": {
-          "mois": 6,
-          "jour": 30
-        },
         "adresse_siege": {
           "adresse_complete": "12 PLACE DE LA MAIRIE 21000 DIJON",
           "complement": null,
@@ -406,14 +283,8 @@
           "distribution": null,
           "code_insee": "21231",
           "code_postal": "21000",
-          "commune": "DIJON",
-          "pays": "France"
+          "commune": "DIJON"
         }
-      },
-      "utilite_publique": {
-        "reconnue": true,
-        "date_publication": "2012-05-30",
-        "date_fin": "2024-11-08"
       },
       "activites": {
         "objet": "Etudier, faire connaitre et mettre en valeur le patrimoine bati et naturel de la region bourguignonne.",
@@ -421,20 +292,6 @@
           "code": "006000",
           "libelle": "Culture et pratiques artistiques"
         }
-      },
-      "filiation": [
-        {
-          "type_operation": "Fusion",
-          "identifiant": "W212004321"
-        }
-      ],
-      "groupement": null,
-      "etablissements": [],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En défaut",
-        "annees_exercices_comptables_transmis": [
-          2022
-        ]
       }
     },
     "links": {},
@@ -462,7 +319,7 @@
 
   Status `200`
 
-  Association sans SIRET membre d'une union, accessible uniquement par identifiant RNA
+  Association sans SIRET, accessible uniquement par identifiant RNA
 
   <details><summary>Paramètres</summary>
   <p>
@@ -496,9 +353,6 @@
         },
         "date_creation": "2008-04-10",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
-        "cloture_exercice": null,
         "adresse_siege": {
           "adresse_complete": "1 RUE DE LA REPUBLIQUE 22950 TREGUEUX",
           "complement": "MAIRIE",
@@ -508,14 +362,8 @@
           "distribution": null,
           "code_insee": "22360",
           "code_postal": "22950",
-          "commune": "TREGUEUX",
-          "pays": "France"
+          "commune": "TREGUEUX"
         }
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "1) d'assurer la representation et de gerer les services d'interet commun de l'ensemble des groupes locaux, qui appliquent, en France, les principes de l'association : depressifs anonymes. 2) de permettre a ses membres de sortir de la depression et d'aider d'autres depressifs a en sortir",
@@ -523,41 +371,6 @@
           "code": "019040",
           "libelle": "Aide aux personnes en danger, solitude, désespoir, soutien psychologique"
         }
-      },
-      "filiation": [],
-      "groupement": {
-        "type": "Union",
-        "associations_membres": [
-          {
-            "rna": "W224010253"
-          },
-          {
-            "rna": "W832020400"
-          },
-          {
-            "rna": "W224010302"
-          },
-          {
-            "rna": "W832020272"
-          },
-          {
-            "rna": "W224010335"
-          },
-          {
-            "rna": "W832021213"
-          },
-          {
-            "rna": "W381028767"
-          },
-          {
-            "rna": "W751283253"
-          }
-        ]
-      },
-      "etablissements": [],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": []
       }
     },
     "links": {},
