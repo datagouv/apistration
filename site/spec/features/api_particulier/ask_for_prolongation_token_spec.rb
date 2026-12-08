@@ -69,5 +69,9 @@ RSpec.describe 'displays ask_for_prolongation token content', app: :api_particul
     it 'displays the page' do
       expect(page).to have_current_path(api_particulier_token_ask_for_prolongation_path(id: token.id), ignore_query: true)
     end
+
+    it 'titles the page after the modal it shows' do
+      expect(page).to have_title('Relancer le demandeur — API Particulier', exact: true)
+    end
   end
 end

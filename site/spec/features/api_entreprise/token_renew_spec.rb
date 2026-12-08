@@ -14,6 +14,10 @@ RSpec.describe 'token renew page', app: :api_entreprise do
     expect(page).to have_link(href: datapass_reopen_authorization_request_url(token.authorization_request))
   end
 
+  it 'titles the page after the modal it shows' do
+    expect(page).to have_title("Demander l'accès à d'autres API — API Entreprise", exact: true)
+  end
+
   context 'with another user' do
     let(:user) { create(:user) }
 

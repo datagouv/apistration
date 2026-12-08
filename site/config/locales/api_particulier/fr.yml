@@ -223,15 +223,15 @@ fr:
             description: "Collecter facilement le quotient familial CAF ou MSA des particuliers"
     tokens:
       show:
-        page_title: ""
+        page_title: Utiliser le jeton
       stats:
         page_title: Statistiques d'utilisation
       renew:
-        page_title: ""
+        page_title: Demander l'accès à d'autres API
       prolong:
         page_title: Prolonger mon jeton
       ask_for_prolongation:
-        page_title: ""
+        page_title: Relancer le demandeur
       token:
         scope:
           cnaf_quotient_familial:
@@ -514,9 +514,9 @@ fr:
         page_title: Article
     transfer_tokens:
       new:
-        page_title: ""
+        page_title: Transférer le jeton d'accès
       create:
-        page_title: ""
+        page_title: Transférer le jeton d'accès
     prolong_token_wizard:
       start:
         page_title: ""

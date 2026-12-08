@@ -69,6 +69,10 @@ RSpec.describe 'displays the token', app: :api_particulier do
       expect(page).to have_text("Jeton d'accès")
     end
 
+    it 'titles the page after the modal it shows' do
+      expect(page).to have_title('Utiliser le jeton — API Particulier', exact: true)
+    end
+
     it 'names the token field after the text above it' do
       field = find_field(id: dom_id(token, :token_hash))
 

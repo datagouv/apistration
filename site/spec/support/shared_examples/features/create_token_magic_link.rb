@@ -67,6 +67,12 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
 
         it_behaves_like 'it creates a magic link'
 
+        it 'titles the transfer page after the modal it shows' do
+          visit send(token_transfer_path_helper, token)
+
+          expect(page).to have_title(/\ATransférer le jeton d'accès — API/)
+        end
+
         it 'redirects to the user authorization_request index page' do
           subject
 
