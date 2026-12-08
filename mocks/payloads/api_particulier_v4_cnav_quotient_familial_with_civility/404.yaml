@@ -1,0 +1,24 @@
+---
+description: "Dossier non trouvé"
+params:
+  nomNaissance: 'LEFEBVRE'
+  codeCogInseeCommuneNaissance: '08404'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'F'
+status: 404
+declared_error: CNAV::ValidateResponse::FILE_NOT_FOUND_CNAF
+payload: |-
+  {
+    "errors": [
+      {
+        "code": "23003",
+        "title": "Dossier allocataire absent CNAF",
+        "detail": "Le dossier allocataire n'a pas été trouvé auprès de la CNAF.",
+        "source": null,
+        "meta": {
+          "provider": "CNAF",
+          "origin": "CNAF"
+        }
+      }
+    ]
+  }

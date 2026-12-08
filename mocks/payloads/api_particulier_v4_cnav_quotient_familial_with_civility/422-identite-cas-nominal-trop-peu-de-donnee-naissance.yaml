@@ -1,0 +1,31 @@
+---
+description: |-
+  ## IDENTITÉ CAS NOMINAL
+
+  Ce cas fait partie de l'ensemble des cas de test identite-cas-nominal/limite.
+  Les données concernant la date de naissance ont été retirée
+
+params:
+  codeCogInseeCommuneNaissance: '08480'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'F'
+  nomNaissance: 'LEFEBVRE'
+  prenoms:
+    - 'ALEXIS'
+    - 'GÉRÔME'
+    - 'JEAN-PHILIPPE'
+status: 422
+payload: |-
+  {
+    "errors": [
+      {
+        "code": "35560",
+        "title": "Identité non reconnue par le fournisseur de données",
+        "detail": "Les paramètres d'identité fournis ne correspondent à aucune personne connue du fournisseur de données.",
+        "source": null,
+        "meta": {
+          "provider": "CNAF & MSA"
+        }
+      }
+    ]
+  }

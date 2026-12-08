@@ -1,0 +1,37 @@
+---
+description: |-
+  ## IDENTITÉ CAS NOMINAL
+
+  Ce cas est un cas limite de l'ensemble des cas de test d'identité/limite.
+
+  Il comporte des erreurs dans les prenoms qui changent la phonétique. Ici, il n'y a pas suffisament
+  de donnée de naissance pour compenser les erreurs et retrouver l'identité.
+
+  Vous trouverez des variations des paramètres d'entré ainsi que les différents cas
+  d'erreur selon les informations que vous fournirez.
+
+params:
+  codeCogInseeCommuneNaissance: '08480'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'F'
+  nomNaissance: 'LEFEBVRE'
+  prenoms:
+    - 'ALEIXS'
+    - 'GRÉÔME'
+    - 'JEAN-PHILIPPE'
+  anneeDateNaissance: 1982
+status: 422
+payload: |-
+  {
+    "errors": [
+      {
+        "code": "35560",
+        "title": "Identité non reconnue par le fournisseur de données",
+        "detail": "Les paramètres d'identité fournis ne correspondent à aucune personne connue du fournisseur de données.",
+        "source": null,
+        "meta": {
+          "provider": "CNAF & MSA"
+        }
+      }
+    ]
+  }
