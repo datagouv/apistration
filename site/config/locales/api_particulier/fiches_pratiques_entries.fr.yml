@@ -276,8 +276,8 @@ fr:
 
             Contactez-nous à [support@particulier.api.gouv.fr](mailto:support@particulier.api.gouv.fr){:target="_blank"}{:rel="noopener external"} en mentionnant le nom de votre éditeur et ses coordonnées, nous prendrons attache avec lui.
 
-            {:.fr-h6 }
-            ### Sans éditeur
+            {:.fr-h6}
+            #### Sans éditeur
 
             _Votre service implémente lui-même les API Particulier FranceConnectée ?_ Pour y accéder, vous devez être habilité à FranceConnect et à API Particulier. Voici les étapes :
 
