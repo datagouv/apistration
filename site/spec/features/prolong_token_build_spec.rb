@@ -111,6 +111,33 @@ RSpec.describe 'follows the prolong token wizard' do
         )
       end
 
+      def expect_answers_named_by(question, answer)
+        within_fieldset(question) do
+          expect(page).to have_field(answer)
+        end
+      end
+
+      def expect_every_label_to_name_a_field
+        page.all('label[for]').each do |label|
+          expect(page).to have_field(id: label[:for])
+        end
+      end
+
+      it 'names each group of answers after its question' do
+        go_to_prolong_token_start
+        expect_answers_named_by('Êtes-vous toujours en charge de la demande', 'Oui, je suis toujours en charge')
+        expect_every_label_to_name_a_field
+
+        click_button('next_prolong_token_wizard')
+        expect_answers_named_by('Cette habilitation a été attribuée pour la finalité suivante', 'Non, le projet a changé.')
+        expect_every_label_to_name_a_field
+
+        click_button('next_prolong_token_wizard')
+        expect_answers_named_by('Contact métier', 'A changé')
+        expect_answers_named_by('Contact technique', 'A changé')
+        expect_every_label_to_name_a_field
+      end
+
       describe 'fills the wizard' do
         let(:in_charge_option) { 'prolong_token_wizard_owner_still_in_charge' }
 

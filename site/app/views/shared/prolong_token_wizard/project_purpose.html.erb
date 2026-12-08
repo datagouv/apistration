@@ -4,26 +4,22 @@
   <%= render partial: 'shared/prolong_token_wizard/build/stepper', locals: { prolong_token_wizard: @prolong_token_wizard } %>
   <%= form_for @prolong_token_wizard, url: wizard_path, method: :put do |f| %>
     <fieldset class="fr-fieldset">
-      <div class="fr-container--fluid">
-        <div class="fr-grid-row">
-          <div class="fr-col-12">
-            <legend class="fr-fieldset__legend--regular fr-fieldset__legend">
-              <%= f.label :project_purpose, t('.label') %>
-              <div class="fr-background-alt--grey fr-p-3v fr-pb-0">
-                <div class="fr-highlight fr-highlight--default-grey fr-pt-1v fr-ml-1v fr-pl-3v">
-                  <p class="fr-mb-1v">
-                    <strong><%= @prolong_token_wizard.token.authorization_request.intitule %></strong>
-                  </p>
-                  <p class="fr-text--sm fr-mb-0">
-                    <% if @prolong_token_wizard.token.authorization_request.description.blank? %>
-                      <%= t('.no_description') %>
-                    <% else %>
-                      <%= @prolong_token_wizard.token.authorization_request.description %>
-                    <% end %>
-                  </p>
-                </div>
-              </div>
-            </legend>
+      <legend class="fr-fieldset__legend--regular fr-fieldset__legend">
+        <%= t('.label') %>
+      </legend>
+      <div class="fr-fieldset__element">
+        <div class="fr-background-alt--grey fr-p-3v fr-pb-0">
+          <div class="fr-highlight fr-highlight--default-grey fr-pt-1v fr-ml-1v fr-pl-3v">
+            <p class="fr-mb-1v">
+              <strong><%= @prolong_token_wizard.token.authorization_request.intitule %></strong>
+            </p>
+            <p class="fr-text--sm fr-mb-0">
+              <% if @prolong_token_wizard.token.authorization_request.description.blank? %>
+                <%= t('.no_description') %>
+              <% else %>
+                <%= @prolong_token_wizard.token.authorization_request.description %>
+              <% end %>
+            </p>
           </div>
         </div>
       </div>

@@ -5,8 +5,7 @@
   <%= form_for @prolong_token_wizard, url: wizard_path, method: :put  do |f| %>
     <fieldset id="prolong_token_owner_answers" class="fr-fieldset" aria-describedby="prolong_token_owner_status">
       <legend class="fr-fieldset__legend--regular fr-fieldset__legend">
-      <%= f.label :owner,
-        t('.label',
+        <%= t('.label',
           link_to_datapass: link_to(
             safe_join([t('shared.links.to_datapass_html', external_id: @prolong_token_wizard.token.authorization_request.external_id), content_tag(:span, '(nouvelle fenêtre)', class: 'fr-sr-only')]),
             datapass_authorization_request_url(@prolong_token_wizard.token.authorization_request),
