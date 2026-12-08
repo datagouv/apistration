@@ -518,8 +518,6 @@ fr:
     prolong_token_wizard:
       start:
         page_title: ""
-      show:
-        page_title: ""
       finished:
         page_title: ""
     public_token_magic_links:

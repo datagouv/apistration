@@ -457,8 +457,6 @@ fr:
     prolong_token_wizard:
       start:
         page_title: ""
-      show:
-        page_title: ""
       finished:
         page_title: ""
     changelogs:

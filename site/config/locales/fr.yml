@@ -243,6 +243,7 @@ fr:
       next_step: "Étape suivante :"
       state: Étape %{current} sur %{total}
     prolong_token_wizard:
+      page_title: Prolongation du jeton — %{step}
       display_cta: Prolonger le jeton
       requires_update_cta: Terminer la mise à jour pour prolonger votre jeton
       updates_requested_cta: Demande de mise à jour de l'habilitation en attente d'instruction

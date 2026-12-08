@@ -138,6 +138,20 @@ RSpec.describe 'follows the prolong token wizard' do
         expect_every_label_to_name_a_field
       end
 
+      it 'titles each page after its step' do
+        go_to_prolong_token_start
+        expect(page).to have_title('Prolongation du jeton — Responsable de la demande — API Entreprise', exact: true)
+
+        click_button('next_prolong_token_wizard')
+        expect(page).to have_title('Prolongation du jeton — Vérification du projet — API Entreprise', exact: true)
+
+        click_button('next_prolong_token_wizard')
+        expect(page).to have_title('Prolongation du jeton — Vérification des contacts — API Entreprise', exact: true)
+
+        click_button('next_prolong_token_wizard')
+        expect(page).to have_title('Prolongation du jeton — Bilan et confirmation — API Entreprise', exact: true)
+      end
+
       describe 'fills the wizard' do
         let(:in_charge_option) { 'prolong_token_wizard_owner_still_in_charge' }
 
@@ -208,6 +222,12 @@ RSpec.describe 'follows the prolong token wizard' do
           api:,
           status: 'validated'
         )
+      end
+
+      it 'titles the page after its step on API Particulier' do
+        go_to_prolong_token_start
+
+        expect(page).to have_title('Prolongation du jeton — Responsable de la demande — API Particulier', exact: true)
       end
 
       describe 'fills the wizard' do
