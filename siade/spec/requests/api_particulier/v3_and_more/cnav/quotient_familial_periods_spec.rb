@@ -60,4 +60,42 @@ RSpec.describe 'API Particulier CNAV: Quotient Familial calcul and validité per
       end
     end
   end
+
+  context 'with v4' do
+    let(:version) { 4 }
+
+    context 'when the CAF answers' do
+      let(:provider_label) { 'CNAF' }
+
+      it 'serves the validité period and no calcul period' do
+        expect(quotient_familial).to eq(
+          fournisseur: 'CNAF',
+          valeur: 464,
+          annee: 2026,
+          mois: 7,
+          annee_calcul: nil,
+          mois_calcul: nil,
+          annee_validite: 2021,
+          mois_validite: 3
+        )
+      end
+    end
+
+    context 'when the MSA answers' do
+      let(:provider_label) { 'MSA' }
+
+      it 'serves the calcul period and no validité period' do
+        expect(quotient_familial).to eq(
+          fournisseur: 'MSA',
+          valeur: 464,
+          annee: 2026,
+          mois: 7,
+          annee_calcul: 2026,
+          mois_calcul: 7,
+          annee_validite: nil,
+          mois_validite: nil
+        )
+      end
+    end
+  end
 end

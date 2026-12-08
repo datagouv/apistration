@@ -1,5 +1,5 @@
 class APIParticulier::V3AndMore::CNAV::QuotientFamilialWithFranceConnectController < APIParticulier::V3AndMore::CNAV::AbstractFranceConnectController
-  nomenclature organizers: { 3 => ::CNAV::QuotientFamilialV2 }
+  nomenclature organizers: { 3 => ::CNAV::QuotientFamilialV2, 4 => ::CNAV::QuotientFamilialV2 }
 
   private
 

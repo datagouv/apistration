@@ -257,7 +257,7 @@ cnav:
     cache_duration: "La durée du cache est de 24 heure."
     tags:
       - Quotient familial CAF & MSA
-    attributes:
+    attributes: &quotient_familial_v2_attributes
       allocataires:
         title: "Données d'identité de l'allocataire et du conjoint"
         scope: cnaf_allocataires
@@ -383,7 +383,7 @@ cnav:
         type: object
         description: "Données relatives à l'attribution du quotient familial CAF ou MSA."
         properties:
-          fournisseur:
+          fournisseur: &quotient_familial_fournisseur
             title: "Fournisseur du QF"
             type: string
             description: Indique si le quotient familial de l'allocataire provient de la CAF ou de la MSA.
@@ -391,12 +391,12 @@ cnav:
             enum:
               - CNAF
               - MSA
-          valeur:
+          valeur: &quotient_familial_valeur
             title: "Valeur du QF"
             type: integer
             description: Valeur du quotient familial calculée par la CAF ou la MSA.
             example: 1045
-          annee:
+          annee: &quotient_familial_annee
             title: "Année effective du QF"
             type: integer
             description: "Ce champ indique l'année effective du quotient familial appelé. C'est-à-dire l'année à laquelle s'applique le quotient familial. Cette année peut être différente de l'année de calcul du quotient si ce dernier a été recalculé suite à la réception d'informations rectifiant la situation de l'allocataire.
@@ -405,7 +405,7 @@ cnav:
               - Si aucune année n'a été renseignée et que le mois est renseigné, le quotient familial retourné sera celui du mois spécifié pour l'année en cours. En revanche, si la date finalement composée avec cette règle s'avère dans le futur (mois postérieur au moins en cours), l'API renvoie un erreur 400.
               "
             example: 2023
-          mois:
+          mois: &quotient_familial_mois
             title: "Mois effectif du QF"
             type: integer
             description: "Mois effectif du quotient familial. C'est-à-dire le mois auquel s'applique le quotient familial. Ce mois peut être différent du mois de calcul du quotient si ce dernier a été recalculé suite à la réception d'informations rectifiant la situation de l'allocataire.
@@ -433,6 +433,50 @@ cnav:
               Pour la MSA, le quotient familial est systématiquement recalculé ; le mois correspond donc toujours au mois en cours."
             example: 9
 
+    v4_attributes:
+      <<: *quotient_familial_v2_attributes
+      quotient_familial:
+        title: "Informations du quotient familial (QF)"
+        scope: cnaf_quotient_familial
+        type: object
+        description: "Données relatives à l'attribution du quotient familial CAF ou MSA. La CAF transmet la période de validité du quotient familial, la MSA sa période de calcul : selon le fournisseur, l'une des deux périodes est null."
+        properties:
+          fournisseur: *quotient_familial_fournisseur
+          valeur: *quotient_familial_valeur
+          annee: *quotient_familial_annee
+          mois: *quotient_familial_mois
+          annee_calcul:
+            title: "Année du calcul du QF (MSA)"
+            type: integer
+            nullable: true
+            description: "Année lors de laquelle la MSA a calculé le quotient familial. La MSA recalcule le quotient familial à chaque appel : c'est donc l'année en cours.
+              \n\n
+              Ce champ est null pour la CAF, qui ne fournit pas de date de calcul : voir annee_validite."
+            example: 2026
+          mois_calcul:
+            title: "Mois du calcul du QF (MSA)"
+            type: integer
+            nullable: true
+            description: "Mois lors duquel la MSA a calculé le quotient familial. La MSA recalcule le quotient familial à chaque appel : c'est donc le mois en cours.
+              \n\n
+              Ce champ est null pour la CAF, qui ne fournit pas de date de calcul : voir mois_validite."
+            example: 7
+          annee_validite:
+            title: "Année de validité du QF (CAF)"
+            type: integer
+            nullable: true
+            description: "Année de la période de validité du quotient familial transmise par la CAF.
+              \n\n
+              Ce champ est null pour la MSA, qui transmet la période de calcul du quotient familial : voir annee_calcul."
+            example: 2026
+          mois_validite:
+            title: "Mois de validité du QF (CAF)"
+            type: integer
+            nullable: true
+            description: "Mois de la période de validité du quotient familial transmise par la CAF. Il vaut presque toujours 12 (décembre).
+              \n\n
+              Ce champ est null pour la MSA, qui transmet la période de calcul du quotient familial : voir mois_calcul."
+            example: 12
   rsa:
     title: Statut revenu de solidarité active (RSA)
     description: "Statut bénéficiaire du revenu de solidarité active (RSA), majoré ou non.
