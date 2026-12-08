@@ -241,6 +241,7 @@ export class Dss {
     const path = (() => {
       switch (resolvedVersion) {
       case 3:
+        process.emitWarning('[DEPRECATED] /v3/dss/quotient_familial/france_connect (#quotient_familial): marked deprecated in the OpenAPI spec.', 'DeprecationWarning');
         return `/v3/dss/quotient_familial/france_connect`;
       case 4:
         return `/v4/dss/quotient_familial/france_connect`;
@@ -257,6 +258,7 @@ export class Dss {
     const path = (() => {
       switch (resolvedVersion) {
       case 3:
+        process.emitWarning('[DEPRECATED] /v3/dss/quotient_familial/identite (#quotient_familial_identite): marked deprecated in the OpenAPI spec.', 'DeprecationWarning');
         return `/v3/dss/quotient_familial/identite`;
       case 4:
         return `/v4/dss/quotient_familial/identite`;

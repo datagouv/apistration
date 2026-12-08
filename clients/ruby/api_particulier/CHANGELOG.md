@@ -20,6 +20,10 @@ adheres to [Semantic Versioning](https://semver.org/).
   pour un allocataire CAF, dont la période arrive dans `annee_validite` /
   `mois_validite`.
 
+### Deprecated
+- Quotient familial CAF & MSA v3 : marquée dépréciée dans l'OpenAPI,
+  `version: 3` émet un avertissement `[DEPRECATED]`.
+
 ## [0.5.0] - 2026-10-13
 
 ### Added

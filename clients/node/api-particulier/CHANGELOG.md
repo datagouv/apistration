@@ -14,6 +14,10 @@
   a CAF allocataire, whose period comes in `annee_validite` /
   `mois_validite`.
 
+### Deprecated
+- Quotient familial CAF & MSA v3: marked deprecated in the OpenAPI spec,
+  `version: 3` emits a `[DEPRECATED]` `DeprecationWarning`.
+
 ## 0.6.0
 
 ### Changed

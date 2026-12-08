@@ -241,6 +241,7 @@ module ApiParticulier
         path =
           case version || 4
           when 3
+          warn "[DEPRECATED] /v3/dss/quotient_familial/france_connect (#quotient_familial): marked deprecated in the OpenAPI spec.", uplevel: 1
           "/v3/dss/quotient_familial/france_connect"
           when 4
           "/v4/dss/quotient_familial/france_connect"
@@ -257,6 +258,7 @@ module ApiParticulier
         path =
           case version || 4
           when 3
+          warn "[DEPRECATED] /v3/dss/quotient_familial/identite (#quotient_familial_identite): marked deprecated in the OpenAPI spec.", uplevel: 1
           "/v3/dss/quotient_familial/identite"
           when 4
           "/v4/dss/quotient_familial/identite"
