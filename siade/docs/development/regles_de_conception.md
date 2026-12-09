@@ -147,7 +147,10 @@ simples : un seul type par attribut.
   (`empty_personne_morale`) : objets aux feuilles `nil` ;
 - `app/interactors/urssaf/attestations_sociales/build_resource.rb`
   (`empty_document_attributes`) : le document absent garde toutes ses
-  clés.
+  clés ;
+- `app/interactors/men/scolarites/build_resource.rb` (`regime_pensionnat`) :
+  `{ code: nil, libelle: nil }` sans code régime, ancienne exception
+  corrigée en place.
 
 **Hors champ** : les endpoints d'outillage, qui ne servent pas de donnée
 fournisseur (introspection du jeton, catalogue d'erreurs) ; leur `null`
@@ -163,10 +166,6 @@ côté API Entreprise).
 général. Les contrats publiés avant la règle se corrigent en place, sans
 nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
 
-- MEN scolarités v5, `regime_pensionnat`
-  (`commons/endpoints/_swagger_shared/men.yml`, clé
-  `men.scolarite.v5_attributes.regime_pensionnat`) : `null` sans code
-  régime (`app/interactors/men/scolarites/build_resource.rb:50`) ;
 - DataSubvention, `demande_subvention`
   (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
   `null` pour un versement sans demande connue

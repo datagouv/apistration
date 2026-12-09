@@ -38,7 +38,10 @@ RSpec.describe MEN::Scolarites::BuildResource, type: :build_resource do
               code: 'ST',
               libelle: 'SCOLAIRE'
             },
-            regime_pensionnat: nil
+            regime_pensionnat: {
+              code: nil,
+              libelle: nil
+            }
           }
         end
 
@@ -71,7 +74,10 @@ RSpec.describe MEN::Scolarites::BuildResource, type: :build_resource do
               code: 'ST',
               libelle: 'SCOLAIRE'
             },
-            regime_pensionnat: nil
+            regime_pensionnat: {
+              code: nil,
+              libelle: nil
+            }
           }
         end
 
@@ -104,7 +110,10 @@ RSpec.describe MEN::Scolarites::BuildResource, type: :build_resource do
               code: 'ST',
               libelle: 'SCOLAIRE'
             },
-            regime_pensionnat: nil
+            regime_pensionnat: {
+              code: nil,
+              libelle: nil
+            }
           }
         end
 

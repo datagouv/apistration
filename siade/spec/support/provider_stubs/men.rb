@@ -47,6 +47,16 @@ module ProviderStubs::MEN
     )
   end
 
+  def stub_men_scolarites_perimetre_without_code_regime
+    body = JSON.parse(open_payload_file('men/scolarites/valid_v2_with_bourse.json').read)
+    body['info-scolarite'].delete('code-regime')
+
+    stub_request(:post, "#{Siade.credentials[:men_scolarites_url_v2]}/perimetre").to_return(
+      status: 200,
+      body: body.to_json
+    )
+  end
+
   def stub_men_scolarites_perimetre_not_found
     stub_request(:post, "#{Siade.credentials[:men_scolarites_url_v2]}/perimetre").to_return(
       status: 404,
