@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- MESRI statut étudiant: add version 4 (new default) with a `formation`
+  object on each admission (cursus, diploma, year within the formation,
+  `mesri_admission_formation` scope); v3 is deprecated (call-time warning).
+
 ## 0.7.0
 
 ### Added

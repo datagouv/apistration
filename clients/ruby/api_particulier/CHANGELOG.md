@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Statut étudiant MESRI : version 4 (défaut) qui ajoute à chaque admission
+  l'objet `formation` (cursus, diplôme préparé, année dans la formation),
+  scope `mesri_admission_formation`.
+
+### Deprecated
+- Statut étudiant MESRI v3 : dépréciée en faveur de la v4 (warning à l'appel).
+
 ## [0.6.0] - 2026-12-08
 
 ### Added
