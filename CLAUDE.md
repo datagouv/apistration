@@ -123,6 +123,10 @@ locale (la branche distante est conservée) et toutes ses bases Postgres.
   (`SecurityEvent.emit`). C'est un contrat avec le CISRT : toute PR qui
   modifie ce fichier doit être signalée au CISRT, qui écrit ses règles
   de détection à partir de lui.
+- `commons/security_events_log_format.md` — format des lignes logstash
+  qui portent ces events (une ligne par requête et par event, champs,
+  `user`, `outcome`), même contrat avec le CISRT et, côté siade, avec le
+  filtre fluentd vers `access_logs`.
 
 ## Duplication et complexité (exhale)
 

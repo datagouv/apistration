@@ -96,6 +96,8 @@ depuis un contrôleur ni un modèle.
   a eu lieu (`only_if:`).
 - L'acteur par défaut est l'utilisateur de la requête (posé dans
   `ApplicationController`) ; `actor:` prend un lambda sinon.
+- Format des lignes, contrat avec le CISRT :
+  `commons/security_events_log_format.md`.
 - Une requête qui émet des events écrit une ligne logstash de requête
   complète par event, répétée par `SecurityEventRequestLine` (prepend
   sur `process_action` de logstasher) : identiques sauf
