@@ -167,11 +167,6 @@ nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
   (`commons/endpoints/_swagger_shared/men.yml`, clé
   `men.scolarite.v5_attributes.regime_pensionnat`) : `null` sans code
   régime (`app/interactors/men/scolarites/build_resource.rb:50`) ;
-- SIAF fondations, `identite.cloture_exercice`
-  (`commons/endpoints/_swagger_shared/siaf.yml`, clé
-  `siaf.fondations.attributes.identite.properties.cloture_exercice`) :
-  `null` sans date de clôture
-  (`app/interactors/mi/siaf/fondations/build_resource.rb:103`) ;
 - DataSubvention, `demande_subvention`
   (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
   `null` pour un versement sans demande connue

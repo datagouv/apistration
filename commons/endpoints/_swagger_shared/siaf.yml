@@ -89,17 +89,18 @@ siaf:
             example: null
           cloture_exercice:
             title: "Clôture de l'exercice comptable"
-            description: "Jour et mois de clôture de l'exercice comptable, sans année."
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Mois et jour à null lorsque le référentiel ne renseigne pas la date de clôture."
             type: "object"
-            nullable: true
             properties:
               mois:
                 title: "Mois de clôture"
                 type: "integer"
+                nullable: true
                 example: 12
               jour:
                 title: "Jour de clôture"
                 type: "integer"
+                nullable: true
                 example: 31
           adresse_siege:
             title: "Adresse du siège de la fondation"
