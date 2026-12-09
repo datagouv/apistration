@@ -436,5 +436,23 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
         )
       end
     end
+
+    context 'when INPI serves no address' do
+      let(:body) do
+        payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid.json'))
+        personne = payload.dig('formality', 'content', 'personnePhysique')
+        personne.delete('adresseEntreprise')
+        personne['etablissementPrincipal'].delete('adresse')
+        payload.to_json
+      end
+
+      let(:null_adresse) { { voie: nil, code_postal: nil, commune: nil, pays: nil, complement: nil } }
+
+      it 'returns the address objects with every key set to null' do
+        expect(subject[:identite_entreprise][:adresse_siege_social]).to eq(null_adresse)
+        expect(subject[:etablissements].first[:adresse]).to eq(null_adresse)
+      end
+    end
+
   end
 end
