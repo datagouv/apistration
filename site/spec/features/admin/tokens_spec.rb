@@ -37,6 +37,16 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
       expect(page).to have_text(obfuscated)
     end
 
+    it 'displays the expiration date of each token' do
+      token.update!(exp: Time.zone.local(2027, 6, 15, 12).to_i)
+
+      view_tokens
+
+      within("##{dom_id(token)} .token-expires-at") do
+        expect(page).to have_text('15/06/2027')
+      end
+    end
+
     it 'shows active status for active tokens' do
       view_tokens
 
