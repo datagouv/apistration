@@ -17,6 +17,18 @@ class MESRI::StudentStatus::BuildResource < BuildResource
     REGIME_CONTRAT_PROFESSIONNALISATION => 'RF7'
   }.freeze
 
+  CURSUS_TO_LIBELLE = {
+    'L' => 'Licence',
+    'M' => 'Master',
+    'D' => 'Doctorat',
+    'X' => 'Autre situation'
+  }.freeze
+
+  DIPLOME_CODE_LENGTH_TO_NOMENCLATURE = {
+    7 => { type: 'SISE', table: :n_diplome_sise },
+    11 => { type: 'MEFSTAT11', table: :v_mef_stat_11 }
+  }.freeze
+
   def resource_attributes
     {
       ine: json_body['ine'],
@@ -47,8 +59,69 @@ class MESRI::StudentStatus::BuildResource < BuildResource
       etablissement_etudes: {
         uai: inscription_payload['etablissement']['uai'],
         nom: inscription_payload['etablissement']['nomEtablissement']
-      }
+      },
+      formation: build_formation(inscription_payload)
     }
+  end
+
+  def build_formation(inscription_payload)
+    {
+      cursus: build_cursus(formation_value(inscription_payload, 'cursus')),
+      diplome: build_diplome(formation_value(inscription_payload, 'diplome')),
+      annee_formation: build_annee_formation(formation_value(inscription_payload, 'niveauDiplome'))
+    }
+  end
+
+  def formation_value(inscription_payload, key)
+    inscription_payload[key].to_s.presence
+  end
+
+  def build_cursus(code)
+    track_invalid_formation_value('Unknown cursus code', cursus: code) unless code.nil? || CURSUS_TO_LIBELLE.key?(code)
+
+    {
+      code:,
+      libelle: CURSUS_TO_LIBELLE[code]
+    }
+  end
+
+  def build_diplome(code)
+    nomenclature = DIPLOME_CODE_LENGTH_TO_NOMENCLATURE[code.to_s.length]
+
+    track_invalid_formation_value('Diploma code with unexpected length', diplome: code) unless code.nil? || nomenclature
+
+    {
+      code:,
+      type: nomenclature&.fetch(:type),
+      libelle: nomenclature && diplome_libelle(code, nomenclature)
+    }
+  end
+
+  def diplome_libelle(code, nomenclature)
+    libelle = BCN::Nomenclature.new(nomenclature[:table]).libelle(code)
+
+    track_invalid_formation_value('Diploma code missing from BCN nomenclature', diplome: code, type: nomenclature[:type]) if libelle.nil?
+
+    libelle
+  end
+
+  def build_annee_formation(value)
+    return if value.nil?
+
+    if value.match?(/\A\d+\z/)
+      value.to_i
+    else
+      track_invalid_formation_value('Non numeric niveauDiplome', niveau_diplome: value)
+      nil
+    end
+  end
+
+  def track_invalid_formation_value(message, context)
+    MonitoringService.instance.track_with_added_context(
+      'warning',
+      "[MESRI] #{message}",
+      context
+    )
   end
 
   def build_regime_formation(libelle)
