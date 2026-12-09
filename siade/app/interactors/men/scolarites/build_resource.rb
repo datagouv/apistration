@@ -47,7 +47,6 @@ class MEN::Scolarites::BuildResource < BuildResource
 
   def regime_pensionnat
     code = json_body['info-scolarite']['code-regime']
-    return nil if code.nil?
 
     {
       code:,

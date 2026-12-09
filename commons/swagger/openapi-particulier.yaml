@@ -21037,7 +21037,7 @@ paths:
                       regime_pensionnat:
                         title: Régime de pensionnat
                         description: |
-                          Indique le régime de pensionnat de l'élève dans l'établissement. Ce champ est à "null" lorsque l'information n'est pas disponible. Les valeurs possibles sont :
+                          Indique le régime de pensionnat de l'élève dans l'établissement. Lorsque l'information n'est pas disponible, le code et le libellé sont à "null". Les valeurs possibles sont :
 
                           - 0 : Externe libre
                           - 1 : Externe surveillé
@@ -21047,7 +21047,6 @@ paths:
                           - 5 : Interne hébergé
                           - 6 : Demi-pensionnaire hors l'établissement
                         type: object
-                        nullable: true
                         properties:
                           code:
                             title: Code
@@ -21055,7 +21054,9 @@ paths:
                               1 caractère, selon la nomenclature BCN.
                             type: string
                             example: '0'
+                            nullable: true
                             enum:
+                            -
                             - '0'
                             - '1'
                             - '2'

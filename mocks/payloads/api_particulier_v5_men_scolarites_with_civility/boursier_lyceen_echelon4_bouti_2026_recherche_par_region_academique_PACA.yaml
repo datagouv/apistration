@@ -38,7 +38,10 @@ payload: |-
       },
       "est_boursier": true,
       "echelon_bourse": 4,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}

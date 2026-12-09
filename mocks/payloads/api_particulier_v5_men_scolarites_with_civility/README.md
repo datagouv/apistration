@@ -58,7 +58,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -138,7 +141,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -218,7 +224,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -298,7 +307,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -378,7 +390,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -458,7 +473,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -538,7 +556,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -618,7 +639,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -698,7 +722,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -778,7 +805,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -858,7 +888,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -938,7 +971,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1018,7 +1054,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1098,7 +1137,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1178,7 +1220,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1258,7 +1303,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1338,7 +1386,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1418,7 +1469,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1498,7 +1552,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1578,7 +1635,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1658,7 +1718,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1738,7 +1801,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1818,7 +1884,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1898,7 +1967,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -1978,7 +2050,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2058,7 +2133,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2138,7 +2216,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2218,7 +2299,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2298,7 +2382,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2378,7 +2465,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2458,7 +2548,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2538,7 +2631,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2778,7 +2874,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -2858,7 +2957,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3021,7 +3123,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3100,7 +3205,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3365,7 +3473,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3444,7 +3555,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3523,7 +3637,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3602,7 +3719,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3681,7 +3801,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3760,7 +3883,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3839,7 +3965,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3918,7 +4047,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -3997,7 +4129,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4076,7 +4211,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4155,7 +4293,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4234,7 +4375,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4314,7 +4458,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4393,7 +4540,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4472,7 +4622,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4551,7 +4704,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4630,7 +4786,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 1,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4709,7 +4868,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4788,7 +4950,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 2,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4867,7 +5032,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -4946,7 +5114,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5025,7 +5196,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5104,7 +5278,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 3,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5183,7 +5360,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 4,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5262,7 +5442,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 4,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5341,7 +5524,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 4,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5420,7 +5606,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 4,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5499,7 +5688,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 5,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5578,7 +5770,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 5,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5657,7 +5852,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 5,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5736,7 +5934,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 5,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5815,7 +6016,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 6,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5894,7 +6098,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 6,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -5973,7 +6180,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 6,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6052,7 +6262,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": 6,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6132,7 +6345,10 @@
       },
       "est_boursier": true,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6212,7 +6428,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6291,7 +6510,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6370,7 +6592,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6449,7 +6674,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6528,7 +6756,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6608,7 +6839,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6687,7 +6921,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6766,7 +7003,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6845,7 +7085,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -6924,7 +7167,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7004,7 +7250,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7083,7 +7332,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7162,7 +7414,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7241,7 +7496,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7320,7 +7578,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7399,7 +7660,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7478,7 +7742,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7557,7 +7824,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
@@ -7636,7 +7906,10 @@
       },
       "est_boursier": false,
       "echelon_bourse": null,
-      "regime_pensionnat": null
+      "regime_pensionnat": {
+        "code": null,
+        "libelle": null
+      }
     },
     "links": {},
     "meta": {}
