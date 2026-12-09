@@ -39,7 +39,7 @@ class INPI::RNE::ActesBilans::BuildResource < BuildResource
     {
       type_acte: type['typeActe'],
       type_decision: type['decision']
-    }.compact
+    }
   end
 
   def bilans

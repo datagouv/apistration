@@ -13,6 +13,7 @@ inpi_rne:
       identite_entreprise:
         title: Identité de l'entreprise
         type: object
+        description: "Quand l'INPI ne transmet ni personne morale ni personne physique, toutes les clés sont présentes et valent null, sauf siren."
         properties:
           denomination:
             title: Dénomination
@@ -43,6 +44,7 @@ inpi_rne:
           date_immatriculation_rne:
             title: Date d'immatriculation au RNE
             type: string
+            nullable: true
             format: date
             description: Date d'immatriculation au RNE
             example: "2018-03-15"
@@ -101,8 +103,9 @@ inpi_rne:
           nature_entreprise:
             title: Nature de l'activité principale
             type: string
+            nullable: true
             description: Nature de l'entreprise
-            enum: ["COMMERCIALE", "ARTISANALE", "AGRICOLE", "LIBERALE"]
+            enum: ["COMMERCIALE", "ARTISANALE", "AGRICOLE", "LIBERALE", null]
             example: "COMMERCIALE"
           forme_juridique:
             title: Forme juridique
@@ -110,15 +113,18 @@ inpi_rne:
             properties:
               code:
                 type: string
+                nullable: true
                 description: Code de la forme juridique
                 example: "5710"
               libelle:
                 type: string
+                nullable: true
                 description: Libellé de la forme juridique
                 example: "SAS, société par actions simplifiée"
           associe_unique:
             title: Associé unique
             type: boolean
+            nullable: true
             description: Indique si l'entreprise a un associé unique
             example: false
           activite_principales_objet_social:
@@ -133,11 +139,13 @@ inpi_rne:
             properties:
               code:
                 type: string
+                nullable: true
                 description: Code APE/NAF de l'entreprise
                 pattern: '^\d{4}[A-Z]$'
                 example: "6201Z"
               libelle:
                 type: string
+                nullable: true
                 description: Libellé de l'activité principale associé au code
                 example: "Programmation informatique"
           code_APRM:
@@ -167,6 +175,7 @@ inpi_rne:
                 example: 50000.0
               devise:
                 type: string
+                nullable: true
                 description: Devise du capital social
                 example: "EUR"
           adresse_siege_social:
@@ -175,19 +184,23 @@ inpi_rne:
             properties:
               voie:
                 type: string
+                nullable: true
                 description: Numéro et voie
                 example: "42 RUE DE L'INNOVATION"
               code_postal:
                 type: string
+                nullable: true
                 description: Code postal
                 pattern: '^\d{5}$'
                 example: "69003"
               commune:
                 type: string
+                nullable: true
                 description: Commune
                 example: "LYON 3E ARRONDISSEMENT"
               pays:
                 type: string
+                nullable: true
                 description: Pays
                 example: "FRANCE"
               complement:
@@ -302,19 +315,23 @@ inpi_rne:
               properties:
                 voie:
                   type: string
+                  nullable: true
                   description: Numéro et voie
                   example: "42 RUE DE L'INNOVATION"
                 code_postal:
                   type: string
+                  nullable: true
                   description: Code postal
                   pattern: '^\d{5}$'
                   example: "69003"
                 commune:
                   type: string
+                  nullable: true
                   description: Commune
                   example: "LYON 3E ARRONDISSEMENT"
                 pays:
                   type: string
+                  nullable: true
                   description: Pays
                   example: "FRANCE"
                 complement:
@@ -810,6 +827,7 @@ inpi_rne:
                       Les intitulés les plus fréquents sont : Acte, Certificat, Procès-verbal,
                       Statuts mis à jour, Extrait de procès-verbal, etc.
                     type: "string"
+                    nullable: true
                     example: "Procès-verbal"
                   type_decision:
                     title: "Type de décision"

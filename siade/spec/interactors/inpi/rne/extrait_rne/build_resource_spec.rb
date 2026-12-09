@@ -436,5 +436,79 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
         )
       end
     end
+
+    context 'when INPI serves no address' do
+      let(:body) do
+        payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid.json'))
+        personne = payload.dig('formality', 'content', 'personnePhysique')
+        personne.delete('adresseEntreprise')
+        personne['etablissementPrincipal'].delete('adresse')
+        payload.to_json
+      end
+
+      let(:null_adresse) { { voie: nil, code_postal: nil, commune: nil, pays: nil, complement: nil } }
+
+      it 'returns the address objects with every key set to null' do
+        expect(subject[:identite_entreprise][:adresse_siege_social]).to eq(null_adresse)
+        expect(subject[:etablissements].first[:adresse]).to eq(null_adresse)
+      end
+    end
+
+    context 'when the principal establishment is closed' do
+      let(:body) do
+        payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid_ei.json'))
+        payload.dig('formality', 'content', 'personnePhysique', 'etablissementPrincipal', 'descriptionEtablissement')['statutPourFormalite'] = '6'
+        payload.to_json
+      end
+
+      it 'leaves it out of the establishments instead of a null item' do
+        expect(subject[:etablissements].pluck(:siret)).to eq(%w[12345678900002])
+        expect(subject[:etablissements_fermes_total]).to eq(2)
+      end
+    end
+
+    context 'when INPI serves no person' do
+      let(:full_identite_entreprise) do
+        described_class.call(params:, response: instance_double(Net::HTTPOK, body: read_payload_file('inpi/rne/extrait_rne/valid.json'))).bundled_data.data.to_h[:identite_entreprise]
+      end
+
+      let(:body) do
+        payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid.json'))
+        payload.dig('formality', 'content').delete('personnePhysique')
+        payload.to_json
+      end
+
+      def leaves(hash, prefix = [])
+        hash.flat_map do |key, value|
+          case value
+          when Hash then leaves(value, prefix + [key])
+          else [[prefix + [key], value]]
+          end
+        end
+      end
+
+      it 'returns every key of the company identity, set to null except the siren' do
+        identite_entreprise = subject[:identite_entreprise]
+
+        expect(leaves(identite_entreprise).map(&:first)).to match_array(leaves(full_identite_entreprise).map(&:first))
+        expect(leaves(identite_entreprise.except(:siren)).map(&:last)).to all(be_nil)
+        expect(identite_entreprise[:siren]).to eq('123456789')
+        expect(subject[:etablissements]).to eq([])
+      end
+
+      context 'when INPI serves no siren either' do
+        let(:body) do
+          payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid.json'))
+          payload['formality']['content'].delete('personnePhysique')
+          payload['formality'].delete('siren')
+          payload.delete('siren')
+          payload.to_json
+        end
+
+        it 'returns the requested siren' do
+          expect(subject[:identite_entreprise][:siren]).to eq(params[:siren])
+        end
+      end
+    end
   end
 end
