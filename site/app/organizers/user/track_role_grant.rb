@@ -7,7 +7,8 @@ class User::TrackRoleGrant < ApplicationOrganizer
       {
         role: context.role,
         datapass_id: context.authorization_request.external_id,
-        replaced_user_id: context.previous_user&.id
+        replaced_user_id: context.previous_user&.id,
+        replaced_user_email: context.previous_user&.email
       }
     }
 

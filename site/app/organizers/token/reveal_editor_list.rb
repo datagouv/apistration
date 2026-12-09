@@ -10,7 +10,8 @@ class Token::RevealEditorList < ApplicationOrganizer
         jtis: revealed.map { |authorization_request| authorization_request.latest_active_token.id },
         datapass_ids: revealed.map(&:external_id),
         count: revealed.size,
-        editor_id: context.editor.id
+        editor_id: context.editor.id,
+        **SecurityEvent.editor_identifiers(context.editor)
       }
     },
     only_if: ->(context) { context.editor.copy_token? && context.authorization_requests.any?(&:latest_active_token) && !context.impersonating }

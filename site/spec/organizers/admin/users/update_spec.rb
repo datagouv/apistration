@@ -2,18 +2,24 @@ RSpec.describe Admin::Users::Update, type: :organizer do
   subject(:result) { described_class.call(user:, user_params:, admin:, namespace: 'entreprise') }
 
   let(:admin) { create(:user, :admin) }
-  let(:previous_editor) { create(:editor) }
+  let(:previous_editor) { create(:editor, siret: '12345678901234') }
   let(:user) { create(:user, editor: previous_editor) }
 
   context 'when the admin moves the user to another editor' do
     let(:editor) { create(:editor) }
     let(:user_params) { { editor_id: editor.id, provider_uids: [] } }
 
-    it 'emits an editor membership change from the previous editor to the new one' do
+    it 'emits an editor membership change from the previous editor to the new one, both named' do
       expect { result }.to emit_security_event('access.editor_membership.changed').with(
         actor: { email: admin.email, role: 'admin' },
         target: { type: 'user', id: user.id, email: user.email },
-        details: { editor_id: editor.id, previous_editor_id: previous_editor.id }
+        details: {
+          editor_id: editor.id,
+          editor_name: editor.name,
+          previous_editor_id: previous_editor.id,
+          previous_editor_name: previous_editor.name,
+          previous_editor_siret: '12345678901234'
+        }
       )
     end
   end

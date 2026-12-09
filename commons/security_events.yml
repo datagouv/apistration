@@ -70,10 +70,10 @@ events:
   access.editor_membership.changed:
     criticality: critical
     services: [site]
-    description: Un admin rattache un utilisateur à un éditeur, l'en détache ou le déplace vers un autre. editor_id est le nouvel éditeur (absent si détaché), previous_editor_id l'ancien (absent si rattaché)
+    description: Un admin rattache un utilisateur à un éditeur, l'en détache ou le déplace vers un autre. editor_id est le nouvel éditeur (absent si détaché), nommé par editor_name et editor_siret, previous_editor_id l'ancien (absent si rattaché), nommé par previous_editor_name et previous_editor_siret
     actor_types: [admin]
     target_type: user
-    details: [editor_id, previous_editor_id]
+    details: [editor_id, editor_name, editor_siret, previous_editor_id, previous_editor_name, previous_editor_siret]
     since: 2026-11
 
   token.api_token.banned:
@@ -124,19 +124,19 @@ events:
   access.role.granted:
     criticality: notable
     services: [site]
-    description: Un utilisateur reçoit un rôle (demandeur, contact_metier, contact_technique) sur une habilitation via le webhook DataPass. Le demandeur et le contact technique voient le token. replaced_user_id est l'utilisateur qui avait ce rôle avant (absent pour une nouvelle habilitation), datapass_id l'id de la demande DataPass
+    description: Un utilisateur reçoit un rôle (demandeur, contact_metier, contact_technique) sur une habilitation via le webhook DataPass. Le demandeur et le contact technique voient le token. replaced_user_id est l'utilisateur qui avait ce rôle avant (absent pour une nouvelle habilitation), replaced_user_email son email, datapass_id l'id de la demande DataPass
     actor_types: [datapass]
     target_type: user
-    details: [role, datapass_id, replaced_user_id]
+    details: [role, datapass_id, replaced_user_id, replaced_user_email]
     since: 2026-11
 
   access.role.revoked:
     criticality: info
     services: [site]
-    description: Un utilisateur perd un rôle sur une habilitation, remplacé par un autre via le webhook DataPass. replacement_user_id est l'utilisateur qui reçoit le rôle (voir access.role.granted), datapass_id l'id de la demande DataPass
+    description: Un utilisateur perd un rôle sur une habilitation, remplacé par un autre via le webhook DataPass. replacement_user_id est l'utilisateur qui reçoit le rôle (voir access.role.granted), replacement_user_email son email, datapass_id l'id de la demande DataPass
     actor_types: [datapass]
     target_type: user
-    details: [role, datapass_id, replacement_user_id]
+    details: [role, datapass_id, replacement_user_id, replacement_user_email]
     since: 2026-11
 
   token.editor_token.created:
@@ -178,10 +178,10 @@ events:
   token.api_token.revealed:
     criticality: notable
     services: [site]
-    description: Un token est affiché en clair, prêt à être copié. surface user quand un demandeur ouvre son token (cible ce token, datapass_id l'id de la demande DataPass), editor_list quand un membre d'un éditeur avec copie des tokens ouvre la liste de ses habilitations, qui embarque tous les tokens de la page (cible sans id, jtis la liste des tokens, datapass_ids les ids des demandes DataPass dans le même ordre, count leur nombre, editor_id l'éditeur). Rien n'est émis pendant une impersonation, le token n'étant alors pas affiché
+    description: Un token est affiché en clair, prêt à être copié. surface user quand un demandeur ouvre son token (cible ce token, datapass_id l'id de la demande DataPass), editor_list quand un membre d'un éditeur avec copie des tokens ouvre la liste de ses habilitations, qui embarque tous les tokens de la page (cible sans id, jtis la liste des tokens, datapass_ids les ids des demandes DataPass dans le même ordre, count leur nombre, editor_id l'éditeur, nommé par editor_name et editor_siret). Rien n'est émis pendant une impersonation, le token n'étant alors pas affiché
     actor_types: [user, editor, admin]
     target_type: token
-    details: [surface, datapass_id, jtis, datapass_ids, count, editor_id]
+    details: [surface, datapass_id, jtis, datapass_ids, count, editor_id, editor_name, editor_siret]
     since: 2026-11
 
   auth.impersonation.stopped:

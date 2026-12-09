@@ -12,6 +12,11 @@ class User::TrackEditorMembershipChange < ApplicationOrganizer
   def self.membership_change(user)
     previous_editor_id, editor_id = user.saved_change_to_editor_id
 
-    { editor_id:, previous_editor_id: }
+    {
+      editor_id:,
+      **SecurityEvent.editor_identifiers(user.editor),
+      previous_editor_id:,
+      **SecurityEvent.editor_identifiers(Editor.find_by(id: previous_editor_id), prefix: 'previous_editor')
+    }
   end
 end

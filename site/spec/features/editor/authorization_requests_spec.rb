@@ -97,7 +97,8 @@ RSpec.describe 'Editor: authorization requests', app: :api_entreprise do
               jtis: match_array(valid_authorization_requests.map { |authorization_request| authorization_request.latest_active_token.id }),
               datapass_ids: match_array(valid_authorization_requests.map(&:external_id)),
               count: 2,
-              editor_id: editor.id
+              editor_id: editor.id,
+              editor_name: editor.name
             }
           )
         end

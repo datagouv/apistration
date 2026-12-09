@@ -30,7 +30,7 @@ RSpec.describe Admin::Editors::AddMember, type: :organizer do
       expect { result }.to emit_security_event('access.editor_membership.changed').with(
         actor: { email: admin.email, role: 'admin' },
         target: { type: 'user', id: user.id, email: user.email },
-        details: { editor_id: editor.id }
+        details: { editor_id: editor.id, editor_name: editor.name }
       )
     end
   end
