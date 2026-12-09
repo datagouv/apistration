@@ -20,21 +20,21 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
   SCOPE_COMPTES = 'fondations_mi_siaf_comptes'.freeze
   SCOPE_FRAUDE = 'fondations_mi_siaf_controle'.freeze
 
-  SCOPE_PAR_TYPE_DE_PIECE_ET_DE_FONDATION = {
-    'Statuts' => {
+  SCOPES_PAR_NATURE_DE_PIECE = {
+    'statuts' => {
       FONDATION_RECONNUE_UTILITE_PUBLIQUE => SCOPE_SOCLE,
       FONDATION_ENTREPRISE => SCOPE_SOCLE,
       FONDS_DE_DOTATION => SCOPE_SOCLE
     },
-    'Règlement intérieur' => {
+    'reglement_interieur' => {
       FONDATION_RECONNUE_UTILITE_PUBLIQUE => SCOPE_SOCLE
     },
-    "Rapport d'activité" => {
+    'rapport_activite' => {
       FONDATION_RECONNUE_UTILITE_PUBLIQUE => SCOPE_SOCLE,
       FONDATION_ENTREPRISE => SCOPE_SOCLE,
       FONDS_DE_DOTATION => SCOPE_COMPTES
     },
-    'Comptes' => {
+    'comptes' => {
       FONDATION_RECONNUE_UTILITE_PUBLIQUE => SCOPE_COMPTES,
       FONDATION_ENTREPRISE => SCOPE_COMPTES,
       FONDS_DE_DOTATION => SCOPE_COMPTES
@@ -45,6 +45,10 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
 
   def self.departements
     AppConfig.yaml_file(Rails.root.join('config/data/insee/departements.yml'))
+  end
+
+  def self.natures_des_pieces
+    AppConfig.yaml_file(Rails.root.join('config/data/mi/siaf/fondations_natures_des_pieces.yml'))
   end
 
   protected
@@ -207,22 +211,44 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
   end
 
   def documents
-    (fondation['files'] || []).map do |file|
-      {
-        id: file['id'],
-        type: file['typeFile'],
-        nom_original: file['originalName'],
-        type_mime: file['mimeType'],
-        taille: file['byteSize'],
-        date_effet: date(file['effectiveAt']),
-        date_depot: date(file['uploadedAt']),
-        scope: scope_document(file['typeFile'])
-      }
+    (fondation['files'] || []).filter_map do |file|
+      nature = nature_document(file)
+
+      next signaler_piece_inconnue(file) if nature.nil?
+
+      document(file, nature)
     end
   end
 
-  def scope_document(type_file)
-    SCOPE_PAR_TYPE_DE_PIECE_ET_DE_FONDATION.dig(type_file, fondation['foundationType']) || SCOPE_FRAUDE
+  def document(file, nature)
+    {
+      id: file['id'],
+      type: file['typeFile'],
+      nom_original: file['originalName'],
+      type_mime: file['mimeType'],
+      taille: file['byteSize'],
+      date_effet: date(file['effectiveAt']),
+      date_depot: date(file['uploadedAt']),
+      scope: SCOPES_PAR_NATURE_DE_PIECE.dig(nature, fondation['foundationType']) || SCOPE_FRAUDE
+    }
+  end
+
+  def nature_document(file)
+    self.class.natures_des_pieces.dig(file['typeFile'], nom_normalise(file['name']))
+  end
+
+  def nom_normalise(name)
+    I18n.transliterate(name.to_s).downcase.gsub(/[^a-z]+/, ' ').squish
+  end
+
+  def signaler_piece_inconnue(file)
+    MonitoringService.instance.track(
+      'warning',
+      "[SIAF] Fondation attachment not served, unknown to the access table: #{file['typeFile'].inspect} #{nom_normalise(file['name']).inspect}",
+      fingerprint: ['siaf-fondations-unknown-attachment', file['typeFile'], nom_normalise(file['name'])]
+    )
+
+    nil
   end
 
   def date(iso8601_timestamp)

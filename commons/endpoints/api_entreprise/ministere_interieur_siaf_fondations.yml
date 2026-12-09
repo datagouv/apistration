@@ -59,7 +59,7 @@ fiche:
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant la fondation, y compris celles sorties de leurs fonctions ;
         - **les comptes**, et le rapport d'activité d'un fonds de dotation (subventions publiques, marchés publics et lutte contre la fraude) ;
-        - **les données de contrôle** (lutte contre la fraude) : années d'appel à la générosité publique et de financements étrangers, et toutes les autres pièces jointes (procès-verbaux, décisions administratives et juridictionnelles…).
+        - **les données de contrôle** (lutte contre la fraude) : années d'appel à la générosité publique et de financements étrangers, et les autres pièces jointes que le tableau des droits du Ministère de l'Intérieur prévoit (procès-verbaux, décisions administratives et juridictionnelles, comptes d'emploi des ressources collectées auprès du public, déclarations de financements étrangers…).
 
         Un bloc auquel le jeton n'a pas droit est absent de la réponse.
 
@@ -107,13 +107,18 @@ fiche:
           publics et la lutte contre la fraude.
       - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
-          Les pièces sont servies selon leur **type**, c'est-à-dire la rubrique de la
-          démarche dans laquelle la fondation les a déposées, et les scopes de votre
-          jeton (voir la description des données). Une pièce déposée dans la mauvaise
-          rubrique est servie sous le type de cette rubrique : le contenu d'un fichier
-          n'est pas contrôlé. Un type de pièce ajouté par le Ministère de l'Intérieur
-          n'est servi qu'à la lutte contre la fraude, tant qu'il n'a pas été ouvert à
-          d'autres cas d'usage.
+          Les pièces sont servies selon leur **nature** et les scopes de votre jeton
+          (voir la description des données). La nature se lit sur le **type**,
+          c'est-à-dire la rubrique de la démarche dans laquelle la fondation a déposé
+          la pièce, et sur l'emplacement de la pièce dans cette rubrique : la
+          rubrique « Comptes » reçoit aussi les comptes d'emploi des ressources
+          collectées auprès du public et les déclarations de financements étrangers,
+          réservés à la lutte contre la fraude. Une pièce dont la nature n'est pas
+          prévue par le tableau des droits du Ministère de l'Intérieur, y compris une
+          pièce ajoutée depuis à ses démarches, n'est servie à aucun cas d'usage, pas
+          même la lutte contre la fraude, tant qu'elle n'y a pas été ajoutée. Le
+          contenu d'un fichier n'est pas contrôlé : une pièce déposée au mauvais
+          endroit de la démarche est servie comme la pièce attendue à cet endroit.
 
           Chaque pièce porte un lien `url`, valable **1 heure** et lié au jeton qui
           l'a obtenu, dont les scopes sont vérifiés à nouveau à l'appel. Ce lien
@@ -134,6 +139,20 @@ fiche:
           déclaration n'a été enregistrée, pas que la fondation n'a reçu aucune
           subvention.
     historique: |+
+      **Pièces jointes filtrées sur leur nature :** une pièce de la rubrique
+      « Comptes » n'est plus servie au scope des comptes si c'est un compte
+      d'emploi des ressources collectées auprès du public, une déclaration de
+      financements étrangers, un budget prévisionnel ou les comptes de l'organisme
+      transformé en fondation : ces pièces sont réservées à la lutte contre la
+      fraude. De même, la minute du Conseil d'État déposée avec les statuts, le
+      rapport d'une fondation abritante et le rapport d'activité de l'organisme
+      transformé ne sont plus servis qu'à la lutte contre la fraude. Une pièce
+      dont la nature n'est pas prévue par le tableau des droits du ministère,
+      notamment les attestations relatives aux dirigeants et, dans la rubrique
+      « Patrimoine », les emprunts et leurs tableaux d'amortissement, la dotation
+      et les projets d'aliénation, n'est plus servie, lutte contre la fraude
+      comprise.
+
       **Clôture de l'exercice toujours servie :** lorsque le référentiel ne
       renseigne pas la date de clôture, `identite.cloture_exercice` vaut
       désormais `{ "mois": null, "jour": null }` au lieu de `null` : l'objet

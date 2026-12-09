@@ -25,7 +25,7 @@ RSpec.describe 'MI - SIAF : Fondations, download of an attachment', api: :entrep
 
   before do
     payload = JSON.parse(read_payload_file('mi/siaf/fondations/valid.json'))
-    payload['files'] = [payload['files'].first.merge('id' => 'accounts-file', 'typeFile' => 'Comptes')]
+    payload['files'] = [payload['files'].first.merge('id' => 'accounts-file', 'typeFile' => 'Comptes', 'name' => '2024_Comptes_certifiés')]
 
     stub_siaf_fondation(body: payload.to_json)
   end
