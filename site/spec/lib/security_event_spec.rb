@@ -140,6 +140,12 @@ RSpec.describe SecurityEvent do
       expect(described_class.actor_for(create(:user, :editor))).to include(role: 'editor')
     end
 
+    it 'names the editor of its members by name and SIRET' do
+      editor = create(:editor, name: 'Logiciel Mairie', siret: '12345678901234')
+
+      expect(described_class.actor_for(create(:user, editor:))).to include(editor_name: 'Logiciel Mairie', editor_siret: '12345678901234')
+    end
+
     it 'tags other users as user' do
       expect(described_class.actor_for(user)).to eq(email: user.email, role: 'user')
     end

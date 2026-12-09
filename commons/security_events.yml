@@ -20,6 +20,12 @@ actor_roles:
   - api_client
   - anonymous
 
+actor_fields:
+  - email
+  - role
+  - editor_name
+  - editor_siret
+
 common_details:
   - outcome
   - impersonated_by

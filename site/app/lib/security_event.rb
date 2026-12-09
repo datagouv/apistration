@@ -31,7 +31,7 @@ module SecurityEvent
     def actor_for(user)
       return ANONYMOUS_ACTOR.dup if user.nil?
 
-      { email: user.email, role: role_for(user) }
+      { email: user.email, role: role_for(user), **editor_identifiers(user.editor) }
     end
 
     def request_actor

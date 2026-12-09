@@ -100,7 +100,9 @@ depuis un contrôleur ni un modèle.
   d'une demande ou d'un token. `target_fields:` (lambda sur le contexte)
   complète une cible sans record, comme le webhook DataPass.
 - L'acteur par défaut est l'utilisateur de la requête (posé dans
-  `ApplicationController`) ; `actor:` prend un lambda sinon.
+  `ApplicationController`) ; `actor:` prend un lambda sinon. Membre d'un
+  éditeur, il porte aussi `editor_name` et `editor_siret`
+  (`actor_fields` au catalogue).
 - Format des lignes, contrat avec le CISRT :
   `commons/security_events_log_format.md`.
 - Une requête qui émet des events écrit une ligne logstash de requête

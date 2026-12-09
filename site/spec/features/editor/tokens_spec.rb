@@ -79,7 +79,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
       visit editor_tokens_path
 
       expect { click_button 'Générer un nouveau jeton éditeur' }.to emit_security_event('token.editor_token.created').with(
-        actor: { email: user.email, role: 'editor' },
+        actor: { email: user.email, role: 'editor', editor_name: editor.name },
         target: { type: 'editor_token', id: kind_of(String), editor_name: editor.name },
         details: { source: 'editor', editor_id: editor.id }
       )
@@ -131,7 +131,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
       fill_in 'editor_token[allowed_ips_text]', with: "203.0.113.10\n198.51.100.0/24"
 
       expect { click_button 'Enregistrer' }.to emit_security_event('token.ip_allowlist.changed').with(
-        actor: { email: user.email, role: 'editor' },
+        actor: { email: user.email, role: 'editor', editor_name: editor.name },
         target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: {
           editor_id: editor.id,
@@ -181,7 +181,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
       visit editor_tokens_path
 
       expect { click_button 'Renouveler' }.to emit_security_event('token.editor_token.rotated').with(
-        actor: { email: user.email, role: 'editor' },
+        actor: { email: user.email, role: 'editor', editor_name: editor.name },
         target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: { editor_id: editor.id, replacement_id: satisfy { |id| id.present? && id != editor_token.id } }
       )
@@ -195,7 +195,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
       visit editor_tokens_path
 
       expect { click_button 'Révoquer' }.to emit_security_event('token.editor_token.revoked').with(
-        actor: { email: user.email, role: 'editor' },
+        actor: { email: user.email, role: 'editor', editor_name: editor.name },
         target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: { editor_id: editor.id }
       )
