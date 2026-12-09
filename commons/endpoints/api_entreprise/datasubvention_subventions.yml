@@ -156,8 +156,9 @@ fiche:
                     title: Estimation du coût total du projet
                     description: Lorsqu'il est renseigné, ce montant indique le coût global
                       du ou des projets évalué par le déclarant afin d'informer l'instructeur
-                      de l'ampleur du projet.
+                      de l'ampleur du projet. Vaut null lorsque le déclarant ne l'a pas renseigné.
                     type: number
+                    nullable: true
                     example: 8500
                   projet:
                     title: Liste des projets et actions proposés
@@ -303,31 +304,37 @@ fiche:
                   description: Numéro du budget opérationnel de programme (BOP) qui détermine
                     la catégorie du poste de dépense de l'État.
                   type: string
+                  nullable: true
                   example: '219'
                 programme:
                   title: Programme budgétaire
                   description: Libellé et numéro du programme budgétaire auquel est rattaché
                     le versement. Ces informations sont tirées du fournisseur Data Bretagne
-                    à partir du numéro BOP du versement.
+                    à partir du numéro BOP du versement. L'objet est toujours présent, ses
+                    champs valent null lorsque le versement n'est rattaché à aucun programme.
                   type: object
                   properties:
                     numero:
                       title: Numéro de programme
                       type: string
+                      nullable: true
                       example: '219'
                     libelle:
                       title: Nom du programme
                       type: string
+                      nullable: true
                       example: Sport
                     fournisseur:
                       title: Fournisseur distribuant la donnée à Data Subvention
                       description: Origine de la donnée transmise, il s'agit toujours de Data
                         Bretagne.
                       type: string
+                      nullable: true
                       example: OSIRIS
                     date_mise_a_jour_information:
                       title: Date de dernière mise à jour
                       description: Date de dernière mise à jour des informations.
                       type: string
                       format: date-time
+                      nullable: true
                       example: '2019-01-01T00:00:00.000Z'

@@ -50,6 +50,25 @@ RSpec.describe 'DataSubvention: Subventions', api: :entreprise, type: %i[request
         end
       end
 
+      describe 'when the application has no total cost and the payment neither programme nor BOP', :valid do
+        before do
+          stub_datasubvention_subventions_valid(id: siren_or_siret_or_rna, payload: 'valid_without_total_cost_nor_programme')
+        end
+
+        response '200', 'Entreprise trouvée', document: false do
+          schema build_rswag_response_collection(
+            properties: SwaggerData.get('data_subvention.subventions.attributes')
+          )
+
+          run_test! do |response|
+            item = JSON.parse(response.body, symbolize_names: true)[:data].first[:data]
+
+            expect(item[:demande_subvention][:description_des_projets]).to include(estimation_cout_total: nil)
+            expect(item[:paiements].first[:programme]).to eq(numero: nil, libelle: nil, fournisseur: nil, date_mise_a_jour_information: nil)
+          end
+        end
+      end
+
       describe 'server errors', :valid do
         let(:siren_or_siret_or_rna) { valid_siren }
 
