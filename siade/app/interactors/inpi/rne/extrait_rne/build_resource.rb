@@ -54,7 +54,7 @@ class INPI::RNE::ExtraitRNE::BuildResource < BuildResource
   end
 
   def siren
-    formality['siren'] || json_body['siren']
+    formality['siren'] || json_body['siren'] || context.params[:siren]
   end
 
   def entreprise_data

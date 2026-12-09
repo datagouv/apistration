@@ -63,6 +63,13 @@ module INPI::RNE::ExtraitRNE::Concerns::DataFormatters
     }
   end
 
+  def null_leaves(value)
+    case value
+    when Hash
+      value.transform_values { |child| null_leaves(child) }
+    end
+  end
+
   def format_adresse_etablissement(adresse)
     format_adresse(adresse, with_complement: true)
   end
