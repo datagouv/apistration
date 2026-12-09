@@ -176,6 +176,18 @@ contrat public : à corriger dans une nouvelle version, avec les SDKs.
   jeton éditeur avec `recipient`
   (`app/serializers/introspection_serializer/v3.rb:60`).
 
+Deux autres cas restent déclarés `nullable` le temps de les corriger :
+
+- déclarés à tort, jamais `null` (correction de la fiche seule) :
+  SIAF fondations `identite.service_instructeur` (le builder renvoie
+  toujours un hash) et Qualibat `entity.certifications[]` (un code hors
+  nomenclature donne `{ code:, nom: nil }`) ;
+- SIAF associations et associations open data, en mode prochainement :
+  `identite.service_instructeur`, `identite.cloture_exercice` et
+  `groupement` sur les deux, `dirigeants[].personne_morale` sur
+  associations seul, à mettre en conformité avant la sortie du mode
+  prochainement.
+
 **Écarts connus** : code de production qui enfreint la règle sans la
 déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
 public : sujet à part, avec les SDKs.
@@ -197,7 +209,11 @@ public : sujet à part, avec les SDKs.
   INPI extrait RNE, `identite_entreprise` vide sans personne
   (`app/interactors/inpi/rne/extrait_rne/concerns/entreprise_extractor.rb:7`).
 
-**Contrôle** : aucun automatisé à ce jour. Une revue de fiche refuse
-`type: object` avec `nullable: true`. Un objet renvoyé à `null` sans être
-déclaré `nullable` ne se voit qu'en lisant le serializer ou le
-`build_resource`.
+**Contrôle** : `spec/acceptances/open_api_nullable_objects_spec.rb`
+parcourt les swaggers générés (`commons/swagger/openapi-entreprise.yaml`
+et `openapi-particulier.yaml`) en entier, composants et
+`additionalProperties` compris, et échoue sur tout `object` `nullable`
+hors `declared_exceptions`, qui se justifient dans la liste ci-dessus.
+Elle échoue aussi sur une exception qui n'existe plus. Elle ne voit que
+les déclarations : un objet renvoyé à `null` sans être déclaré
+`nullable` ne se voit qu'en lisant le serializer ou le `build_resource`.
