@@ -4,6 +4,12 @@
   description: |
     L'API [statut sportif](<%= endpoint_path(uid: 'sport_data_hub/statut_sportif') %>) renvoie désormais `informations_statut` avec toutes ses clés, à `null`, quand la personne n'a pas de statut actuel (ancien sportif ou personne jamais inscrite en liste), au lieu de `informations_statut: null`. Un appelant qui testait `informations_statut` à `null` doit tester `informations_statut.periode.date_debut_statut` : `est_sportif_de_haut_niveau` vaut `false` aussi pour un statut actuel hors haut niveau (Espoirs, collectifs nationaux).
 
+- date: 2026-12-09
+  scope: api_entreprise
+  title: "Données fondations : la clôture de l'exercice est toujours un objet"
+  description: |
+    Dans l'API [données fondations](<%= endpoint_path(uid: 'siaf/fondations') %>), lorsque le référentiel ne renseigne pas la date de clôture de l'exercice comptable, `identite.cloture_exercice` vaut désormais `{ "mois": null, "jour": null }` au lieu de `null` : l'objet garde toujours ses clés.
+
 - date: 2026-12-08
   scope: both
   title: "Espace habilitations : les habilitations archivées ne sont plus listées"
