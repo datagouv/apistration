@@ -49,9 +49,9 @@ RSpec.describe SecurityEvent, '.catalog' do
     end
   end
 
-  it 'names details so that the parameter filters let them through' do
+  it 'names details and target fields so that the parameter filters let them through' do
     parameter_filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
-    detail_keys = catalog['events'].values.flat_map { |declaration| declaration.fetch('details', []) } + catalog['common_details']
+    detail_keys = catalog['events'].values.flat_map { |declaration| declaration.fetch('details', []) } + catalog['common_details'] + catalog['target_types'].values.flatten
 
     masked_keys = detail_keys.uniq.reject do |key|
       parameter_filter.filter(details: { key => 'value' }) == { details: { key => 'value' } }

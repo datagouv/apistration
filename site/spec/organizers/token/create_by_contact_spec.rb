@@ -8,7 +8,7 @@ RSpec.describe Token::CreateByContact do
 
   it 'emits the creation of the token by a contact' do
     expect { create_token }.to emit_security_event('token.api_token.created').with(
-      target: { type: 'token', id: kind_of(String) },
+      target: { type: 'token', id: kind_of(String), datapass_id: authorization_request.external_id },
       details: {
         source: 'contact',
         datapass_id: authorization_request.external_id,

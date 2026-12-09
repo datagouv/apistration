@@ -169,7 +169,7 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
   end
 
   describe 'update' do
-    let(:editor) { create(:editor) }
+    let(:editor) { create(:editor, siret: '12345678901234') }
 
     def within_tab(key, &)
       within("#editor-profile-#{key}-panel", &)
@@ -218,7 +218,7 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
 
       expect { within_tab('general') { click_on 'Enregistrer' } }.to emit_security_event('access.editor_config.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'editor', id: editor.id },
+        target: { type: 'editor', id: editor.id, name: editor.name, siret: '12345678901234' },
         details: {
           changed_settings: %w[copy_jwt],
           before: { 'copy_jwt' => false },
@@ -419,7 +419,7 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
 
       expect { click_on 'Générer un nouveau jeton éditeur' }.to emit_security_event('token.editor_token.created').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'editor_token', id: kind_of(String) },
+        target: { type: 'editor_token', id: kind_of(String), editor_name: editor.name },
         details: { source: 'admin', editor_id: editor.id }
       )
     end

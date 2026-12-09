@@ -13,7 +13,7 @@ RSpec.describe EditorDelegation::Withdraw, type: :organizer do
     it 'emits a delegation revoked by the applicant' do
       expect { withdraw }.to emit_security_event('delegation.editor.revoked').with(
         actor: { email: applicant.email, role: 'user' },
-        target: { type: 'editor_delegation', id: delegation.id },
+        target: { type: 'editor_delegation', id: delegation.id, datapass_id: delegation.authorization_request.external_id, editor_name: delegation.editor.name },
         details: { source: 'applicant', editor_id: delegation.editor_id, datapass_id: authorization_request.external_id }
       )
     end

@@ -12,7 +12,7 @@ RSpec.describe Admin::Users::Update, type: :organizer do
     it 'emits an editor membership change from the previous editor to the new one' do
       expect { result }.to emit_security_event('access.editor_membership.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: user.id },
+        target: { type: 'user', id: user.id, email: user.email },
         details: { editor_id: editor.id, previous_editor_id: previous_editor.id }
       )
     end
@@ -33,7 +33,7 @@ RSpec.describe Admin::Users::Update, type: :organizer do
     it 'emits a provider membership change with both lists' do
       expect { result }.to emit_security_event('access.provider_membership.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: user.id },
+        target: { type: 'user', id: user.id, email: user.email },
         details: { provider_uids: %w[dgfip insee], previous_provider_uids: %w[dgfip] }
       )
     end

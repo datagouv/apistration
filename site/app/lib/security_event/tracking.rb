@@ -6,6 +6,7 @@ module SecurityEvent::Tracking
   SETTINGS_KEYS = %i[
     security_event_name
     security_event_target_key
+    security_event_target_fields
     security_event_actor
     security_event_details
     security_event_detail_keys
@@ -18,11 +19,12 @@ module SecurityEvent::Tracking
     attr_reader :security_event_name
 
     def tracks_security_event(name, target:, **options)
-      options.assert_valid_keys(:actor, :details, :details_from_context, :computed_details, :only_if)
+      options.assert_valid_keys(:target_fields, :actor, :details, :details_from_context, :computed_details, :only_if)
       @security_event_name = name
       @security_event_settings = {
         security_event_name: name,
         security_event_target_key: target,
+        security_event_target_fields: options[:target_fields],
         security_event_actor: options[:actor],
         security_event_details: options.fetch(:details, {}),
         security_event_detail_keys: options.fetch(:details_from_context, []),

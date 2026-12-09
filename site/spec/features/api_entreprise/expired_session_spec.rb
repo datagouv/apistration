@@ -40,7 +40,7 @@ RSpec.describe 'expired session', app: :api_entreprise do
 
     it 'closes the session, which no longer grants access to authenticated pages' do
       expect { visit endpoint_path(uid: endpoint_uid) }.to emit_security_event('auth.session.closed').with(
-        target: { type: 'user', id: user.id },
+        target: { type: 'user', id: user.id, email: user.email },
         details: { reason: "#{reason}_timeout" }
       )
 

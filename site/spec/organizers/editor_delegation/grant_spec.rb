@@ -10,7 +10,7 @@ RSpec.describe EditorDelegation::Grant, type: :organizer do
   it 'emits a delegation granted by the applicant' do
     expect { grant }.to emit_security_event('delegation.editor.granted').with(
       actor: { email: applicant.email, role: 'user' },
-      target: { type: 'editor_delegation', id: kind_of(String) },
+      target: { type: 'editor_delegation', id: kind_of(String), datapass_id: authorization_request.external_id, editor_name: editor.name },
       details: { source: 'applicant', editor_id: editor.id, datapass_id: authorization_request.external_id }
     )
   end

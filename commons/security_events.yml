@@ -26,12 +26,12 @@ common_details:
   - catalog_error
 
 target_types:
-  user: [id]
-  editor: [id]
-  authorization_request: [id]
-  token: [id]
-  editor_token: [id]
-  editor_delegation: [id]
+  user: [id, email]
+  editor: [id, name, siret]
+  authorization_request: [id, datapass_id]
+  token: [id, datapass_id]
+  editor_token: [id, editor_name, editor_siret]
+  editor_delegation: [id, datapass_id, editor_name, editor_siret]
   endpoint: [id]
 
 events:
@@ -252,7 +252,7 @@ events:
   integration.datapass_webhook.received:
     criticality: notable
     services: [site]
-    description: Webhook DataPass reçu, avant traitement. outcome denied avec reason invalid_signature si la signature HMAC est absente ou fausse (acteur anonymous), sinon acteur datapass. webhook_event est l'événement DataPass (approve, revoke...), fired_at sa date d'émission côté DataPass, datapass_id l'id de la demande DataPass
+    description: Webhook DataPass reçu, avant traitement. outcome denied avec reason invalid_signature si la signature HMAC est absente ou fausse (acteur anonymous), sinon acteur datapass. webhook_event est l'événement DataPass (approve, revoke...), fired_at sa date d'émission côté DataPass, datapass_id l'id de la demande DataPass, repris dans target.datapass_id (target.id reste vide, la demande n'existant pas encore au premier approve). Sur une signature invalide, cet id n'est pas vérifié
     actor_types: [datapass, anonymous]
     target_type: authorization_request
     details: [webhook_event, fired_at, datapass_id, reason]

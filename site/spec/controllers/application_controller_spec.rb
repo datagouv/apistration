@@ -73,7 +73,7 @@ RSpec.describe ApplicationController do
       it 'emits a closed session security event' do
         expect { get :index }.to emit_security_event('auth.session.closed').with(
           actor: { email: user.email, role: 'user' },
-          target: { type: 'user', id: user.id },
+          target: { type: 'user', id: user.id, email: user.email },
           details: { reason: 'idle_timeout' }
         )
       end
@@ -100,7 +100,7 @@ RSpec.describe ApplicationController do
 
       it 'emits a closed session security event' do
         expect { get :index }.to emit_security_event('auth.session.closed').with(
-          target: { type: 'user', id: user.id },
+          target: { type: 'user', id: user.id, email: user.email },
           details: { reason: 'absolute_timeout' }
         )
       end

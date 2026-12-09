@@ -11,7 +11,7 @@ RSpec.describe Token::RevokeByContact do
 
   it 'emits the revocation of the token by a contact' do
     expect { revoke_token }.to emit_security_event('token.api_token.revoked').with(
-      target: { type: 'token', id: token.id },
+      target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
       details: { datapass_id: authorization_request.external_id, blacklisted_at: be_within(1.minute).of(Time.zone.now) }
     )
   end

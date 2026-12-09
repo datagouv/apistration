@@ -38,6 +38,12 @@ module SecurityEvent
       Rails.event.context[:security_event_actor] || ANONYMOUS_ACTOR.dup
     end
 
+    def editor_identifiers(editor, prefix: 'editor')
+      return {} if editor.nil?
+
+      { "#{prefix}_name": editor.name, "#{prefix}_siret": editor.siret.presence }.compact
+    end
+
     def catalog
       @catalog ||= YAML.load_file(CATALOG_PATH)
     end

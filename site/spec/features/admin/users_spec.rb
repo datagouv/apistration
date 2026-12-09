@@ -59,7 +59,7 @@ RSpec.describe 'Admin: users', app: :api_entreprise do
 
       expect { click_on dom_id(other_user, :impersonate) }.to emit_security_event('auth.impersonation.started').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: other_user.id }
+        target: { type: 'user', id: other_user.id, email: other_user.email }
       )
     end
 
@@ -68,7 +68,7 @@ RSpec.describe 'Admin: users', app: :api_entreprise do
 
       expect { click_on 'stop_impersonate' }.to emit_security_event('auth.impersonation.stopped').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: user.id }
+        target: { type: 'user', id: user.id, email: user.email }
       )
     end
 
@@ -81,7 +81,7 @@ RSpec.describe 'Admin: users', app: :api_entreprise do
     it 'emits an impersonation started by the admin on the user' do
       expect { impersonate }.to emit_security_event('auth.impersonation.started').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: user.id }
+        target: { type: 'user', id: user.id, email: user.email }
       )
     end
   end

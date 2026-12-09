@@ -37,7 +37,7 @@ RSpec.describe APIEntreprise::SessionsController do
           get :create_from_oauth, params: { provider: valid_provider }
         }.to emit_security_event('auth.login.attempted').with(
           actor: { email: user.email, role: 'user' },
-          target: { type: 'user', id: user.id },
+          target: { type: 'user', id: user.id, email: user.email },
           details: { method: 'proconnect', idp: 'idp-uuid', mfa: true, acr: }
         )
       end
@@ -230,7 +230,7 @@ RSpec.describe APIEntreprise::SessionsController do
     it 'emits a closed session security event' do
       expect { get :destroy }.to emit_security_event('auth.session.closed').with(
         actor: { email: user.email, role: 'user' },
-        target: { type: 'user', id: user.id },
+        target: { type: 'user', id: user.id, email: user.email },
         details: { reason: 'logout' }
       )
     end
@@ -270,7 +270,7 @@ RSpec.describe APIEntreprise::SessionsController do
             get :dev_login, params: { email: 'test@example.com' }
           }.to emit_security_event('auth.login.attempted').with(
             actor: { email: user.email, role: 'user' },
-            target: { type: 'user', id: user.id },
+            target: { type: 'user', id: user.id, email: user.email },
             details: { method: 'dev_login' }
           )
         end

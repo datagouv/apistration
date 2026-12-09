@@ -16,7 +16,7 @@ RSpec.describe DatapassWebhook::CreateEditorDelegation do
 
   it 'emits a delegation granted by the DataPass webhook' do
     expect { result }.to emit_security_event('delegation.editor.granted').with(
-      target: { type: 'editor_delegation', id: kind_of(String) },
+      target: { type: 'editor_delegation', id: kind_of(String), datapass_id: authorization_request.external_id, editor_name: editor.name },
       details: { source: 'datapass_webhook', editor_id: editor.id, datapass_id: authorization_request.external_id }
     )
   end

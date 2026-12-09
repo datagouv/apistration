@@ -80,7 +80,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
 
       expect { click_button 'Générer un nouveau jeton éditeur' }.to emit_security_event('token.editor_token.created').with(
         actor: { email: user.email, role: 'editor' },
-        target: { type: 'editor_token', id: kind_of(String) },
+        target: { type: 'editor_token', id: kind_of(String), editor_name: editor.name },
         details: { source: 'editor', editor_id: editor.id }
       )
     end
@@ -132,7 +132,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
 
       expect { click_button 'Enregistrer' }.to emit_security_event('token.ip_allowlist.changed').with(
         actor: { email: user.email, role: 'editor' },
-        target: { type: 'editor_token', id: editor_token.id },
+        target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: {
           editor_id: editor.id,
           previous_allowed_ips: [],
@@ -182,7 +182,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
 
       expect { click_button 'Renouveler' }.to emit_security_event('token.editor_token.rotated').with(
         actor: { email: user.email, role: 'editor' },
-        target: { type: 'editor_token', id: editor_token.id },
+        target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: { editor_id: editor.id, replacement_id: satisfy { |id| id.present? && id != editor_token.id } }
       )
     end
@@ -196,7 +196,7 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
 
       expect { click_button 'Révoquer' }.to emit_security_event('token.editor_token.revoked').with(
         actor: { email: user.email, role: 'editor' },
-        target: { type: 'editor_token', id: editor_token.id },
+        target: { type: 'editor_token', id: editor_token.id, editor_name: editor_token.editor.name },
         details: { editor_id: editor.id }
       )
     end
