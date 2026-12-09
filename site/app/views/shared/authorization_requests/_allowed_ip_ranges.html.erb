@@ -1,0 +1,28 @@
+<% if authorization_request.allowed_ip_ranges.any? %>
+  <% usable_ranges = authorization_request.usable_allowed_ip_ranges %>
+  <% support_link = allowed_ip_ranges_support_link(authorization_request) %>
+  <section id="habilitation_allowed_ips" class="fr-mb-6w" aria-labelledby="habilitation_allowed_ips_title">
+    <h2 id="habilitation_allowed_ips_title" class="fr-h3"><%= t('.title') %></h2>
+    <% if usable_ranges.empty? %>
+      <div class="fr-alert fr-alert--error fr-alert--sm fr-mb-2w">
+        <p><%= t('.unusable_html', support_link:) %></p>
+      </div>
+    <% else %>
+      <p class="fr-mb-1w"><%= t('.restricted') %></p>
+      <ul class="fr-tags-group">
+        <% usable_ranges.each do |range| %>
+          <li><p class="fr-tag"><%= range.cidr %></p></li>
+        <% end %>
+      </ul>
+    <% end %>
+    <section class="fr-accordion">
+      <h3 class="fr-accordion__title">
+        <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="habilitation_allowed_ips_help"><%= t('.help.title') %></button>
+      </h3>
+      <div class="fr-collapse" id="habilitation_allowed_ips_help">
+        <p class="fr-text--sm"><%= t('.help.purpose') %></p>
+        <p class="fr-text--sm fr-mb-0"><%= t('.help.change_html', support_link:, external_id: authorization_request.external_id) %></p>
+      </div>
+    </section>
+  </section>
+<% end %>

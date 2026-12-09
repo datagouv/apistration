@@ -21,11 +21,12 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
     )
   end
 
-  def create_token(name:, lifetime: nil)
+  def create_token(name:, lifetime: nil, allowed_ips: '203.0.113.10')
     visit authorization_request_path(authorization_request)
     click_on 'Créer un jeton'
     fill_in 'Nom du jeton', with: name
     select lifetime, from: 'Durée de validité' if lifetime
+    fill_in 'IP autorisées', with: allowed_ips
     perform_enqueued_jobs { click_on 'Créer le jeton' }
   end
 
@@ -234,6 +235,82 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
 
         expect { create_token(name: 'Remplaçant') }.to change(Token, :count).by(1)
       end
+    end
+  end
+
+  describe 'allowed IPs' do
+    before { login_as(demandeur) }
+
+    it 'refuses a token without IPs' do
+      expect { create_token(name: 'Production', allowed_ips: '') }.not_to change(Token, :count)
+
+      expect(page).to have_css('.fr-alert--error', text: 'IP autorisées doit être rempli(e)')
+    end
+
+    it 'saves the IPs of the token, fixed at its creation' do
+      create_token(name: 'Production', allowed_ips: "203.0.113.10\n198.51.100.0/24")
+
+      token = authorization_request.tokens.find_by!(name: 'Production')
+      expect(token.allowed_ips_as_strings).to contain_exactly('203.0.113.10/32', '198.51.100.0/24')
+      expect(page).to have_css("##{dom_id(token, :allowed_ips)}", text: '198.51.100.0/24')
+    end
+
+    context 'when the admin restricted the demande to some ranges' do
+      before { create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.0/24']) }
+
+      it 'refuses an IP outside these ranges' do
+        expect { create_token(name: 'Production', allowed_ips: '198.51.100.12') }.not_to change(Token, :count)
+
+        expect(page).to have_css('.fr-alert--error', text: "IP autorisées doit être incluse dans les adresses IP autorisées de l'habilitation : 198.51.100.12")
+        expect(page).to have_field('IP autorisées', with: '198.51.100.12')
+      end
+
+      it 'accepts an IP inside these ranges' do
+        expect { create_token(name: 'Production', allowed_ips: '203.0.113.10') }.to change(Token, :count).by(1)
+      end
+
+      it 'refuses any IP when none of the ranges of the demande is valid' do
+        AuthorizationRequestSecuritySettings.find_by!(authorization_request:).update_column(:allowed_ips, ['not-an-ip'])
+
+        expect { create_token(name: 'Production', allowed_ips: '203.0.113.10') }.not_to change(Token, :count)
+      end
+    end
+  end
+
+  describe 'IP ranges of the habilitation, shown on its page' do
+    before do
+      create(:token, authorization_request:, name: 'Production')
+      login_as(demandeur)
+    end
+
+    it 'shows nothing when the admin set no range' do
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('#authorization_request_tokens')
+      expect(page).to have_no_css('#habilitation_allowed_ips')
+      expect(page).to have_no_css('#simple_allowed_ips')
+    end
+
+    it 'lists the ranges in its section and reminds them in the simple view' do
+      create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.0/24', '198.51.100.16/28'])
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('#habilitation_allowed_ips .fr-tag', text: '203.0.113.0/24')
+      expect(page).to have_css('#habilitation_allowed_ips .fr-tag', text: '198.51.100.16/28')
+      expect(page).to have_css('#simple_allowed_ips', text: 'Votre logiciel doit appeler l\'API depuis ces adresses : 203.0.113.0/24 198.51.100.16/28')
+    end
+
+    it 'warns that every call is refused when none of the ranges is valid' do
+      create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.0/24'])
+      AuthorizationRequestSecuritySettings.find_by!(authorization_request:).update_column(:allowed_ips, ['not-an-ip'])
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('#habilitation_allowed_ips .fr-alert--error', text: 'tout appel à l\'API est refusé')
+      expect(page).to have_css('#simple_allowed_ips', text: 'tout appel est refusé')
+      expect(page).to have_css('#habilitation_allowed_ips .fr-alert--error a[href^="mailto:support@entreprise.api.gouv.fr"]', text: 'support@entreprise.api.gouv.fr')
+      expect(page).to have_css('#simple_allowed_ips a[href^="mailto:support@entreprise.api.gouv.fr"]')
     end
   end
 
@@ -479,6 +556,7 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       visit api_particulier_authorization_request_path(id: authorization_request.id)
       click_on 'Créer un jeton'
       fill_in 'Nom du jeton', with: 'Production'
+      fill_in 'IP autorisées', with: '203.0.113.10'
       perform_enqueued_jobs { click_on 'Créer le jeton' }
 
       token = authorization_request.tokens.find_by!(name: 'Production')

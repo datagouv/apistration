@@ -23,6 +23,7 @@
           <%= t('.expiry_html', name: token.name, date: friendly_date_from_timestamp(token.exp)) %>
         <% end %>
       </p>
+      <%= render 'shared/authorization_requests/allowed_ip_ranges_reminder', authorization_request: %>
       <p class="fr-text--sm fr-text-mention--grey fr-mb-0"><%= t('.expert_hint') %></p>
     </div>
   <% else %>

@@ -6,6 +6,7 @@ class Token::CreateByContact < ApplicationOrganizer
   before do
     context.event = :created
     context.token_creation_source = 'contact'
+    context.validation_contexts = %i[self_service manual_creation]
   end
 
   organize Token::SaveSelfServiceToken,

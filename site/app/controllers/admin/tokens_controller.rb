@@ -11,12 +11,7 @@ class Admin::TokensController < AdminController
   end
 
   def create
-    result = Admin::Tokens::Create.call(
-      authorization_request: @user.authorization_requests.eligible_for_token_creation.find(params.expect(:authorization_request_id)),
-      exp_date: params[:exp],
-      admin: true_user,
-      namespace:
-    )
+    result = Admin::Tokens::Create.call(**token_creation_params, admin: true_user, namespace:)
 
     if result.success?
       success_message(title: 'Le jeton a été créé avec succès')
@@ -28,6 +23,14 @@ class Admin::TokensController < AdminController
   end
 
   private
+
+  def token_creation_params
+    {
+      authorization_request: @user.authorization_requests.eligible_for_token_creation.find(params.expect(:authorization_request_id)),
+      exp_date: params[:exp],
+      allowed_ips_text: params[:allowed_ips_text]
+    }
+  end
 
   def set_user
     @user = User.find(params.expect(:user_id))

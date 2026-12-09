@@ -28,6 +28,7 @@
 
       <div class="account-view__expert">
         <%= render 'shared/authorization_requests/token_manager', authorization_request: @authorization_request, tokens: @tokens %>
+        <%= render 'shared/authorization_requests/allowed_ip_ranges', authorization_request: @authorization_request %>
 
         <% if @active_delegations.any? || (@available_editors.any? && @authorization_request.eligible_for_token_creation?) %>
           <section id="habilitation_delegations" class="fr-mb-6w">

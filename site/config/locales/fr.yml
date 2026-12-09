@@ -382,6 +382,10 @@ fr:
           option:
             one: "%{count} mois"
             other: "%{count} mois"
+        allowed_ips:
+          label: "IP autorisées"
+          hint: "Une IP ou plage CIDR par ligne, au moins une, fixées à la création du jeton : seuls les appels venant de ces adresses sont acceptés."
+          envelope: "Elles doivent être incluses dans les plages autorisées de l'habilitation : %{ranges}."
         notice: "Le jeton porte tous les droits de l'habilitation. Les autres contacts de l'habilitation sont prévenus par mail."
         submit: "Créer le jeton"
         cancel: "Annuler"
@@ -482,6 +486,18 @@ fr:
         expert_hint: "Révoquer, créer un autre jeton, consulter les statistiques ou déléguer à un éditeur : activez la vue experte, en haut de la page."
         none: "Aucun jeton actif : créez-en un pour que votre logiciel puisse appeler l'API."
         create: Créer mon jeton
+      allowed_ip_ranges:
+        title: "Adresses IP autorisées"
+        restricted: "Vos jetons ne peuvent appeler l'API que depuis ces plages :"
+        unusable_html: "Les plages de cette habilitation sont invalides : tout appel à l'API est refusé et aucun jeton ne peut être créé. Écrivez au support : %{support_link}."
+        support_subject: "Plages d'adresses IP de l'habilitation DataPass %{external_id}"
+        help:
+          title: "À quoi servent ces plages ?"
+          purpose: "Notre équipe peut limiter une habilitation à certaines adresses IP, par exemple celles de votre hébergeur. Chaque jeton créé depuis cet espace liste ses propres IP, incluses dans ces plages. Un appel venu d'une autre adresse est refusé."
+          change_html: "Pour changer ces plages, écrivez à %{support_link} en précisant le numéro DataPass %{external_id}."
+      allowed_ip_ranges_reminder:
+        restricted_html: "Votre logiciel doit appeler l'API depuis ces adresses : %{ranges}. Transmettez-les à votre prestataire."
+        unusable_html: "Les plages d'IP de cette habilitation sont invalides : tout appel est refusé. Écrivez au support : %{support_link}."
       token_manager:
         title: "Jetons"
         count:
@@ -510,6 +526,8 @@ fr:
       token_card:
         created_by: "Créé le %{date} par %{name}"
         created: "Créé le %{date}"
+        allowed_ips: "IP :"
+        no_allowed_ips: "IP : aucune restriction propre"
         transfer: "Transmettre"
         stats: "Statistiques"
         revoke: "Révoquer"
