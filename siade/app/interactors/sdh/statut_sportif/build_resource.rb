@@ -38,7 +38,7 @@ class SDH::StatutSportif::BuildResource < BuildResource
   end
 
   def informations_statut
-    return unless current_fiche_haut_niveau
+    return empty_informations_statut unless current_fiche_haut_niveau
 
     {
       periode: periode_for_fiche(current_fiche_haut_niveau),
@@ -47,6 +47,17 @@ class SDH::StatutSportif::BuildResource < BuildResource
       region:,
       categorie: categorie_for_fiche(current_fiche_haut_niveau),
       sportif_de_haut_niveau: current_fiche_haut_niveau['hautNiveau']
+    }
+  end
+
+  def empty_informations_statut
+    {
+      periode: { date_debut_statut: nil, date_fin_statut: nil },
+      federation: { code_federation: nil, nom_federation: nil, nom_court_federation: nil },
+      etablissement: { code_etablissement: nil, nom_etablissement: nil },
+      region: { code_region: nil, nom_region: nil },
+      categorie: { code_categorie: nil, nom_categorie: nil, valeur: nil },
+      sportif_de_haut_niveau: nil
     }
   end
 

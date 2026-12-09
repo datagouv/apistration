@@ -18,10 +18,10 @@ module ProviderStubs::SDH
     )
   end
 
-  def stub_sdh_statut_sportif_valid(identifiant)
+  def stub_sdh_statut_sportif_valid(identifiant, payload: 'found')
     stub_request(:get, "#{Siade.credentials[:sdh_endpoint_url]}/#{identifiant}").to_return(
       status: 200,
-      body: read_payload_file('sdh/statut_sportif/found.json')
+      body: read_payload_file("sdh/statut_sportif/#{payload}.json")
     )
   end
 

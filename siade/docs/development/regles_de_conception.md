@@ -196,8 +196,6 @@ Deux autres cas restent déclarés `nullable` le temps de les corriger :
 déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
 public : sujet à part, avec les SDKs.
 
-- objet à `null` déclaré non `nullable` : SDH statut sportif v3,
-  `informations_statut` (`app/interactors/sdh/statut_sportif/build_resource.rb:41`) ;
 - clés omises hors scopes : DataSubvention `paiements[].programme` et
   `demande_subvention.description_des_projets.estimation_cout_total`
   (`app/interactors/data_subvention/subventions/build_resource_collection.rb:53`

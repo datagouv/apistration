@@ -95,6 +95,11 @@ fiche:
             Juges (sports notés : gymnastique, patinage, natation artistique, etc.)
             Officiels techniques (athlétisme, escrime, haltérophilie, etc.)
 
+    historique: |+
+      **09/12/2026 — `informations_statut` toujours présent**
+
+      Sans statut actuel (ancien sportif ou personne jamais inscrite en liste), `informations_statut` ne vaut plus `null` : l'objet est renvoyé avec toutes ses clés, à `null`. Le code qui lit `informations_statut.periode.date_debut_statut` n'a plus à tester l'objet avant.
+
     swagger:
       sdh.statut_sportif:
         title: API Statut sportif de haut niveau et sur liste ministérielle
@@ -162,7 +167,9 @@ fiche:
             title: Informations du statut sportif
             scope: sdh_statut_sportif_informations_statut
             type: object
-            description: Détails du statut sportif actuel.
+            description: Détails du statut sportif actuel. Sans statut actuel (ancien sportif
+              ou personne jamais inscrite en liste), l'objet et toutes ses clés sont présents
+              et valent `null`.
             properties:
               periode:
                 title: Période du statut
@@ -172,12 +179,14 @@ fiche:
                   date_debut_statut:
                     title: Date de début du statut
                     type: string
+                    nullable: true
                     format: date
                     description: Date de début du statut sportif de haut niveau.
                     example: '2023-01-01'
                   date_fin_statut:
                     title: Date de fin du statut
                     type: string
+                    nullable: true
                     format: date
                     description: Date de fin du statut sportif de haut niveau.
                     example: '2025-09-30'
@@ -189,16 +198,19 @@ fiche:
                   code_federation:
                     title: Code fédération
                     type: string
+                    nullable: true
                     description: Code de la fédération.
                     example: '29'
                   nom_federation:
                     title: Nom de la fédération
                     type: string
+                    nullable: true
                     description: Nom complet de la fédération.
                     example: fédération française de handball
                   nom_court_federation:
                     title: Nom court de la fédération
                     type: string
+                    nullable: true
                     description: Nom court de la fédération.
                     example: HANDBALL
               etablissement:
@@ -209,11 +221,13 @@ fiche:
                   code_etablissement:
                     title: Code établissement
                     type: string
+                    nullable: true
                     description: Code de l'établissement.
                     example: '2075'
                   nom_etablissement:
                     title: Nom de l'établissement
                     type: string
+                    nullable: true
                     description: Nom de l'établissement.
                     example: Maison de la Performance Nouvelle-Aquitaine
               region:
@@ -224,11 +238,13 @@ fiche:
                   code_region:
                     title: Code région
                     type: string
+                    nullable: true
                     description: Code de la région.
                     example: '75'
                   nom_region:
                     title: Nom de la région
                     type: string
+                    nullable: true
                     description: Nom de la région.
                     example: Nouvelle-Aquitaine
               categorie:
@@ -239,21 +255,25 @@ fiche:
                   code_categorie:
                     title: Code catégorie
                     type: string
+                    nullable: true
                     description: Code de la catégorie.
                     example: '2'
                   nom_categorie:
                     title: Nom de la catégorie
                     type: string
+                    nullable: true
                     description: Nom de la catégorie.
                     example: elite
                   valeur:
                     title: Valeur
                     type: string
+                    nullable: true
                     description: Valeur associée à la catégorie.
                     example: '4'
               sportif_de_haut_niveau:
                 title: Sportif de haut niveau
                 type: boolean
+                nullable: true
                 description: Indique si ce statut correspond à un sportif de haut niveau.
                 example: true
           informations_statuts_precedents:
@@ -314,11 +334,13 @@ fiche:
                     code_etablissement:
                       title: Code établissement
                       type: string
+                      nullable: true
                       description: Code de l'établissement.
                       example: '1093'
                     nom_etablissement:
                       title: Nom de l'établissement
                       type: string
+                      nullable: true
                       description: Nom de l'établissement.
                       example: Maison de la Performance Occitanie
                 region:
@@ -329,11 +351,13 @@ fiche:
                     code_region:
                       title: Code région
                       type: string
+                      nullable: true
                       description: Code de la région.
                       example: '76'
                     nom_region:
                       title: Nom de la région
                       type: string
+                      nullable: true
                       description: Nom de la région.
                       example: Occitanie
                 categorie:
