@@ -189,4 +189,28 @@ RSpec.describe DataSubvention::Subventions::BuildResourceCollection, type: :buil
       expect(subject.bundled_data.data.map(&:to_h)).to eq(valid_collection)
     end
   end
+
+  context 'when the application has no total cost and the payment neither programme nor BOP' do
+    before do
+      stub_datasubvention_subventions_valid(id: siren, payload: 'valid_without_total_cost_nor_programme')
+    end
+
+    let(:item) { subject.bundled_data.data.first.to_h }
+
+    it 'keeps the total cost key with a null value' do
+      expect(item[:demande_subvention][:description_des_projets]).to include(estimation_cout_total: nil)
+    end
+
+    it 'keeps the programme object with every leaf null' do
+      expect(item[:paiements].first).to include(
+        numero_bop: nil,
+        programme: {
+          numero: nil,
+          libelle: nil,
+          fournisseur: nil,
+          date_mise_a_jour_information: nil
+        }
+      )
+    end
+  end
 end

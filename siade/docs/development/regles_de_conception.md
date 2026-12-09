@@ -194,12 +194,7 @@ Deux autres cas restent déclarés `nullable` le temps de les corriger :
 
 **Écarts connus** : code de production qui enfreint la règle sans la
 déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
-public : sujet à part, avec les SDKs.
-
-- clés omises hors scopes : DataSubvention `paiements[].programme` et
-  `demande_subvention.description_des_projets.estimation_cout_total`
-  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:53`
-  et `:110`).
+public : sujet à part, avec les SDKs. Aucun à ce jour.
 
 **Contrôle** : `spec/acceptances/open_api_nullable_objects_spec.rb`
 parcourt les swaggers générés (`commons/swagger/openapi-entreprise.yaml`
