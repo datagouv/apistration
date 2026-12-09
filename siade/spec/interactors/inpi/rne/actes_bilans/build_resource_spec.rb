@@ -35,7 +35,8 @@ RSpec.describe INPI::RNE::ActesBilans::BuildResource, type: :build_resource do
                 date_mise_a_jour: '2024-06-07',
                 types_actes: [
                   {
-                    type_acte: 'Statuts mis à jour'
+                    type_acte: 'Statuts mis à jour',
+                    type_decision: nil
                   },
                   {
                     type_acte: "Décision(s) de l'associé unique",
@@ -84,6 +85,18 @@ RSpec.describe INPI::RNE::ActesBilans::BuildResource, type: :build_resource do
         end
       end
 
+      describe 'with a type of acte served without its type' do
+        let(:body) do
+          payload = JSON.parse(read_payload_file('inpi/rne/actes_bilans/valid.json'))
+          payload['actes'].first['typeRdd'] = [{ 'decision' => 'Modification(s) statutaire(s)' }]
+          payload.to_json
+        end
+
+        it 'keeps type_acte, set to null' do
+          expect(subject[:actes].first[:types_actes]).to eq([{ type_acte: nil, type_decision: 'Modification(s) statutaire(s)' }])
+        end
+      end
+
       describe 'with some deleted actes' do
         let(:body) { read_payload_file('inpi/rne/actes_bilans/actes_deleted.json') }
 
@@ -109,7 +122,8 @@ RSpec.describe INPI::RNE::ActesBilans::BuildResource, type: :build_resource do
                 date_mise_a_jour: '2024-06-07',
                 types_actes: [
                   {
-                    type_acte: 'Statuts mis à jour'
+                    type_acte: 'Statuts mis à jour',
+                    type_decision: nil
                   },
                   {
                     type_acte: "Décision(s) de l'associé unique",
