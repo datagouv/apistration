@@ -9,6 +9,7 @@
           [
             'ID',
             'Date de création',
+            "Date d'expiration",
             'Intitulé',
             'DataPass',
             'Token (obfusqué)',
@@ -31,6 +32,9 @@
           </td>
           <td class="token-created-at">
             <%= token.created_at.strftime('%d/%m/%Y') %>
+          </td>
+          <td class="token-expires-at">
+            <%= friendly_date_from_timestamp(token.exp) %>
           </td>
           <td class="token-intitule">
             <%= token.authorization_request.intitule %>
