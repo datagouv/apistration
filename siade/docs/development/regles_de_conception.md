@@ -194,20 +194,10 @@ public : sujet à part, avec les SDKs.
 
 - objet à `null` déclaré non `nullable` : SDH statut sportif v3,
   `informations_statut` (`app/interactors/sdh/statut_sportif/build_resource.rb:41`) ;
-  INPI extrait RNE, `identite_entreprise.adresse_siege_social` et
-  `etablissements[].adresse` sans adresse
-  (`app/interactors/inpi/rne/extrait_rne/concerns/data_formatters.rb:51`),
-  et `etablissements[]` qui contient `null` quand l'établissement
-  principal est fermé
-  (`app/interactors/inpi/rne/extrait_rne/concerns/etablissement_extractor.rb:17`) ;
 - clés omises hors scopes : DataSubvention `paiements[].programme` et
   `demande_subvention.description_des_projets.estimation_cout_total`
   (`app/interactors/data_subvention/subventions/build_resource_collection.rb:53`
-  et `:110`) ; INPI actes et bilans, `type_acte` et `type_decision`
-  retirés par `.compact`
-  (`app/interactors/inpi/rne/actes_bilans/build_resource.rb:42`) ;
-  INPI extrait RNE, `identite_entreprise` vide sans personne
-  (`app/interactors/inpi/rne/extrait_rne/concerns/entreprise_extractor.rb:7`).
+  et `:110`).
 
 **Contrôle** : `spec/acceptances/open_api_nullable_objects_spec.rb`
 parcourt les swaggers générés (`commons/swagger/openapi-entreprise.yaml`
