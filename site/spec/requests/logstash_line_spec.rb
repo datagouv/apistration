@@ -25,6 +25,13 @@ RSpec.describe 'Logstash request line' do
     expect(logstash_line['user_agent_raw']).to eq('Mozilla/5.0 Test')
   end
 
+  it 'logs the anonymous user of a request without security event, and no security_events' do
+    request_login_page
+
+    expect(logstash_line).to include('user' => { 'email' => nil, 'role' => 'anonymous' })
+    expect(logstash_line).not_to have_key('security_events')
+  end
+
   it 'keeps hashing the IP everywhere else' do
     get '/compte/se-connecter', env: { 'REMOTE_ADDR' => '203.0.113.4' }
 

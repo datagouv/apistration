@@ -34,6 +34,10 @@ module SecurityEvent
       { email: user.email, role: role_for(user) }
     end
 
+    def request_actor
+      Rails.event.context[:security_event_actor] || ANONYMOUS_ACTOR.dup
+    end
+
     def catalog
       @catalog ||= YAML.load_file(CATALOG_PATH)
     end
@@ -66,10 +70,6 @@ module SecurityEvent
 
       undeclared_details = details.keys.map(&:to_s) - declaration.fetch('details', []) - catalog['common_details']
       "#{name} details are not declared: #{undeclared_details.join(', ')}" if undeclared_details.any?
-    end
-
-    def request_actor
-      Rails.event.context[:security_event_actor] || ANONYMOUS_ACTOR.dup
     end
 
     def request_impersonator

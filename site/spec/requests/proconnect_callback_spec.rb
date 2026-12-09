@@ -61,13 +61,13 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
       callback
 
       expect(login_attempt_line).to include(
-        'request' => hash_including('ip' => '203.0.113.4'),
+        'ip' => '203.0.113.4',
         'security_events' => [
           {
             'event' => 'auth.login.attempted',
             'actor' => { 'email' => user.email, 'role' => 'user' },
             'target' => { 'type' => 'user', 'id' => user.id },
-            'details' => { 'method' => 'proconnect', 'idp' => 'idp-uuid', 'mfa' => true, 'acr' => 'eidas1-mfa' }
+            'details' => { 'outcome' => 'success', 'method' => 'proconnect', 'idp' => 'idp-uuid', 'mfa' => true, 'acr' => 'eidas1-mfa' }
           }
         ]
       )
