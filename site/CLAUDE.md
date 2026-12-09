@@ -104,8 +104,10 @@ depuis un contrôleur ni un modèle.
   event, la requête garde sa ligne unique, sans ces champs. Chaque ligne
   de requête porte `user` (`SecurityEvent.request_actor`).
 - Hors contrôleur (job), l'event a sa propre ligne (tag
-  `security_event`), avec sous `request` le contexte posé par
-  `SecurityEventRequestContext` quand il y en a un.
+  `security_event`) avec les champs d'une ligne de requête : ceux que
+  pose `SecurityEventRequestContext` quand il y a une requête
+  (`request_id`, `ip`, `method`, `path`, `user_agent_raw`), les autres
+  à null, et `security_event_index` 0.
 - Garde-fou : `spec/lib/security_event/catalog_spec.rb` échoue si un event
   tracké est absent du catalogue (et inversement), si un organizer ne
   termine pas par `SecurityEvent::Track`, ou si `SecurityEvent.emit` est

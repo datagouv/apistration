@@ -11,7 +11,9 @@ class SecurityEventRequestContext
         request_id: request.request_id,
         ip: request.remote_ip,
         method: env['rack.methodoverride.original_method'] || env['REQUEST_METHOD'],
-        path: SecurityEvent.filtered_path(request.path)
+        path: SecurityEvent.filtered_path(request.path),
+        domain: request.domain,
+        user_agent_raw: request.user_agent
       }
     )
 

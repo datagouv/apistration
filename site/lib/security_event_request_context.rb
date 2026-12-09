@@ -11,7 +11,8 @@ class SecurityEventRequestContext
         request_id: request.request_id,
         ip: env[RawRemoteIp::ENV_KEY].to_s,
         method: env['rack.methodoverride.original_method'] || env['REQUEST_METHOD'],
-        path: request.path
+        path: request.path,
+        user_agent_raw: request.user_agent
       }
     )
 

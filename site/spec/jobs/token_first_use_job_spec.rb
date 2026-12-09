@@ -19,6 +19,22 @@ RSpec.describe TokenFirstUseJob do
       )
     end
 
+    it 'logs the first use on a security_event line with the schema of a request line, its request fields null' do
+      logstash_output = StringIO.new
+      allow(LogStasher).to receive(:logger).and_return(Logger.new(logstash_output))
+
+      perform
+
+      security_event_line = logstash_output.string.lines.map { |line| JSON.parse(line) }.select { |line| line['tags'] == ['security_event'] }.sole
+      expect(security_event_line).to include(
+        'tags' => ['security_event'],
+        'request_id' => nil,
+        'path' => nil,
+        'security_event_index' => 0,
+        'security_events' => [include('event' => 'token.api_token.first_used', 'details' => include('outcome' => 'success'))]
+      )
+    end
+
     it 'emits the first use only once' do
       events = SecurityEventRecorder.new.record do
         described_class.perform_now

@@ -2,6 +2,7 @@ class SecurityEvent::LogSubscriber
   LOGSTASH_TYPE = 'admin'.freeze
   DEFAULT_OUTCOME = 'success'.freeze
   REQUEST_LINE_EVENTS_KEY = :security_events_of_request_line
+  REQUEST_FIELDS = %i[method path format controller action status request_id ip route user_agent_raw parameters user].freeze
 
   class << self
     def open_request_line
@@ -36,8 +37,9 @@ class SecurityEvent::LogSubscriber
   private
 
   def write_dedicated_line(event)
+    request_fields = REQUEST_FIELDS.index_with(nil).merge(event[:context].fetch(SecurityEvent::REQUEST_CONTEXT_KEY, {}), { user: event[:context][:security_event_actor] })
     line = LogStasher.build_logstash_event(
-      { type: LOGSTASH_TYPE, request: event[:context][SecurityEvent::REQUEST_CONTEXT_KEY], security_events: self.class.event_fields(event[:payload], 0)[:security_events] }.compact,
+      { type: LOGSTASH_TYPE, **request_fields, **self.class.event_fields(event[:payload], 0) },
       ['security_event']
     )
 

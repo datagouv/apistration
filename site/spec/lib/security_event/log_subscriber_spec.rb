@@ -21,32 +21,6 @@ RSpec.describe SecurityEvent::LogSubscriber do
     allow(LogStasher).to receive(:logger).and_return(logstash_output)
   end
 
-  context 'when emitted during a request' do
-    let(:context) do
-      {
-        security_event_actor: { email: 'user@example.com', role: 'user' },
-        SecurityEvent::REQUEST_CONTEXT_KEY => { request_id: 'request-id', ip: '203.0.113.4', method: 'DELETE', path: '/compte/se-deconnecter' }
-      }
-    end
-
-    it 'writes a dedicated line carrying the context of the request under request, away from the access log columns' do
-      emit
-
-      expect(dedicated_line).to include(
-        'type' => 'admin',
-        'tags' => ['security_event'],
-        'request' => { 'request_id' => 'request-id', 'ip' => '203.0.113.4', 'method' => 'DELETE', 'path' => '/compte/se-deconnecter' },
-        'security_events' => [logged_payload]
-      )
-    end
-
-    it 'does not touch the request line' do
-      emit
-
-      expect(LogStasher.store).not_to have_key(:security_events)
-    end
-  end
-
   it 'logs an event emitted without outcome as a success, the SIEM needing the status of every action' do
     emit
 
@@ -63,16 +37,52 @@ RSpec.describe SecurityEvent::LogSubscriber do
     end
   end
 
-  context 'when emitted without request context, as from a job run outside any request' do
-    it 'writes a dedicated line without request context' do
+  context 'when emitted during a request, outside its controller' do
+    let(:context) do
+      {
+        security_event_actor: { email: 'user@example.com', role: 'user' },
+        SecurityEvent::REQUEST_CONTEXT_KEY => {
+          request_id: 'request-id', ip: '203.0.113.4', method: 'DELETE', path: '/compte/se-deconnecter', user_agent_raw: 'Mozilla/5.0'
+        }
+      }
+    end
+
+    it 'writes a security_event line with the fields of a request line, filled from the context of the request' do
       emit
 
       expect(dedicated_line).to include(
         'type' => 'admin',
         'tags' => ['security_event'],
+        'request_id' => 'request-id',
+        'ip' => '203.0.113.4',
+        'method' => 'DELETE',
+        'path' => '/compte/se-deconnecter',
+        'user_agent_raw' => 'Mozilla/5.0',
+        'user' => { 'email' => 'user@example.com', 'role' => 'user' },
+        'controller' => nil,
+        'status' => nil,
+        'security_event_index' => 0,
         'security_events' => [logged_payload]
       )
       expect(dedicated_line).not_to have_key('request')
+    end
+  end
+
+  context 'when emitted without request context, as from a job run outside any request' do
+    it 'writes a security_event line with the fields of a request line set to null' do
+      emit
+
+      expect(dedicated_line).to include(
+        'type' => 'admin',
+        'tags' => ['security_event'],
+        'request_id' => nil,
+        'method' => nil,
+        'path' => nil,
+        'status' => nil,
+        'user' => nil,
+        'security_event_index' => 0,
+        'security_events' => [logged_payload]
+      )
     end
   end
 end

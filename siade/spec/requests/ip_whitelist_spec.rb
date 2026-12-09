@@ -97,20 +97,26 @@ RSpec.describe 'IP Whitelist', api: :entreprise do
         )
       end
 
-      it 'writes the blocked request event on its own logstash line, with the context of the request away from the access log columns' do
+      it 'writes the blocked request event on a security_event line with the fields of a request line, the controller ones null' do
         logstash_output = StringIO.new
         allow(LogStasher).to receive(:logger).and_return(Logger.new(logstash_output))
 
-        get url, headers: headers_params, env: { 'REMOTE_ADDR' => non_whitelisted_ip }
+        get url, headers: headers_params.merge('User-Agent' => 'curl'), env: { 'REMOTE_ADDR' => non_whitelisted_ip }
 
-        security_event_line = JSON.parse(logstash_output.string.lines.find { |line| line.include?('"security_event"') })
+        security_event_line = logstash_output.string.lines.map { |line| JSON.parse(line) }.select { |line| line['tags'] == ['security_event'] }.sole
         expect(security_event_line).to include(
           'type' => 'siade',
-          'tags' => ['security_event'],
-          'request' => { 'request_id' => be_present, 'ip' => non_whitelisted_ip, 'method' => 'GET', 'path' => url },
-          'security_events' => [hash_including('event' => 'api.request.blocked')]
+          'request_id' => be_present,
+          'ip' => non_whitelisted_ip,
+          'method' => 'GET',
+          'path' => url,
+          'user_agent_raw' => 'curl',
+          'controller' => nil,
+          'status' => nil,
+          'security_event_index' => 0,
+          'security_events' => [hash_including('event' => 'api.request.blocked', 'details' => hash_including('outcome' => 'denied', 'reason' => 'ip_not_allowed'))]
         )
-        expect(security_event_line.keys).not_to include('path', 'request_id')
+        expect(security_event_line).not_to have_key('request')
       end
 
       it 'rejects a token already known without querying the database' do
