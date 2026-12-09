@@ -1,0 +1,45 @@
+---
+description: 'Étudiant 1234567890D inscrit (appel par INE), année scolaire 2023 à Toulouse'
+params:
+  ine: '1234567890D'
+status: 200
+payload: |-
+  {
+    "data": {
+      "identite": {
+        "nom_naissance": "Montgomery",
+        "prenom": "Marie",
+        "date_naissance": "2001-01-03"
+      },
+      "admissions": [
+        {
+          "date_debut": "2023-09-01",
+          "date_fin": "2024-08-31",
+          "est_inscrit": true,
+          "regime_formation": {
+            "libelle": "formation initiale",
+            "code": "RF1"
+          },
+          "code_cog_insee_commune": "31555",
+          "etablissement_etudes": {
+            "uai": "0313124C",
+            "nom": "Université Toulouse Capitole"
+          },
+          "formation": {
+            "cursus": {
+              "code": "M",
+              "libelle": "Master"
+            },
+            "diplome": {
+              "code": "4000115",
+              "type": "SISE",
+              "libelle": "CHIMIE DES BIOMOLECULES : SYNTHESE, STRUCTURE ET REACTIVITE"
+            },
+            "annee_formation": 1
+          }
+        }
+      ]
+    },
+    "links": {},
+    "meta": {}
+  }
