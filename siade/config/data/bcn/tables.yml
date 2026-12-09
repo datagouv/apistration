@@ -10,3 +10,7 @@ tables:
     code: mef_stat_11
     libelle:
       - libelle_long
+    ambiguous_codes:
+      - '44110099901'
+      - '44210099901'
+      - '44310099901'
