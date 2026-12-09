@@ -4,6 +4,8 @@ RSpec.describe SDH::StatutSportif::BuildResource, type: :build_resource do
   let(:response) { instance_double(Net::HTTPOK, body:) }
   let(:body) { read_payload_file('sdh/statut_sportif/found.json') }
 
+  around { |example| Timecop.freeze(Date.new(2026, 6, 1)) { example.run } }
+
   it { is_expected.to be_a_success }
 
   describe 'resource' do
