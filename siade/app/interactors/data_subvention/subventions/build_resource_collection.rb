@@ -48,13 +48,10 @@ class DataSubvention::Subventions::BuildResourceCollection < BuildResourceCollec
   end
 
   def build_description_projets(application)
-    result = {}
-
-    result[:estimation_cout_total] = extract_nested_value(application, %w[montants total]) if application.dig('montants', 'total')
-
-    result[:projet] = (application['actions_proposee'] || []).map { |action| build_projet(action) }
-
-    result
+    {
+      estimation_cout_total: extract_nested_value(application, %w[montants total]),
+      projet: (application['actions_proposee'] || []).map { |action| build_projet(action) }
+    }
   end
 
   def build_projet(action)
@@ -95,7 +92,7 @@ class DataSubvention::Subventions::BuildResourceCollection < BuildResourceCollec
     fournisseur = safe_extract(paiement, 'ej', 'provider')
     date_mise_a_jour = safe_extract(paiement, 'ej', 'last_update')
 
-    result = {
+    {
       fournisseur:,
       date_mise_a_jour_information: date_mise_a_jour,
       jointure_demandes_et_versements: extract_value(paiement, 'versementKey'),
@@ -104,12 +101,9 @@ class DataSubvention::Subventions::BuildResourceCollection < BuildResourceCollec
       centre_financier: extract_value(paiement, 'centreFinancier'),
       domaine_fonctionnel: extract_value(paiement, 'domaineFonctionnel'),
       activitee: extract_value(paiement, 'activitee'),
-      numero_bop: extract_value(paiement, 'bop')
+      numero_bop: extract_value(paiement, 'bop'),
+      programme: build_programme(paiement)
     }
-
-    result[:programme] = build_programme(paiement) if paiement['programme'] || paiement['libelleProgramme'] || paiement['bop']
-
-    result
   end
 
   def build_programme(paiement)

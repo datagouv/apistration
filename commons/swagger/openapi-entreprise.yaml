@@ -3573,8 +3573,10 @@ paths:
                                       description: Lorsqu'il est renseigné, ce montant
                                         indique le coût global du ou des projets évalué
                                         par le déclarant afin d'informer l'instructeur
-                                        de l'ampleur du projet.
+                                        de l'ampleur du projet. Vaut null lorsque
+                                        le déclarant ne l'a pas renseigné.
                                       type: number
+                                      nullable: true
                                       example: 8500
                                     projet:
                                       title: Liste des projets et actions proposés
@@ -3755,22 +3757,27 @@ paths:
                                       programme (BOP) qui détermine la catégorie du
                                       poste de dépense de l'État.
                                     type: string
+                                    nullable: true
                                     example: '219'
                                   programme:
                                     title: Programme budgétaire
                                     description: Libellé et numéro du programme budgétaire
                                       auquel est rattaché le versement. Ces informations
                                       sont tirées du fournisseur Data Bretagne à partir
-                                      du numéro BOP du versement.
+                                      du numéro BOP du versement. L'objet est toujours
+                                      présent, ses champs valent null lorsque le versement
+                                      n'est rattaché à aucun programme.
                                     type: object
                                     properties:
                                       numero:
                                         title: Numéro de programme
                                         type: string
+                                        nullable: true
                                         example: '219'
                                       libelle:
                                         title: Nom du programme
                                         type: string
+                                        nullable: true
                                         example: Sport
                                       fournisseur:
                                         title: Fournisseur distribuant la donnée à
@@ -3778,6 +3785,7 @@ paths:
                                         description: Origine de la donnée transmise,
                                           il s'agit toujours de Data Bretagne.
                                         type: string
+                                        nullable: true
                                         example: OSIRIS
                                       date_mise_a_jour_information:
                                         title: Date de dernière mise à jour
@@ -3785,6 +3793,7 @@ paths:
                                           des informations.
                                         type: string
                                         format: date-time
+                                        nullable: true
                                         example: '2019-01-01T00:00:00.000Z'
                           required:
                           - demande_subvention
@@ -15338,6 +15347,7 @@ paths:
                                       Les intitulés les plus fréquents sont : Acte, Certificat, Procès-verbal,
                                       Statuts mis à jour, Extrait de procès-verbal, etc.
                                     type: string
+                                    nullable: true
                                     example: Procès-verbal
                                   type_decision:
                                     title: Type de décision
@@ -16903,6 +16913,9 @@ paths:
                       identite_entreprise:
                         title: Identité de l'entreprise
                         type: object
+                        description: Quand l'INPI ne transmet ni personne morale ni
+                          personne physique, toutes les clés sont présentes et valent
+                          null, sauf siren.
                         properties:
                           denomination:
                             title: Dénomination
@@ -16938,6 +16951,7 @@ paths:
                           date_immatriculation_rne:
                             title: Date d'immatriculation au RNE
                             type: string
+                            nullable: true
                             format: date
                             description: Date d'immatriculation au RNE
                             example: '2018-03-15'
@@ -17005,12 +17019,14 @@ paths:
                           nature_entreprise:
                             title: Nature de l'activité principale
                             type: string
+                            nullable: true
                             description: Nature de l'entreprise
                             enum:
                             - COMMERCIALE
                             - ARTISANALE
                             - AGRICOLE
                             - LIBERALE
+                            -
                             example: COMMERCIALE
                           forme_juridique:
                             title: Forme juridique
@@ -17018,10 +17034,12 @@ paths:
                             properties:
                               code:
                                 type: string
+                                nullable: true
                                 description: Code de la forme juridique
                                 example: '5710'
                               libelle:
                                 type: string
+                                nullable: true
                                 description: Libellé de la forme juridique
                                 example: SAS, société par actions simplifiée
                             required:
@@ -17030,6 +17048,7 @@ paths:
                           associe_unique:
                             title: Associé unique
                             type: boolean
+                            nullable: true
                             description: Indique si l'entreprise a un associé unique
                             example: false
                           activite_principales_objet_social:
@@ -17046,11 +17065,13 @@ paths:
                             properties:
                               code:
                                 type: string
+                                nullable: true
                                 description: Code APE/NAF de l'entreprise
                                 pattern: "^\\d{4}[A-Z]$"
                                 example: 6201Z
                               libelle:
                                 type: string
+                                nullable: true
                                 description: Libellé de l'activité principale associé
                                   au code
                                 example: Programmation informatique
@@ -17090,6 +17111,7 @@ paths:
                                 example: 50000.0
                               devise:
                                 type: string
+                                nullable: true
                                 description: Devise du capital social
                                 example: EUR
                             required:
@@ -17101,19 +17123,23 @@ paths:
                             properties:
                               voie:
                                 type: string
+                                nullable: true
                                 description: Numéro et voie
                                 example: 42 RUE DE L'INNOVATION
                               code_postal:
                                 type: string
+                                nullable: true
                                 description: Code postal
                                 pattern: "^\\d{5}$"
                                 example: '69003'
                               commune:
                                 type: string
+                                nullable: true
                                 description: Commune
                                 example: LYON 3E ARRONDISSEMENT
                               pays:
                                 type: string
+                                nullable: true
                                 description: Pays
                                 example: FRANCE
                               complement:
@@ -17263,19 +17289,23 @@ paths:
                               properties:
                                 voie:
                                   type: string
+                                  nullable: true
                                   description: Numéro et voie
                                   example: 42 RUE DE L'INNOVATION
                                 code_postal:
                                   type: string
+                                  nullable: true
                                   description: Code postal
                                   pattern: "^\\d{5}$"
                                   example: '69003'
                                 commune:
                                   type: string
+                                  nullable: true
                                   description: Commune
                                   example: LYON 3E ARRONDISSEMENT
                                 pays:
                                   type: string
+                                  nullable: true
                                   description: Pays
                                   example: FRANCE
                                 complement:
@@ -37560,7 +37590,6 @@ paths:
                             description: Département du service instructeur, préfecture
                               ou sous-préfecture ayant instruit la déclaration.
                             type: object
-                            nullable: true
                             properties:
                               code:
                                 title: Code du département
@@ -37628,17 +37657,19 @@ paths:
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
-                              sans année.
+                              sans année. Mois et jour à null lorsque le référentiel
+                              ne renseigne pas la date de clôture.
                             type: object
-                            nullable: true
                             properties:
                               mois:
                                 title: Mois de clôture
                                 type: integer
+                                nullable: true
                                 example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
+                                nullable: true
                                 example: 31
                             required:
                             - mois
@@ -40425,7 +40456,6 @@ paths:
                             items:
                               type: object
                               title: Certification
-                              nullable: true
                               additionalProperties: false
                               required:
                               - code

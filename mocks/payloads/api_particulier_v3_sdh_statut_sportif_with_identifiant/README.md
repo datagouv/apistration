@@ -407,3 +407,109 @@
 
   </p>
   </details>
+* [ancien_sportif.yaml](ancien_sportif.yaml)
+
+  Status `200`
+
+  Ancien sportif, sans statut actuel
+
+  <details><summary>Paramètres</summary>
+  <p>
+
+  ```json
+  {
+    "identifiant": "11223"
+  }
+  ```
+
+  </p>
+  </details>
+
+  <details><summary>Réponse API</summary>
+  <p>
+
+  ```json
+  {
+    "data": {
+      "identite": {
+        "nom_naissance": "Dupont",
+        "nom_usage": "Martin",
+        "prenoms": "Jean Claude",
+        "date_naissance": "1990-05-15",
+        "sexe": "M"
+      },
+      "est_sportif_de_haut_niveau": false,
+      "a_ete_sportif_de_haut_niveau": true,
+      "informations_statut": {
+        "periode": {
+          "date_debut_statut": null,
+          "date_fin_statut": null
+        },
+        "federation": {
+          "code_federation": null,
+          "nom_federation": null,
+          "nom_court_federation": null
+        },
+        "etablissement": {
+          "code_etablissement": null,
+          "nom_etablissement": null
+        },
+        "region": {
+          "code_region": null,
+          "nom_region": null
+        },
+        "categorie": {
+          "code_categorie": null,
+          "nom_categorie": null,
+          "valeur": null
+        },
+        "sportif_de_haut_niveau": null
+      },
+      "informations_statuts_precedents": [
+        {
+          "fiche": 789456,
+          "periode": {
+            "date_debut_statut": "2021-01-01",
+            "date_fin_statut": "2022-12-31"
+          },
+          "federation": {
+            "code_federation": "69",
+            "nom_federation": "Fédération Française de Triathlon et Disciplines Enchaînées",
+            "nom_court_federation": "TRIATHLON"
+          },
+          "etablissement": {
+            "code_etablissement": "1093",
+            "nom_etablissement": "Maison de la Performance Occitanie"
+          },
+          "region": {
+            "code_region": "76",
+            "nom_region": "Occitanie"
+          },
+          "categorie": {
+            "code_categorie": "4",
+            "nom_categorie": "Elite",
+            "valeur": "128"
+          },
+          "sportif_de_haut_niveau": true
+        }
+      ]
+    },
+    "links": {},
+    "meta": {}
+  }
+  ```
+
+  </p>
+  </details>
+
+  <details><summary>Commande cURL</summary>
+  <p>
+
+  ```bash
+  curl -H "Authorization: Bearer $token" \
+    -G -d 'recipient=13002526500013' -d 'identifiant=11223' \
+    --url "https://staging.particulier.api.gouv.fr/v3/sdh/statut_sportif/identifiant"
+  ```
+
+  </p>
+  </details>

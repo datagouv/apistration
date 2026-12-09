@@ -21037,7 +21037,7 @@ paths:
                       regime_pensionnat:
                         title: Régime de pensionnat
                         description: |
-                          Indique le régime de pensionnat de l'élève dans l'établissement. Ce champ est à "null" lorsque l'information n'est pas disponible. Les valeurs possibles sont :
+                          Indique le régime de pensionnat de l'élève dans l'établissement. Lorsque l'information n'est pas disponible, le code et le libellé sont à "null". Les valeurs possibles sont :
 
                           - 0 : Externe libre
                           - 1 : Externe surveillé
@@ -21047,7 +21047,6 @@ paths:
                           - 5 : Interne hébergé
                           - 6 : Demi-pensionnaire hors l'établissement
                         type: object
-                        nullable: true
                         properties:
                           code:
                             title: Code
@@ -21055,7 +21054,9 @@ paths:
                               1 caractère, selon la nomenclature BCN.
                             type: string
                             example: '0'
+                            nullable: true
                             enum:
+                            -
                             - '0'
                             - '1'
                             - '2'
@@ -23035,7 +23036,9 @@ paths:
                       informations_statut:
                         title: Informations du statut sportif
                         type: object
-                        description: Détails du statut sportif actuel.
+                        description: Détails du statut sportif actuel. Sans statut
+                          actuel (ancien sportif ou personne jamais inscrite en liste),
+                          l'objet et toutes ses clés sont présents et valent `null`.
                         properties:
                           periode:
                             title: Période du statut
@@ -23046,6 +23049,7 @@ paths:
                               date_debut_statut:
                                 title: Date de début du statut
                                 type: string
+                                nullable: true
                                 format: date
                                 description: Date de début du statut sportif de haut
                                   niveau.
@@ -23053,6 +23057,7 @@ paths:
                               date_fin_statut:
                                 title: Date de fin du statut
                                 type: string
+                                nullable: true
                                 format: date
                                 description: Date de fin du statut sportif de haut
                                   niveau.
@@ -23068,16 +23073,19 @@ paths:
                               code_federation:
                                 title: Code fédération
                                 type: string
+                                nullable: true
                                 description: Code de la fédération.
                                 example: '29'
                               nom_federation:
                                 title: Nom de la fédération
                                 type: string
+                                nullable: true
                                 description: Nom complet de la fédération.
                                 example: fédération française de handball
                               nom_court_federation:
                                 title: Nom court de la fédération
                                 type: string
+                                nullable: true
                                 description: Nom court de la fédération.
                                 example: HANDBALL
                             required:
@@ -23092,11 +23100,13 @@ paths:
                               code_etablissement:
                                 title: Code établissement
                                 type: string
+                                nullable: true
                                 description: Code de l'établissement.
                                 example: '2075'
                               nom_etablissement:
                                 title: Nom de l'établissement
                                 type: string
+                                nullable: true
                                 description: Nom de l'établissement.
                                 example: Maison de la Performance Nouvelle-Aquitaine
                             required:
@@ -23110,11 +23120,13 @@ paths:
                               code_region:
                                 title: Code région
                                 type: string
+                                nullable: true
                                 description: Code de la région.
                                 example: '75'
                               nom_region:
                                 title: Nom de la région
                                 type: string
+                                nullable: true
                                 description: Nom de la région.
                                 example: Nouvelle-Aquitaine
                             required:
@@ -23129,16 +23141,19 @@ paths:
                               code_categorie:
                                 title: Code catégorie
                                 type: string
+                                nullable: true
                                 description: Code de la catégorie.
                                 example: '2'
                               nom_categorie:
                                 title: Nom de la catégorie
                                 type: string
+                                nullable: true
                                 description: Nom de la catégorie.
                                 example: elite
                               valeur:
                                 title: Valeur
                                 type: string
+                                nullable: true
                                 description: Valeur associée à la catégorie.
                                 example: '4'
                             required:
@@ -23148,6 +23163,7 @@ paths:
                           sportif_de_haut_niveau:
                             title: Sportif de haut niveau
                             type: boolean
+                            nullable: true
                             description: Indique si ce statut correspond à un sportif
                               de haut niveau.
                             example: true
@@ -23220,11 +23236,13 @@ paths:
                                 code_etablissement:
                                   title: Code établissement
                                   type: string
+                                  nullable: true
                                   description: Code de l'établissement.
                                   example: '1093'
                                 nom_etablissement:
                                   title: Nom de l'établissement
                                   type: string
+                                  nullable: true
                                   description: Nom de l'établissement.
                                   example: Maison de la Performance Occitanie
                             region:
@@ -23235,11 +23253,13 @@ paths:
                                 code_region:
                                   title: Code région
                                   type: string
+                                  nullable: true
                                   description: Code de la région.
                                   example: '76'
                                 nom_region:
                                   title: Nom de la région
                                   type: string
+                                  nullable: true
                                   description: Nom de la région.
                                   example: Occitanie
                             categorie:

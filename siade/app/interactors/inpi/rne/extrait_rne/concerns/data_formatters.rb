@@ -48,9 +48,26 @@ module INPI::RNE::ExtraitRNE::Concerns::DataFormatters
   end
 
   def format_adresse(adresse, with_complement: false)
-    return nil if adresse.blank?
+    return null_adresse if adresse.blank?
 
     build_unified_address(adresse, with_complement)
+  end
+
+  def null_adresse
+    {
+      voie: nil,
+      code_postal: nil,
+      commune: nil,
+      pays: nil,
+      complement: nil
+    }
+  end
+
+  def null_leaves(value)
+    case value
+    when Hash
+      value.transform_values { |child| null_leaves(child) }
+    end
   end
 
   def format_adresse_etablissement(adresse)

@@ -100,11 +100,9 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
   def cloture_exercice
     fiscal_end_at = date(fondation['fiscalEndAt'])
 
-    return if fiscal_end_at.nil?
-
     {
-      mois: fiscal_end_at.month,
-      jour: fiscal_end_at.day
+      mois: fiscal_end_at&.month,
+      jour: fiscal_end_at&.day
     }
   end
 

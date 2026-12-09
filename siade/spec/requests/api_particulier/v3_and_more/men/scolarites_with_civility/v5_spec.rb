@@ -124,6 +124,20 @@ RSpec.describe 'MEN: Scolarites with civility', api: :particulier, type: %i[requ
             stub_men_scolarites_auth
           end
 
+          describe 'when the MEN does not know the boarding regime' do
+            before { stub_men_scolarites_perimetre_without_code_regime }
+
+            response '200', 'Scolarite trouvee sans regime de pensionnat' do
+              schema build_rswag_response(
+                attributes: SwaggerData.get('men.scolarite.v5_attributes')
+              )
+
+              run_test! do |response|
+                expect(JSON.parse(response.body)['data']['regime_pensionnat']).to eq('code' => nil, 'libelle' => nil)
+              end
+            end
+          end
+
           describe 'when found' do
             before { stub_men_scolarites_perimetre_valid }
 

@@ -4,7 +4,9 @@ module INPI::RNE::ExtraitRNE::Concerns::EntrepriseExtractor
   include INPI::RNE::ExtraitRNE::Concerns::DataFormatters
 
   def extract_entreprise
-    extract_if_personne_present({}) { build_entreprise_hash }
+    return build_entreprise_hash if personne.present?
+
+    null_leaves(build_entreprise_hash).merge(siren:)
   end
 
   def build_entreprise_hash

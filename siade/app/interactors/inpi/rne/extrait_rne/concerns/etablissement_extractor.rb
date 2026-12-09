@@ -8,7 +8,7 @@ module INPI::RNE::ExtraitRNE::Concerns::EtablissementExtractor
       [
         process_etablissement_principal,
         *process_autres_etablissements
-      ]
+      ].compact
     end
   end
 

@@ -122,3 +122,76 @@ panne, et l'endpoint n'est disponible que si tous ses FD le sont.
 
 Un appel imbriqué vers un autre FD se déclare avec `delegates_to`, ce qui
 permet de le retrouver (`grep -rn delegates_to app`).
+
+## 4. Un attribut de type `object` n'est jamais `nullable`
+
+Dans le schéma de la réponse d'un endpoint de données fournisseur (fiches
+`commons/endpoints/`, swagger généré dans `commons/swagger/`), un
+attribut `type: object` ne porte jamais
+`nullable: true`. La réponse renvoie toujours toutes les clés et
+sous-clés de l'objet : quand la donnée manque, les feuilles sont à `null`
+(ou `[]` pour un tableau), jamais l'objet entier à `null`.
+
+**Pourquoi** : le client lit `objet.cle` sans tester l'objet avant. Un
+objet à `null` casse ce code sur le seul cas où la donnée manque, souvent
+absent de ses tests. Une forme stable garde aussi les SDKs (`clients/`)
+simples : un seul type par attribut.
+
+**Précédents** :
+
+- `app/interactors/qualifelec/certificats/build_resource_collection.rb` :
+  `classification` vaut `{ code: nil, label: nil }` sans classification ;
+- `app/interactors/dgfip/liens_capitalistiques/build_resource_from_liasses_fiscales.rb`
+  (`build_date_naissance`) et
+  `app/serializers/api_entreprise/dgfip/liens_capitalistiques_serializer/v3.rb`
+  (`empty_personne_morale`) : objets aux feuilles `nil` ;
+- `app/interactors/urssaf/attestations_sociales/build_resource.rb`
+  (`empty_document_attributes`) : le document absent garde toutes ses
+  clés ;
+- `app/interactors/men/scolarites/build_resource.rb` (`regime_pensionnat`) :
+  `{ code: nil, libelle: nil }` sans code régime, ancienne exception
+  corrigée en place.
+
+**Hors champ** : les endpoints d'outillage, qui ne servent pas de donnée
+fournisseur (introspection du jeton, catalogue d'erreurs) ; leur `null`
+garde son sens propre, par exemple `delegation` de l'introspection.
+
+**Limite** : la règle ne couvre pas les clés retirées par le filtrage des
+scopes, qui disparaissent de la réponse au lieu de valoir `null`
+(règle 1 côté API Particulier, mais aussi
+`app/serializers/api_entreprise/mi/siaf/fondations_serializer/v3.rb`
+côté API Entreprise).
+
+**Exceptions** : justifiées au cas par cas, il n'y a pas de critère
+général. Les contrats publiés avant la règle se corrigent en place, sans
+nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
+
+- DataSubvention, `demande_subvention`
+  (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
+  `null` pour un versement sans demande connue
+  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:15`).
+  Exception permanente : Data.subvention reçoit des versements Chorus
+  dont il ne connaît aucune demande (Dreal, opérateurs) ; `null` y dit
+  qu'aucune demande n'existe, une demande aux feuilles `null` ferait
+  croire à un dossier vide.
+
+Restent déclarés `nullable` le temps de les corriger, sur SIAF
+associations et associations open data, en mode prochainement :
+`identite.service_instructeur`, `identite.cloture_exercice` et
+`groupement` sur les deux, `dirigeants[].personne_morale` sur
+associations seul, à mettre en conformité avant la sortie du mode
+prochainement.
+
+**Écarts connus** : code de production qui enfreint la règle sans la
+déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
+public : sujet à part, avec les SDKs. Aucun à ce jour.
+
+**Contrôle** : `spec/acceptances/open_api_nullable_objects_spec.rb`
+parcourt les swaggers générés (`commons/swagger/openapi-entreprise.yaml`
+et `openapi-particulier.yaml`) en entier, composants et
+`additionalProperties` compris, et échoue sur tout `object` `nullable`
+hors `declared_exceptions`, qui se justifient dans la liste ci-dessus,
+et hors `tooling_paths`, les endpoints d'outillage.
+Elle échoue aussi sur une exception qui n'existe plus. Elle ne voit que
+les déclarations : un objet renvoyé à `null` sans être déclaré
+`nullable` ne se voit qu'en lisant le serializer ou le `build_resource`.

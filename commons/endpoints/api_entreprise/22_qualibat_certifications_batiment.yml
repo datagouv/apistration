@@ -164,7 +164,6 @@ fiche:
                 items:
                   type: object
                   title: Certification
-                  nullable: true
                   additionalProperties: false
                   required:
                   - code

@@ -29,11 +29,10 @@ siaf:
         title: "Identité de la fondation"
         type: "object"
         properties:
-          service_instructeur: &siaf_service_instructeur
+          service_instructeur:
             title: "Service instructeur"
             description: "Département du service instructeur, préfecture ou sous-préfecture ayant instruit la déclaration."
             type: "object"
-            nullable: true
             properties:
               code:
                 title: "Code du département"
@@ -88,19 +87,20 @@ siaf:
             format: "date"
             nullable: true
             example: null
-          cloture_exercice: &siaf_cloture_exercice
+          cloture_exercice:
             title: "Clôture de l'exercice comptable"
-            description: "Jour et mois de clôture de l'exercice comptable, sans année."
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Mois et jour à null lorsque le référentiel ne renseigne pas la date de clôture."
             type: "object"
-            nullable: true
             properties:
               mois:
                 title: "Mois de clôture"
                 type: "integer"
+                nullable: true
                 example: 12
               jour:
                 title: "Jour de clôture"
                 type: "integer"
+                nullable: true
                 example: 31
           adresse_siege:
             title: "Adresse du siège de la fondation"
@@ -409,7 +409,22 @@ siaf:
             description: "Valeurs servies à ce jour : Active et Dissoute. Le référentiel métier en prévoit d'autres (suspendue, transformée, fusionnée, scindée), jamais observées ; le vocabulaire n'est donc pas figé en enum."
             type: "string"
             example: "Active"
-          service_instructeur: *siaf_service_instructeur
+          service_instructeur: &siaf_service_instructeur
+            title: "Service instructeur"
+            description: "Département du service instructeur, préfecture ou sous-préfecture ayant instruit la déclaration."
+            type: "object"
+            nullable: true
+            properties:
+              code:
+                title: "Code du département"
+                type: "string"
+                nullable: true
+                example: "21"
+              libelle:
+                title: "Libellé du département"
+                type: "string"
+                nullable: true
+                example: "Côte-d'Or"
           date_creation: &siaf_association_date_creation
             title: "Date de création de l'association"
             type: "string"
@@ -425,7 +440,20 @@ siaf:
             example: null
           duree_determinee: *siaf_duree_determinee
           date_terme: *siaf_date_terme
-          cloture_exercice: *siaf_cloture_exercice
+          cloture_exercice: &siaf_cloture_exercice
+            title: "Clôture de l'exercice comptable"
+            description: "Jour et mois de clôture de l'exercice comptable, sans année."
+            type: "object"
+            nullable: true
+            properties:
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                example: 12
+              jour:
+                title: "Jour de clôture"
+                type: "integer"
+                example: 31
           adresse_siege: &siaf_association_adresse_siege
             title: "Adresse du siège de l'association"
             type: "object"

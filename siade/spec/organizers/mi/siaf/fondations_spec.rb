@@ -99,12 +99,12 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
   end
 
-  describe 'with a fondation without siret, created for a fixed term' do
+  describe 'with a fondation without siret nor fiscal year end, created for a fixed term' do
     let(:fondation) { subject.bundled_data.data }
 
     before do
       payload = JSON.parse(read_payload_file('mi/siaf/fondations/valid.json'))
-      payload.merge!('siret' => nil, 'dueDate' => '2029-05-14T00:00:00.000Z', 'fromLineage' => nil)
+      payload.merge!('siret' => nil, 'fiscalEndAt' => nil, 'dueDate' => '2029-05-14T00:00:00.000Z', 'fromLineage' => nil)
 
       stub_siaf_fondation(body: payload.to_json)
     end
@@ -119,6 +119,10 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
 
     it 'serves an empty filiation' do
       expect(fondation.filiation).to eq([])
+    end
+
+    it 'keeps the fiscal year end with null month and day' do
+      expect(fondation.identite[:cloture_exercice]).to eq(mois: nil, jour: nil)
     end
   end
 

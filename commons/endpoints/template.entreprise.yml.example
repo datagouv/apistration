@@ -166,5 +166,6 @@ fiche:
             type: "string"
             description: "Description du champ"
             example: "valeur_exemple"
-            # nullable: true si le champ peut être null
+            # nullable: true si le champ peut être null, jamais sur un type object
+            # (règle 4 de siade/docs/development/regles_de_conception.md)
             # enum: [valeur1, valeur2] si liste de valeurs possibles
