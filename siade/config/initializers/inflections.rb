@@ -38,6 +38,7 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym 'ADEME'
   inflect.acronym 'ANTS'
   inflect.acronym 'BDF'
+  inflect.acronym 'BCN'
   inflect.acronym 'CIBTP'
   inflect.acronym 'CNAF'
   inflect.acronym 'CNAV'
