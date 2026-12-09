@@ -29,7 +29,8 @@ dsnj:
       # Premier champ de la payload
       # Toujours donner un title, type, description et example.
       # Si la liste de valeurs possibles est connue, il faut ajouter un enum.
-      # Si le champs peut être null, il faut ajouter `nullable: true`.
+      # Si le champs peut être null, il faut ajouter `nullable: true`, sauf pour un `object`, jamais nullable :
+      # ses clés sont toujours renvoyées, à null quand la donnée manque (règle 4 de regles_de_conception.md).
       statut_service_national:
         title: Statut service national
         # Les types possibles sont : string, integer, boolean, array, object

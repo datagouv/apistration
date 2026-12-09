@@ -122,3 +122,82 @@ panne, et l'endpoint n'est disponible que si tous ses FD le sont.
 
 Un appel imbriqué vers un autre FD se déclare avec `delegates_to`, ce qui
 permet de le retrouver (`grep -rn delegates_to app`).
+
+## 4. Un attribut de type `object` n'est jamais `nullable`
+
+Dans le schéma de la réponse (fiches `commons/endpoints/`, swagger généré
+dans `commons/swagger/`), un attribut `type: object` ne porte jamais
+`nullable: true`. La réponse renvoie toujours toutes les clés et
+sous-clés de l'objet : quand la donnée manque, les feuilles sont à `null`
+(ou `[]` pour un tableau), jamais l'objet entier à `null`.
+
+**Pourquoi** : le client lit `objet.cle` sans tester l'objet avant. Un
+objet à `null` casse ce code sur le seul cas où la donnée manque, souvent
+absent de ses tests. Une forme stable garde aussi les SDKs (`clients/`)
+simples : un seul type par attribut.
+
+**Précédents** :
+
+- `app/interactors/qualifelec/certificats/build_resource_collection.rb` :
+  `classification` vaut `{ code: nil, label: nil }` sans classification ;
+- `app/interactors/dgfip/liens_capitalistiques/build_resource_from_liasses_fiscales.rb`
+  (`build_date_naissance`) et
+  `app/serializers/api_entreprise/dgfip/liens_capitalistiques_serializer/v3.rb`
+  (`empty_personne_morale`) : objets aux feuilles `nil` ;
+- `app/interactors/urssaf/attestations_sociales/build_resource.rb`
+  (`empty_document_attributes`) : le document absent garde toutes ses
+  clés.
+
+**Limite** : la règle ne couvre pas les clés retirées par le filtrage des
+scopes, qui disparaissent de la réponse au lieu de valoir `null`
+(règle 1 côté API Particulier, mais aussi
+`app/serializers/api_entreprise/mi/siaf/fondations_serializer/v3.rb`
+côté API Entreprise).
+
+**Exceptions** : contrats publiés avant la règle, déclarés
+`nullable: true` et renvoyés à `null`. Changer leur forme change le
+contrat public : à corriger dans une nouvelle version, avec les SDKs.
+
+- MEN scolarités v5, `regime_pensionnat`
+  (`commons/endpoints/_swagger_shared/men.yml`, clé
+  `men.scolarite.v5_attributes.regime_pensionnat`) : `null` sans code
+  régime (`app/interactors/men/scolarites/build_resource.rb:50`) ;
+- SIAF fondations, `identite.cloture_exercice`
+  (`commons/endpoints/_swagger_shared/siaf.yml`, clé
+  `siaf.fondations.attributes.identite.properties.cloture_exercice`) :
+  `null` sans date de clôture
+  (`app/interactors/mi/siaf/fondations/build_resource.rb:103`) ;
+- DataSubvention, `demande_subvention`
+  (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
+  `null` pour un versement sans demande
+  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:15`) ;
+- introspection du jeton, `delegation`
+  (`spec/support/rswag_resources_payloads.rb`, hors fiche) : `null` hors
+  jeton éditeur avec `recipient`
+  (`app/serializers/introspection_serializer/v3.rb:60`).
+
+**Écarts connus** : code de production qui enfreint la règle sans la
+déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
+public : sujet à part, avec les SDKs.
+
+- objet à `null` déclaré non `nullable` : SDH statut sportif v3,
+  `informations_statut` (`app/interactors/sdh/statut_sportif/build_resource.rb:41`) ;
+  INPI extrait RNE, `identite_entreprise.adresse_siege_social` et
+  `etablissements[].adresse` sans adresse
+  (`app/interactors/inpi/rne/extrait_rne/concerns/data_formatters.rb:51`),
+  et `etablissements[]` qui contient `null` quand l'établissement
+  principal est fermé
+  (`app/interactors/inpi/rne/extrait_rne/concerns/etablissement_extractor.rb:17`) ;
+- clés omises hors scopes : DataSubvention `paiements[].programme` et
+  `demande_subvention.description_des_projets.estimation_cout_total`
+  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:53`
+  et `:110`) ; INPI actes et bilans, `type_acte` et `type_decision`
+  retirés par `.compact`
+  (`app/interactors/inpi/rne/actes_bilans/build_resource.rb:42`) ;
+  INPI extrait RNE, `identite_entreprise` vide sans personne
+  (`app/interactors/inpi/rne/extrait_rne/concerns/entreprise_extractor.rb:7`).
+
+**Contrôle** : aucun automatisé à ce jour. Une revue de fiche refuse
+`type: object` avec `nullable: true`. Un objet renvoyé à `null` sans être
+déclaré `nullable` ne se voit qu'en lisant le serializer ou le
+`build_resource`.
