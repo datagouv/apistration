@@ -37581,7 +37581,6 @@ paths:
                             description: Département du service instructeur, préfecture
                               ou sous-préfecture ayant instruit la déclaration.
                             type: object
-                            nullable: true
                             properties:
                               code:
                                 title: Code du département
@@ -37649,17 +37648,19 @@ paths:
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
-                              sans année.
+                              sans année. Mois et jour à null lorsque le référentiel
+                              ne renseigne pas la date de clôture.
                             type: object
-                            nullable: true
                             properties:
                               mois:
                                 title: Mois de clôture
                                 type: integer
+                                nullable: true
                                 example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
+                                nullable: true
                                 example: 31
                             required:
                             - mois

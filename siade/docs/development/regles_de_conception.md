@@ -167,11 +167,6 @@ nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
   (`commons/endpoints/_swagger_shared/men.yml`, clé
   `men.scolarite.v5_attributes.regime_pensionnat`) : `null` sans code
   régime (`app/interactors/men/scolarites/build_resource.rb:50`) ;
-- SIAF fondations, `identite.cloture_exercice`
-  (`commons/endpoints/_swagger_shared/siaf.yml`, clé
-  `siaf.fondations.attributes.identite.properties.cloture_exercice`) :
-  `null` sans date de clôture
-  (`app/interactors/mi/siaf/fondations/build_resource.rb:103`) ;
 - DataSubvention, `demande_subvention`
   (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
   `null` pour un versement sans demande connue
@@ -181,16 +176,12 @@ nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
   qu'aucune demande n'existe, une demande aux feuilles `null` ferait
   croire à un dossier vide.
 
-Deux autres cas restent déclarés `nullable` le temps de les corriger :
-
-- déclaré à tort, jamais `null` (correction de la fiche seule) :
-  SIAF fondations `identite.service_instructeur` (le builder renvoie
-  toujours un hash) ;
-- SIAF associations et associations open data, en mode prochainement :
-  `identite.service_instructeur`, `identite.cloture_exercice` et
-  `groupement` sur les deux, `dirigeants[].personne_morale` sur
-  associations seul, à mettre en conformité avant la sortie du mode
-  prochainement.
+Restent déclarés `nullable` le temps de les corriger, sur SIAF
+associations et associations open data, en mode prochainement :
+`identite.service_instructeur`, `identite.cloture_exercice` et
+`groupement` sur les deux, `dirigeants[].personne_morale` sur
+associations seul, à mettre en conformité avant la sortie du mode
+prochainement.
 
 **Écarts connus** : code de production qui enfreint la règle sans la
 déclarer, à ne pas prendre pour précédent. Le corriger change le contrat

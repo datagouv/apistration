@@ -134,6 +134,11 @@ fiche:
           déclaration n'a été enregistrée, pas que la fondation n'a reçu aucune
           subvention.
     historique: |+
+      **Clôture de l'exercice toujours servie :** lorsque le référentiel ne
+      renseigne pas la date de clôture, `identite.cloture_exercice` vaut
+      désormais `{ "mois": null, "jour": null }` au lieu de `null` : l'objet
+      garde toujours ses clés.
+
       **Retour des pièces jointes :** `documents` est de nouveau servi, filtré
       selon le type de pièce et les scopes du jeton, avec pour chaque pièce un lien
       de téléchargement (`url`). Par rapport à l'environnement de test, chaque
