@@ -159,9 +159,9 @@ scopes, qui disparaissent de la réponse au lieu de valoir `null`
 `app/serializers/api_entreprise/mi/siaf/fondations_serializer/v3.rb`
 côté API Entreprise).
 
-**Exceptions** : contrats publiés avant la règle, déclarés
-`nullable: true` et renvoyés à `null`. Changer leur forme change le
-contrat public : à corriger dans une nouvelle version, avec les SDKs.
+**Exceptions** : justifiées au cas par cas, il n'y a pas de critère
+général. Les contrats publiés avant la règle se corrigent en place, sans
+nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
 
 - MEN scolarités v5, `regime_pensionnat`
   (`commons/endpoints/_swagger_shared/men.yml`, clé
@@ -174,8 +174,12 @@ contrat public : à corriger dans une nouvelle version, avec les SDKs.
   (`app/interactors/mi/siaf/fondations/build_resource.rb:103`) ;
 - DataSubvention, `demande_subvention`
   (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
-  `null` pour un versement sans demande
+  `null` pour un versement sans demande connue
   (`app/interactors/data_subvention/subventions/build_resource_collection.rb:15`).
+  Exception permanente : Data.subvention reçoit des versements Chorus
+  dont il ne connaît aucune demande (Dreal, opérateurs) ; `null` y dit
+  qu'aucune demande n'existe, une demande aux feuilles `null` ferait
+  croire à un dossier vide.
 
 Deux autres cas restent déclarés `nullable` le temps de les corriger :
 
