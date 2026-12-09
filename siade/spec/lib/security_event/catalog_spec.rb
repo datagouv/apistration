@@ -41,4 +41,10 @@ RSpec.describe SecurityEvent, '.catalog' do
 
     expect(masked_keys).to be_empty
   end
+
+  it 'declares the fields of every target type' do
+    target_types = siade_events.values.pluck('target_type').uniq
+
+    expect(target_types - catalog['target_types'].keys).to be_empty
+  end
 end

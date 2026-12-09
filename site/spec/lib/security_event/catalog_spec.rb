@@ -73,4 +73,10 @@ RSpec.describe SecurityEvent, '.catalog' do
       expect(declaration['actor_types']).to include('editor', 'admin'), name
     end
   end
+
+  it 'declares the fields of every target type' do
+    target_types = catalog['events'].values.pluck('target_type').uniq
+
+    expect(target_types - catalog['target_types'].keys).to be_empty
+  end
 end

@@ -25,6 +25,15 @@ common_details:
   - impersonated_by
   - catalog_error
 
+target_types:
+  user: [id]
+  editor: [id]
+  authorization_request: [id]
+  token: [id]
+  editor_token: [id]
+  editor_delegation: [id]
+  endpoint: [id]
+
 events:
   auth.login.attempted:
     criticality: notable
