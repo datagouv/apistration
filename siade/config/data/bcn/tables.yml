@@ -1,0 +1,16 @@
+source_folder_id: 61f6e03a-0ce2-4f5a-8116-ec65bd8dc8d1
+
+tables:
+  n_diplome_sise:
+    code: diplome_sise
+    libelle:
+      - libelle_intitule_1
+      - libelle_intitule_2
+  v_mef_stat_11:
+    code: mef_stat_11
+    libelle:
+      - libelle_long
+    ambiguous_codes:
+      - '44110099901'
+      - '44210099901'
+      - '44310099901'

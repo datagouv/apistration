@@ -1,0 +1,20 @@
+#!/usr/bin/env ruby
+
+if ARGV.empty? || ARGV.size > 2
+  warn 'Usage: bin/import_bcn <table> [export.csv]'
+  exit 1
+end
+
+require_relative '../config/environment'
+
+table_name, export_path = ARGV
+export = export_path ? File.binread(export_path) : BCN::SourceFolder.new.download(BCN::Table.new(table_name).source_filename)
+
+begin
+  report = BCN::Import.new(table_name, export).call
+rescue BCN::Import::Refused => e
+  warn "Refused: #{e.message}"
+  exit 1
+end
+
+puts report
