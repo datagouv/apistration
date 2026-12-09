@@ -7,7 +7,8 @@ class User::TrackRoleRevocation < ApplicationOrganizer
       {
         role: context.role,
         datapass_id: context.authorization_request.external_id,
-        replacement_user_id: context.user.id
+        replacement_user_id: context.user.id,
+        replacement_user_email: context.user.email
       }
     },
     only_if: ->(context) { context.previous_user.present? }

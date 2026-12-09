@@ -40,7 +40,7 @@ plus la ligne `request` du contrôleur d'erreur, avec son propre `user`.
 | `ip` | IP du client, en clair |
 | `user_agent_raw` | user agent brut |
 | `parameters` | paramètres de la requête, filtrés (secrets masqués, webhooks DataPass v2 réduits à `event`, `model_type`, `model_id`, `fired_at`) |
-| `user` | site seulement : `{email, role}` de l'identité sous laquelle tourne la requête, voir plus bas |
+| `user` | site seulement : `{email, role}` de l'identité sous laquelle tourne la requête, plus `editor_name` et `editor_siret` pour un membre d'éditeur, voir plus bas |
 | `security_event_index` | rang de l'event dans la requête, à partir de 0 |
 | `security_events` | tableau d'un seul event : `event`, `actor`, `target`, `details` |
 | `source`, `@timestamp`, `@version` | ajoutés par logstasher, `@timestamp` à l'écriture de chaque ligne : les N lignes d'une requête peuvent différer de quelques millisecondes |
@@ -62,10 +62,22 @@ celle où la session expire devient `anonymous` (l'event
 
 `actor` est l'auteur de l'action de l'event et peut différer de `user` :
 sur un login refusé, `user` est `anonymous` et `actor` la personne qui a
-tenté de se connecter.
+tenté de se connecter. Comme `user`, il porte `editor_name` et
+`editor_siret` quand la personne est membre d'un éditeur (`actor_fields`
+au catalogue).
 
 siade n'a pas de `user` : l'acteur y est toujours le client API
 (`api_client`), identifié par ses champs d'appel.
+
+### `target`
+
+`type` et `id` (interne), plus des identifiants lisibles selon le type,
+déclarés sous `target_types` au catalogue, pour identifier la cible sans
+lire `details` : `email` d'un `user`, `name` et `siret` d'un `editor`,
+`datapass_id` d'une `authorization_request` ou d'un `token`,
+`editor_name` et `editor_siret` d'un `editor_token`, les deux plus
+`datapass_id` d'une `editor_delegation`. Un champ inconnu
+(SIRET absent, token illisible) est omis.
 
 ### `details.outcome`
 
@@ -99,7 +111,7 @@ d'index 0 à 4 (`integration.datapass_webhook.received`, trois
     {
       "event": "integration.datapass_webhook.received",
       "actor": {"email": null, "role": "datapass"},
-      "target": {"type": "authorization_request", "id": null},
+      "target": {"type": "authorization_request", "id": null, "datapass_id": "1"},
       "details": {"outcome": "success", "webhook_event": "approve", "fired_at": "2026-12-09T11:33:05.000+01:00", "datapass_id": "1"}
     }
   ],
@@ -132,7 +144,7 @@ Appel siade refusé par Rack::Attack (IP hors liste du token) :
     {
       "event": "api.request.blocked",
       "actor": {"email": null, "role": "api_client"},
-      "target": {"type": "token", "id": "aec3e113-65db-4809-becb-0d018935c676"},
+      "target": {"type": "token", "id": "aec3e113-65db-4809-becb-0d018935c676", "datapass_id": "4242"},
       "details": {"outcome": "denied", "reason": "ip_not_allowed", "rule": "IP whitelist", "jti": "aec3e113-65db-4809-becb-0d018935c676", "credential_type": "token", "datapass_id": "4242", "ip": "8.8.8.8", "method": "GET", "path": "/v3/opqibi/unites_legales/123456789/certification_ingenierie", "user_agent": "curl/8.0"}
     }
   ],

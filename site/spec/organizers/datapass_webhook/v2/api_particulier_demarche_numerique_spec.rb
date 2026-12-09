@@ -46,7 +46,7 @@ RSpec.describe DatapassWebhook::V2::APIParticulierDemarcheNumerique, type: :inte
 
   it 'emits the creation of the token by DataPass' do
     expect { subject }.to emit_security_event('token.api_token.created').with(
-      target: { type: 'token', id: kind_of(String) },
+      target: { type: 'token', id: kind_of(String), datapass_id: datapass_webhook_params['model_id'].to_s },
       details: hash_including(source: 'datapass_webhook', scopes: ['cnaf_quotient_familial'])
     )
   end

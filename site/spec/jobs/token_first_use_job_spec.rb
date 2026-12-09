@@ -14,7 +14,7 @@ RSpec.describe TokenFirstUseJob do
     it 'emits the first use at the time of the earliest call, with the DataPass id' do
       expect { perform }.to emit_security_event('token.api_token.first_used').with(
         actor: { email: nil, role: 'api_client' },
-        target: { type: 'token', id: token.id },
+        target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
         details: { first_used_at: be_within(1.second).of(8.minutes.ago), datapass_id: token.authorization_request.external_id }
       )
     end
@@ -68,7 +68,7 @@ RSpec.describe TokenFirstUseJob do
     create(:access_log, token: replacement_token, timestamp: 1.minute.from_now)
 
     expect { perform }.to emit_security_event('token.api_token.first_used').with(
-      target: { type: 'token', id: replacement_token.id }
+      target: { type: 'token', id: replacement_token.id, datapass_id: replacement_token.authorization_request.external_id }
     )
   end
 

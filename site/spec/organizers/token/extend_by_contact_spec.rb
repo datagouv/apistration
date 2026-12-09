@@ -19,7 +19,7 @@ RSpec.describe Token::ExtendByContact do
 
     it 'emits the prolongation of the token by a contact' do
       expect { extend_token }.to emit_security_event('token.api_token.prolonged').with(
-        target: { type: 'token', id: token.id },
+        target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
         details: {
           source: 'contact',
           datapass_id: authorization_request.external_id,

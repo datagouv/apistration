@@ -90,14 +90,15 @@ RSpec.describe 'Editor: authorization requests', app: :api_entreprise do
 
         it 'emits one reveal of every token listed on the page' do
           expect { visit editor_authorization_requests_path }.to emit_security_event('token.api_token.revealed').with(
-            actor: { email: user.email, role: 'editor' },
+            actor: { email: user.email, role: 'editor', editor_name: editor.name },
             target: { type: 'token', id: nil },
             details: {
               surface: 'editor_list',
               jtis: match_array(valid_authorization_requests.map { |authorization_request| authorization_request.latest_active_token.id }),
               datapass_ids: match_array(valid_authorization_requests.map(&:external_id)),
               count: 2,
-              editor_id: editor.id
+              editor_id: editor.id,
+              editor_name: editor.name
             }
           )
         end

@@ -30,7 +30,7 @@ RSpec.describe DatapassWebhook::ArchiveCurrentAuthorizationRequest, type: :inter
       create(:editor_delegation, authorization_request:, revoked_at: 1.day.ago)
 
       expect { subject }.to emit_security_event('delegation.editor.revoked').with(
-        target: { type: 'editor_delegation', id: delegation.id },
+        target: { type: 'editor_delegation', id: delegation.id, datapass_id: delegation.authorization_request.external_id, editor_name: delegation.editor.name },
         details: { source: 'datapass_archive', editor_id: delegation.editor_id, datapass_id: authorization_request.external_id }
       )
     end

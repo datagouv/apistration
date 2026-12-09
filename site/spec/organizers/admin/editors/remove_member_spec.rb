@@ -29,8 +29,8 @@ RSpec.describe Admin::Editors::RemoveMember, type: :organizer do
     it 'emits an editor membership change detaching the user' do
       expect { result }.to emit_security_event('access.editor_membership.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'user', id: user.id },
-        details: { previous_editor_id: editor.id }
+        target: { type: 'user', id: user.id, email: user.email },
+        details: { previous_editor_id: editor.id, previous_editor_name: editor.name }
       )
     end
   end

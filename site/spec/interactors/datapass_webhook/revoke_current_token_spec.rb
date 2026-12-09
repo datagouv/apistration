@@ -37,7 +37,7 @@ RSpec.describe DatapassWebhook::RevokeCurrentToken, type: :interactor do
 
     it 'emits a token revocation effective now' do
       expect { subject }.to emit_security_event('token.api_token.revoked').with(
-        target: { type: 'token', id: token.id },
+        target: { type: 'token', id: token.id, datapass_id: authorization_request.external_id },
         details: { datapass_id: authorization_request.external_id, blacklisted_at: be_within(1.minute).of(Time.zone.now) }
       )
     end
@@ -58,7 +58,7 @@ RSpec.describe DatapassWebhook::RevokeCurrentToken, type: :interactor do
       delegation = create(:editor_delegation, authorization_request:)
 
       expect { subject }.to emit_security_event('delegation.editor.revoked').with(
-        target: { type: 'editor_delegation', id: delegation.id },
+        target: { type: 'editor_delegation', id: delegation.id, datapass_id: delegation.authorization_request.external_id, editor_name: delegation.editor.name },
         details: { source: 'datapass_revoke', editor_id: delegation.editor_id, datapass_id: authorization_request.external_id }
       )
     end

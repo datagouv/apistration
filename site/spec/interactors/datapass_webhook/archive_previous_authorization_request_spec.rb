@@ -28,7 +28,7 @@ RSpec.describe DatapassWebhook::ArchivePreviousAuthorizationRequest, type: :inte
         delegation = create(:editor_delegation, authorization_request: AuthorizationRequest.find_by(external_id: previous_external_id))
 
         expect { subject }.to emit_security_event('delegation.editor.revoked').with(
-          target: { type: 'editor_delegation', id: delegation.id },
+          target: { type: 'editor_delegation', id: delegation.id, datapass_id: delegation.authorization_request.external_id, editor_name: delegation.editor.name },
           details: hash_including(source: 'datapass_archive', datapass_id: previous_external_id)
         )
       end

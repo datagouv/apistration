@@ -25,7 +25,7 @@ RSpec.describe User::ProconnectSignIn, type: :organizer do
     it 'emits a successful login attempt' do
       expect { sign_in }.to emit_security_event('auth.login.attempted').with(
         actor: { email: user.email, role: 'user' },
-        target: { type: 'user', id: user.id },
+        target: { type: 'user', id: user.id, email: user.email },
         details: { method: 'proconnect', idp: 'idp-uuid', mfa: true, acr: }
       )
     end
@@ -44,7 +44,7 @@ RSpec.describe User::ProconnectSignIn, type: :organizer do
     it 'emits a denied login attempt rather than a successful one' do
       expect { sign_in }.to emit_security_event('auth.login.attempted').with(
         actor: { email: 'not-an-email', role: 'anonymous' },
-        target: { type: 'user', id: nil },
+        target: { type: 'user', id: nil, email: 'not-an-email' },
         details: hash_including(outcome: 'denied', reason: 'invalid_identity')
       )
     end

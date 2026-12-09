@@ -101,7 +101,7 @@ RSpec.describe SecurityEvent::Track, type: :interactor do
 
   it 'emits the declared event on the target found in the context' do
     expect { TrackedSignIn.call(user:) }.to emit_security_event('auth.login.attempted').with(
-      target: { type: 'user', id: user.id },
+      target: { type: 'user', id: user.id, email: user.email },
       details: { method: 'proconnect' }
     )
   end

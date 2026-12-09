@@ -47,6 +47,7 @@ RSpec.describe API::DatapassWebhooksController do
       it 'emits a denied webhook reception from an anonymous sender' do
         expect { subject }.to emit_security_event('integration.datapass_webhook.received').with(
           actor: { email: nil, role: 'anonymous' },
+          target: { type: 'authorization_request', id: nil, datapass_id: '9001' },
           details: hash_including(webhook_event: 'refused', datapass_id: '9001', reason: 'invalid_signature', outcome: 'denied')
         )
       end
@@ -63,18 +64,20 @@ RSpec.describe API::DatapassWebhooksController do
 
     context 'with a valid hub signature approving an authorization request' do
       subject do
-        post :api_entreprise, params: build(:datapass_webhook, event: 'approve')
+        post :api_entreprise, params: webhook
       end
+
+      let(:webhook) { build(:datapass_webhook, event: 'approve') }
 
       before do
         allow_any_instance_of(HubSignature).to receive(:valid?).and_return(true) # rubocop:todo RSpec/AnyInstance
         stub_brevo_contacts_upsert
       end
 
-      it 'emits the webhook reception by DataPass' do
+      it 'emits the webhook reception by DataPass, with the DataPass id of the demande' do
         expect { subject }.to emit_security_event('integration.datapass_webhook.received').with(
           actor: { email: nil, role: 'datapass' },
-          target: { type: 'authorization_request', id: nil },
+          target: { type: 'authorization_request', id: nil, datapass_id: webhook['data']['pass']['id'].to_s },
           details: hash_including(webhook_event: 'approve', fired_at: kind_of(ActiveSupport::TimeWithZone))
         )
       end

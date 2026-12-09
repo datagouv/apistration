@@ -113,13 +113,13 @@ RSpec.describe DatapassWebhook::FindOrCreateAuthorizationRequest, type: :interac
           expect(events.select { |event| event.dig(:details, :role) == 'demandeur' }).to contain_exactly(
             hash_including(
               event: 'access.role.granted',
-              target: { type: 'user', id: new_demandeur.id },
-              details: { role: 'demandeur', datapass_id: authorization_id, replaced_user_id: previous_demandeur.id }
+              target: { type: 'user', id: new_demandeur.id, email: new_demandeur.email },
+              details: { role: 'demandeur', datapass_id: authorization_id, replaced_user_id: previous_demandeur.id, replaced_user_email: previous_demandeur.email }
             ),
             hash_including(
               event: 'access.role.revoked',
-              target: { type: 'user', id: previous_demandeur.id },
-              details: { role: 'demandeur', datapass_id: authorization_id, replacement_user_id: new_demandeur.id }
+              target: { type: 'user', id: previous_demandeur.id, email: previous_demandeur.email },
+              details: { role: 'demandeur', datapass_id: authorization_id, replacement_user_id: new_demandeur.id, replacement_user_email: new_demandeur.email }
             )
           )
         end

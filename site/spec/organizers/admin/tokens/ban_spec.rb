@@ -37,7 +37,7 @@ RSpec.describe Admin::Tokens::Ban, type: :organizer do
       it 'emits a ban effective in a month, with the DataPass id' do
         expect { subject }.to emit_security_event('token.api_token.banned').with(
           actor: { email: admin.email, role: 'admin' },
-          target: { type: 'token', id: token.id },
+          target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
           details: { blacklisted_at: be_within(1.minute).of(1.month.from_now), datapass_id: authorization_request.external_id }
         )
       end

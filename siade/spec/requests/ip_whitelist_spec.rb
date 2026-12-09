@@ -84,9 +84,9 @@ RSpec.describe 'IP Whitelist', api: :entreprise do
         expect(response).to have_http_status(:forbidden)
       end
 
-      it 'emits a request blocked outside the allowed IPs, naming the token' do
+      it 'emits a request blocked outside the allowed IPs, naming the token and its DataPass id' do
         expect { get url, headers: headers_params, env: { 'REMOTE_ADDR' => non_whitelisted_ip } }.to emit_security_event('api.request.blocked').with(
-          target: { type: 'token', id: token_record.id },
+          target: { type: 'token', id: token_record.id, datapass_id: '4242' },
           details: hash_including(
             reason: 'ip_not_allowed',
             jti: token_record.id,

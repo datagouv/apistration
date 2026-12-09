@@ -14,7 +14,7 @@ RSpec.describe 'Admin: editor use cases', app: :api_particulier do
 
     expect { click_on 'Enregistrer' }.to emit_security_event('access.editor_config.changed').with(
       actor: { email: admin.email, role: 'admin' },
-      target: { type: 'editor', id: editor.id },
+      target: { type: 'editor', id: editor.id, name: editor.name },
       details: { changed_settings: %w[form_uids], before: { 'form_uids' => [] }, after: { 'form_uids' => %w[api-particulier-umad] } }
     )
 
@@ -36,7 +36,7 @@ RSpec.describe 'Admin: editor use cases', app: :api_particulier do
 
       expect { click_on 'Enregistrer' }.to emit_security_event('access.editor_config.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'editor', id: editor.id },
+        target: { type: 'editor', id: editor.id, name: editor.name },
         details: { changed_settings: %w[form_uids], before: { 'form_uids' => %w[api-particulier-umad] }, after: { 'form_uids' => %w[api-particulier-umad-v2] } }
       )
       expect(AdminActivity.last.before_attributes).to include('form_uid' => 'api-particulier-umad')
@@ -65,7 +65,7 @@ RSpec.describe 'Admin: editor use cases', app: :api_particulier do
 
       expect { within('#editor-profile-use_cases-panel') { click_on 'Retirer' } }.to emit_security_event('access.editor_config.changed').with(
         actor: { email: admin.email, role: 'admin' },
-        target: { type: 'editor', id: editor.id },
+        target: { type: 'editor', id: editor.id, name: editor.name },
         details: { changed_settings: %w[form_uids], before: { 'form_uids' => %w[api-particulier-umad] }, after: { 'form_uids' => [] } }
       )
       expect(AdminActivity.last).to have_attributes(name: 'editor_use_case_removed', after_attributes: {})

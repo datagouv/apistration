@@ -94,8 +94,15 @@ depuis un contrôleur ni un modèle.
   tournent même si l'étape échoue ou lève, pour qu'une action déjà
   écrite en base ne perde pas son event. Chacun n'émet que si son action
   a eu lieu (`only_if:`).
+- La cible porte, à côté de son `id`, les identifiants lisibles de son
+  type (`SecurityEvent::Target`, déclarés sous `target_types` au
+  catalogue) : email d'un user, nom et SIRET d'un éditeur, DataPass ID
+  d'une demande ou d'un token. `target_fields:` (lambda sur le contexte)
+  complète une cible sans record, comme le webhook DataPass.
 - L'acteur par défaut est l'utilisateur de la requête (posé dans
-  `ApplicationController`) ; `actor:` prend un lambda sinon.
+  `ApplicationController`) ; `actor:` prend un lambda sinon. Membre d'un
+  éditeur, il porte aussi `editor_name` et `editor_siret`
+  (`actor_fields` au catalogue).
 - Format des lignes, contrat avec le CISRT :
   `commons/security_events_log_format.md`.
 - Une requête qui émet des events écrit une ligne logstash de requête

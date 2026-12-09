@@ -1,6 +1,7 @@
 class JwtUser
   attr_reader :id, :jti, :scopes, :iat, :siret, :exp, :mcp,
     :rate_limit_per_minute, :allowed_ips, :editor_token_allowed_ips, :editor_allowed_ips, :editor_id,
+    :editor_name, :editor_siret,
     :authorization_request_id, :datapass_id, :throttle_overrides
 
   def self.debugger_id
@@ -13,7 +14,8 @@ class JwtUser
 
   def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted: false, siret: nil, mcp: false,
                  rate_limit_per_minute: nil, allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
-                 editor_id: nil, authorization_request_id: nil, datapass_id: nil, throttle_overrides: nil)
+                 editor_id: nil, editor_name: nil, editor_siret: nil,
+                 authorization_request_id: nil, datapass_id: nil, throttle_overrides: nil)
     @id = uid
     @scopes = scopes
     @jti = jti
@@ -24,7 +26,7 @@ class JwtUser
     @mcp = mcp
     @rate_limit_per_minute = rate_limit_per_minute
     @throttle_overrides = throttle_overrides || {}
-    @editor_id = editor_id
+    assign_editor(editor_id:, editor_name:, editor_siret:)
     @authorization_request_id = authorization_request_id
     @datapass_id = datapass_id
     assign_ip_allowlists(allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
@@ -146,9 +148,17 @@ class JwtUser
       siret:,
       mcp: mcp?,
       editor_id:,
+      editor_name:,
+      editor_siret:,
       editor_token_allowed_ips:,
       editor_allowed_ips:
     }
+  end
+
+  def assign_editor(editor_id:, editor_name:, editor_siret:)
+    @editor_id = editor_id
+    @editor_name = editor_name
+    @editor_siret = editor_siret
   end
 
   def assign_ip_allowlists(allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)

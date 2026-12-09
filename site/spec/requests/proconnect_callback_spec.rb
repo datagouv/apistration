@@ -66,7 +66,7 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
           {
             'event' => 'auth.login.attempted',
             'actor' => { 'email' => user.email, 'role' => 'user' },
-            'target' => { 'type' => 'user', 'id' => user.id },
+            'target' => { 'type' => 'user', 'id' => user.id, 'email' => user.email },
             'details' => { 'outcome' => 'success', 'method' => 'proconnect', 'idp' => 'idp-uuid', 'mfa' => true, 'acr' => 'eidas1-mfa' }
           }
         ]

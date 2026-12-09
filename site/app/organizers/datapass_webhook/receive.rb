@@ -5,6 +5,7 @@ class DatapassWebhook::Receive < ApplicationOrganizer
 
   tracks_security_event 'integration.datapass_webhook.received',
     target: :authorization_request,
+    target_fields: ->(context) { { datapass_id: bounded(context.datapass_id) } },
     actor: ->(context) { SecurityEvent::DATAPASS_ACTOR unless context.failure? },
     computed_details: ->(context) { reception_details(context) }
 

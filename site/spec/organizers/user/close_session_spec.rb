@@ -5,7 +5,7 @@ RSpec.describe User::CloseSession, type: :organizer do
 
   it 'emits a closed session security event with its reason' do
     expect { described_class.call(user:, reason: 'logout') }.to emit_security_event('auth.session.closed').with(
-      target: { type: 'user', id: user.id },
+      target: { type: 'user', id: user.id, email: user.email },
       details: { reason: 'logout' }
     )
   end

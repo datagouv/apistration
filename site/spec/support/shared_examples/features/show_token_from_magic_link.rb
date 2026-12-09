@@ -43,7 +43,7 @@ RSpec.shared_examples 'a show token from magic link feature' do |magic_link_path
       it 'emits an anonymous access to the shared token' do
         expect { subject }.to emit_security_event('token.api_token.shared_link_accessed').with(
           actor: { email: nil, role: 'anonymous' },
-          target: { type: 'token', id: token.id },
+          target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
           details: { datapass_id: token.authorization_request.external_id, expires_at: be_within(1.second).of(magic_link.expires_at) }
         )
       end
@@ -87,7 +87,7 @@ RSpec.shared_examples 'a show token from magic link feature' do |magic_link_path
 
       it 'emits a denied access to an expired shared link' do
         expect { subject }.to emit_security_event('token.api_token.shared_link_accessed').with(
-          target: { type: 'token', id: token.id },
+          target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
           details: hash_including(reason: 'expired', outcome: 'denied')
         )
       end

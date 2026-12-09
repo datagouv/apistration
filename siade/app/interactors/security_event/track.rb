@@ -14,8 +14,15 @@ class SecurityEvent::Track < ApplicationInteractor
   def target
     {
       type: context.security_event_target_type&.call(context) || SecurityEvent.catalog.dig('events', context.security_event_name, 'target_type'),
-      id: context.security_event_target_id.call(context)
+      id: context.security_event_target_id.call(context),
+      **target_fields
     }
+  end
+
+  def target_fields
+    return {} if context.security_event_target_fields.nil?
+
+    context.security_event_target_fields.call(context).compact
   end
 
   def details

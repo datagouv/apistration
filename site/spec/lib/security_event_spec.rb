@@ -106,6 +106,18 @@ RSpec.describe SecurityEvent do
       }.to raise_error(ActiveSupport::ErrorReporter::UnexpectedError, /password/)
     end
 
+    it 'raises on an undeclared target field' do
+      expect {
+        described_class.emit('auth.session.closed', target: { type: 'user', id: 1, phone: '0600000000' })
+      }.to raise_error(ActiveSupport::ErrorReporter::UnexpectedError, /phone/)
+    end
+
+    it 'raises on an undeclared target type' do
+      expect {
+        described_class.emit('auth.session.closed', target: { type: 'organization', id: 1 })
+      }.to raise_error(ActiveSupport::ErrorReporter::UnexpectedError, /organization/)
+    end
+
     context 'when unexpected errors are only reported' do
       before { allow(Rails.error).to receive(:unexpected) }
 
@@ -126,6 +138,12 @@ RSpec.describe SecurityEvent do
 
     it 'tags editor members' do
       expect(described_class.actor_for(create(:user, :editor))).to include(role: 'editor')
+    end
+
+    it 'names the editor of its members by name and SIRET' do
+      editor = create(:editor, name: 'Logiciel Mairie', siret: '12345678901234')
+
+      expect(described_class.actor_for(create(:user, editor:))).to include(editor_name: 'Logiciel Mairie', editor_siret: '12345678901234')
     end
 
     it 'tags other users as user' do

@@ -68,7 +68,7 @@ RSpec.shared_examples 'a token magic link creation feature' do |options = {}|
         it 'emits a token sharing by the demandeur, flagging an address outside the organization' do
           expect { subject }.to emit_security_event('token.api_token.shared').with(
             actor: { email: user.email, role: 'user' },
-            target: { type: 'token', id: token.id },
+            target: { type: 'token', id: token.id, datapass_id: token.authorization_request.external_id },
             details: {
               recipient_email_domain: 'email.com',
               recipient_webmail: false,
