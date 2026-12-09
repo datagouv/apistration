@@ -61,7 +61,7 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
       callback
 
       expect(login_attempt_line).to include(
-        'request' => hash_including('ip' => '203.0.113.4'),
+        'ip' => '203.0.113.4',
         'security_events' => [
           {
             'event' => 'auth.login.attempted',

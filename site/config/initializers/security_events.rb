@@ -9,4 +9,10 @@ Rails.application.config.after_initialize do
   Rails.event.subscribe(SecurityEvent::LogSubscriber.new) do |event|
     event[:name] == SecurityEvent::NOTIFICATION_NAME
   end
+
+  if LogStasher.enabled
+    ActiveSupport::Notifications.subscribe('start_processing.action_controller') do
+      SecurityEvent::LogSubscriber.open_request_line
+    end
+  end
 end

@@ -96,12 +96,16 @@ depuis un contrôleur ni un modèle.
   a eu lieu (`only_if:`).
 - L'acteur par défaut est l'utilisateur de la requête (posé dans
   `ApplicationController`) ; `actor:` prend un lambda sinon.
-- Chaque event a sa propre ligne logstash (tag `security_event`), dont
-  `security_events` ne contient que lui : le SIEM du CISRT ne lit que
-  `security_events[0]`. Émis pendant une requête, il porte sous
-  `request` son `request_id`, `ip`, `method` et `path`, posés par
-  `SecurityEventRequestContext` ; jamais au premier niveau, où côté
-  siade fluentd en ferait une ligne d'`access_logs`.
+- Une requête qui émet des events écrit une ligne logstash de requête
+  complète par event, répétée par `SecurityEventRequestLine` (prepend
+  sur `process_action` de logstasher) : identiques sauf
+  `security_event_index` (0 à N-1) et `security_events`, qui ne contient
+  que cet event (le SIEM du CISRT ne lit que `security_events[0]`). Sans
+  event, la requête garde sa ligne unique, sans ces champs. Chaque ligne
+  de requête porte `user` (`SecurityEvent.request_actor`).
+- Hors contrôleur (job), l'event a sa propre ligne (tag
+  `security_event`), avec sous `request` le contexte posé par
+  `SecurityEventRequestContext` quand il y en a un.
 - Garde-fou : `spec/lib/security_event/catalog_spec.rb` échoue si un event
   tracké est absent du catalogue (et inversement), si un organizer ne
   termine pas par `SecurityEvent::Track`, ou si `SecurityEvent.emit` est
