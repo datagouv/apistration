@@ -17,6 +17,7 @@ RSpec.describe Rack::Attack do
         actor: { email: nil, role: 'api_client' },
         target: { type: 'token', id: nil },
         details: {
+          outcome: 'denied',
           reason: 'throttled',
           rule: 'insee/unites_legales',
           ip: '1.2.3.4',

@@ -13,6 +13,7 @@ RSpec.describe SecurityEvent::LogSubscriber do
       details: { reason: 'logout' }
     }
   end
+  let(:logged_payload) { payload.deep_merge(details: { outcome: 'success' }).deep_stringify_keys }
   let(:logstash_output) { StringIO.new }
   let(:dedicated_line) { JSON.parse(logstash_output.string) }
 
@@ -35,7 +36,7 @@ RSpec.describe SecurityEvent::LogSubscriber do
         'type' => 'admin',
         'tags' => ['security_event'],
         'request' => { 'request_id' => 'request-id', 'ip' => '203.0.113.4', 'method' => 'DELETE', 'path' => '/compte/se-deconnecter' },
-        'security_events' => [payload.deep_stringify_keys]
+        'security_events' => [logged_payload]
       )
     end
 
@@ -46,6 +47,22 @@ RSpec.describe SecurityEvent::LogSubscriber do
     end
   end
 
+  it 'logs an event emitted without outcome as a success, the SIEM needing the status of every action' do
+    emit
+
+    expect(dedicated_line['security_events'].sole['details']).to eq('outcome' => 'success', 'reason' => 'logout')
+  end
+
+  context 'when the event was denied' do
+    let(:payload) { super().merge(details: { reason: 'mfa_missing', outcome: 'denied' }) }
+
+    it 'keeps the denied outcome and its reason' do
+      emit
+
+      expect(dedicated_line['security_events'].sole['details']).to eq('outcome' => 'denied', 'reason' => 'mfa_missing')
+    end
+  end
+
   context 'when emitted without request context, as from a job run outside any request' do
     it 'writes a dedicated line without request context' do
       emit
@@ -53,7 +70,7 @@ RSpec.describe SecurityEvent::LogSubscriber do
       expect(dedicated_line).to include(
         'type' => 'admin',
         'tags' => ['security_event'],
-        'security_events' => [payload.deep_stringify_keys]
+        'security_events' => [logged_payload]
       )
       expect(dedicated_line).not_to have_key('request')
     end

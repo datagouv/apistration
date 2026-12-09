@@ -17,6 +17,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
     user = resolved_user(request)
 
     {
+      outcome: 'denied',
       reason: reason(request.env),
       rule: request.env['rack.attack.matched'],
       **credential_details(user, request.env[UserResolutionMiddleware::DELEGATION_ENV_KEY]),
