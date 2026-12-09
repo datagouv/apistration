@@ -38,15 +38,26 @@ class SDH::StatutSportif::BuildResource < BuildResource
   end
 
   def informations_statut
-    return unless current_fiche_haut_niveau
+    return empty_informations_statut unless current_fiche_haut_niveau
 
     {
-      periode:,
-      federation:,
+      periode: periode_for_fiche(current_fiche_haut_niveau),
+      federation: federation_for_fiche(current_fiche_haut_niveau),
       etablissement:,
       region:,
-      categorie:,
-      sportif_de_haut_niveau:
+      categorie: categorie_for_fiche(current_fiche_haut_niveau),
+      sportif_de_haut_niveau: current_fiche_haut_niveau['hautNiveau']
+    }
+  end
+
+  def empty_informations_statut
+    {
+      periode: { date_debut_statut: nil, date_fin_statut: nil },
+      federation: { code_federation: nil, nom_federation: nil, nom_court_federation: nil },
+      etablissement: { code_etablissement: nil, nom_etablissement: nil },
+      region: { code_region: nil, nom_region: nil },
+      categorie: { code_categorie: nil, nom_categorie: nil, valeur: nil },
+      sportif_de_haut_niveau: nil
     }
   end
 
@@ -113,21 +124,6 @@ class SDH::StatutSportif::BuildResource < BuildResource
     @fiches_sportif ||= json_body['fichesSportif'] || []
   end
 
-  def periode
-    {
-      date_debut_statut: format_date(current_fiche_haut_niveau['debutDroits']),
-      date_fin_statut: format_date(current_fiche_haut_niveau['finDroits'])
-    }
-  end
-
-  def federation
-    {
-      code_federation: current_fiche_haut_niveau['federation'].to_s,
-      nom_federation: current_fiche_haut_niveau['nomFederation'],
-      nom_court_federation: current_fiche_haut_niveau['nomCourtFederation']
-    }
-  end
-
   def etablissement
     {
       code_etablissement: current_fiche_sportif&.dig('etablissement')&.to_s,
@@ -140,18 +136,6 @@ class SDH::StatutSportif::BuildResource < BuildResource
       code_region: current_fiche_sportif&.dig('region')&.to_s,
       nom_region: current_fiche_sportif&.dig('nomRegion')
     }
-  end
-
-  def categorie
-    {
-      code_categorie: current_fiche_haut_niveau['categorie'].to_s,
-      nom_categorie: current_fiche_haut_niveau['libCategorie'],
-      valeur: current_fiche_haut_niveau['valeur'].to_s
-    }
-  end
-
-  def sportif_de_haut_niveau
-    current_fiche_haut_niveau['hautNiveau']
   end
 
   def periode_for_fiche(fiche)

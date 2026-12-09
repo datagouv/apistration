@@ -35,6 +35,36 @@ RSpec.describe 'SDH: Statut Sportif with identifiant SDH', api: :particulier, ty
       end
 
       describe 'with valid token and mandatory params', :valid do
+        %w[former_athlete never_listed].each do |payload|
+          describe "when the person has no current statut (#{payload})" do
+            before do
+              stub_sdh_authenticate
+              stub_sdh_statut_sportif_valid('12345', payload:)
+            end
+
+            response '200', 'Sportif trouvé' do
+              rate_limit_headers
+
+              schema build_rswag_response(
+                attributes: SwaggerData.get('sdh.statut_sportif.attributes')
+              )
+
+              run_test! do |response|
+                informations_statut = JSON.parse(response.body).dig('data', 'informations_statut')
+
+                expect(informations_statut).to eq(
+                  'periode' => { 'date_debut_statut' => nil, 'date_fin_statut' => nil },
+                  'federation' => { 'code_federation' => nil, 'nom_federation' => nil, 'nom_court_federation' => nil },
+                  'etablissement' => { 'code_etablissement' => nil, 'nom_etablissement' => nil },
+                  'region' => { 'code_region' => nil, 'nom_region' => nil },
+                  'categorie' => { 'code_categorie' => nil, 'nom_categorie' => nil, 'valeur' => nil },
+                  'sportif_de_haut_niveau' => nil
+                )
+              end
+            end
+          end
+        end
+
         describe 'when found' do
           before do
             stub_sdh_authenticate
