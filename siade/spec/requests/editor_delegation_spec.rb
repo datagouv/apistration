@@ -11,7 +11,7 @@ RSpec.describe 'Editor delegation', api: :entreprise do
   end
 
   let(:editor_allowed_ips) { [] }
-  let(:editor) { Editor.create!(name: 'Test Editor', allowed_ips: editor_allowed_ips) }
+  let(:editor) { Editor.create!(name: 'Test Editor', siret: '12345678901234', allowed_ips: editor_allowed_ips) }
   let(:recipient_siret) { '13002526500013' }
   let(:authorization_request) { AuthorizationRequest.create!(siret: recipient_siret, scopes: Scope.all) }
   let(:editor_token_allowed_ips) { [] }
@@ -229,11 +229,11 @@ RSpec.describe 'Editor delegation', api: :entreprise do
       expect_ip_denied
     end
 
-    it 'emits a blocked request targeting the editor token, with the DataPass id of the delegated authorization request' do
+    it 'emits a blocked request targeting the editor token named by its editor, with the DataPass id of the delegated authorization request' do
       authorization_request.update!(external_id: '4242')
 
       expect { get url, params:, headers: headers_params, env: { 'REMOTE_ADDR' => '8.8.8.8' } }.to emit_security_event('api.request.blocked').with(
-        target: { type: 'editor_token', id: editor_token_record.id },
+        target: { type: 'editor_token', id: editor_token_record.id, editor_name: 'Test Editor', editor_siret: '12345678901234' },
         details: hash_including(reason: 'ip_not_allowed', credential_type: 'editor_token', editor_id: editor.id, datapass_id: '4242')
       )
     end

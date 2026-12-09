@@ -18,6 +18,8 @@ class EditorToken < ApplicationRecord
       exp:,
       blacklisted: blacklisted?,
       editor_id:,
+      editor_name: editor.name,
+      editor_siret: editor.siret.presence,
       editor_token_allowed_ips: allowed_ips_as_strings,
       editor_allowed_ips: editor.allowed_ips
     }

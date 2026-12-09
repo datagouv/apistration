@@ -9,6 +9,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
   tracks_security_event 'api.request.blocked',
     target_type: ->(context) { 'editor_token' if resolved_user(context.request)&.editor? },
     target_id: ->(context) { resolved_user(context.request)&.jti },
+    target_fields: ->(context) { readable_target(resolved_user(context.request)) },
     computed_details: ->(context) { blocked_details(context.request) }
 
   organize SecurityEvent::Track
@@ -26,6 +27,13 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
       path: SecurityEvent.filtered_path(request.path),
       user_agent: request.user_agent
     }
+  end
+
+  def self.readable_target(user)
+    return {} if user.nil?
+    return { editor_name: user.editor_name, editor_siret: user.editor_siret } if user.editor?
+
+    { datapass_id: user.datapass_id }
   end
 
   def self.reason(env)

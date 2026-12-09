@@ -31,9 +31,10 @@ RSpec.describe SecurityEvent, '.catalog' do
     expect(emitters).to contain_exactly(Rails.root.join('app/interactors/security_event/track.rb'))
   end
 
-  it 'names the details of siade events so that the parameter filters let them through' do
+  it 'names the details and target fields of siade events so that the parameter filters let them through' do
     parameter_filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
-    detail_keys = siade_events.values.flat_map { |declaration| declaration.fetch('details', []) } + catalog['common_details']
+    target_fields = catalog['target_types'].values_at('token', 'editor_token').flatten
+    detail_keys = siade_events.values.flat_map { |declaration| declaration.fetch('details', []) } + catalog['common_details'] + target_fields
 
     masked_keys = detail_keys.uniq.reject do |key|
       parameter_filter.filter(details: { key => 'value' }) == { details: { key => 'value' } }
