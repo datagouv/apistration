@@ -1,4 +1,10 @@
 - date: 2026-12-08
+  scope: both
+  title: "Espace habilitations : les habilitations archivées ne sont plus listées"
+  description: |
+    La [liste de vos habilitations](<%= authorization_requests_path %>) n'affiche plus les habilitations archivées sur DataPass : seules restent les habilitations actives et révoquées. Une habilitation archivée reste consultable depuis un lien direct, par exemple celui d'un e-mail, et sur DataPass.
+
+- date: 2026-12-08
   scope: api_particulier
   title: "Quotient familial v4 : période de calcul (MSA) et période de validité (CAF) séparées"
   description: |

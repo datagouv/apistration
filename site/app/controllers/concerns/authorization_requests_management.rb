@@ -15,7 +15,7 @@ module AuthorizationRequestsManagement
       .authorization_requests
       .where(api:)
       .submitted_at_least_once
-      .viewable_by_users
+      .listed_to_users
       .order(
         first_submitted_at: :desc
       ).includes(:user_authorization_request_roles, :organization)

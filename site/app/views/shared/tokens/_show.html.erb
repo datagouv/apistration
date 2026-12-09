@@ -1,5 +1,5 @@
 <div data-controller="clipboard" data-clipboard-copied-message-value="<%= t('.copied') %>" data-clipboard-copy-failed-message-value="<%= t('.copy_failed') %>">
-  <%= render partial: 'shared/authorization_requests/header', locals: { authorization_request: token.authorization_request } %>
+  <%= render partial: 'shared/authorization_requests/header', locals: { authorization_request: token.authorization_request, show_request_number: true } %>
   <p class="fr-mt-8v fr-mb-1v">
 
     <p class="fr-badge fr-badge--<%= t(".status.color.#{token.status}") %>">

@@ -37,43 +37,60 @@ RSpec.describe 'displays authorization requests', app: :api_particulier do
         )
       end
 
-      let!(:authorization_request_archived) do
+      let!(:authorization_request_revoked) do
         create(
           :authorization_request,
           :with_demandeur,
           :submitted,
-          status: 'archived',
-          intitule: 'Mon habilitation archivée',
+          status: 'revoked',
+          validated_at: 1.month.ago,
+          intitule: 'Mon habilitation révoquée',
           demandeur: authenticated_user,
           api: 'particulier'
         )
       end
 
-      it 'displays all authorization requests as cards' do
+      it 'displays active and revoked authorization requests as cards' do
         go_to_authorization_requests_index
 
         expect(page).to have_text('Habilitations API Particulier')
 
         expect(page).to have_css('#' << dom_id(authorization_request_active))
-        expect(page).to have_css('#' << dom_id(authorization_request_archived))
+        expect(page).to have_css('#' << dom_id(authorization_request_revoked))
 
         expect(page).to have_text('Mon habilitation active')
-        expect(page).to have_text('Mon habilitation archivée')
+        expect(page).to have_text('Mon habilitation révoquée')
+      end
 
-        expect(page).to have_text('Habilitation active')
-        expect(page).to have_text('Habilitation archivée')
+      it 'hides archived authorization requests' do
+        archived_authorization_request = create(
+          :authorization_request,
+          :with_demandeur,
+          :submitted,
+          status: 'archived',
+          validated_at: 1.month.ago,
+          intitule: 'Mon habilitation archivée',
+          demandeur: authenticated_user,
+          api: 'particulier'
+        )
+
+        go_to_authorization_requests_index
+
+        expect(page).to have_css('#' << dom_id(authorization_request_active))
+        expect(page).to have_no_css('#' << dom_id(archived_authorization_request))
+        expect(page).to have_no_text('Mon habilitation archivée')
       end
 
       it 'displays the organization of each authorization request' do
-        authorization_request_archived.update!(siret: '21750001600019')
+        authorization_request_revoked.update!(siret: '21750001600019')
         create(:organization, :with_insee_payload, siret: authorization_request_active.siret)
-        create(:organization, :with_insee_payload, siret: authorization_request_archived.siret)
+        create(:organization, :with_insee_payload, siret: authorization_request_revoked.siret)
 
         go_to_authorization_requests_index
 
         {
           authorization_request_active => 'DIRECTION INTERMINISTERIELLE DU NUMERIQUE (13002526500013)',
-          authorization_request_archived => 'VILLE DE PARIS (21750001600019)'
+          authorization_request_revoked => 'VILLE DE PARIS (21750001600019)'
         }.each do |authorization_request, organization_label|
           within("##{dom_id(authorization_request)} .authorization_request-siret") do
             expect(page).to have_link(
