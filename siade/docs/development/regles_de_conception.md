@@ -125,8 +125,9 @@ permet de le retrouver (`grep -rn delegates_to app`).
 
 ## 4. Un attribut de type `object` n'est jamais `nullable`
 
-Dans le schéma de la réponse (fiches `commons/endpoints/`, swagger généré
-dans `commons/swagger/`), un attribut `type: object` ne porte jamais
+Dans le schéma de la réponse d'un endpoint de données fournisseur (fiches
+`commons/endpoints/`, swagger généré dans `commons/swagger/`), un
+attribut `type: object` ne porte jamais
 `nullable: true`. La réponse renvoie toujours toutes les clés et
 sous-clés de l'objet : quand la donnée manque, les feuilles sont à `null`
 (ou `[]` pour un tableau), jamais l'objet entier à `null`.
@@ -147,6 +148,10 @@ simples : un seul type par attribut.
 - `app/interactors/urssaf/attestations_sociales/build_resource.rb`
   (`empty_document_attributes`) : le document absent garde toutes ses
   clés.
+
+**Hors champ** : les endpoints d'outillage, qui ne servent pas de donnée
+fournisseur (introspection du jeton, catalogue d'erreurs) ; leur `null`
+garde son sens propre, par exemple `delegation` de l'introspection.
 
 **Limite** : la règle ne couvre pas les clés retirées par le filtrage des
 scopes, qui disparaissent de la réponse au lieu de valoir `null`
@@ -170,11 +175,7 @@ contrat public : à corriger dans une nouvelle version, avec les SDKs.
 - DataSubvention, `demande_subvention`
   (`commons/endpoints/api_entreprise/datasubvention_subventions.yml`) :
   `null` pour un versement sans demande
-  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:15`) ;
-- introspection du jeton, `delegation`
-  (`spec/support/rswag_resources_payloads.rb`, hors fiche) : `null` hors
-  jeton éditeur avec `recipient`
-  (`app/serializers/introspection_serializer/v3.rb:60`).
+  (`app/interactors/data_subvention/subventions/build_resource_collection.rb:15`).
 
 Deux autres cas restent déclarés `nullable` le temps de les corriger :
 
@@ -213,7 +214,8 @@ public : sujet à part, avec les SDKs.
 parcourt les swaggers générés (`commons/swagger/openapi-entreprise.yaml`
 et `openapi-particulier.yaml`) en entier, composants et
 `additionalProperties` compris, et échoue sur tout `object` `nullable`
-hors `declared_exceptions`, qui se justifient dans la liste ci-dessus.
+hors `declared_exceptions`, qui se justifient dans la liste ci-dessus,
+et hors `tooling_paths`, les endpoints d'outillage.
 Elle échoue aussi sur une exception qui n'existe plus. Elle ne voit que
 les déclarations : un objet renvoyé à `null` sans être déclaré
 `nullable` ne se voit qu'en lisant le serializer ou le `build_resource`.

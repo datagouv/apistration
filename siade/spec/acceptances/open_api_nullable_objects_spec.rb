@@ -10,8 +10,6 @@ RSpec.describe 'OpenAPI nullable objects', type: :acceptance do
 
   let(:declared_exceptions) do
     [
-      'swagger/openapi-entreprise.yaml#/paths/~1v3~1token~1introspect/get/responses/200/content/application~1json/schema/properties/data/properties/delegation',
-      'swagger/openapi-particulier.yaml#/paths/~1v3~1token~1introspect/get/responses/200/content/application~1json/schema/properties/data/properties/delegation',
       'swagger/openapi-particulier.yaml#/paths/~1v5~1men~1scolarites~1identite/get/responses/200/content/application~1json/schema/properties/data/properties/regime_pensionnat',
       'swagger/openapi-entreprise.yaml#/paths/~1v3~1ministere_interieur~1siaf~1fondations~1{siren_or_siret_or_rnf}/get/responses/200/content/application~1json/schema/properties/data/properties/identite/properties/cloture_exercice',
       'swagger/openapi-entreprise.yaml#/paths/~1v3~1data_subvention~1associations~1{siren_or_siret_or_rna}~1subventions/get/responses/200/content/application~1json/schema/properties/data/items/properties/data/properties/demande_subvention',
@@ -27,8 +25,16 @@ RSpec.describe 'OpenAPI nullable objects', type: :acceptance do
     ]
   end
 
+  let(:tooling_paths) do
+    %w[
+      /v3/token/introspect
+    ]
+  end
+
   def nullable_objects_in(definition_path)
-    nullable_objects_below(YAML.load_file(definition_path), []).map { |pointer| "#{definition_path}##{pointer}" }
+    nullable_objects_below(YAML.load_file(definition_path), [])
+      .reject { |pointer| tooling_paths.any? { |path| pointer.start_with?("#{json_pointer(['paths', path])}/") } }
+      .map { |pointer| "#{definition_path}##{pointer}" }
   end
 
   def nullable_objects_below(node, location)
