@@ -4,6 +4,7 @@ RSpec.describe 'API Particulier: Mesri: Statut Etudiant with Civility', api: :pa
   path '/v3/mesri/statut_etudiant/identite' do
     get "[Identité] #{SwaggerData.get('mesri.commons.title')}" do
       tags(*SwaggerData.get('mesri.commons.tags'))
+      deprecated true
 
       common_action_attributes
 

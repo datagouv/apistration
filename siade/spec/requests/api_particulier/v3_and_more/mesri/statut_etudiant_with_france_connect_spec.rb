@@ -4,6 +4,7 @@ RSpec.describe 'API Particulier: Mesri: Statut Etudiant with FranceConnect', api
   path '/v3/mesri/statut_etudiant/france_connect' do
     get "[FranceConnect] #{SwaggerData.get('mesri.commons.title')}" do
       tags(*SwaggerData.get('mesri.commons.tags'))
+      deprecated true
 
       common_action_attributes
 
