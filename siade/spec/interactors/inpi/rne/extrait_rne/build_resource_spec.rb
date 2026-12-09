@@ -454,5 +454,18 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
       end
     end
 
+    context 'when the principal establishment is closed' do
+      let(:body) do
+        payload = JSON.parse(read_payload_file('inpi/rne/extrait_rne/valid_ei.json'))
+        payload.dig('formality', 'content', 'personnePhysique', 'etablissementPrincipal', 'descriptionEtablissement')['statutPourFormalite'] = '6'
+        payload.to_json
+      end
+
+      it 'leaves it out of the establishments instead of a null item' do
+        expect(subject[:etablissements].pluck(:siret)).to eq(%w[12345678900002])
+        expect(subject[:etablissements_fermes_total]).to eq(2)
+      end
+    end
+
   end
 end
