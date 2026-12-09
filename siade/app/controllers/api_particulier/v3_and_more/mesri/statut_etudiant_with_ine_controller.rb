@@ -1,7 +1,7 @@
 class APIParticulier::V3AndMore::MESRI::StatutEtudiantWithINEController < APIParticulier::V3AndMore::BaseController
   include APIParticulier::GeneratesAttestationProof
 
-  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithINE }
+  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithINE, 4 => ::MESRI::StudentStatus::WithINE }
 
   private
 

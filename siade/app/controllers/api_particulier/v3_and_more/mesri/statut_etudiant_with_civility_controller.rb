@@ -2,7 +2,7 @@ class APIParticulier::V3AndMore::MESRI::StatutEtudiantWithCivilityController < A
   include APIParticulier::CivilityParameters
   include APIParticulier::GeneratesAttestationProof
 
-  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithCivility }
+  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithCivility, 4 => ::MESRI::StudentStatus::WithCivility }
 
   private
 

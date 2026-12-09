@@ -283,6 +283,7 @@ shared:
     - mesri_admission_regime_formation
     - mesri_admission_commune_etudes
     - mesri_admission_etablissement_etudes
+    - mesri_admission_formation
   api_particulier/v3_and_more/mesri/statut_etudiant_with_civility:
     - mesri_identite
     - mesri_admissions
@@ -290,6 +291,7 @@ shared:
     - mesri_admission_regime_formation
     - mesri_admission_commune_etudes
     - mesri_admission_etablissement_etudes
+    - mesri_admission_formation
   api_particulier/v3_and_more/mesri/statut_etudiant_with_france_connect:
     - mesri_identite
     - mesri_admissions
@@ -297,6 +299,7 @@ shared:
     - mesri_admission_regime_formation
     - mesri_admission_commune_etudes
     - mesri_admission_etablissement_etudes
+    - mesri_admission_formation
   api_particulier/v3_and_more/cnav/revenu_solidarite_active_with_france_connect:
     - revenu_solidarite_active
     - revenu_solidarite_active_majoration
