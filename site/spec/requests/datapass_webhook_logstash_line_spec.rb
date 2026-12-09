@@ -22,15 +22,10 @@ RSpec.describe 'DataPass webhook logstash line' do
     allow(LogStasher).to receive_messages(logger: Logger.new(logstash_output), log_controller_parameters: true)
   end
 
-  it 'logs only the event and the ids of the webhook for the SIEM' do
+  it 'logs the webhook payload once for the SIEM, without the wrapped copy' do
     post_webhook
 
-    expect(logstash_line['parameters']).to eq(
-      'event' => 'approve',
-      'model_id' => payload['model_id'],
-      'model_type' => 'authorization_request/api_entreprise',
-      'fired_at' => payload['fired_at']
-    )
+    expect(logstash_line['parameters']).to eq(payload)
   end
 
   it 'still hands the full payload to DataPass processing, creating the token on approval' do
