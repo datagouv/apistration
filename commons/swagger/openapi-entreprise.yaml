@@ -37581,7 +37581,6 @@ paths:
                             description: Département du service instructeur, préfecture
                               ou sous-préfecture ayant instruit la déclaration.
                             type: object
-                            nullable: true
                             properties:
                               code:
                                 title: Code du département

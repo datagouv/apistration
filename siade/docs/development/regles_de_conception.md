@@ -181,16 +181,12 @@ nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
   qu'aucune demande n'existe, une demande aux feuilles `null` ferait
   croire à un dossier vide.
 
-Deux autres cas restent déclarés `nullable` le temps de les corriger :
-
-- déclaré à tort, jamais `null` (correction de la fiche seule) :
-  SIAF fondations `identite.service_instructeur` (le builder renvoie
-  toujours un hash) ;
-- SIAF associations et associations open data, en mode prochainement :
-  `identite.service_instructeur`, `identite.cloture_exercice` et
-  `groupement` sur les deux, `dirigeants[].personne_morale` sur
-  associations seul, à mettre en conformité avant la sortie du mode
-  prochainement.
+Restent déclarés `nullable` le temps de les corriger, sur SIAF
+associations et associations open data, en mode prochainement :
+`identite.service_instructeur`, `identite.cloture_exercice` et
+`groupement` sur les deux, `dirigeants[].personne_morale` sur
+associations seul, à mettre en conformité avant la sortie du mode
+prochainement.
 
 **Écarts connus** : code de production qui enfreint la règle sans la
 déclarer, à ne pas prendre pour précédent. Le corriger change le contrat
