@@ -1,0 +1,64 @@
+---
+fiche:
+  - uid: 'cnav/ressources'
+    opening: protected
+    path: '/v3/dss/ressources/identite'
+    controller: 'api_particulier/v3_and_more/cnav/ressources_with_civility'
+    position: 602
+    alert:
+      title: "API disponible uniquement en environnement de test"
+      description: |+
+        Cette API est en cours de raccordement à API Sécu.
+        Elle est **appelable sur l'environnement de test** (`https://staging.particulier.api.gouv.fr`) avec des données fictives, afin de préparer les intégrations.
+        Elle n'est pas encore disponible en production.
+    perimeter:
+      entity_type_description: |+
+        ✅ L'API restitue les ressources perçues par un particulier, quel que soit l'organisme qui les lui verse :
+        - les **revenus d'activité**, par employeur ;
+        - les **revenus de remplacement** (allocation chômage, retraite, indemnités journalières...), par organisme payeur ;
+        - les **prestations sociales**, par organisme payeur.
+
+        Les montants sont restitués mois par mois, en net social et en net fiscal.
+      geographical_scope_description: |+
+        - ✅ France métropolitaine
+        - ✅ Départements et régions d'outre-mer
+      updating_rules_description: |+
+        Les données sont issues du Point National des Données Sociales (PNDS), opéré par la MSA, et transmises par API Sécu.
+    parameters_details:
+      description: |+
+        <p class="fr-badge fr-badge--brown-cafe-creme">Identité pivot</p>
+        **Avec les données d'identité** :
+
+          {:.fr-mb-0}
+          - Nom de famille (nom de naissance)<sup>1</sup>, nom d'usage, prénoms<sup>1</sup>, sexe<sup>1</sup>, date de naissance<sup>1</sup>, code COG du pays de naissance<sup>1</sup>&nbsp;;
+          - Code COG de la commune de naissance, si le lieu de naissance est en France.
+
+        <span class="fr-text--xs fr-m-0">
+        <sup>1</sup> Obligatoire
+        </span>
+    data:
+      description: |+
+        Cette API restitue, sur une période de quelques mois dont les dates de début et de fin sont renvoyées avec la réponse (`meta.periode`, au format AAAA-MM-JJ) :
+
+        - les **totaux mensuels** des ressources perçues, en net social et en net fiscal, par nature (revenus d'activité, revenus de remplacement, prestations sociales) et au total ;
+        - le **détail des revenus d'activité**, par employeur (nom et SIRET), mois par mois ;
+        - le **détail des revenus de remplacement**, par organisme payeur, mois par mois ;
+        - le **détail des prestations sociales**, par organisme payeur, mois par mois.
+
+        Un particulier identifié qui n'a perçu aucune ressource sur la période reçoit des listes vides.
+    provider_uids:
+      - 'cnav'
+    keywords:
+      - ressources
+      - revenus
+      - salaires
+      - revenus d'activité
+      - revenus de remplacement
+      - prestations sociales
+      - chômage
+      - retraite
+      - logement
+    call_id:
+      - Identité pivot
+    parameters:
+      - Identité pivot
