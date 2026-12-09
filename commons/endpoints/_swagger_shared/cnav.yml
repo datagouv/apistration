@@ -756,6 +756,267 @@ cnav:
                 - F
                 - M
 
+  ressources:
+    title: Ressources perçues
+    description: "Ressources perçues par un particulier, mois par mois et par payeur : revenus d'activité, revenus de remplacement et prestations sociales, en net social et en net fiscal, telles que déclarées à la Sécurité sociale.
+      \n
+      Un particulier identifié sans ressource sur la période reçoit des listes vides."
+    tags:
+      - Ressources
+      - Prochainement
+    meta:
+      periode:
+        title: "Période couverte"
+        type: object
+        description: "Période sur laquelle les ressources sont restituées, du premier jour du mois de début au dernier jour du mois de fin."
+        required:
+          - date_debut
+          - date_fin
+        properties:
+          date_debut:
+            title: "Date de début"
+            type: string
+            format: date
+            description: "Premier jour de la période, au format AAAA-MM-JJ."
+            example: "2025-01-01"
+          date_fin:
+            title: "Date de fin"
+            type: string
+            format: date
+            description: "Dernier jour de la période, au format AAAA-MM-JJ."
+            example: "2025-03-31"
+    champs:
+      mois: &cnav_ressources_mois
+        title: "Mois"
+        type: string
+        description: "Mois concerné, au format AAAA-MM."
+        example: "2025-01"
+      net_social: &cnav_ressources_net_social
+        title: "Montant net social"
+        type: number
+        description: "Montant net social versé dans le mois, en euros."
+      net_fiscal: &cnav_ressources_net_fiscal
+        title: "Montant net fiscal"
+        type: number
+        description: "Montant net fiscal versé dans le mois, en euros."
+      total_revenus_activite: &cnav_ressources_total_revenus_activite
+        title: "Revenus d'activité"
+        type: number
+        description: "Montant des revenus d'activité du mois, en euros."
+      total_revenus_remplacement: &cnav_ressources_total_revenus_remplacement
+        title: "Revenus de remplacement"
+        type: number
+        description: "Montant des revenus de remplacement du mois (allocation chômage, retraite, indemnités journalières...), en euros."
+      total_prestations_sociales: &cnav_ressources_total_prestations_sociales
+        title: "Prestations sociales"
+        type: number
+        description: "Montant des prestations sociales du mois, en euros."
+      total: &cnav_ressources_total
+        title: "Total"
+        type: number
+        description: "Somme des trois montants du mois, en euros."
+    attributes:
+      totaux_mensuels:
+        title: "Totaux mensuels"
+        scope: cnav_ressources_totaux
+        type: array
+        description: "Totaux des ressources perçues, mois par mois, en net social et en net fiscal. Liste vide si aucune ressource n'a été perçue sur la période."
+        items:
+          type: object
+          required:
+            - mois
+            - net_social
+            - net_fiscal
+          properties:
+            mois:
+              <<: *cnav_ressources_mois
+            net_social:
+              title: "Totaux en net social"
+              type: object
+              required:
+                - revenus_activite
+                - revenus_remplacement
+                - prestations_sociales
+                - total
+              properties:
+                revenus_activite:
+                  <<: *cnav_ressources_total_revenus_activite
+                  example: 1250.1
+                revenus_remplacement:
+                  <<: *cnav_ressources_total_revenus_remplacement
+                  example: 480
+                prestations_sociales:
+                  <<: *cnav_ressources_total_prestations_sociales
+                  example: 120
+                total:
+                  <<: *cnav_ressources_total
+                  example: 1850.1
+            net_fiscal:
+              title: "Totaux en net fiscal"
+              type: object
+              required:
+                - revenus_activite
+                - revenus_remplacement
+                - prestations_sociales
+                - total
+              properties:
+                revenus_activite:
+                  <<: *cnav_ressources_total_revenus_activite
+                  example: 1320.55
+                revenus_remplacement:
+                  <<: *cnav_ressources_total_revenus_remplacement
+                  example: 500
+                prestations_sociales:
+                  <<: *cnav_ressources_total_prestations_sociales
+                  example: 0
+                total:
+                  <<: *cnav_ressources_total
+                  example: 1820.55
+      revenus_activite:
+        title: "Revenus d'activité"
+        scope: cnav_ressources_revenus_activite
+        type: array
+        description: "Revenus d'activité par employeur. Liste vide si aucun revenu d'activité n'a été perçu sur la période."
+        items:
+          type: object
+          required:
+            - payeur
+            - montants_mensuels
+          properties:
+            payeur:
+              title: "Payeur"
+              type: object
+              description: "Employeur qui a versé les revenus."
+              required:
+                - nom
+                - siret
+              properties:
+                nom:
+                  title: "Nom du payeur"
+                  type: string
+                  nullable: true
+                  example: "Entreprise Exemple"
+                siret:
+                  title: "SIRET du payeur"
+                  type: string
+                  nullable: true
+                  example: "39929935300011"
+            montants_mensuels:
+              title: "Montants mensuels"
+              type: array
+              description: "Montants versés par ce payeur, mois par mois."
+              items:
+                type: object
+                required:
+                  - mois
+                  - net_social
+                  - net_fiscal
+                properties:
+                  mois:
+                    <<: *cnav_ressources_mois
+                  net_social:
+                    <<: *cnav_ressources_net_social
+                    example: 1250.1
+                  net_fiscal:
+                    <<: *cnav_ressources_net_fiscal
+                    example: 1320.55
+      revenus_remplacement:
+        title: "Revenus de remplacement"
+        scope: cnav_ressources_revenus_remplacement
+        type: array
+        description: "Revenus de remplacement (allocation chômage, retraite, indemnités journalières...) par organisme payeur. Liste vide si aucun revenu de remplacement n'a été perçu sur la période."
+        items:
+          type: object
+          required:
+            - payeur
+            - montants_mensuels
+          properties:
+            payeur:
+              title: "Payeur"
+              type: object
+              description: "Organisme qui a versé les revenus de remplacement."
+              required:
+                - nom
+                - siret
+              properties:
+                nom:
+                  title: "Nom du payeur"
+                  type: string
+                  nullable: true
+                  example: "France Travail"
+                siret:
+                  title: "SIRET du payeur"
+                  type: string
+                  nullable: true
+                  example: "13000548100010"
+            montants_mensuels:
+              title: "Montants mensuels"
+              type: array
+              description: "Montants versés par ce payeur, mois par mois."
+              items:
+                type: object
+                required:
+                  - mois
+                  - net_social
+                  - net_fiscal
+                properties:
+                  mois:
+                    <<: *cnav_ressources_mois
+                  net_social:
+                    <<: *cnav_ressources_net_social
+                    example: 480
+                  net_fiscal:
+                    <<: *cnav_ressources_net_fiscal
+                    example: 500
+      prestations_sociales:
+        title: "Prestations sociales"
+        scope: cnav_ressources_prestations_sociales
+        type: array
+        description: "Prestations sociales par organisme payeur. Liste vide si aucune prestation sociale n'a été perçue sur la période."
+        items:
+          type: object
+          required:
+            - payeur
+            - montants_mensuels
+          properties:
+            payeur:
+              title: "Payeur"
+              type: object
+              description: "Organisme qui a versé les prestations sociales."
+              required:
+                - nom
+                - siret
+              properties:
+                nom:
+                  title: "Nom du payeur"
+                  type: string
+                  nullable: true
+                  example: "CAF Exemple"
+                siret:
+                  title: "SIRET du payeur"
+                  type: string
+                  nullable: true
+                  example: "77567131600098"
+            montants_mensuels:
+              title: "Montants mensuels"
+              type: array
+              description: "Montants versés par ce payeur, mois par mois."
+              items:
+                type: object
+                required:
+                  - mois
+                  - net_social
+                  - net_fiscal
+                properties:
+                  mois:
+                    <<: *cnav_ressources_mois
+                  net_social:
+                    <<: *cnav_ressources_net_social
+                    example: 120
+                  net_fiscal:
+                    <<: *cnav_ressources_net_fiscal
+                    example: 0
+
   v2:
     commons:
       cache_duration: "La durée du cache est de 1 heure."
