@@ -1,6 +1,6 @@
 module ExternalUrlHelper
   def datapass_authorization_request_url(authorization_request)
-    "#{datapass_base_url}/api-#{authorization_request.api}/#{authorization_request.external_id}"
+    "#{datapass_base_url}/demandes/#{authorization_request.external_id}"
   end
 
   def datapass_base_url
