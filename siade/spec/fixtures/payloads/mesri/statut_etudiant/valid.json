@@ -12,7 +12,10 @@
         "uai": "0751967F",
         "nomEtablissement": "UFR ECONOMIE UNIVERSITE PARIS 1 (75634)"
       },
-      "regime": "formation initiale"
+      "regime": "formation initiale",
+      "cursus": "L",
+      "diplome": "2300013",
+      "niveauDiplome": "02"
     },
     {
       "dateDebutInscription": "2020-07-01",
@@ -23,7 +26,10 @@
         "uai": "0751967F",
         "nomEtablissement": "UFR ECONOMIE UNIVERSITE PARIS 1 (75634)"
       },
-      "regime": "formation initiale"
+      "regime": "formation initiale",
+      "cursus": "",
+      "diplome": "31111111018",
+      "niveauDiplome": "01"
     }
   ]
 }

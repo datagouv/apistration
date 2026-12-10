@@ -21436,6 +21436,7 @@ paths:
       summary: "[Identité] Statut étudiant"
       tags:
       - Statut étudiant
+      deprecated: true
       parameters:
       - name: recipient
         in: query
@@ -21578,7 +21579,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21600,7 +21601,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21624,7 +21625,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21830,7 +21831,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21854,7 +21855,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21880,7 +21881,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21904,7 +21905,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21929,7 +21930,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21951,7 +21952,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21973,7 +21974,7 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant_v3#erreurs).'
           content:
             application/json:
               examples:
@@ -21995,6 +21996,7 @@ paths:
       summary: "[FranceConnect] Statut étudiant"
       tags:
       - Statut étudiant
+      deprecated: true
       parameters:
       - name: recipient
         in: query
@@ -22399,6 +22401,7 @@ paths:
       summary: "[INE] Statut étudiant"
       tags:
       - Statut étudiant
+      deprecated: true
       parameters:
       - name: recipient
         in: query
@@ -22827,6 +22830,1700 @@ paths:
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
             des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                error_00401:
+                  value:
+                    errors:
+                    - code: '00401'
+                      title: Mauvaise requête
+                      detail: Votre requête est invalide
+                      source:
+                      meta: {}
+                  summary: Mauvaise requête
+                  description: Votre requête est invalide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Mauvaise requête
+  "/v4/mesri/statut_etudiant/identite":
+    get:
+      summary: "[Identité] Statut étudiant"
+      tags:
+      - Statut étudiant
+      parameters:
+      - name: recipient
+        in: query
+        description: |-
+          "**Bénéficiaire de l’appel**
+
+          SIRET de l’administration destinatrice des données."
+        example: '13002526500013'
+        required: true
+        schema:
+          type: string
+      - name: delegation_id
+        in: query
+        description: |-
+          "**Identifiant de la délégation éditeur**
+
+          UUID d’une délégation précise, réservé aux jetons éditeur. Optionnel : requis uniquement lorsque plusieurs délégations actives existent pour le même `recipient`, afin de lever l’ambiguïté (cf. erreur 00212)."
+        example: 6f3c8d9a-1b2c-4d5e-8f90-abcdef012345
+        required: false
+        schema:
+          type: string
+      - name: nomNaissance
+        in: query
+        description: "**Nom de naissance, également appelé nom de famille**. \n\nLe
+          nom de naissance est indiqué sur l'acte de naissance, de mariage, sur le
+          livret de famille, etc. Le nom de famille/naissance figure toujours sur
+          la pièce d'identité en premier, avant le nom d'usage si le particulier en
+          a un. \n\nEn cas de changement de nom de naissance, une mention avec le
+          nouveau nom de famille est inscrite sur l'acte de naissance. Pour appeler
+          l'API, le nom de naissance/famille nécessaire est bien le nom de famille
+          modifié."
+        example: DURANT
+        required: true
+        schema:
+          type: string
+      - name: prenoms[]
+        in: query
+        schema:
+          type: array
+          minItems: 1
+          maxItems: 1
+          items:
+            type: string
+          example:
+          - PIERRE
+          - RICHARD
+        description: "**Liste des prénoms**. \n\nDans le cadre de cette API, il n'est
+          possible de fournir qu'un seul prenom."
+        required: true
+      - name: anneeDateNaissance
+        in: query
+        description: "**Année de naissance**. \n\nPour un particulier né en France,
+          dans le cadre d'un appel à l'API avec l'utilisation du paramètre 'nomCommuneNaissance',
+          ce paramètre est obligatoire (ainsi que le paramètre 'codeCogInseeDepartementNaissance')
+          afin de retrouver le code COG de la commune de naissance."
+        example: 1990
+        required: true
+        schema:
+          type: integer
+      - name: moisDateNaissance
+        in: query
+        description: "**Mois de naissance**."
+        example: 1
+        required: true
+        schema:
+          type: integer
+      - name: jourDateNaissance
+        in: query
+        description: "**Jour de naissance**."
+        example: 1
+        required: true
+        schema:
+          type: integer
+      - name: sexeEtatCivil
+        in: query
+        schema:
+          type: string
+          enum:
+          - M
+          - F
+        description: "**Sexe de la personne tel qu'indiqué sur les actes d'état civil**,
+          comme par exemple l'acte de naissance ou de mariage. \n\nDans la majorité
+          des cas, il s'agit également de la mention indiquée sur la pièce d'identité
+          et le passeport. Cette mention peut être masculin ('M') ou féminin ('F').
+          \nDans le cas d'un particulier ayant demandé une modification de sa mention
+          de sexe à l'état civil, le changement est indiqué en marge de l'acte de
+          naissance une fois la décision rendue. Le changement intervient sur les
+          titres d'identité seulement si le particulier en demande le renouvellement."
+        example: M
+        required: true
+      - name: codeCogInseeCommuneNaissance
+        in: query
+        schema:
+          type: string
+          minLength: 5
+          maxLength: 5
+          example: '08480'
+        description: "**Code Insee à 5 chiffres de la commune de naissance**. \n\nPour
+          retrouver un particulier né en France, il est nécessaire d'indiquer sa commune
+          de naissance. Ce paramètre est une des deux options disponibles pour renseigner
+          la commune de naissance. En l'absence de l'utilisation de la seconde option
+          (triplet 'nomCommuneNaissance', 'anneeDateNaissance', 'codeInseeDepartementNaissance').\n\nNe
+          pas remplir si la personne est née à l'étranger."
+        required: false
+      - name: nomCommuneNaissance
+        in: query
+        schema:
+          type: string
+          minLength: 1
+          example: Gennevilliers
+        description: "**Nom en toute lettre de la commune de naissance**. \n\nPour
+          retrouver un particulier né en France, il est nécessaire d'indiquer sa commune
+          de naissance. Ce paramètre est une des deux options disponibles pour renseigner
+          la commune de naissance. En l'absence de l'utilisation du 'codeCogInseeCommuneNaissance',
+          ce paramètre est obligatoire si la personne est née en France ; il doit
+          être obligatoirement accompagné des paramètres 'codeCogInseeDepartementNaissance'
+          et 'anneeDateNaissance'.\n\nNe pas remplir si la personne est née à l'étranger."
+        required: false
+      - name: codeCogInseeDepartementNaissance
+        in: query
+        schema:
+          type: string
+          minLength: 2
+          maxLength: 3
+          example: '92'
+        description: "**Code INSEE du département de naissance**. \n\nPour retrouver
+          un particulier né en France, il est nécessaire d'indiquer sa commune de
+          naissance. Ce paramètre fait partie d'une des deux options disponibles pour
+          renseigner la commune de naissance. Lorsque le paramètre 'nomCommuneNaissance'
+          est utilisé, ce paramètre est obligatoire si la personne est née en France
+          et permet de retrouver le code COG avec le paramètre 'anneeDateNaissance'.\n\nNe
+          pas remplir si la personne est née à l'étranger."
+        required: false
+      security:
+      - jwt_bearer_token: []
+      description: Admissions et inscriptions d'un étudiant aux établissements d'enseignement
+        supérieur.
+      responses:
+        '401':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                invalid_token_error:
+                  value:
+                    errors:
+                    - code: '00101'
+                      title: Interdit
+                      detail: Votre token n'est pas valide
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Interdit
+                  description: Votre token n'est pas valide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Non autorisé
+        '403':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                insufficient_privileges_error:
+                  value:
+                    errors:
+                    - code: '00100'
+                      title: Privilèges insuffisants
+                      detail: Votre token est valide mais vos privilèges sont insuffisants.
+                        Listez vos privilèges sur /api/introspect
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Privilèges insuffisants
+                  description: Votre token est valide mais vos privilèges sont insuffisants.
+                    Listez vos privilèges sur /api/introspect
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Accès interdit
+        '429':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                too_many_requests_error:
+                  value:
+                    errors:
+                    - code: '00429'
+                      title: Trop de requêtes
+                      detail: Vous avez effectué trop de requêtes
+                      source:
+                      meta: {}
+                  summary: Trop de requêtes
+                  description: Vous avez effectué trop de requêtes
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Trop de requêtes
+        '200':
+          description: Étudiant identifié
+          x-operationId: api_particulier_v4_mesri_statut_etudiant_with_civility
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      admissions:
+                        title: Liste des admissions de l'étudiant dans les établissements
+                        description: "Liste des admissions de l'étudiant dans un ou
+                          plusieurs établissements d'enseignement supérieur pour l'année
+                          en cours. \n\nChaque objet listé correspond à un établissement
+                          dans lequel l'étudiant est au minimum admis. C'est-à-dire
+                          que l'étudiant est au minimum pré-inscrit dans l'établissement.\n\nSi
+                          l'étudiant est inscrit dans l'établissement (procédure complète
+                          et règlement des droits d'inscription terminés), la clé
+                          est_inscrit sera alors à true pour l'objet concerné.\n"
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date_debut:
+                              title: Date de début de période d'études
+                              type: string
+                              format: date
+                              description: Date de début de la période d'études dans
+                                l'établissement.
+                              example: '2022-09-01'
+                            date_fin:
+                              title: Date de fin de période d'études
+                              type: string
+                              format: date
+                              description: Date de fin de la période d'étude dans
+                                l'établissement.
+                              example: '2023-08-31'
+                            est_inscrit:
+                              title: Est inscrit
+                              type: boolean
+                              example: true
+                              enum:
+                              - true
+                              - false
+                              description: |
+                                Indique que l'étudiant est inscrit dans l'établissement.
+
+                                Si le champ est à false, c'est que l'étudiant n'est pas inscrit, mais seulement admis dans l'établissement. C'est-à-dire que l'étudiant est pré-inscrit dans l'établissement mais que la procédure complète d'inscription et le règlement des droits d'inscription ne sont pas terminés. Les étudiants admis deviennent inscrits, une fois leurs droits d'inscription régularisés (paiement des droits, premier versement des droits ou acquittement des droits selon la situation de l'étudiant et les règles de l'établissement.). Tous les étudiants admis ne seront pas forcément de futurs étudiants inscrits dans l'établissement.
+                              x-scope: mesri_admission_inscrit
+                            regime_formation:
+                              title: Régime de formation
+                              description: |
+                                Régime de formation de l'étudiant, transmis par le ministère de l'enseignement supérieur. Il relève de la formation initiale (RF1 à RF4) ou de la formation continue (RF5 à RF7) :
+                                  - RF1 : formation initiale
+                                  - RF2 : formation initiale hors apprentissage
+                                  - RF3 : reprise d'études non financée sans convention
+                                  - RF4 : contrat d'apprentissage
+                                  - RF5 : formation continue
+                                  - RF6 : formation continue hors contrat professionnel
+                                  - RF7 : contrat de professionnalisation
+
+                                Jusqu'au printemps 2024, seules les valeurs « formation initiale » et « formation continue » étaient transmises ; elles peuvent toujours l'être.
+                              type: object
+                              properties:
+                                libelle:
+                                  title: Libellé
+                                  type: string
+                                  description: 'Libellé de la formation de l''étudiant.
+
+                                    '
+                                  example: formation initiale
+                                  enum:
+                                  - formation initiale
+                                  - formation initiale hors apprentissage
+                                  - reprise d'études non financée sans convention
+                                  - contrat d'apprentissage
+                                  - formation continue
+                                  - formation continue hors contrat professionnel
+                                  - contrat de professionnalisation
+                                code:
+                                  title: Code
+                                  type: string
+                                  description: 'Code du régime de formation. C''est
+                                    un code technique ajouté par API Particulier,
+                                    qui permet d''exploiter la donnée indépendamment
+                                    du libellé.
+
+                                    '
+                                  example: RF1
+                                  enum:
+                                  - RF1
+                                  - RF2
+                                  - RF3
+                                  - RF4
+                                  - RF5
+                                  - RF6
+                                  - RF7
+                              x-scope: mesri_admission_regime_formation
+                            code_cog_insee_commune:
+                              title: COG de la commune de l'établissement d'études
+                              type: string
+                              description: Code officiel géographique (COG) de la
+                                commune de l'établissement d'études de l'étudiant.
+                              example: '29085'
+                              x-scope: mesri_admission_commune_etudes
+                            etablissement_etudes:
+                              title: Établissement d'études
+                              description: "Code UAI et libellé de l'établissement
+                                d'enseignement supérieur dans lequel l'étudiant est
+                                admis. \n\nPour retrouver d'autres informations sur
+                                l'établissement, vous pouvez utiliser l'[API \"Annuaire
+                                de l'éducation nationale\"](https://api.gouv.fr/les-api/api-annuaire-education)
+                                ou le site https://annuaire-education.fr.\n"
+                              type: object
+                              properties:
+                                uai:
+                                  title: Code UAI
+                                  type: string
+                                  description: 'Code d''unité administrative immatriculée
+                                    (code UAI) de l''établissement où est scolarisé
+                                    l''élève. Ce code unique inscrit au répertoire
+                                    national des établissements est composé de 7 chiffres
+                                    et d''une lettre ; les trois premiers chiffres
+                                    correspondent au numéro de département de l''établissement.
+
+                                    '
+                                  pattern: "^\\d{7}\\w$"
+                                  example: 0011402U
+                                nom:
+                                  title: Appelation officielle
+                                  type: string
+                                  description: Appelation officielle de l'établissement
+                                    associée au code UAI.
+                                  example: EGC AIN BOURG EN BRESSE EC GESTION ET COMMERCE
+                                    (01000)
+                              x-scope: mesri_admission_etablissement_etudes
+                            formation:
+                              title: Formation suivie
+                              description: |
+                                Formation suivie par l'étudiant dans l'établissement : cursus, diplôme préparé et année dans la formation.
+
+                                Ces données sont remontées par les établissements sous forme de codes, sans contrôle du ministère de l'enseignement supérieur ni sur leur validité, ni sur leur cohérence entre elles. Elles ne sont pas renseignées pour toutes les inscriptions : toutes les clés sont toujours présentes, et une valeur que l'établissement ne transmet pas vaut null.
+                              type: object
+                              properties:
+                                cursus:
+                                  title: Cursus
+                                  type: object
+                                  description: Cursus de la formation, d'après la
+                                    nomenclature BCN N_CURSUS.
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: 'Code du cursus : L (Licence),
+                                        M (Master), D (Doctorat) ou X (Autre situation).
+                                        Un code hors de cette liste est transmis tel
+                                        quel, avec un libellé null. Il vaut null quand
+                                        l''établissement ne transmet pas le cursus.
+
+                                        '
+                                      example: L
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du cursus : Licence, Master,
+                                        Doctorat ou Autre situation. Il vaut null
+                                        pour un code hors de cette liste.
+
+                                        '
+                                      example: Licence
+                                diplome:
+                                  title: Diplôme préparé
+                                  type: object
+                                  description: 'Diplôme préparé, identifié par un
+                                    code de la Base centrale des nomenclatures (BCN)
+                                    : un code SISE pour les formations de l''enseignement
+                                    supérieur, ou un code MEFSTAT11 pour les classes
+                                    préparatoires (CPGE) et les sections de technicien
+                                    supérieur (STS).
+
+                                    '
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: Code SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères) du diplôme. Il vaut null quand
+                                        l'établissement ne transmet pas le diplôme.
+                                      example: '2300013'
+                                    type:
+                                      title: Type de code
+                                      type: string
+                                      nullable: true
+                                      description: 'Nomenclature du code, déduite
+                                        de sa longueur : SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères). Il vaut null quand le diplôme
+                                        n''est pas transmis ou que son code a une
+                                        autre longueur.
+
+                                        '
+                                      example: SISE
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du diplôme dans la nomenclature
+                                        BCN (tables N_DIPLOME_SISE et V_MEF_STAT_11),
+                                        tel quel. Il vaut null quand le code est absent
+                                        de la nomenclature ou que son type n''a pas
+                                        pu être déduit.
+
+                                        '
+                                      example: SOCIOLOGIE
+                                annee_formation:
+                                  title: Année dans la formation
+                                  type: integer
+                                  nullable: true
+                                  description: 'Année en cours dans la formation :
+                                    1 pour une première année, 2 pour une deuxième
+                                    année, etc. Avec le cursus, un étudiant en deuxième
+                                    année de master a pour cursus M et pour année
+                                    2. Ce n''est pas un niveau de diplôme (bac+N ou
+                                    niveau RNCP).
+
+                                    '
+                                  example: 2
+                              x-scope: mesri_admission_formation
+                        x-scope: mesri_admissions
+                      identite:
+                        title: Données d'identité de l'étudiant
+                        description: Données d'identité de l'étudiant corrigées et
+                          certifiées via l'API Ines qui croise l'état civil et le
+                          numéro INE de l'étudiant.
+                        type: object
+                        properties:
+                          nom_naissance:
+                            title: Nom de naissance
+                            type: string
+                            description: "Nom de naissance de l'étudiant. Il s'agit
+                              du nom de famille tel qu'indiqué sur l'acte de naissance,
+                              de mariage, sur le livret de famille, etc. Ce nom figure
+                              toujours sur la pièce d'identité en premier, avant le
+                              nom d'usage si le particulier en a un. \n\nEn cas de
+                              changement de nom de naissance, une mention avec le
+                              nouveau nom de famille est inscrite sur l'acte de naissance.\n"
+                            example: Moustaki
+                          prenom:
+                            title: Prénom
+                            type: string
+                            description: Prénom de l'étudiant.
+                            example: Georges
+                          date_naissance:
+                            title: Date de naissance
+                            type: string
+                            format: date
+                            description: Date de naissance de l'étudiant.
+                            example: '1992-11-29'
+                        x-scope: mesri_identite
+                        required:
+                        - nom_naissance
+                        - prenom
+                        - date_naissance
+                    required:
+                    - admissions
+                    - identite
+                    additionalProperties: false
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+                - links
+                - meta
+        '404':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                entite_non_trouvee_25003:
+                  value:
+                    errors:
+                    - code: '25003'
+                      title: Entité non trouvée
+                      detail: Aucun étudiant n'a pu être trouvé avec les critères
+                        de recherche fournis.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Entité non trouvée
+                  description: Aucun étudiant n'a pu être trouvé avec les critères
+                    de recherche fournis.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Étudiant non identifié
+        '502':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                erreur_inconnue_du_fournisseur_de_donnees_25999:
+                  value:
+                    errors:
+                    - code: '25999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur du fournisseur
+        '504':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                timeout_error:
+                  value:
+                    errors:
+                    - code: '25002'
+                      title: Intermédiaire hors-délai
+                      detail: Temps d’attente d’une réponse du fournisseur de données
+                        écoulé.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Intermédiaire hors-délai
+                  description: Temps d’attente d’une réponse du fournisseur de données
+                    écoulé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur d'intermédiaire
+        '409':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                conflict_error:
+                  value:
+                    errors:
+                    - code: '00015'
+                      title: Conflit
+                      detail: Une requête associé à votre jeton est déjà en cours
+                        de traitement pour ces paramètres. Veuillez attendre la fin
+                        du traitement avant d'effectuer une nouvelle requête.
+                      source:
+                      meta: {}
+                  summary: Conflit
+                  description: Une requête associé à votre jeton est déjà en cours
+                    de traitement pour ces paramètres. Veuillez attendre la fin du
+                    traitement avant d'effectuer une nouvelle requête.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Conflit
+        '422':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                missing_mandatory_param_error:
+                  value:
+                    errors:
+                    - code: '00203'
+                      title: Entité non traitable
+                      detail: Le paramètre recipient est obligatoire
+                      source:
+                        parameter: recipient
+                      meta: {}
+                  summary: Entité non traitable
+                  description: Le paramètre recipient est obligatoire
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Paramètre(s) invalide(s)
+        '503':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                maintenance_error:
+                  value:
+                    errors:
+                    - code: '25020'
+                      title: Maintenance du fournisseur de données
+                      detail: Le fournisseur de données semble être en maintenance
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Maintenance du fournisseur de données
+                  description: Le fournisseur de données semble être en maintenance
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Fournisseur de données en maintenance
+        '400':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/mesri/statut_etudiant#erreurs).'
+          content:
+            application/json:
+              examples:
+                error_00401:
+                  value:
+                    errors:
+                    - code: '00401'
+                      title: Mauvaise requête
+                      detail: Votre requête est invalide
+                      source:
+                      meta: {}
+                  summary: Mauvaise requête
+                  description: Votre requête est invalide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Mauvaise requête
+  "/v4/mesri/statut_etudiant/france_connect":
+    get:
+      summary: "[FranceConnect] Statut étudiant"
+      tags:
+      - Statut étudiant
+      parameters:
+      - name: recipient
+        in: query
+        description: |-
+          "**Bénéficiaire de l’appel**
+
+          SIRET de l’administration destinatrice des données."
+        example: '13002526500013'
+        required: true
+        schema:
+          type: string
+      - name: delegation_id
+        in: query
+        description: |-
+          "**Identifiant de la délégation éditeur**
+
+          UUID d’une délégation précise, réservé aux jetons éditeur. Optionnel : requis uniquement lorsque plusieurs délégations actives existent pour le même `recipient`, afin de lever l’ambiguïté (cf. erreur 00212)."
+        example: 6f3c8d9a-1b2c-4d5e-8f90-abcdef012345
+        required: false
+        schema:
+          type: string
+      security:
+      - jwt_bearer_token: []
+      description: Admissions et inscriptions d'un étudiant aux établissements d'enseignement
+        supérieur.
+      responses:
+        '403':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                insufficient_privileges_error:
+                  value:
+                    errors:
+                    - code: '00100'
+                      title: Privilèges insuffisants
+                      detail: Votre token est valide mais vos privilèges sont insuffisants.
+                        Listez vos privilèges sur /api/introspect
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Privilèges insuffisants
+                  description: Votre token est valide mais vos privilèges sont insuffisants.
+                    Listez vos privilèges sur /api/introspect
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Accès interdit
+        '401':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                missing_france_connect_access_token_error:
+                  value:
+                    errors:
+                    - code: '51504'
+                      title: Accès non autorisé
+                      detail: 'Le jeton d''accès FranceConnect est manquant. Cet endpoint
+                        requiert un jeton d''accès FranceConnect transmis via l''en-tête
+                        Authorization: Bearer.'
+                      source:
+                      meta:
+                        provider: FranceConnect
+                  summary: Accès non autorisé
+                  description: 'Le jeton d''accès FranceConnect est manquant. Cet
+                    endpoint requiert un jeton d''accès FranceConnect transmis via
+                    l''en-tête Authorization: Bearer.'
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Non autorisé
+        '200':
+          description: Étudiant identifié
+          x-operationId: api_particulier_v4_mesri_statut_etudiant_with_france_connect
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      admissions:
+                        title: Liste des admissions de l'étudiant dans les établissements
+                        description: "Liste des admissions de l'étudiant dans un ou
+                          plusieurs établissements d'enseignement supérieur pour l'année
+                          en cours. \n\nChaque objet listé correspond à un établissement
+                          dans lequel l'étudiant est au minimum admis. C'est-à-dire
+                          que l'étudiant est au minimum pré-inscrit dans l'établissement.\n\nSi
+                          l'étudiant est inscrit dans l'établissement (procédure complète
+                          et règlement des droits d'inscription terminés), la clé
+                          est_inscrit sera alors à true pour l'objet concerné.\n"
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date_debut:
+                              title: Date de début de période d'études
+                              type: string
+                              format: date
+                              description: Date de début de la période d'études dans
+                                l'établissement.
+                              example: '2022-09-01'
+                            date_fin:
+                              title: Date de fin de période d'études
+                              type: string
+                              format: date
+                              description: Date de fin de la période d'étude dans
+                                l'établissement.
+                              example: '2023-08-31'
+                            est_inscrit:
+                              title: Est inscrit
+                              type: boolean
+                              example: true
+                              enum:
+                              - true
+                              - false
+                              description: |
+                                Indique que l'étudiant est inscrit dans l'établissement.
+
+                                Si le champ est à false, c'est que l'étudiant n'est pas inscrit, mais seulement admis dans l'établissement. C'est-à-dire que l'étudiant est pré-inscrit dans l'établissement mais que la procédure complète d'inscription et le règlement des droits d'inscription ne sont pas terminés. Les étudiants admis deviennent inscrits, une fois leurs droits d'inscription régularisés (paiement des droits, premier versement des droits ou acquittement des droits selon la situation de l'étudiant et les règles de l'établissement.). Tous les étudiants admis ne seront pas forcément de futurs étudiants inscrits dans l'établissement.
+                              x-scope: mesri_admission_inscrit
+                            regime_formation:
+                              title: Régime de formation
+                              description: |
+                                Régime de formation de l'étudiant, transmis par le ministère de l'enseignement supérieur. Il relève de la formation initiale (RF1 à RF4) ou de la formation continue (RF5 à RF7) :
+                                  - RF1 : formation initiale
+                                  - RF2 : formation initiale hors apprentissage
+                                  - RF3 : reprise d'études non financée sans convention
+                                  - RF4 : contrat d'apprentissage
+                                  - RF5 : formation continue
+                                  - RF6 : formation continue hors contrat professionnel
+                                  - RF7 : contrat de professionnalisation
+
+                                Jusqu'au printemps 2024, seules les valeurs « formation initiale » et « formation continue » étaient transmises ; elles peuvent toujours l'être.
+                              type: object
+                              properties:
+                                libelle:
+                                  title: Libellé
+                                  type: string
+                                  description: 'Libellé de la formation de l''étudiant.
+
+                                    '
+                                  example: formation initiale
+                                  enum:
+                                  - formation initiale
+                                  - formation initiale hors apprentissage
+                                  - reprise d'études non financée sans convention
+                                  - contrat d'apprentissage
+                                  - formation continue
+                                  - formation continue hors contrat professionnel
+                                  - contrat de professionnalisation
+                                code:
+                                  title: Code
+                                  type: string
+                                  description: 'Code du régime de formation. C''est
+                                    un code technique ajouté par API Particulier,
+                                    qui permet d''exploiter la donnée indépendamment
+                                    du libellé.
+
+                                    '
+                                  example: RF1
+                                  enum:
+                                  - RF1
+                                  - RF2
+                                  - RF3
+                                  - RF4
+                                  - RF5
+                                  - RF6
+                                  - RF7
+                              x-scope: mesri_admission_regime_formation
+                            code_cog_insee_commune:
+                              title: COG de la commune de l'établissement d'études
+                              type: string
+                              description: Code officiel géographique (COG) de la
+                                commune de l'établissement d'études de l'étudiant.
+                              example: '29085'
+                              x-scope: mesri_admission_commune_etudes
+                            etablissement_etudes:
+                              title: Établissement d'études
+                              description: "Code UAI et libellé de l'établissement
+                                d'enseignement supérieur dans lequel l'étudiant est
+                                admis. \n\nPour retrouver d'autres informations sur
+                                l'établissement, vous pouvez utiliser l'[API \"Annuaire
+                                de l'éducation nationale\"](https://api.gouv.fr/les-api/api-annuaire-education)
+                                ou le site https://annuaire-education.fr.\n"
+                              type: object
+                              properties:
+                                uai:
+                                  title: Code UAI
+                                  type: string
+                                  description: 'Code d''unité administrative immatriculée
+                                    (code UAI) de l''établissement où est scolarisé
+                                    l''élève. Ce code unique inscrit au répertoire
+                                    national des établissements est composé de 7 chiffres
+                                    et d''une lettre ; les trois premiers chiffres
+                                    correspondent au numéro de département de l''établissement.
+
+                                    '
+                                  pattern: "^\\d{7}\\w$"
+                                  example: 0011402U
+                                nom:
+                                  title: Appelation officielle
+                                  type: string
+                                  description: Appelation officielle de l'établissement
+                                    associée au code UAI.
+                                  example: EGC AIN BOURG EN BRESSE EC GESTION ET COMMERCE
+                                    (01000)
+                              x-scope: mesri_admission_etablissement_etudes
+                            formation:
+                              title: Formation suivie
+                              description: |
+                                Formation suivie par l'étudiant dans l'établissement : cursus, diplôme préparé et année dans la formation.
+
+                                Ces données sont remontées par les établissements sous forme de codes, sans contrôle du ministère de l'enseignement supérieur ni sur leur validité, ni sur leur cohérence entre elles. Elles ne sont pas renseignées pour toutes les inscriptions : toutes les clés sont toujours présentes, et une valeur que l'établissement ne transmet pas vaut null.
+                              type: object
+                              properties:
+                                cursus:
+                                  title: Cursus
+                                  type: object
+                                  description: Cursus de la formation, d'après la
+                                    nomenclature BCN N_CURSUS.
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: 'Code du cursus : L (Licence),
+                                        M (Master), D (Doctorat) ou X (Autre situation).
+                                        Un code hors de cette liste est transmis tel
+                                        quel, avec un libellé null. Il vaut null quand
+                                        l''établissement ne transmet pas le cursus.
+
+                                        '
+                                      example: L
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du cursus : Licence, Master,
+                                        Doctorat ou Autre situation. Il vaut null
+                                        pour un code hors de cette liste.
+
+                                        '
+                                      example: Licence
+                                diplome:
+                                  title: Diplôme préparé
+                                  type: object
+                                  description: 'Diplôme préparé, identifié par un
+                                    code de la Base centrale des nomenclatures (BCN)
+                                    : un code SISE pour les formations de l''enseignement
+                                    supérieur, ou un code MEFSTAT11 pour les classes
+                                    préparatoires (CPGE) et les sections de technicien
+                                    supérieur (STS).
+
+                                    '
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: Code SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères) du diplôme. Il vaut null quand
+                                        l'établissement ne transmet pas le diplôme.
+                                      example: '2300013'
+                                    type:
+                                      title: Type de code
+                                      type: string
+                                      nullable: true
+                                      description: 'Nomenclature du code, déduite
+                                        de sa longueur : SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères). Il vaut null quand le diplôme
+                                        n''est pas transmis ou que son code a une
+                                        autre longueur.
+
+                                        '
+                                      example: SISE
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du diplôme dans la nomenclature
+                                        BCN (tables N_DIPLOME_SISE et V_MEF_STAT_11),
+                                        tel quel. Il vaut null quand le code est absent
+                                        de la nomenclature ou que son type n''a pas
+                                        pu être déduit.
+
+                                        '
+                                      example: SOCIOLOGIE
+                                annee_formation:
+                                  title: Année dans la formation
+                                  type: integer
+                                  nullable: true
+                                  description: 'Année en cours dans la formation :
+                                    1 pour une première année, 2 pour une deuxième
+                                    année, etc. Avec le cursus, un étudiant en deuxième
+                                    année de master a pour cursus M et pour année
+                                    2. Ce n''est pas un niveau de diplôme (bac+N ou
+                                    niveau RNCP).
+
+                                    '
+                                  example: 2
+                              x-scope: mesri_admission_formation
+                        x-scope: mesri_admissions
+                    required:
+                    - admissions
+                    additionalProperties: false
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+                - links
+                - meta
+        '404':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                entite_non_trouvee_25003:
+                  value:
+                    errors:
+                    - code: '25003'
+                      title: Entité non trouvée
+                      detail: Aucun étudiant n'a pu être trouvé.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Entité non trouvée
+                  description: Aucun étudiant n'a pu être trouvé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Étudiant non identifié
+        '409':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                conflict_error:
+                  value:
+                    errors:
+                    - code: '00015'
+                      title: Conflit
+                      detail: Une requête associé à votre jeton est déjà en cours
+                        de traitement pour ces paramètres. Veuillez attendre la fin
+                        du traitement avant d'effectuer une nouvelle requête.
+                      source:
+                      meta: {}
+                  summary: Conflit
+                  description: Une requête associé à votre jeton est déjà en cours
+                    de traitement pour ces paramètres. Veuillez attendre la fin du
+                    traitement avant d'effectuer une nouvelle requête.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Conflit
+        '422':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                missing_mandatory_param_error:
+                  value:
+                    errors:
+                    - code: '00203'
+                      title: Entité non traitable
+                      detail: Le paramètre recipient est obligatoire
+                      source:
+                        parameter: recipient
+                      meta: {}
+                  summary: Entité non traitable
+                  description: Le paramètre recipient est obligatoire
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Paramètre(s) invalide(s)
+        '429':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                too_many_requests_error:
+                  value:
+                    errors:
+                    - code: '00429'
+                      title: Trop de requêtes
+                      detail: Vous avez effectué trop de requêtes
+                      source:
+                      meta: {}
+                  summary: Trop de requêtes
+                  description: Vous avez effectué trop de requêtes
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Trop de requêtes
+        '502':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                provider_unknown_error:
+                  value:
+                    errors:
+                    - code: '25999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur du fournisseur
+        '503':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                maintenance_error:
+                  value:
+                    errors:
+                    - code: '25020'
+                      title: Maintenance du fournisseur de données
+                      detail: Le fournisseur de données semble être en maintenance
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Maintenance du fournisseur de données
+                  description: Le fournisseur de données semble être en maintenance
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Fournisseur de données en maintenance
+        '504':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                timeout_error:
+                  value:
+                    errors:
+                    - code: '25002'
+                      title: Intermédiaire hors-délai
+                      detail: Temps d’attente d’une réponse du fournisseur de données
+                        écoulé.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Intermédiaire hors-délai
+                  description: Temps d’attente d’une réponse du fournisseur de données
+                    écoulé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur d'intermédiaire
+        '400':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                error_00401:
+                  value:
+                    errors:
+                    - code: '00401'
+                      title: Mauvaise requête
+                      detail: Votre requête est invalide
+                      source:
+                      meta: {}
+                  summary: Mauvaise requête
+                  description: Votre requête est invalide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Mauvaise requête
+  "/v4/mesri/statut_etudiant/ine":
+    get:
+      summary: "[INE] Statut étudiant"
+      tags:
+      - Statut étudiant
+      parameters:
+      - name: recipient
+        in: query
+        description: |-
+          "**Bénéficiaire de l’appel**
+
+          SIRET de l’administration destinatrice des données."
+        example: '13002526500013'
+        required: true
+        schema:
+          type: string
+      - name: delegation_id
+        in: query
+        description: |-
+          "**Identifiant de la délégation éditeur**
+
+          UUID d’une délégation précise, réservé aux jetons éditeur. Optionnel : requis uniquement lorsque plusieurs délégations actives existent pour le même `recipient`, afin de lever l’ambiguïté (cf. erreur 00212)."
+        example: 6f3c8d9a-1b2c-4d5e-8f90-abcdef012345
+        required: false
+        schema:
+          type: string
+      - name: ine
+        in: query
+        description: Identifiant National Étudiant (INE). Cet identifiant est unique
+          à chaque étudiant sur le territoire français. Il est composé de 11 caractères,
+          10 chiffres et 1 lettre, et depuis la rentrée 2018, 9 chiffres et 2 lettres.
+          Les étudiants peuvent retrouver leur numéro INE sur leur carte étudiant
+          et leur certificat de scolarité.
+        example: 1234567890G
+        schema:
+          type: string
+          pattern: "^[0-9a-zA-Z]{11}$"
+        required: true
+      security:
+      - jwt_bearer_token: []
+      description: Admissions et inscriptions d'un étudiant aux établissements d'enseignement
+        supérieur.
+      responses:
+        '401':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                invalid_token_error:
+                  value:
+                    errors:
+                    - code: '00101'
+                      title: Interdit
+                      detail: Votre token n'est pas valide
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Interdit
+                  description: Votre token n'est pas valide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Non autorisé
+        '403':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                insufficient_privileges_error:
+                  value:
+                    errors:
+                    - code: '00100'
+                      title: Privilèges insuffisants
+                      detail: Votre token est valide mais vos privilèges sont insuffisants.
+                        Listez vos privilèges sur /api/introspect
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Privilèges insuffisants
+                  description: Votre token est valide mais vos privilèges sont insuffisants.
+                    Listez vos privilèges sur /api/introspect
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Accès interdit
+        '429':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                too_many_requests_error:
+                  value:
+                    errors:
+                    - code: '00429'
+                      title: Trop de requêtes
+                      detail: Vous avez effectué trop de requêtes
+                      source:
+                      meta: {}
+                  summary: Trop de requêtes
+                  description: Vous avez effectué trop de requêtes
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Trop de requêtes
+        '200':
+          description: Étudiant identifié
+          x-operationId: api_particulier_v4_mesri_statut_etudiant_with_ine
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      admissions:
+                        title: Liste des admissions de l'étudiant dans les établissements
+                        description: "Liste des admissions de l'étudiant dans un ou
+                          plusieurs établissements d'enseignement supérieur pour l'année
+                          en cours. \n\nChaque objet listé correspond à un établissement
+                          dans lequel l'étudiant est au minimum admis. C'est-à-dire
+                          que l'étudiant est au minimum pré-inscrit dans l'établissement.\n\nSi
+                          l'étudiant est inscrit dans l'établissement (procédure complète
+                          et règlement des droits d'inscription terminés), la clé
+                          est_inscrit sera alors à true pour l'objet concerné.\n"
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            date_debut:
+                              title: Date de début de période d'études
+                              type: string
+                              format: date
+                              description: Date de début de la période d'études dans
+                                l'établissement.
+                              example: '2022-09-01'
+                            date_fin:
+                              title: Date de fin de période d'études
+                              type: string
+                              format: date
+                              description: Date de fin de la période d'étude dans
+                                l'établissement.
+                              example: '2023-08-31'
+                            est_inscrit:
+                              title: Est inscrit
+                              type: boolean
+                              example: true
+                              enum:
+                              - true
+                              - false
+                              description: |
+                                Indique que l'étudiant est inscrit dans l'établissement.
+
+                                Si le champ est à false, c'est que l'étudiant n'est pas inscrit, mais seulement admis dans l'établissement. C'est-à-dire que l'étudiant est pré-inscrit dans l'établissement mais que la procédure complète d'inscription et le règlement des droits d'inscription ne sont pas terminés. Les étudiants admis deviennent inscrits, une fois leurs droits d'inscription régularisés (paiement des droits, premier versement des droits ou acquittement des droits selon la situation de l'étudiant et les règles de l'établissement.). Tous les étudiants admis ne seront pas forcément de futurs étudiants inscrits dans l'établissement.
+                              x-scope: mesri_admission_inscrit
+                            regime_formation:
+                              title: Régime de formation
+                              description: |
+                                Régime de formation de l'étudiant, transmis par le ministère de l'enseignement supérieur. Il relève de la formation initiale (RF1 à RF4) ou de la formation continue (RF5 à RF7) :
+                                  - RF1 : formation initiale
+                                  - RF2 : formation initiale hors apprentissage
+                                  - RF3 : reprise d'études non financée sans convention
+                                  - RF4 : contrat d'apprentissage
+                                  - RF5 : formation continue
+                                  - RF6 : formation continue hors contrat professionnel
+                                  - RF7 : contrat de professionnalisation
+
+                                Jusqu'au printemps 2024, seules les valeurs « formation initiale » et « formation continue » étaient transmises ; elles peuvent toujours l'être.
+                              type: object
+                              properties:
+                                libelle:
+                                  title: Libellé
+                                  type: string
+                                  description: 'Libellé de la formation de l''étudiant.
+
+                                    '
+                                  example: formation initiale
+                                  enum:
+                                  - formation initiale
+                                  - formation initiale hors apprentissage
+                                  - reprise d'études non financée sans convention
+                                  - contrat d'apprentissage
+                                  - formation continue
+                                  - formation continue hors contrat professionnel
+                                  - contrat de professionnalisation
+                                code:
+                                  title: Code
+                                  type: string
+                                  description: 'Code du régime de formation. C''est
+                                    un code technique ajouté par API Particulier,
+                                    qui permet d''exploiter la donnée indépendamment
+                                    du libellé.
+
+                                    '
+                                  example: RF1
+                                  enum:
+                                  - RF1
+                                  - RF2
+                                  - RF3
+                                  - RF4
+                                  - RF5
+                                  - RF6
+                                  - RF7
+                              x-scope: mesri_admission_regime_formation
+                            code_cog_insee_commune:
+                              title: COG de la commune de l'établissement d'études
+                              type: string
+                              description: Code officiel géographique (COG) de la
+                                commune de l'établissement d'études de l'étudiant.
+                              example: '29085'
+                              x-scope: mesri_admission_commune_etudes
+                            etablissement_etudes:
+                              title: Établissement d'études
+                              description: "Code UAI et libellé de l'établissement
+                                d'enseignement supérieur dans lequel l'étudiant est
+                                admis. \n\nPour retrouver d'autres informations sur
+                                l'établissement, vous pouvez utiliser l'[API \"Annuaire
+                                de l'éducation nationale\"](https://api.gouv.fr/les-api/api-annuaire-education)
+                                ou le site https://annuaire-education.fr.\n"
+                              type: object
+                              properties:
+                                uai:
+                                  title: Code UAI
+                                  type: string
+                                  description: 'Code d''unité administrative immatriculée
+                                    (code UAI) de l''établissement où est scolarisé
+                                    l''élève. Ce code unique inscrit au répertoire
+                                    national des établissements est composé de 7 chiffres
+                                    et d''une lettre ; les trois premiers chiffres
+                                    correspondent au numéro de département de l''établissement.
+
+                                    '
+                                  pattern: "^\\d{7}\\w$"
+                                  example: 0011402U
+                                nom:
+                                  title: Appelation officielle
+                                  type: string
+                                  description: Appelation officielle de l'établissement
+                                    associée au code UAI.
+                                  example: EGC AIN BOURG EN BRESSE EC GESTION ET COMMERCE
+                                    (01000)
+                              x-scope: mesri_admission_etablissement_etudes
+                            formation:
+                              title: Formation suivie
+                              description: |
+                                Formation suivie par l'étudiant dans l'établissement : cursus, diplôme préparé et année dans la formation.
+
+                                Ces données sont remontées par les établissements sous forme de codes, sans contrôle du ministère de l'enseignement supérieur ni sur leur validité, ni sur leur cohérence entre elles. Elles ne sont pas renseignées pour toutes les inscriptions : toutes les clés sont toujours présentes, et une valeur que l'établissement ne transmet pas vaut null.
+                              type: object
+                              properties:
+                                cursus:
+                                  title: Cursus
+                                  type: object
+                                  description: Cursus de la formation, d'après la
+                                    nomenclature BCN N_CURSUS.
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: 'Code du cursus : L (Licence),
+                                        M (Master), D (Doctorat) ou X (Autre situation).
+                                        Un code hors de cette liste est transmis tel
+                                        quel, avec un libellé null. Il vaut null quand
+                                        l''établissement ne transmet pas le cursus.
+
+                                        '
+                                      example: L
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du cursus : Licence, Master,
+                                        Doctorat ou Autre situation. Il vaut null
+                                        pour un code hors de cette liste.
+
+                                        '
+                                      example: Licence
+                                diplome:
+                                  title: Diplôme préparé
+                                  type: object
+                                  description: 'Diplôme préparé, identifié par un
+                                    code de la Base centrale des nomenclatures (BCN)
+                                    : un code SISE pour les formations de l''enseignement
+                                    supérieur, ou un code MEFSTAT11 pour les classes
+                                    préparatoires (CPGE) et les sections de technicien
+                                    supérieur (STS).
+
+                                    '
+                                  properties:
+                                    code:
+                                      title: Code
+                                      type: string
+                                      nullable: true
+                                      description: Code SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères) du diplôme. Il vaut null quand
+                                        l'établissement ne transmet pas le diplôme.
+                                      example: '2300013'
+                                    type:
+                                      title: Type de code
+                                      type: string
+                                      nullable: true
+                                      description: 'Nomenclature du code, déduite
+                                        de sa longueur : SISE (7 caractères) ou MEFSTAT11
+                                        (11 caractères). Il vaut null quand le diplôme
+                                        n''est pas transmis ou que son code a une
+                                        autre longueur.
+
+                                        '
+                                      example: SISE
+                                    libelle:
+                                      title: Libellé
+                                      type: string
+                                      nullable: true
+                                      description: 'Libellé du diplôme dans la nomenclature
+                                        BCN (tables N_DIPLOME_SISE et V_MEF_STAT_11),
+                                        tel quel. Il vaut null quand le code est absent
+                                        de la nomenclature ou que son type n''a pas
+                                        pu être déduit.
+
+                                        '
+                                      example: SOCIOLOGIE
+                                annee_formation:
+                                  title: Année dans la formation
+                                  type: integer
+                                  nullable: true
+                                  description: 'Année en cours dans la formation :
+                                    1 pour une première année, 2 pour une deuxième
+                                    année, etc. Avec le cursus, un étudiant en deuxième
+                                    année de master a pour cursus M et pour année
+                                    2. Ce n''est pas un niveau de diplôme (bac+N ou
+                                    niveau RNCP).
+
+                                    '
+                                  example: 2
+                              x-scope: mesri_admission_formation
+                        x-scope: mesri_admissions
+                      identite:
+                        title: Données d'identité de l'étudiant
+                        description: Données d'identité de l'étudiant corrigées et
+                          certifiées via l'API Ines qui croise l'état civil et le
+                          numéro INE de l'étudiant.
+                        type: object
+                        properties:
+                          nom_naissance:
+                            title: Nom de naissance
+                            type: string
+                            description: "Nom de naissance de l'étudiant. Il s'agit
+                              du nom de famille tel qu'indiqué sur l'acte de naissance,
+                              de mariage, sur le livret de famille, etc. Ce nom figure
+                              toujours sur la pièce d'identité en premier, avant le
+                              nom d'usage si le particulier en a un. \n\nEn cas de
+                              changement de nom de naissance, une mention avec le
+                              nouveau nom de famille est inscrite sur l'acte de naissance.\n"
+                            example: Moustaki
+                          prenom:
+                            title: Prénom
+                            type: string
+                            description: Prénom de l'étudiant.
+                            example: Georges
+                          date_naissance:
+                            title: Date de naissance
+                            type: string
+                            format: date
+                            description: Date de naissance de l'étudiant.
+                            example: '1992-11-29'
+                        x-scope: mesri_identite
+                        required:
+                        - nom_naissance
+                        - prenom
+                        - date_naissance
+                    required:
+                    - admissions
+                    - identite
+                    additionalProperties: false
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                required:
+                - data
+                - links
+                - meta
+        '404':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                entite_non_trouvee_25003:
+                  value:
+                    errors:
+                    - code: '25003'
+                      title: Entité non trouvée
+                      detail: Aucun étudiant n'a pu être trouvé avec les critères
+                        de recherche fournis.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Entité non trouvée
+                  description: Aucun étudiant n'a pu être trouvé avec les critères
+                    de recherche fournis.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Étudiant non identifié
+        '502':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                erreur_inconnue_du_fournisseur_de_donnees_25999:
+                  value:
+                    errors:
+                    - code: '25999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur du fournisseur
+        '504':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                timeout_error:
+                  value:
+                    errors:
+                    - code: '25002'
+                      title: Intermédiaire hors-délai
+                      detail: Temps d’attente d’une réponse du fournisseur de données
+                        écoulé.
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Intermédiaire hors-délai
+                  description: Temps d’attente d’une réponse du fournisseur de données
+                    écoulé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur d'intermédiaire
+        '409':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                conflict_error:
+                  value:
+                    errors:
+                    - code: '00015'
+                      title: Conflit
+                      detail: Une requête associé à votre jeton est déjà en cours
+                        de traitement pour ces paramètres. Veuillez attendre la fin
+                        du traitement avant d'effectuer une nouvelle requête.
+                      source:
+                      meta: {}
+                  summary: Conflit
+                  description: Une requête associé à votre jeton est déjà en cours
+                    de traitement pour ces paramètres. Veuillez attendre la fin du
+                    traitement avant d'effectuer une nouvelle requête.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Conflit
+        '422':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                missing_mandatory_param_error:
+                  value:
+                    errors:
+                    - code: '00203'
+                      title: Entité non traitable
+                      detail: Le paramètre recipient est obligatoire
+                      source:
+                        parameter: recipient
+                      meta: {}
+                  summary: Entité non traitable
+                  description: Le paramètre recipient est obligatoire
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Paramètre(s) invalide(s)
+        '503':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
+          content:
+            application/json:
+              examples:
+                maintenance_error:
+                  value:
+                    errors:
+                    - code: '25020'
+                      title: Maintenance du fournisseur de données
+                      detail: Le fournisseur de données semble être en maintenance
+                      source:
+                      meta:
+                        provider: MESRI
+                  summary: Maintenance du fournisseur de données
+                  description: Le fournisseur de données semble être en maintenance
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Fournisseur de données en maintenance
+        '400':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v4_mesri_statut_etudiant_with_ine).'
           content:
             application/json:
               examples:

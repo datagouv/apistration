@@ -1,7 +1,7 @@
 class APIParticulier::V3AndMore::MESRI::StatutEtudiantWithFranceConnectController < APIParticulier::V3AndMore::BaseController
   include APIParticulier::RequiresFranceConnect
 
-  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithCivility }
+  nomenclature organizers: { 3 => ::MESRI::StudentStatus::WithCivility, 4 => ::MESRI::StudentStatus::WithCivility }
 
   private
 

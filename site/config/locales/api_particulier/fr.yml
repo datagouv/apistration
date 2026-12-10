@@ -335,6 +335,8 @@ fr:
             label: Min. enseignement supérieur || API Statut étudiant || Commune d'études
           mesri_admission_etablissement_etudes:
             label: Min. enseignement supérieur || API Statut étudiant || Établissement d'études
+          mesri_admission_formation:
+            label: Min. enseignement supérieur || API Statut étudiant || Formation suivie (cursus, diplôme, année)
           pole_emploi_identifiant:
             label: France Travail || API statut demandeur d'emploi || Identifiant France Travail
 

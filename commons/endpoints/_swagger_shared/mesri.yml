@@ -32,7 +32,7 @@ mesri:
             description: Date de naissance de l'étudiant.
             example: 1992-11-29
     attributes_without_identity: &attributes_without_identity
-      admissions:
+      admissions: &admissions
         title: Liste des admissions de l'étudiant dans les établissements
         scope: mesri_admissions
         description: |+
@@ -44,7 +44,7 @@ mesri:
         type: array
         items:
           type: object
-          properties:
+          properties: &admission_properties
             date_debut:
               title: Date de début de période d'études
               type: string
@@ -140,8 +140,79 @@ mesri:
                   type: string
                   description: Appelation officielle de l'établissement associée au code UAI.
                   example: EGC AIN BOURG EN BRESSE EC GESTION ET COMMERCE (01000)
+    formation: &formation
+      title: Formation suivie
+      scope: mesri_admission_formation
+      description: |+
+        Formation suivie par l'étudiant dans l'établissement : cursus, diplôme préparé et année dans la formation.
+
+        Ces données sont remontées par les établissements sous forme de codes, sans contrôle du ministère de l'enseignement supérieur ni sur leur validité, ni sur leur cohérence entre elles. Elles ne sont pas renseignées pour toutes les inscriptions : toutes les clés sont toujours présentes, et une valeur que l'établissement ne transmet pas vaut null.
+      type: object
+      properties:
+        cursus:
+          title: Cursus
+          type: object
+          description: Cursus de la formation, d'après la nomenclature BCN N_CURSUS.
+          properties:
+            code:
+              title: Code
+              type: string
+              nullable: true
+              description: |+
+                Code du cursus : L (Licence), M (Master), D (Doctorat) ou X (Autre situation). Un code hors de cette liste est transmis tel quel, avec un libellé null. Il vaut null quand l'établissement ne transmet pas le cursus.
+              example: L
+            libelle:
+              title: Libellé
+              type: string
+              nullable: true
+              description: |+
+                Libellé du cursus : Licence, Master, Doctorat ou Autre situation. Il vaut null pour un code hors de cette liste.
+              example: Licence
+        diplome:
+          title: Diplôme préparé
+          type: object
+          description: |+
+            Diplôme préparé, identifié par un code de la Base centrale des nomenclatures (BCN) : un code SISE pour les formations de l'enseignement supérieur, ou un code MEFSTAT11 pour les classes préparatoires (CPGE) et les sections de technicien supérieur (STS).
+          properties:
+            code:
+              title: Code
+              type: string
+              nullable: true
+              description: Code SISE (7 caractères) ou MEFSTAT11 (11 caractères) du diplôme. Il vaut null quand l'établissement ne transmet pas le diplôme.
+              example: '2300013'
+            type:
+              title: Type de code
+              type: string
+              nullable: true
+              description: |+
+                Nomenclature du code, déduite de sa longueur : SISE (7 caractères) ou MEFSTAT11 (11 caractères). Il vaut null quand le diplôme n'est pas transmis ou que son code a une autre longueur.
+              example: SISE
+            libelle:
+              title: Libellé
+              type: string
+              nullable: true
+              description: |+
+                Libellé du diplôme dans la nomenclature BCN (tables N_DIPLOME_SISE et V_MEF_STAT_11), tel quel. Il vaut null quand le code est absent de la nomenclature ou que son type n'a pas pu être déduit.
+              example: SOCIOLOGIE
+        annee_formation:
+          title: Année dans la formation
+          type: integer
+          nullable: true
+          description: |+
+            Année en cours dans la formation : 1 pour une première année, 2 pour une deuxième année, etc. Avec le cursus, un étudiant en deuxième année de master a pour cursus M et pour année 2. Ce n'est pas un niveau de diplôme (bac+N ou niveau RNCP).
+          example: 2
     attributes: 
       <<: [*identity_attributes, *attributes_without_identity]
+    v4_attributes_without_identity: &v4_attributes_without_identity
+      admissions:
+        <<: *admissions
+        items:
+          type: object
+          properties:
+            <<: *admission_properties
+            formation: *formation
+    v4_attributes:
+      <<: [*identity_attributes, *v4_attributes_without_identity]
   statut_etudiant:
     parameters:
       ine: 

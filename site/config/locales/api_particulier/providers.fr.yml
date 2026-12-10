@@ -62,6 +62,7 @@ fr:
           - mesri_inscription_etudiant
           - mesri_admission_regime_formation
           - mesri_admission_etablissement_etudes
+          - mesri_admission_formation
       - uid: 'cnous'
         name: 'CNOUS'
         external_link: 'https://www.etudiant.gouv.fr/fr'

@@ -1,17 +1,18 @@
 ---
 fiche:
   - uid: 'mesri/statut_etudiant'
-    production_date: '2024-08-28'
+    production_date: '2026-12-10'
     first_version_production_date: '2021-08'
     datagouv_uid: '672cf667c3488a0c533f7092'
     opening: protected
+    new_version: true
     old_endpoint_uids:
-      - 'mesri/v2/statut_etudiant'
-    path: '/v3/mesri/statut_etudiant/identite'
+      - 'mesri/statut_etudiant_v3'
+    path: '/v4/mesri/statut_etudiant/identite'
     controller: 'api_particulier/v3_and_more/mesri/statut_etudiant_with_civility'
     position: 300
-    ping_url: 'https://particulier.api.gouv.fr/api/mesri_statut_etudiant_ine/ping'
-    perimeter:
+    ping_url: &mesri_ping_url 'https://particulier.api.gouv.fr/api/mesri_statut_etudiant_ine/ping'
+    perimeter: &mesri_perimeter
       entity_type_description: |+
         Cette API permet d'accéder aux **admissions et inscriptions de 2 millions d'étudiants** (_Valeur d'avril 2025 - statistique à jour [ici](https://statutetudiant.esr.gouv.fr/){:target="_blank"}_) sur les un peu moins de 3 millions d'étudiants scolarisés dans l'enseignement supérieur (_[Statistique Insee 2023](https://www.insee.fr/fr/statistiques/8242335?sommaire=8242421){:target="_blank"}_). 
 
@@ -49,7 +50,7 @@ fiche:
         - Pour les petits établissements, le délai est probablement plus long.
 
         Des admissions peuvent avoir lieu toute l'année, et la transmission de ces informations par les établissements se fait elle aussi tout au long de l'année.
-    parameters_details:
+    parameters_details: &mesri_parameters_details
       description: |+
         Cette API propose trois modalités d'appel :
         <p class="fr-badge fr-badge--blue-ecume">![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="20px"} FranceConnect</p>
@@ -72,22 +73,23 @@ fiche:
         - si l'étudiant est inscrit, en savoir plus sur la [différence entre le statut inscrit et admis](#diff-statut-admis-inscrit)&nbsp;;
         - les dates de début et de fin d'études ; 
         - le régime de formation, en savoir plus sur les [régimes possibles](#definition-regime-formation)&nbsp;;
-        - le lieu et l'établissement d'études. 
+        - le lieu et l'établissement d'études&nbsp;;
+        - la formation suivie : cursus, diplôme préparé et année dans la formation, en savoir plus sur [ces données et leurs limites](#formation-suivie).
         
         {:.fr-highlight}
         >💡 Ces informations sont l'équivalent d'un certificat étudiant.
-    provider_uids:
+    provider_uids: &mesri_provider_uids
       - 'mesri'
-    keywords: []
-    call_id:
+    keywords: &mesri_keywords []
+    call_id: &mesri_call_id
       - Identité pivot
       - INE
       - FranceConnect
-    parameters:
+    parameters: &mesri_parameters
       - Identité pivot
       - INE
       - FranceConnect
-    faq:
+    faq: &mesri_faq
       - q: <a name="diff-statut-admis-inscrit"></a> Quelle différence entre le statut "admis" et le statut "inscrit" ?
         a:
           "Lorsque la candidature ou la demande de l'étudiant à rejoindre un établissement d'enseignement supérieur est accordée, le statut d'inscription est \"admis\".
@@ -120,16 +122,61 @@ fiche:
           **Historique :** jusqu'au printemps 2024, seules les valeurs « formation initiale » et « formation continue » étaient transmises par le ministère. Les 5 autres valeurs, plus détaillées, ont été ajoutées depuis ; les deux valeurs historiques peuvent toujours être transmises.
           En V2, pour les étudiants inscrits, ces régimes sont regroupés sous les deux valeurs historiques. La V3 restitue la valeur détaillée : la colonne « Catégorie » donne l'équivalent V2.
 
+      - q: <a name="formation-suivie"></a> Que contient la formation suivie, et quelles sont ses limites ?
+        a: |+
+          Depuis la v4, chaque admission précise la formation suivie par l'étudiant :
+          - le **cursus** : Licence (`L`), Master (`M`), Doctorat (`D`) ou Autre situation (`X`) ;
+          - le **diplôme préparé**, identifié par un code de la Base centrale des nomenclatures (BCN) : un code SISE pour les formations de l'enseignement supérieur, un code MEFSTAT11 pour les classes préparatoires et les BTS. API Particulier y ajoute le type de code et le libellé du diplôme dans la nomenclature ;
+          - l'**année dans la formation** : 1 pour une première année, 2 pour une deuxième, etc. Un étudiant en deuxième année de master a pour cursus `M` et pour année 2. Ce n'est pas un niveau de diplôme (bac+N ou niveau RNCP).
+
+          Ces données sont transmises par les établissements sous forme de codes. Le ministère de l'enseignement supérieur ne contrôle **ni leur validité, ni leur cohérence entre elles** : un cursus peut par exemple ne pas correspondre au diplôme. Elles ne sont pas non plus renseignées pour toutes les inscriptions : les clés restent toujours présentes, une donnée absente vaut `null`, et un code absent de la nomenclature BCN est renvoyé sans libellé.
+
       - q: <a name="diff-formation-initiale-continue"></a> Quelle différence entre formation initiale et formation continue ?
         a:
           La distinction principale entre formation initiale et formation continue est le **critère de conventionnement spécifique à la formation continue** et qui se traduit par la signature d’une convention ou d’un contrat de formation professionnelle entre la personne et l’établissement formateur tel qu’il est décrit dans les [articles L.6353-1 à L. 6353-7 du Code du travail](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000006178215/#LEGISCTA000006178215) et l’[article D. 714-62 du Code de l’éducation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000027866356/).
+    historique: |+
+      **Ce que change cette nouvelle version de l'API par rapport à la précédente :**
+      Chaque admission peut contenir un nouvel objet `formation` (cursus, diplôme préparé et année dans la formation), associé au nouveau scope « Formation suivie » (`mesri_admission_formation`). [En savoir plus sur ces données](#formation-suivie).
+
+      **Ce qui ne change pas :**
+      Tout le reste est identique à la v3.
+    api_cgu: &mesri_api_cgu
+      description: |+
+        {:.fr-highlight}
+        > 💡 Dans la mesure où l’API ne couvre pas l’ensemble des étudiants, il est nécessaire de prévoir dans votre service **un mécanisme alternatif permettant aux usagers de transmettre manuellement leur certificat de scolarité**.
+
+  - uid: 'mesri/statut_etudiant_v3'
+    production_date: '2024-08-28'
+    first_version_production_date: '2021-08'
+    opening: protected
+    new_endpoint_uids:
+      - 'mesri/statut_etudiant'
+    old_endpoint_uids:
+      - 'mesri/v2/statut_etudiant'
+    path: '/v3/mesri/statut_etudiant/identite'
+    controller: 'api_particulier/v3_and_more/mesri/statut_etudiant_with_civility'
+    position: 301
+    ping_url: *mesri_ping_url
+    perimeter: *mesri_perimeter
+    parameters_details: *mesri_parameters_details
+    data:
+      description: |+
+        Cette API délivre la **liste des admissions d'un étudiant**, en précisant pour chacune d'elles :
+        - si l'étudiant est inscrit, en savoir plus sur la [différence entre le statut inscrit et admis](#diff-statut-admis-inscrit)&nbsp;;
+        - les dates de début et de fin d'études ;
+        - le régime de formation, en savoir plus sur les [régimes possibles](#definition-regime-formation)&nbsp;;
+        - le lieu et l'établissement d'études.
+
+        {:.fr-highlight}
+        >💡 Ces informations sont l'équivalent d'un certificat étudiant.
+    provider_uids: *mesri_provider_uids
+    keywords: *mesri_keywords
+    call_id: *mesri_call_id
+    parameters: *mesri_parameters
+    faq: *mesri_faq
+    api_cgu: *mesri_api_cgu
     historique: |+
       **Ce que change le passage à la V.3 d'API Particulier:**
 
       - Afin de faciliter la compréhension de l’API, la liste "Inscriptions" a été renommée en "Admissions". En effet, c’est bien la liste des admissions qui est délivrée pour chaque étudiant. Parmi elles, l’étudiant peut être allé jusqu’à l’inscription, qui est alors indiquée par le champ "Statut étudiant inscrit".
       - Tous les changements sont décrits dans la [table de correspondance du guide migration](/blog/migration-api-particulier-v3#correspondance-api-statut-etudiant){:target="_blank"}
-
-    api_cgu:
-      description: |+
-        {:.fr-highlight}
-        > 💡 Dans la mesure où l’API ne couvre pas l’ensemble des étudiants, il est nécessaire de prévoir dans votre service **un mécanisme alternatif permettant aux usagers de transmettre manuellement leur certificat de scolarité**.
