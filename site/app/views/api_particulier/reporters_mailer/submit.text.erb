@@ -2,7 +2,7 @@ Bonjour,
 
 <%= @authorization_request.demandeur.full_name %> (<%= @authorization_request.demandeur.email %>) a soumis une nouvelle demande d'habilitation sur DataPass pour le compte de l'organisation https://annuaire-entreprises.data.gouv.fr/etablissement/<%= @authorization_request.siret %>.
 
-Vous pouvez consulter cette demande sur le lien suivant: <%= datapass_public_authorization_request_url(@authorization_request) %>
+Vous pouvez consulter cette demande sur le lien suivant: <%= datapass_public_authorization_request_url(@authorization_request.public_id) %>
 
 Vous pouvez consulter la liste des demandes relatives aux données associées aux groupes où vous êtes abonné sur le lien suivant : <%= api_particulier_dashboard_reporter_url %>
 

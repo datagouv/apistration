@@ -57,7 +57,7 @@ class Editor::AuthorizationRequestsController < EditorController
   def generate_line(authorization_request)
     [
       authorization_request.external_id,
-      datapass_public_authorization_request_url(authorization_request),
+      datapass_public_authorization_request_url(authorization_request.public_id),
       authorization_request.intitule,
       authorization_request.latest_active_token&.exp.present? ? Time.zone.at(authorization_request.latest_active_token.exp).to_datetime : nil,
       authorization_request.siret,
