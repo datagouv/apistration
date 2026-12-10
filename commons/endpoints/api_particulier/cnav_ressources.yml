@@ -47,7 +47,7 @@ fiche:
 
         Un particulier identifié qui n'a perçu aucune ressource sur la période reçoit des listes vides.
     provider_uids:
-      - 'cnav'
+      - 'ccmsa'
     keywords:
       - ressources
       - revenus
