@@ -93,7 +93,7 @@ RSpec.describe DatapassWebhook::V2::APIEntreprise, type: :interactor do
     it 'sends every contact the validation email, which announces the token' do
       perform_enqueued_jobs(only: ScheduleAuthorizationRequestEmailJob) { subject }
 
-      expect(ActionMailer::MailDeliveryJob).to have_been_enqueued.with(
+      expect(MailDeliveryJob).to have_been_enqueued.with(
         'APIEntreprise::AuthorizationRequestMailer', 'demande_validee', 'deliver_now', hash_including(args: [hash_including(update: false)])
       )
       mail = APIEntreprise::AuthorizationRequestMailer.demande_validee(authorization_request: subject.authorization_request, to: ['applicant@gouv.fr'], update: false)

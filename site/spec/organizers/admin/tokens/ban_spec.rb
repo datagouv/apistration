@@ -131,7 +131,7 @@ RSpec.describe Admin::Tokens::Ban, type: :organizer do
       it { is_expected.to be_a_failure }
 
       it 'does not send emails' do
-        expect { subject }.not_to have_enqueued_job(ActionMailer::MailDeliveryJob)
+        expect { subject }.not_to have_enqueued_job(MailDeliveryJob)
       end
 
       it 'emits no ban' do
@@ -145,7 +145,7 @@ RSpec.describe Admin::Tokens::Ban, type: :organizer do
       it { is_expected.to be_a_failure }
 
       it 'does not send emails' do
-        expect { subject }.not_to have_enqueued_job(ActionMailer::MailDeliveryJob)
+        expect { subject }.not_to have_enqueued_job(MailDeliveryJob)
       end
     end
   end

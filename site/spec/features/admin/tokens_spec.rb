@@ -131,7 +131,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
     end
 
     it 'sends a single email to every contact of the demande' do
-      expect { ban_token }.to have_enqueued_job(ActionMailer::MailDeliveryJob).once
+      expect { ban_token }.to have_enqueued_job(MailDeliveryJob).once
     end
 
     it 'allows setting a custom blacklist date' do
