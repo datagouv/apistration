@@ -12276,6 +12276,597 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Mauvaise requête
+  "/v3/dss/ressources/france_connect":
+    get:
+      summary: "[FranceConnect] Ressources perçues"
+      tags:
+      - Ressources
+      - Prochainement
+      parameters:
+      - name: recipient
+        in: query
+        description: |-
+          "**Bénéficiaire de l’appel**
+
+          SIRET de l’administration destinatrice des données."
+        example: '13002526500013'
+        required: true
+        schema:
+          type: string
+      - name: delegation_id
+        in: query
+        description: |-
+          "**Identifiant de la délégation éditeur**
+
+          UUID d’une délégation précise, réservé aux jetons éditeur. Optionnel : requis uniquement lorsque plusieurs délégations actives existent pour le même `recipient`, afin de lever l’ambiguïté (cf. erreur 00212)."
+        example: 6f3c8d9a-1b2c-4d5e-8f90-abcdef012345
+        required: false
+        schema:
+          type: string
+      security:
+      - jwt_bearer_token: []
+      description: "Ressources perçues par un particulier, mois par mois et par payeur
+        : revenus d'activité, revenus de remplacement et prestations sociales, en
+        net social et en net fiscal, telles que déclarées à la Sécurité sociale. \n
+        Un particulier identifié sans ressource sur la période reçoit des listes vides."
+      responses:
+        '403':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                insufficient_privileges_error:
+                  value:
+                    errors:
+                    - code: '00100'
+                      title: Privilèges insuffisants
+                      detail: Votre token est valide mais vos privilèges sont insuffisants.
+                        Listez vos privilèges sur /api/introspect
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Privilèges insuffisants
+                  description: Votre token est valide mais vos privilèges sont insuffisants.
+                    Listez vos privilèges sur /api/introspect
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Accès interdit
+        '200':
+          description: Ressources trouvées
+          headers:
+            RateLimit-Limit:
+              schema:
+                type: integer
+              description: La limite concernant l’endpoint appelé, soit le nombre
+                de requête/minute.
+              example: 50
+            RateLimit-Remaining:
+              schema:
+                type: integer
+              description: Le nombre d’appels restants durant la période courante
+                d’une minute.
+              example: 47
+            RateLimit-Reset:
+              schema:
+                type: integer
+              description: La fin de la période courante (en format timestamp)
+              example: 1637223155
+          x-operationId: api_particulier_v3_cnav_ressources_with_france_connect
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      totaux_mensuels:
+                        title: Totaux mensuels
+                        type: array
+                        description: Totaux des ressources perçues, mois par mois,
+                          en net social et en net fiscal. Liste vide si aucune ressource
+                          n'a été perçue sur la période.
+                        items:
+                          type: object
+                          required:
+                          - mois
+                          - net_social
+                          - net_fiscal
+                          properties:
+                            mois:
+                              title: Mois
+                              type: string
+                              description: Mois concerné, au format AAAA-MM.
+                              example: 2025-01
+                            net_social:
+                              title: Totaux en net social
+                              type: object
+                              required:
+                              - revenus_activite
+                              - revenus_remplacement
+                              - prestations_sociales
+                              - total
+                              properties:
+                                revenus_activite:
+                                  title: Revenus d'activité
+                                  type: number
+                                  description: Montant des revenus d'activité du mois,
+                                    en euros.
+                                  example: 1250.1
+                                revenus_remplacement:
+                                  title: Revenus de remplacement
+                                  type: number
+                                  description: Montant des revenus de remplacement
+                                    du mois (allocation chômage, retraite, indemnités
+                                    journalières...), en euros.
+                                  example: 480
+                                prestations_sociales:
+                                  title: Prestations sociales
+                                  type: number
+                                  description: Montant des prestations sociales du
+                                    mois, en euros.
+                                  example: 120
+                                total:
+                                  title: Total
+                                  type: number
+                                  description: Somme des trois montants du mois, en
+                                    euros.
+                                  example: 1850.1
+                            net_fiscal:
+                              title: Totaux en net fiscal
+                              type: object
+                              required:
+                              - revenus_activite
+                              - revenus_remplacement
+                              - prestations_sociales
+                              - total
+                              properties:
+                                revenus_activite:
+                                  title: Revenus d'activité
+                                  type: number
+                                  description: Montant des revenus d'activité du mois,
+                                    en euros.
+                                  example: 1320.55
+                                revenus_remplacement:
+                                  title: Revenus de remplacement
+                                  type: number
+                                  description: Montant des revenus de remplacement
+                                    du mois (allocation chômage, retraite, indemnités
+                                    journalières...), en euros.
+                                  example: 500
+                                prestations_sociales:
+                                  title: Prestations sociales
+                                  type: number
+                                  description: Montant des prestations sociales du
+                                    mois, en euros.
+                                  example: 0
+                                total:
+                                  title: Total
+                                  type: number
+                                  description: Somme des trois montants du mois, en
+                                    euros.
+                                  example: 1820.55
+                        x-scope: cnav_ressources_totaux
+                      revenus_activite:
+                        title: Revenus d'activité
+                        type: array
+                        description: Revenus d'activité par employeur. Liste vide
+                          si aucun revenu d'activité n'a été perçu sur la période.
+                        items:
+                          type: object
+                          required:
+                          - payeur
+                          - montants_mensuels
+                          properties:
+                            payeur:
+                              title: Payeur
+                              type: object
+                              description: Employeur qui a versé les revenus.
+                              required:
+                              - nom
+                              - siret
+                              properties:
+                                nom:
+                                  title: Nom du payeur
+                                  type: string
+                                  nullable: true
+                                  example: Entreprise Exemple
+                                siret:
+                                  title: SIRET du payeur
+                                  type: string
+                                  nullable: true
+                                  example: '39929935300011'
+                            montants_mensuels:
+                              title: Montants mensuels
+                              type: array
+                              description: Montants versés par ce payeur, mois par
+                                mois.
+                              items:
+                                type: object
+                                required:
+                                - mois
+                                - net_social
+                                - net_fiscal
+                                properties:
+                                  mois:
+                                    title: Mois
+                                    type: string
+                                    description: Mois concerné, au format AAAA-MM.
+                                    example: 2025-01
+                                  net_social:
+                                    title: Montant net social
+                                    type: number
+                                    description: Montant net social versé dans le
+                                      mois, en euros.
+                                    example: 1250.1
+                                  net_fiscal:
+                                    title: Montant net fiscal
+                                    type: number
+                                    description: Montant net fiscal versé dans le
+                                      mois, en euros.
+                                    example: 1320.55
+                        x-scope: cnav_ressources_revenus_activite
+                      revenus_remplacement:
+                        title: Revenus de remplacement
+                        type: array
+                        description: Revenus de remplacement (allocation chômage,
+                          retraite, indemnités journalières...) par organisme payeur.
+                          Liste vide si aucun revenu de remplacement n'a été perçu
+                          sur la période.
+                        items:
+                          type: object
+                          required:
+                          - payeur
+                          - montants_mensuels
+                          properties:
+                            payeur:
+                              title: Payeur
+                              type: object
+                              description: Organisme qui a versé les revenus de remplacement.
+                              required:
+                              - nom
+                              - siret
+                              properties:
+                                nom:
+                                  title: Nom du payeur
+                                  type: string
+                                  nullable: true
+                                  example: France Travail
+                                siret:
+                                  title: SIRET du payeur
+                                  type: string
+                                  nullable: true
+                                  example: '13000548100010'
+                            montants_mensuels:
+                              title: Montants mensuels
+                              type: array
+                              description: Montants versés par ce payeur, mois par
+                                mois.
+                              items:
+                                type: object
+                                required:
+                                - mois
+                                - net_social
+                                - net_fiscal
+                                properties:
+                                  mois:
+                                    title: Mois
+                                    type: string
+                                    description: Mois concerné, au format AAAA-MM.
+                                    example: 2025-01
+                                  net_social:
+                                    title: Montant net social
+                                    type: number
+                                    description: Montant net social versé dans le
+                                      mois, en euros.
+                                    example: 480
+                                  net_fiscal:
+                                    title: Montant net fiscal
+                                    type: number
+                                    description: Montant net fiscal versé dans le
+                                      mois, en euros.
+                                    example: 500
+                        x-scope: cnav_ressources_revenus_remplacement
+                      prestations_sociales:
+                        title: Prestations sociales
+                        type: array
+                        description: Prestations sociales par organisme payeur. Liste
+                          vide si aucune prestation sociale n'a été perçue sur la
+                          période.
+                        items:
+                          type: object
+                          required:
+                          - payeur
+                          - montants_mensuels
+                          properties:
+                            payeur:
+                              title: Payeur
+                              type: object
+                              description: Organisme qui a versé les prestations sociales.
+                              required:
+                              - nom
+                              - siret
+                              properties:
+                                nom:
+                                  title: Nom du payeur
+                                  type: string
+                                  nullable: true
+                                  example: CAF Exemple
+                                siret:
+                                  title: SIRET du payeur
+                                  type: string
+                                  nullable: true
+                                  example: '77567131600098'
+                            montants_mensuels:
+                              title: Montants mensuels
+                              type: array
+                              description: Montants versés par ce payeur, mois par
+                                mois.
+                              items:
+                                type: object
+                                required:
+                                - mois
+                                - net_social
+                                - net_fiscal
+                                properties:
+                                  mois:
+                                    title: Mois
+                                    type: string
+                                    description: Mois concerné, au format AAAA-MM.
+                                    example: 2025-01
+                                  net_social:
+                                    title: Montant net social
+                                    type: number
+                                    description: Montant net social versé dans le
+                                      mois, en euros.
+                                    example: 120
+                                  net_fiscal:
+                                    title: Montant net fiscal
+                                    type: number
+                                    description: Montant net fiscal versé dans le
+                                      mois, en euros.
+                                    example: 0
+                        x-scope: cnav_ressources_prestations_sociales
+                    required:
+                    - totaux_mensuels
+                    - revenus_activite
+                    - revenus_remplacement
+                    - prestations_sociales
+                    additionalProperties: false
+                  links:
+                    type: object
+                  meta:
+                    type: object
+                    properties:
+                      periode:
+                        title: Période couverte
+                        type: object
+                        description: Période sur laquelle les ressources sont restituées,
+                          du premier jour du mois de début au dernier jour du mois
+                          de fin.
+                        required:
+                        - date_debut
+                        - date_fin
+                        properties:
+                          date_debut:
+                            title: Date de début
+                            type: string
+                            format: date
+                            description: Premier jour de la période, au format AAAA-MM-JJ.
+                            example: '2025-01-01'
+                          date_fin:
+                            title: Date de fin
+                            type: string
+                            format: date
+                            description: Dernier jour de la période, au format AAAA-MM-JJ.
+                            example: '2025-03-31'
+                    required:
+                    - periode
+                    additionalProperties: false
+                required:
+                - data
+                - links
+                - meta
+        '404':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                personne_non_trouvee_36003:
+                  value:
+                    errors:
+                    - code: '36003'
+                      title: Personne non trouvée
+                      detail: Les paramètres fournis ne permettent pas de trouver
+                        la personne auprès de la Sécurité sociale.
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Personne non trouvée
+                  description: Les paramètres fournis ne permettent pas de trouver
+                    la personne auprès de la Sécurité sociale.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Personne non trouvée
+        '401':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                invalid_token_error:
+                  value:
+                    errors:
+                    - code: '00101'
+                      title: Interdit
+                      detail: Votre token n'est pas valide
+                      source:
+                        parameter: token
+                      meta: {}
+                  summary: Interdit
+                  description: Votre token n'est pas valide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Non autorisé
+        '409':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                conflict_error:
+                  value:
+                    errors:
+                    - code: '00015'
+                      title: Conflit
+                      detail: Une requête associé à votre jeton est déjà en cours
+                        de traitement pour ces paramètres. Veuillez attendre la fin
+                        du traitement avant d'effectuer une nouvelle requête.
+                      source:
+                      meta: {}
+                  summary: Conflit
+                  description: Une requête associé à votre jeton est déjà en cours
+                    de traitement pour ces paramètres. Veuillez attendre la fin du
+                    traitement avant d'effectuer une nouvelle requête.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Conflit
+        '422':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                missing_mandatory_param_error:
+                  value:
+                    errors:
+                    - code: '00203'
+                      title: Entité non traitable
+                      detail: Le paramètre recipient est obligatoire
+                      source:
+                        parameter: recipient
+                      meta: {}
+                  summary: Entité non traitable
+                  description: Le paramètre recipient est obligatoire
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Paramètre(s) invalide(s)
+        '429':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                too_many_requests_error:
+                  value:
+                    errors:
+                    - code: '00429'
+                      title: Trop de requêtes
+                      detail: Vous avez effectué trop de requêtes
+                      source:
+                      meta: {}
+                  summary: Trop de requêtes
+                  description: Vous avez effectué trop de requêtes
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Trop de requêtes
+        '502':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                provider_unknown_error:
+                  value:
+                    errors:
+                    - code: '36999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur du fournisseur
+        '503':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                maintenance_error:
+                  value:
+                    errors:
+                    - code: '36020'
+                      title: Maintenance du fournisseur de données
+                      detail: Le fournisseur de données semble être en maintenance
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Maintenance du fournisseur de données
+                  description: Le fournisseur de données semble être en maintenance
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Fournisseur de données en maintenance
+        '504':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                timeout_error:
+                  value:
+                    errors:
+                    - code: '36002'
+                      title: Intermédiaire hors-délai
+                      detail: Temps d’attente d’une réponse du fournisseur de données
+                        écoulé.
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Intermédiaire hors-délai
+                  description: Temps d’attente d’une réponse du fournisseur de données
+                    écoulé.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur d'intermédiaire
+        '400':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_france_connect).'
+          content:
+            application/json:
+              examples:
+                error_00401:
+                  value:
+                    errors:
+                    - code: '00401'
+                      title: Mauvaise requête
+                      detail: Votre requête est invalide
+                      source:
+                      meta: {}
+                  summary: Mauvaise requête
+                  description: Votre requête est invalide
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Mauvaise requête
   "/v3/dss/revenu_solidarite_active/identite":
     get:
       summary: "[Identité] Statut revenu de solidarité active (RSA)"
