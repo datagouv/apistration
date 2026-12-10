@@ -47,6 +47,7 @@ ActiveSupport::Inflector.inflections(:en) do |inflect|
   inflect.acronym 'CNETP'
   inflect.acronym 'CNOUS'
   inflect.acronym 'DGDDI'
+  inflect.acronym 'DGEFP'
   inflect.acronym 'DGFIP'
   inflect.acronym 'DJEPVA'
   inflect.acronym 'DSNJ'

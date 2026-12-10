@@ -403,6 +403,10 @@ shared:
     - gip_mds_service_civique_statut_passe
     - gip_mds_service_civique_organisme_accueil
     - gip_mds_service_civique_dates
+  api_particulier/v3_and_more/dgefp/diplomes_certifications_with_civility:
+    - dgefp_diplomes_certifications
+  api_particulier/v3_and_more/dgefp/diplomes_certifications_with_france_connect:
+    - dgefp_diplomes_certifications
 
   mcp/insee.unite_legale:
     - unites_legales_etablissements_insee

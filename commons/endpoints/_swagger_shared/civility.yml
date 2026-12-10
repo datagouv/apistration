@@ -167,3 +167,18 @@ civility:
         
         Dans le cadre de cette API, il n'est possible de fournir qu'un seul prenom.
       maxItems: 1
+
+  dgefp:
+    <<: *commons
+    anneeDateNaissance:
+      <<: *anneeDateNaissance
+      description: |-
+        **Année de naissance**.
+    codeCogInseeCommuneNaissance:
+      <<: *codeCogInseeCommuneNaissance
+      description: |-
+        **Code Insee à 5 chiffres de la commune de naissance**.
+
+        Facultatif : renseigné pour un particulier né en France, il réduit le risque d'homonymie. Cette API n'accepte pas le nom de la commune de naissance.
+
+        Ne pas remplir si la personne est née à l'étranger.

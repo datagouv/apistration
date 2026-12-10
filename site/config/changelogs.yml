@@ -1,3 +1,9 @@
+- date: 2026-12-10
+  scope: api_particulier
+  title: "Prochainement : diplômes et certifications (DGEFP)"
+  description: |
+    La fiche [diplômes et certifications](<%= endpoint_path(uid: 'dgefp/diplomes_certifications') %>) annonce une prochaine API qui restituera les diplômes et certifications professionnelles d'une personne, issus du système d'information du compte personnel de formation (DGEFP). Elle s'appellera avec l'identité pivot ou FranceConnect. Elle n'est pas encore ouverte en production ; ses réponses de test sont disponibles en staging.
+
 - date: 2026-12-09
   scope: api_particulier
   title: "Statut élève scolarisé v5 : `regime_pensionnat` toujours présent"
