@@ -74,7 +74,7 @@ RSpec.describe WeeklyChangelogDigestJob do
         described_class.perform_now(reference_date:)
       }.to raise_error(ActiveRecord::ConnectionNotEstablished)
 
-      expect(enqueued_jobs.count { |job| job[:job] == ActionMailer::MailDeliveryJob }).to eq(1)
+      expect(enqueued_jobs.count { |job| job[:job] == MailDeliveryJob }).to eq(1)
     end
 
     it 'ignores entries outside the previous ISO week' do

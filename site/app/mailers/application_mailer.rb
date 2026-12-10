@@ -3,6 +3,8 @@ class ApplicationMailer < ActionMailer::Base
 
   helper_method :datapass_authorization_request_url, :namespace, :api_full_name
 
+  self.delivery_job = MailDeliveryJob
+
   layout 'mailer'
 
   helper :friendly_date
