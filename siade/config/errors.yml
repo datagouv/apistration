@@ -403,6 +403,10 @@
   title: 'Fonctionnalité non implémentée'
   detail: 'Fonctionnalité non implémentée pour le moment'
 
+- code: '00504'
+  title: 'Service temporairement indisponible'
+  detail: "La requête n'a pas pu être journalisée : sa réponse n'est pas transmise. L'équipe technique a été notifiée de l'erreur, réessayez dans quelques instants."
+
 ## Proxy file errors (006xx)
 - code: '00601'
   title: 'Accès au fichier refusé'

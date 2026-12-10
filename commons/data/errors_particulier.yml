@@ -153,6 +153,11 @@ platform_codes:
   - code: '00429'
     title: Trop de requêtes
     detail: Vous avez effectué trop de requêtes
+  '503':
+  - code: '00504'
+    title: Service temporairement indisponible
+    detail: 'La requête n''a pas pu être journalisée : sa réponse n''est pas transmise.
+      L''équipe technique a été notifiée de l''erreur, réessayez dans quelques instants.'
 endpoints:
   api_particulier_v3_ants_extrait_immatriculation_vehicule_with_france_connect:
     provider: ANTS
