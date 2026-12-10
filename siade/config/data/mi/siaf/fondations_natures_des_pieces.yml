@@ -1,0 +1,56 @@
+Statuts:
+  statuts immatriculation rnf: statuts
+  statuts initiaux: statuts
+  statuts modifies: statuts
+  statuts proroges: statuts
+  statuts en vigueur le: statuts
+  minute conseil etat: decision_administration
+Règlement intérieur:
+  reglement interieur: reglement_interieur
+Rapport d'activité:
+  rapport activite: rapport_activite
+  rapport activite organisme transforme: rapport_activite_organisme_transforme
+  rapport fondation abritante: rapport_fondation_abritante
+Comptes:
+  comptes certifies: comptes
+  comptes: comptes
+  comptes emploi ressources collectees public: compte_emploi_ressources_collectees_public
+  compte emploi ressources collectees public: compte_emploi_ressources_collectees_public
+  financements etrangers: financements_etrangers
+  budget previsionnel: budget_previsionnel
+  comptes organisme transforme: comptes_organisme_transforme
+Procès verbal:
+  pv: proces_verbal
+  pv alienation: proces_verbal
+  pv changement dirigeants: proces_verbal
+  pv changement partenaires institutionnels: proces_verbal
+  pv changement siege social: proces_verbal
+  pv comptes: proces_verbal
+  pv dissolution: proces_verbal
+  pv emprunt: proces_verbal
+  pv modification statutaire: proces_verbal
+  pv organisme transforme: proces_verbal
+  pv partenaires institutionnels: proces_verbal
+  pv prorogation: proces_verbal
+  pv reglement interieur: proces_verbal
+Patrimoine:
+  pv modification statutaire: proces_verbal
+  autorisation emprunt tutelle: decision_administration
+Décision administrative:
+  arrete autorisation apg du au: decision_administration
+  arrete autorisation creation: decision_administration
+  arrete autorisation un emprunt emprunt ligne de tresorerie reprise d emprunt d une structure absorbee emission de titres associatifs: decision_administration
+  arrete autorisation une alienation vente donation apport: decision_administration
+  arrete modification statutaire: decision_administration
+  decision modification statutaire: decision_administration
+  decret creation: decision_administration
+  minute conseil etat: decision_administration
+  recepisse changement administration: decision_administration
+  recepisse comptes: decision_administration
+  recipisse comptes: decision_administration
+  recepisse dissolution: decision_administration
+  recepisse modification statutaire: decision_administration
+  recepisse pv: decision_administration
+  recipisse autorisation creation: decision_administration
+Décision juridictionnelle:
+  jugement dissolution: jugement_dissolution_judiciaire

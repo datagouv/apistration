@@ -310,11 +310,11 @@ siaf:
       documents:
         title: "Pièces jointes déposées par la fondation"
         description: |
-          Pièces déposées par la fondation dans ses démarches, filtrées selon leur type et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+          Pièces déposées par la fondation dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
           - avec le scope socle `fondations_mi_siaf` : statuts, règlement intérieur d'une FRUP, rapport d'activité d'une FRUP ou d'une fondation d'entreprise ;
           - avec le scope `fondations_mi_siaf_comptes` en plus : comptes, et rapport d'activité d'un fonds de dotation ;
-          - avec le scope `fondations_mi_siaf_controle`, réservé à la lutte contre la fraude : toutes les autres pièces, dont procès-verbaux, décisions administratives et juridictionnelles, listes de dirigeants, et tout type de pièce ajouté depuis par le ministère.
-          Le type est la rubrique de la démarche dans laquelle l'usager a déposé la pièce : une pièce déposée dans la mauvaise rubrique est servie sous le type de cette rubrique.
+          - avec le scope `fondations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux, décisions administratives et juridictionnelles, comptes d'emploi des ressources collectées auprès du public, déclarations de financements étrangers, budgets prévisionnels, comptes et rapport d'activité de l'organisme transformé en fondation, et rapports de fondation abritante.
+          La nature d'une pièce se lit sur son type, la rubrique de la démarche dans laquelle l'usager l'a déposée, et sur son emplacement dans cette rubrique. Une pièce dont la nature n'est pas prévue par le tableau des droits du ministère n'est servie à aucun cas d'usage, lutte contre la fraude comprise, tant qu'elle n'y a pas été ajoutée. Le contenu du fichier n'est pas contrôlé : une pièce déposée au mauvais endroit est servie comme la pièce attendue à cet endroit.
         type: "array"
         items:
           type: "object"
@@ -325,7 +325,7 @@ siaf:
               example: "7e7867b6-8fe0-11f1-a424-f28dce965a41"
             type:
               title: "Type de pièce"
-              description: "Rubrique de la démarche. Valeurs servies à ce jour : Statuts, Règlement intérieur, Rapport d'activité, Comptes, Procès verbal, Décision administrative, Décision juridictionnelle, Dirigeants, Patrimoine, Reconnaissance d'utilité publique, Etablissements."
+              description: "Rubrique de la démarche. Valeurs servies à ce jour : Statuts, Règlement intérieur, Rapport d'activité, Comptes, Procès verbal, Décision administrative, Décision juridictionnelle, Patrimoine."
               type: "string"
               example: "Statuts"
             nom_original:
