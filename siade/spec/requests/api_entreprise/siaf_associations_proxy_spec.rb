@@ -5,7 +5,7 @@ RSpec.describe 'MI - SIAF : Associations, download of an attachment', api: :entr
 
   let(:authorization_request) { AuthorizationRequest.create!(scopes:) }
   let(:token) { Token.create!(authorization_request:, iat: 1.day.ago.to_i, exp: 1.day.from_now.to_i) }
-  let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_comptes] }
+  let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_controle] }
   let(:bearer) { TokenFactory.new(scopes).valid(uid: token.id) }
 
   let(:link) do
@@ -13,18 +13,18 @@ RSpec.describe 'MI - SIAF : Associations, download of an attachment', api: :entr
       params: { recipient: valid_siret, context: 'test', object: 'test' },
       headers: { 'Authorization' => "Bearer #{bearer}" }
 
-    response_json[:data][:documents].find { |document| document[:type] == 'Comptes' }[:url]
+    response_json[:data][:documents].find { |document| document[:type] == 'Procès verbal' }[:url]
   end
 
   let!(:siaf_attachment) do
-    stub_request(:get, "#{Siade.credentials[:siaf_url]}/api/v1/associations/#{siaf_association_rna_id}/attachment/accounts-file")
+    stub_request(:get, "#{Siade.credentials[:siaf_url]}/api/v1/associations/#{siaf_association_rna_id}/attachment/minutes-file")
       .with(headers: { 'Token' => Siade.credentials[:siaf_token] })
       .to_return(status: 200, body: "%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF")
   end
 
   before do
     payload = JSON.parse(read_payload_file('mi/siaf/associations/valid.json'))
-    payload['files'] = [payload['files'].first.merge('id' => 'accounts-file', 'typeFile' => 'Comptes')]
+    payload['files'] = [payload['files'].first.merge('id' => 'minutes-file', 'typeFile' => 'Procès verbal', 'name' => '12.03.2024_PV')]
 
     stub_siaf_association(body: payload.to_json)
   end

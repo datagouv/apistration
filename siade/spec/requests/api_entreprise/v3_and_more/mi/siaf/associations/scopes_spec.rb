@@ -14,17 +14,25 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
 
     payload.merge(
       fondation.slice('persons', 'publicSubsidyYears', 'publicGenerosityYears', 'foreignFinancingYears'),
-      'files' => file_types.each_with_index.map { |type_file, index| payload['files'].first.merge('id' => "file-#{index}", 'typeFile' => type_file) }
+      'files' => files.each_with_index.map { |(type_file, name), index| payload['files'].first.merge('id' => "file-#{index}", 'typeFile' => type_file, 'name' => name) }
     ).to_json
   end
-  let(:file_types) { ['Statuts', 'Règlement intérieur', 'Comptes', "Rapport d'activité", 'Procès verbal', 'Décision administrative', 'Dirigeants'] }
+  let(:files) do
+    [
+      ['Décision administrative', '16.01.1981_Statuts'],
+      ['Décision administrative', '16.01.1981_Récépissé création'],
+      ['Décision administrative', '12.03.2024_Récépissé'],
+      ['Procès verbal', '12.03.2024_PV']
+    ]
+  end
+  let(:served_names) { association[:documents].pluck(:id).map { |id| files[id.delete_prefix('file-').to_i].last } }
 
   before { stub_siaf_association(body: association_payload) }
 
   context 'with the socle scope only, granted to the Dites-le-nous une fois and public subsidies use cases' do
     let(:scopes) { %w[associations_mi_siaf] }
 
-    it 'serves the directors in office with their function, the statutes and internal rules, nothing reserved to other use cases' do
+    it 'serves the directors in office with their function and the statutes, nothing reserved to other use cases' do
       call_endpoint
 
       expect(response).to have_http_status(:ok)
@@ -33,20 +41,20 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
       expect(association).not_to have_key(:personnes_morales_liees)
       expect(association).not_to have_key(:patrimoine)
       expect(association[:situation_financiere]).to eq(annees_subventions_publiques: [2024, 2025], annees_liberalites: [])
-      expect(association[:documents].pluck(:type)).to eq(['Statuts', 'Règlement intérieur'])
+      expect(served_names).to eq(%w[16.01.1981_Statuts])
     end
   end
 
   context 'with the accounts scope, granted to public subsidies, public procurement and fraud' do
     let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_comptes] }
 
-    it 'serves the accounts, activity reports and linked legal entities, but not the beneficial owners' do
+    it 'serves the linked legal entities, but not the beneficial owners nor the attachments reserved to fraud' do
       call_endpoint
 
       expect(association).not_to have_key(:beneficiaires_effectifs)
       expect(association[:personnes_morales_liees]).to eq(fondees: [], siegeant: [])
       expect(association[:situation_financiere].keys).to eq(%i[annees_subventions_publiques annees_liberalites periodes_autorisation_appel_generosite_publique comptes_annuels])
-      expect(association[:documents].pluck(:type)).to eq(['Statuts', 'Règlement intérieur', 'Comptes', "Rapport d'activité"])
+      expect(served_names).to eq(%w[16.01.1981_Statuts])
     end
   end
 
@@ -64,18 +72,47 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
   context 'with the control scope, granted to fraud only' do
     let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_comptes associations_mi_siaf_beneficiaires_effectifs associations_mi_siaf_controle] }
 
-    it 'serves the patrimony, public generosity, foreign financing and every attachment' do
+    it 'serves the patrimony, public generosity, foreign financing, the receipts and the minutes' do
       call_endpoint
 
       expect(association[:patrimoine]).to eq(liberalites: [], biens_immobiliers: [])
       expect(association[:situation_financiere]).to include(annees_appel_generosite_publique: [2024], annees_financements_etrangers: [2023])
-      expect(association[:documents].pluck(:type)).to eq(file_types)
+      expect(served_names).to eq(files.map(&:last))
+    end
+  end
+
+  context 'when an attachment is not served to any use case' do
+    let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_comptes associations_mi_siaf_beneficiaires_effectifs associations_mi_siaf_controle] }
+    let(:files) do
+      [
+        ['Décision administrative', '16.01.1981_Statuts'],
+        ['Dirigeants', '12.03.2024_Dirigeants'],
+        ['Dirigeants', '12.03.2025_Dirigeants'],
+        ['Rubrique ajoutée par le ministère', '16.01.1981_Statuts'],
+        ['Décision administrative', '12.03.2024_Nouveau libellé']
+      ]
+    end
+
+    before { allow(MonitoringService.instance).to receive(:track) }
+
+    it 'serves neither a directors list nor a label unknown to the access table, fraud included' do
+      call_endpoint
+
+      expect(served_names).to eq(%w[16.01.1981_Statuts])
+    end
+
+    it 'raises a Sentry warning per unknown label, but none for a directors list, kept from every use case until settled' do
+      call_endpoint
+
+      expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-associations-unknown-attachment', 'Rubrique ajoutée par le ministère', 'statuts'])
+      expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-associations-unknown-attachment', 'Décision administrative', 'nouveau libelle'])
+      expect(MonitoringService.instance).to have_received(:track).with('warning', any_args).exactly(2).times
     end
   end
 
   describe 'a served attachment' do
     let(:scopes) { %w[associations_mi_siaf] }
-    let(:file_types) { %w[Statuts] }
+    let(:files) { [['Décision administrative', '16.01.1981_Statuts']] }
 
     it 'gives a download link through the associations proxy, carrying neither the token nor the file id in clear' do
       call_endpoint

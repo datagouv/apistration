@@ -46,13 +46,6 @@ fiche:
           </p>
         </div>
 
-        <div class="fr-alert fr-alert--warning fr-mb-3w">
-          <h3 class="fr-alert__title">Pièces jointes servies à la seule lutte contre la fraude</h3>
-          <p>
-            À ce jour, le référentiel ne classe aucune pièce jointe d'association en statuts, règlement intérieur, comptes ou rapport d'activité : les pièces jointes ne sont servies qu'avec le scope de la lutte contre la fraude.
-          </p>
-        </div>
-
         Cette API délivre les données de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
 
         - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, service instructeur, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
@@ -67,7 +60,7 @@ fiche:
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes et rapports d'activité à télécharger ;
-        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, et toutes les autres pièces jointes.
+        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et récépissés de déclaration.
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -107,12 +100,18 @@ fiche:
           et la lutte contre la fraude.
       - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
-          Les pièces sont servies selon leur **type** et les scopes de votre jeton :
+          Les pièces sont servies selon leur **nature** et les scopes de votre jeton :
           statuts et règlement intérieur pour tous, comptes et rapports d'activité à
-          partir des subventions publiques, toutes les autres pièces pour la lutte contre
-          la fraude. À ce jour, le référentiel classe les pièces des associations en
-          procès-verbaux, décisions administratives et listes de dirigeants : elles ne
-          sont donc servies qu'à la lutte contre la fraude.
+          partir des subventions publiques, procès-verbaux et récépissés de déclaration
+          pour la lutte contre la fraude. La nature se lit sur le **type**, c'est-à-dire
+          la rubrique de la démarche dans laquelle l'association a déposé la pièce, et
+          sur l'emplacement de la pièce dans cette rubrique : les statuts sont servis
+          sous le type « Décision administrative ». Une pièce dont la nature n'est pas
+          prévue par le tableau des droits du Ministère de l'Intérieur, comme la liste
+          des dirigeants, n'est servie à aucun cas d'usage, pas même la lutte contre la
+          fraude, tant qu'elle n'y a pas été ajoutée. Le contenu d'un fichier n'est pas
+          contrôlé : une pièce déposée au mauvais endroit de la démarche est servie
+          comme la pièce attendue à cet endroit.
 
           Chaque pièce porte un lien `url`, valable **1 heure** et lié au jeton qui
           l'a obtenu, dont les scopes sont vérifiés à nouveau à l'appel. Ce lien
@@ -155,7 +154,7 @@ fiche:
         périodes de reconnaissance ; `conformite_comptable` change de forme ;
       - `grande_capacite_juridique`, `liquidateur`, `personnes_morales_liees`,
         `situation_financiere` et `patrimoine` sont ajoutés ;
-      - `documents` est servi selon le type de pièce et les scopes du jeton, avec un
-        lien de téléchargement ;
+      - `documents` est servi selon la nature de la pièce et les scopes du jeton, avec
+        un lien de téléchargement ;
       - l'endpoint open data (`/v3/ministere_interieur/siaf/associations/open_data/…`)
         est supprimé : l'endpoint unique sert à chaque jeton les données de ses scopes.

@@ -106,45 +106,12 @@ class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
     }
   end
 
-  def documents
-    (fondation['files'] || []).filter_map do |file|
-      nature = nature_document(file)
-
-      next signaler_piece_inconnue(file) if nature.nil?
-
-      document(file, nature)
-    end
+  def scope_document(nature)
+    SCOPES_PAR_NATURE_DE_PIECE.dig(nature, fondation['foundationType']) || SCOPE_FRAUDE
   end
 
-  def document(file, nature)
-    {
-      id: file['id'],
-      type: file['typeFile'],
-      nom_original: file['originalName'],
-      type_mime: file['mimeType'],
-      taille: file['byteSize'],
-      date_effet: date(file['effectiveAt']),
-      date_depot: date(file['uploadedAt']),
-      scope: SCOPES_PAR_NATURE_DE_PIECE.dig(nature, fondation['foundationType']) || SCOPE_FRAUDE
-    }
-  end
-
-  def nature_document(file)
-    self.class.natures_des_pieces.dig(file['typeFile'], nom_normalise(file['name']))
-  end
-
-  def nom_normalise(name)
-    I18n.transliterate(name.to_s).downcase.gsub(/[^a-z]+/, ' ').squish
-  end
-
-  def signaler_piece_inconnue(file)
-    MonitoringService.instance.track(
-      'warning',
-      "[SIAF] Fondation attachment not served, unknown to the access table: #{file['typeFile'].inspect} #{nom_normalise(file['name']).inspect}",
-      fingerprint: ['siaf-fondations-unknown-attachment', file['typeFile'], nom_normalise(file['name'])]
-    )
-
-    nil
+  def type_organisme
+    'fondation'
   end
 
   def fondation

@@ -12,6 +12,8 @@ class MI::SIAF::BuildResource < BuildResource
     'Sportif'
   ].freeze
 
+  NATURE_NON_DIFFUSEE = 'non_diffusee'.freeze
+
   DOMAINE_INTERET_GENERAL_PATTERN = /\s*((?:#{Regexp.union(DOMAINES_INTERET_GENERAL).source})(?=\s*(?:,|\z))|[^,]+)/
 
   def self.departements
@@ -112,21 +114,52 @@ class MI::SIAF::BuildResource < BuildResource
   end
 
   def documents
-    (json_body['files'] || []).map do |file|
-      {
-        id: file['id'],
-        type: file['typeFile'],
-        nom_original: file['originalName'],
-        type_mime: file['mimeType'],
-        taille: file['byteSize'],
-        date_effet: date(file['effectiveAt']),
-        date_depot: date(file['uploadedAt']),
-        scope: scope_document(file['typeFile'])
-      }
+    (json_body['files'] || []).filter_map do |file|
+      nature = nature_document(file)
+
+      next signaler_piece_inconnue(file) if nature.nil?
+      next if nature == NATURE_NON_DIFFUSEE
+
+      document(file, nature)
     end
   end
 
-  def scope_document(_type_file)
+  def document(file, nature)
+    {
+      id: file['id'],
+      type: file['typeFile'],
+      nom_original: file['originalName'],
+      type_mime: file['mimeType'],
+      taille: file['byteSize'],
+      date_effet: date(file['effectiveAt']),
+      date_depot: date(file['uploadedAt']),
+      scope: scope_document(nature)
+    }
+  end
+
+  def nature_document(file)
+    self.class.natures_des_pieces.dig(file['typeFile'], nom_normalise(file['name']))
+  end
+
+  def nom_normalise(name)
+    I18n.transliterate(name.to_s).downcase.gsub(/[^a-z]+/, ' ').squish
+  end
+
+  def signaler_piece_inconnue(file)
+    MonitoringService.instance.track(
+      'warning',
+      "[SIAF] #{type_organisme.capitalize} attachment not served, unknown to the access table: #{file['typeFile'].inspect} #{nom_normalise(file['name']).inspect}",
+      fingerprint: ["siaf-#{type_organisme}s-unknown-attachment", file['typeFile'], nom_normalise(file['name'])]
+    )
+
+    nil
+  end
+
+  def scope_document(_nature)
+    fail NotImplementedError
+  end
+
+  def type_organisme
     fail NotImplementedError
   end
 end

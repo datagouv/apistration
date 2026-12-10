@@ -1,0 +1,14 @@
+Statuts:
+  statuts: statuts
+Décision administrative:
+  statuts: statuts
+  recepisse: decision_administration
+  recepisse creation: decision_administration
+Procès verbal:
+  pv: proces_verbal
+Dirigeants:
+  dirigeants: non_diffusee
+Etablissements:
+  etablissements: non_diffusee
+Patrimoine:
+  immeubles: non_diffusee

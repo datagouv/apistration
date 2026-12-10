@@ -10,7 +10,7 @@
   description: |
     Mise en service en production de l'API [Données associations](<%= endpoint_path(uid: 'siaf/associations') %>), qui expose les données du **Répertoire National des Associations (RNA)** tenu par le Ministère de l'Intérieur. Elle s'appelle avec un SIREN, un SIRET ou un identifiant RNA.
 
-    La réponse expose dès maintenant toutes les données que le ministère prévoit de diffuser, servies selon les scopes du jeton comme pour l'API Données fondations. La plupart ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides d'ici là, et leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées. L'endpoint open data proposé en environnement de test est supprimé. La fiche détaille ce qui a changé par rapport à la version de test.
+    La réponse expose dès maintenant toutes les données que le ministère prévoit de diffuser, servies selon les scopes du jeton comme pour l'API Données fondations. La plupart ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides d'ici là, et leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées. Les pièces jointes, dont les statuts, sont servies selon leur nature et les scopes du jeton, avec un lien de téléchargement. L'endpoint open data proposé en environnement de test est supprimé. La fiche détaille ce qui a changé par rapport à la version de test.
 
 - date: 2026-12-09
   scope: api_particulier

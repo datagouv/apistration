@@ -1045,11 +1045,11 @@ siaf:
       documents:
         title: "Pièces jointes déposées par l'association"
         description: |
-          Pièces déposées par l'association dans ses démarches, filtrées selon leur type et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+          Pièces déposées par l'association dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
           - avec le scope socle `associations_mi_siaf` : statuts et règlement intérieur ;
           - avec le scope `associations_mi_siaf_comptes` en plus : comptes et rapports d'activité ;
-          - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : toutes les autres pièces, dont procès-verbaux, décisions administratives, listes de dirigeants, et tout type de pièce ajouté depuis par le ministère.
-          À ce jour, le référentiel sert les pièces des associations sous les types Procès verbal, Décision administrative et Dirigeants : elles ne sont donc servies qu'avec le scope `associations_mi_siaf_controle`.
+          - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux et récépissés de déclaration.
+          La nature d'une pièce se lit sur son type, la rubrique de la démarche dans laquelle l'usager l'a déposée, et sur son emplacement dans cette rubrique : les statuts sont servis sous le type Décision administrative. Une pièce dont la nature n'est pas prévue par le tableau des droits du ministère, comme la liste des dirigeants, n'est servie à aucun cas d'usage, lutte contre la fraude comprise, tant qu'elle n'y a pas été ajoutée. Le contenu du fichier n'est pas contrôlé : une pièce déposée au mauvais endroit est servie comme la pièce attendue à cet endroit.
         type: "array"
         items:
           type: "object"

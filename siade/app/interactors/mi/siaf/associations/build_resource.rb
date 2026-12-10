@@ -8,11 +8,11 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
   SCOPE_COMPTES = 'associations_mi_siaf_comptes'.freeze
   SCOPE_FRAUDE = 'associations_mi_siaf_controle'.freeze
 
-  SCOPE_PAR_TYPE_DE_PIECE = {
-    'Statuts' => SCOPE_SOCLE,
-    'Règlement intérieur' => SCOPE_SOCLE,
-    'Comptes' => SCOPE_COMPTES,
-    "Rapport d'activité" => SCOPE_COMPTES
+  SCOPE_PAR_NATURE_DE_PIECE = {
+    'statuts' => SCOPE_SOCLE,
+    'reglement_interieur' => SCOPE_SOCLE,
+    'comptes' => SCOPE_COMPTES,
+    'rapport_activite' => SCOPE_COMPTES
   }.freeze
 
   RNA_ADDRESS_FIELDS = {
@@ -23,6 +23,10 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     code_postal: 'codepostal',
     commune: 'libcommune'
   }.freeze
+
+  def self.natures_des_pieces
+    AppConfig.yaml_file(Rails.root.join('config/data/mi/siaf/associations_natures_des_pieces.yml'))
+  end
 
   protected
 
@@ -175,8 +179,12 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     }
   end
 
-  def scope_document(type_file)
-    SCOPE_PAR_TYPE_DE_PIECE.fetch(type_file, SCOPE_FRAUDE)
+  def scope_document(nature)
+    SCOPE_PAR_NATURE_DE_PIECE.fetch(nature, SCOPE_FRAUDE)
+  end
+
+  def type_organisme
+    'association'
   end
 
   def association
