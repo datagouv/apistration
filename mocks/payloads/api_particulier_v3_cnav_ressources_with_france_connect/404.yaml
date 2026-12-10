@@ -1,0 +1,28 @@
+---
+description: 'Personne non trouvée'
+params:
+  nomNaissance: 'DUPONT'
+  prenoms:
+    - jean martin
+  anneeDateNaissance: 2006
+  moisDateNaissance: 1
+  jourDateNaissance: 1
+  sexeEtatCivil: 'M'
+  codeCogInseeCommuneNaissance: '75101'
+  codeCogInseePaysNaissance: '99100'
+status: 404
+declared_error: CNAV::Ressources::MakeRequest::PERSON_NOT_FOUND
+payload: |-
+  {
+    "errors": [
+      {
+        "code": "36003",
+        "title": "Personne non trouvée",
+        "detail": "Les paramètres fournis ne permettent pas de trouver la personne auprès de la Sécurité sociale.",
+        "source": null,
+        "meta": {
+          "provider": "Sécurité sociale"
+        }
+      }
+    ]
+  }

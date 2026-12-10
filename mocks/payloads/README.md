@@ -42,6 +42,7 @@ génère une payload par défaut basée sur la spécification OpenAPI associée.
 * [[FranceConnect] Quotient familial CAF & MSA](api_particulier_v3_cnav_quotient_familial_with_france_connect) (`/v3/dss/quotient_familial/france_connect`)
 * [[FranceConnect] Quotient familial CAF & MSA](api_particulier_v4_cnav_quotient_familial_with_france_connect) (`/v4/dss/quotient_familial/france_connect`)
 * [[Identité] Ressources perçues](api_particulier_v3_cnav_ressources_with_civility) (`/v3/dss/ressources/identite`)
+* [[FranceConnect] Ressources perçues](api_particulier_v3_cnav_ressources_with_france_connect) (`/v3/dss/ressources/france_connect`)
 * [[Identité] Statut revenu de solidarité active (RSA)](api_particulier_v3_cnav_revenu_solidarite_active_with_civility) (`/v3/dss/revenu_solidarite_active/identite`)
 * [[FranceConnect] Statut revenu de solidarité active (RSA)](api_particulier_v3_cnav_revenu_solidarite_active_with_france_connect) (`/v3/dss/revenu_solidarite_active/france_connect`)
 * [[Identité] Statut étudiant boursier](api_particulier_v3_cnous_etudiant_boursier_with_civility) (`/v3/cnous/etudiant_boursier/identite`)

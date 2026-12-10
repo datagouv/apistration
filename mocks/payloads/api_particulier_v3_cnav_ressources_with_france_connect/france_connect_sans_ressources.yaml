@@ -1,0 +1,28 @@
+---
+description: |-
+  Aucune ressource sur la période, avec l'identité pivot du jeton FranceConnect
+  « all_fc » du bac à sable d'intégration (Thomas DELATOUR).
+params:
+  nomNaissance: 'DELATOUR'
+  prenoms:
+  - 'Thomas'
+  anneeDateNaissance: 1994
+  moisDateNaissance: 4
+  jourDateNaissance: 16
+  codeCogInseeCommuneNaissance: '75111'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'M'
+status: 200
+payload: |-
+  {
+    "data": {
+      "totaux_mensuels": [],
+      "revenus_activite": [],
+      "revenus_remplacement": [],
+      "prestations_sociales": []
+    },
+    "links": {},
+    "meta": {
+      "periode": { "date_debut": "2025-01-01", "date_fin": "2025-03-31" }
+    }
+  }

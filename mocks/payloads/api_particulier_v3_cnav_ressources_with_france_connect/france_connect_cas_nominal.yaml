@@ -1,0 +1,71 @@
+---
+description: |-
+  Cas nominal avec l'identité pivot FranceConnect par défaut du bac à sable
+  d'intégration (Angela DUBOIS) : salariée, indemnisée et allocataire.
+params:
+  nomNaissance: 'DUBOIS'
+  prenoms:
+  - 'Angela'
+  - 'Claire'
+  - 'Louise'
+  anneeDateNaissance: 1962
+  moisDateNaissance: 8
+  jourDateNaissance: 24
+  codeCogInseeCommuneNaissance: '75107'
+  codeCogInseePaysNaissance: '99100'
+  sexeEtatCivil: 'F'
+status: 200
+payload: |-
+  {
+    "data": {
+      "totaux_mensuels": [
+        {
+          "mois": "2025-01",
+          "net_social": { "revenus_activite": 1250.1, "revenus_remplacement": 480, "prestations_sociales": 120, "total": 1850.1 },
+          "net_fiscal": { "revenus_activite": 1320.55, "revenus_remplacement": 500, "prestations_sociales": 0, "total": 1820.55 }
+        },
+        {
+          "mois": "2025-02",
+          "net_social": { "revenus_activite": 1250.1, "revenus_remplacement": 0, "prestations_sociales": 120, "total": 1370.1 },
+          "net_fiscal": { "revenus_activite": 1320.55, "revenus_remplacement": 0, "prestations_sociales": 0, "total": 1320.55 }
+        },
+        {
+          "mois": "2025-03",
+          "net_social": { "revenus_activite": 1300, "revenus_remplacement": 0, "prestations_sociales": 120, "total": 1420 },
+          "net_fiscal": { "revenus_activite": 1374.2, "revenus_remplacement": 0, "prestations_sociales": 0, "total": 1374.2 }
+        }
+      ],
+      "revenus_activite": [
+        {
+          "payeur": { "nom": "Entreprise Exemple", "siret": "39929935300011" },
+          "montants_mensuels": [
+            { "mois": "2025-01", "net_social": 1250.1, "net_fiscal": 1320.55 },
+            { "mois": "2025-02", "net_social": 1250.1, "net_fiscal": 1320.55 },
+            { "mois": "2025-03", "net_social": 1300, "net_fiscal": 1374.2 }
+          ]
+        }
+      ],
+      "revenus_remplacement": [
+        {
+          "payeur": { "nom": "France Travail", "siret": "13000548100010" },
+          "montants_mensuels": [
+            { "mois": "2025-01", "net_social": 480, "net_fiscal": 500 }
+          ]
+        }
+      ],
+      "prestations_sociales": [
+        {
+          "payeur": { "nom": "CAF Exemple", "siret": "77567131600098" },
+          "montants_mensuels": [
+            { "mois": "2025-01", "net_social": 120, "net_fiscal": 0 },
+            { "mois": "2025-02", "net_social": 120, "net_fiscal": 0 },
+            { "mois": "2025-03", "net_social": 120, "net_fiscal": 0 }
+          ]
+        }
+      ]
+    },
+    "links": {},
+    "meta": {
+      "periode": { "date_debut": "2025-01-01", "date_fin": "2025-03-31" }
+    }
+  }
