@@ -757,8 +757,8 @@ cnav:
                 - M
 
   ressources:
-    title: Ressources perçues
-    description: "Ressources perçues par un particulier, mois par mois et par payeur : revenus d'activité, revenus de remplacement et prestations sociales, en net social et en net fiscal, telles que déclarées à la Sécurité sociale.
+    title: Synthèse des revenus et prestations mensuels issus du Dispositif de Ressources Mensuelles (DRM)
+    description: "Ressources, issues du Dispositif de Ressources Mensuelles (DRM), qui servent à calculer les aides et prestations sociales uniquement.
       \n
       Un particulier identifié sans ressource sur la période reçoit des listes vides."
     tags:
