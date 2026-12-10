@@ -18,7 +18,7 @@ Le jeton éditeur introduit la notion de **délégation** : l'administration dé
 La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegationResolver` (voir [chaîne de résolution](chaine_de_resolution_utilisateur.md)) :
 
 1. Le middleware décode le JWT et détecte un jeton éditeur (`editor` claim).
-2. Si `recipient` est présent, `EditorDelegationResolver` cherche les délégations actives de l'éditeur dont l'`authorization_request.siret` correspond.
+2. Si `recipient` est présent, `EditorDelegationResolver` cherche les délégations actives de l'éditeur dont l'`authorization_request.siret` correspond. À défaut, il cherche celles dont l'habilitation accepte les recipients du même SIREN (voir [Recipient du même SIREN](#recipient-du-même-siren)).
 3. Le user est enrichi avec les scopes, `allowed_ips` et `rate_limit_per_minute` de l'habilitation résolue. Les `allowed_ips` du jeton éditeur (`editor_token_allowed_ips`) et la plage déclarée de l'éditeur (`editor_allowed_ips`) sont conservées à côté : une requête doit satisfaire chacune des trois listes non vides, sinon 403 (code 00107), délégation résolue ou non.
 4. Le controller (`HandleEditorDelegation`) valide que la délégation existe et gère les erreurs.
 
@@ -27,10 +27,21 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 | Situation | Réponse |
 |-----------|---------|
 | `recipient` absent ou invalide | 422 (validation SIRET) |
-| 0 délégation pour ce SIRET | 403 |
+| 0 délégation pour ce SIRET (ni pour ce SIREN si l'habilitation l'accepte) | 403 |
 | 1 délégation | succès |
 | N délégations sans `delegation_id` | 422 (ambiguïté) |
 | `delegation_id` ne matche pas | 403 |
+
+## Recipient du même SIREN
+
+Par défaut, `recipient` doit être égal au SIRET de l'habilitation déléguée. Le booléen `accept_same_siren_recipients` des `AuthorizationRequestSecuritySettings` (faux par défaut, édité en console comme les autres security settings) ouvre la délégation à tout SIRET valide du même SIREN, typiquement les autres établissements de l'organisation.
+
+- Sans `delegation_id`, une délégation au SIRET exact passe toujours avant celles qui ne correspondent que par le SIREN ; ces dernières ne sont cherchées que s'il n'y en a aucune au SIRET exact.
+- Plusieurs délégations qui ne correspondent que par le SIREN → 422 (ambiguïté), départagée par `delegation_id`.
+- Avec `delegation_id`, la délégation est retenue dès que son habilitation accepte le `recipient`, exactement ou par SIREN.
+- `HandleEditorDelegation` revérifie avec le même prédicat, `AuthorizationRequest#accepts_recipient?`.
+
+Les logs portent le `recipient` réel et le `delegation_id` : le SIRET de l'habilitation peut maintenant différer du `recipient`, il se retrouve par la délégation.
 
 ## Désambiguïsation
 
