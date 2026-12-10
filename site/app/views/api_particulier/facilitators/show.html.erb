@@ -63,7 +63,7 @@
               <tr id="<%= dom_id(authorization_request) %>" class="authorization-request">
                 <td>
                   <% if authorization_request.public_id.present? %>
-                    <%= external_link_to authorization_request.external_id, datapass_v2_public_authorization_request_url(authorization_request) %>
+                    <%= external_link_to authorization_request.external_id, datapass_public_authorization_request_url(authorization_request) %>
                   <% elsif authorization_request.external_id.present? %>
                     <%= authorization_request.external_id %>
                   <% else %>

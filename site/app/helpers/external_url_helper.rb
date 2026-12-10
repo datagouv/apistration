@@ -14,7 +14,7 @@ module ExternalUrlHelper
     end
   end
 
-  def datapass_v2_public_authorization_request_url(authorization_request)
+  def datapass_public_authorization_request_url(authorization_request)
     "#{datapass_v2_base_url(authorization_request.api)}/public/demandes/#{authorization_request.public_id}"
   end
 
