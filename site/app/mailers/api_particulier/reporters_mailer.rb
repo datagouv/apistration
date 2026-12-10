@@ -3,7 +3,7 @@ class APIParticulier::ReportersMailer < APIParticulierMailer
 
   skip_before_action :attach_logos
 
-  helper_method :datapass_v2_public_authorization_request_url
+  helper_method :datapass_public_authorization_request_url
 
   %w[
     submit

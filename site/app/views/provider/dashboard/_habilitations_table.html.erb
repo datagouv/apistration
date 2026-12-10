@@ -17,13 +17,7 @@
       <% else %>
         <% habilitations.each do |h| %>
           <tr>
-            <td>
-              <%= link_to h[:external_id], "https://api-entreprise.v2.datapass.api.gouv.fr/public/demandes/#{h[:public_id]}", target: '_blank', rel: 'noopener' %>
-            </td>
-            <td><%= h[:intitule] %></td>
-            <td><%= h[:siret] %></td>
-            <td><%= h[:denomination] %></td>
-            <td><%= h[:email] %></td>
+            <%= render 'provider/dashboard/datapass_row_cells', row: h, columns: %i[intitule siret denomination email] %>
             <td><%= t(".statuses.#{h[:status]}", default: h[:status]) %></td>
             <td><%= Array(h[:scopes]).join(', ') %></td>
           </tr>

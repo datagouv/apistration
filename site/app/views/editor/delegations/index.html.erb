@@ -42,7 +42,7 @@
                 </td>
                 <td>
                   <% if ar.public_id.present? %>
-                    <%= external_link_to "DataPass ##{ar.external_id}", datapass_v2_public_authorization_request_url(ar) %>
+                    <%= external_link_to "DataPass ##{ar.external_id}", datapass_public_authorization_request_url(ar.public_id) %>
                   <% elsif ar.external_id.present? %>
                     <%= "DataPass ##{ar.external_id}" %>
                   <% else %>

@@ -1,6 +1,6 @@
 module ExternalUrlHelper
   def datapass_authorization_request_url(authorization_request)
-    "#{datapass_base_url}/api-#{authorization_request.api}/#{authorization_request.external_id}"
+    "#{datapass_base_url}/demandes/#{authorization_request.external_id}"
   end
 
   def datapass_base_url
@@ -14,18 +14,7 @@ module ExternalUrlHelper
     end
   end
 
-  def datapass_v2_public_authorization_request_url(authorization_request)
-    "#{datapass_v2_base_url(authorization_request.api)}/public/demandes/#{authorization_request.public_id}"
-  end
-
-  def datapass_v2_base_url(api)
-    case Rails.env
-    when 'staging'
-      "https://staging.api-#{api}.v2.datapass.api.gouv.fr"
-    when 'sandbox'
-      "https://sandbox.api-#{api}.v2.datapass.api.gouv.fr"
-    else
-      "https://api-#{api}.v2.datapass.api.gouv.fr"
-    end
+  def datapass_public_authorization_request_url(public_id)
+    "#{datapass_base_url}/public/demandes/#{public_id}"
   end
 end

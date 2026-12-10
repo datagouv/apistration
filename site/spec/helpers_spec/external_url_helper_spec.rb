@@ -7,8 +7,8 @@ RSpec.describe ExternalUrlHelper, type: :helper do
     let(:external_id) { authorization_request.external_id }
 
     describe '#datapass_authorization_request_url' do
-      it 'returns the DataPass\' authorization request URL' do
-        expect(datapass_authorization_request_url(authorization_request)).to include("datapass.api.gouv.fr/api-#{authorization_request.api}/#{external_id}")
+      it 'links the request page of DataPass v2, whose id the webhooks send as external id' do
+        expect(datapass_authorization_request_url(authorization_request)).to eq("https://sandbox.datapass.api.gouv.fr/demandes/#{external_id}")
       end
     end
   end
