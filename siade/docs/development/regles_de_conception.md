@@ -4,7 +4,7 @@ Règles strictes, à connaître avant de concevoir ou de modifier un
 endpoint. Y déroger demande une raison écrite (ici, dans la liste des
 exceptions de la règle concernée).
 
-## 1. API Particulier : toute clé racine de la réponse est derrière un scope
+## 1. API Particulier : scopes et clés racines de la réponse vont ensemble
 
 Dans un serializer API Particulier v3 et plus, chaque attribut racine
 porte un `if: -> { scope?(:...) }`, et le scope est déclaré dans
@@ -12,11 +12,22 @@ porte un `if: -> { scope?(:...) }`, et le scope est déclaré dans
 Une nouvelle clé reçoit son propre scope ; seules des clés indissociables
 partagent un scope.
 
+Réciproquement, un scope porte toujours sur des clés racines : il ne
+filtre jamais une sous-clé d'un objet, ni un champ des éléments d'une
+liste. Aucun `scope?` dans un bloc d'attribut, une méthode privée ou un
+serializer imbriqué, et tout scope d'un endpoint v3 et plus dans
+`authorizations.yml` correspond à au moins une clé racine. Une donnée qui
+mérite son propre scope devient une clé racine.
+
 **Pourquoi** : un scope est une donnée que l'habilitation (Datapass)
 accorde ou non. Une clé sans scope est servie à tout porteur d'un jeton
 de l'endpoint, quelle que soit la donnée qu'il a été autorisé à recevoir.
 La vérification du contrôleur ne suffit pas : elle n'exige qu'un des
-scopes de l'endpoint.
+scopes de l'endpoint. Dans l'autre sens, s'arrêter aux clés racines
+garde une forme de réponse stable : une clé reçue a toujours toutes ses
+sous-clés, la documentation (swagger, fiche) décrit une seule forme par
+clé et un client n'a pas à deviner quels champs ses scopes lui ont
+retirés.
 
 **Précédents** :
 
@@ -27,8 +38,25 @@ scopes de l'endpoint.
   `date_debut_droit` (AAH, ASF, CSS, RSA, prime d'activité),
   `annee_scolaire`, `est_scolarise` et `statut_eleve` (MEN scolarités).
 
-**Exceptions** : `identifiant` de France Travail indemnités v3, qui est
-le paramètre d'entrée renvoyé tel quel, pas une donnée du fournisseur.
+**Exceptions** :
+
+- `identifiant` de France Travail indemnités v3, qui est le paramètre
+  d'entrée renvoyé tel quel, pas une donnée du fournisseur ;
+- sous-clés filtrées par scope, antérieures à la règle et conservées
+  parce que les ramener aux clés racines change le contrat public (sujet
+  d'une nouvelle version, règle 2) ; à ne pas reproduire :
+  - `app/serializers/api_particulier/gip_mds/service_civique_serializer/v3.rb:14-18` :
+    `organisme_accueil` (`gip_mds_service_civique_organisme_accueil`),
+    `date_debut_contrat` et `date_fin_contrat`
+    (`gip_mds_service_civique_dates`) dans `statut_actuel` et
+    `statut_passe` ;
+  - `app/serializers/api_particulier/mesri/statut_etudiant_serializer/v3.rb:10-13` :
+    `est_inscrit`, `code_cog_insee_commune`, `regime_formation` et
+    `etablissement_etudes` de chaque élément de `admissions`, un scope
+    `mesri_admission_*` chacun ;
+- `cnous_statut_bourse`, déclaré pour les trois endpoints CNOUS étudiant
+  boursier v3 et plus sans aucune clé : reliquat de la v2 (`statut`,
+  `statutLibelle`), où il garde son usage.
 
 **Contrôle** : `spec/serializers/api_particulier/v3_and_more/base_serializer_subclasses_spec.rb`
 rend chaque serializer v3 et plus sans aucun scope et échoue si une clé
