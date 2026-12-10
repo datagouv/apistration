@@ -142,6 +142,10 @@ Naming/PredicateMethod:
 Rails/HasManyOrHasOneDependent:
   Enabled: false
 
+Rails/ApplicationRecord:
+  Exclude:
+    - 'app/models/access_log_writer_record.rb'
+
 Rails/Inquiry:
   Exclude:
     - 'spec/**/*_spec.rb'
