@@ -102,12 +102,25 @@ ALTER TABLE ONLY public.editor_tokens ADD CONSTRAINT editor_tokens_pkey PRIMARY 
 ALTER TABLE ONLY public.editor_tokens ADD CONSTRAINT fk_editor_tokens_editor FOREIGN KEY (editor_id) REFERENCES public.editors(id);
 
 CREATE TABLE public.access_logs (
-  timestamp timestamp with time zone,
-  route character varying,
-  status character varying,
+  timestamp timestamp with time zone not null,
+  action character varying,
+  api_version character varying,
+  host character varying,
+  method character varying,
   path character varying,
+  route character varying,
+  controller character varying,
+  duration character varying,
+  status character varying,
+  ip character varying,
+  source character varying,
+  params jsonb DEFAULT '"{}"'::jsonb,
+  token_id uuid,
+  authorization_request_id uuid,
+  token_type character varying,
   cached boolean,
-  params jsonb
+  request_id uuid,
+  should_be_stored_in_database boolean DEFAULT true
 );
 
 CREATE MATERIALIZED VIEW public.admin_apientreprise_test_access_logs_last_10_minutes AS
