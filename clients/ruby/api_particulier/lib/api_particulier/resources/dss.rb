@@ -268,10 +268,24 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance, "annee" => annee, "mois" => mois }.compact)
       end
 
+      # [FranceConnect] Ressources perçues
+      # Logical endpoint: /dss/ressources/france_connect
+      # Versions available: [3] — default: 3
+      def ressources(version: nil, recipient: nil, delegation_id: nil)
+        path =
+          case version || 3
+          when 3
+          "/v3/dss/ressources/france_connect"
+          else
+            raise ArgumentError, "version #{version.inspect} not available for /dss/ressources/france_connect; supported: [3]"
+          end
+        @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id }.compact)
+      end
+
       # [Identité] Ressources perçues
       # Logical endpoint: /dss/ressources/identite
       # Versions available: [3] — default: 3
-      def ressources(version: nil, recipient: nil, delegation_id: nil, nom_naissance:, nom_usage: nil, prenoms:, annee_date_naissance:, mois_date_naissance:, jour_date_naissance:, sexe_etat_civil:, code_cog_insee_pays_naissance:, code_cog_insee_commune_naissance: nil)
+      def ressources_identite(version: nil, recipient: nil, delegation_id: nil, nom_naissance:, nom_usage: nil, prenoms:, annee_date_naissance:, mois_date_naissance:, jour_date_naissance:, sexe_etat_civil:, code_cog_insee_pays_naissance:, code_cog_insee_commune_naissance: nil)
         path =
           case version || 3
           when 3
