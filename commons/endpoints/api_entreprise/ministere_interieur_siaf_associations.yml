@@ -15,9 +15,8 @@ fiche:
         - ❌ les associations non déclarées, qui n'ont pas la personnalité morale.
       geographical_scope_description: |+
         - ✅ France métropolitaine
-        - ✅ DROM-COM
-
-        La couverture des associations relevant du **régime de droit local d'Alsace-Moselle**, immatriculées au registre des associations des tribunaux d'instance et non au RNA, reste à confirmer avec le fournisseur.
+        - ✅ DROM-COM, y compris la Nouvelle-Calédonie, la Polynésie française et Wallis-et-Futuna. Les associations de ces trois collectivités, généralement absentes du répertoire Sirene, ne sont alors accessibles que par leur identifiant RNA.
+        - ❌ Bas-Rhin, Haut-Rhin et Moselle : les associations de droit local d'Alsace-Moselle, inscrites au registre des associations des tribunaux judiciaires et non au RNA, ne sont pas encore intégrées au référentiel. Le Ministère de l'Intérieur prévoit de les diffuser à terme.
       updating_rules_description: |+
         Le référentiel est alimenté par les déclarations effectuées par les associations
         auprès des greffes des associations en préfecture (création, modification
