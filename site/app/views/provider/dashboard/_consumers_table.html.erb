@@ -17,13 +17,7 @@
       <% else %>
         <% consumers.each do |c| %>
           <tr>
-            <td>
-              <%= link_to c[:external_id], "https://api-entreprise.v2.datapass.api.gouv.fr/public/demandes/#{c[:public_id]}", target: '_blank', rel: 'noopener' %>
-            </td>
-            <td><%= c[:intitule] %></td>
-            <td><%= c[:email] %></td>
-            <td><%= c[:siret] %></td>
-            <td><%= c[:denomination] %></td>
+            <%= render 'provider/dashboard/datapass_row_cells', row: c, columns: %i[intitule email siret denomination] %>
             <td class="fr-text--right"><%= number_with_delimiter(c[:total]) %></td>
             <td class="fr-text--right"><%= number_with_delimiter(c[:unique]) %></td>
           </tr>
