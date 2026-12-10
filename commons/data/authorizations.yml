@@ -392,6 +392,11 @@ shared:
     - cnav_ressources_revenus_activite
     - cnav_ressources_revenus_remplacement
     - cnav_ressources_prestations_sociales
+  api_particulier/v3_and_more/cnav/ressources_with_france_connect:
+    - cnav_ressources_totaux
+    - cnav_ressources_revenus_activite
+    - cnav_ressources_revenus_remplacement
+    - cnav_ressources_prestations_sociales
   api_particulier/v3_and_more/sdh/statut_sportif_with_identifiant:
     - sdh_statut_sportif_identite
     - sdh_statut_sportif_est_sportif_de_haut_niveau

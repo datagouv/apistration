@@ -55,6 +55,7 @@ scope path: 'v:api_version', constraints: APIParticulierDomainConstraint.new(v3_
   get 'dss/foyer_rsa/france_connect', to: 'api_particulier/v3_and_more/cnav/foyer_rsa_with_france_connect#show'
 
   get 'dss/ressources/identite', to: 'api_particulier/v3_and_more/cnav/ressources_with_civility#show'
+  get 'dss/ressources/france_connect', to: 'api_particulier/v3_and_more/cnav/ressources_with_france_connect#show'
 
   get 'france_travail/statut/identifiant', to: 'api_particulier/v3_and_more/france_travail/statut_with_identifiant#show'
 
