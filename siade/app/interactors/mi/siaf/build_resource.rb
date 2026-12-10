@@ -117,8 +117,8 @@ class MI::SIAF::BuildResource < BuildResource
     (json_body['files'] || []).filter_map do |file|
       nature = nature_document(file)
 
-      next signaler_piece_inconnue(file) if nature.nil?
       next if nature == NATURE_NON_DIFFUSEE
+      next signaler_piece_inconnue(file) if nature.nil?
 
       document(file, nature)
     end
@@ -146,13 +146,22 @@ class MI::SIAF::BuildResource < BuildResource
   end
 
   def signaler_piece_inconnue(file)
+    libelle = [file['typeFile'], nom_normalise(file['name'])]
+    fingerprint = ["siaf-#{type_organisme}s-unknown-attachment", *libelle]
+
+    return unless premier_signalement_du_jour?(fingerprint)
+
     MonitoringService.instance.track(
       'warning',
-      "[SIAF] #{type_organisme.capitalize} attachment not served, unknown to the access table: #{file['typeFile'].inspect} #{nom_normalise(file['name']).inspect}",
-      fingerprint: ["siaf-#{type_organisme}s-unknown-attachment", file['typeFile'], nom_normalise(file['name'])]
+      "[SIAF] #{type_organisme.capitalize} attachment not served, unknown to the access table: #{libelle.map(&:inspect).join(' ')}",
+      fingerprint:
     )
 
     nil
+  end
+
+  def premier_signalement_du_jour?(fingerprint)
+    Rails.cache.write(fingerprint.join(':'), true, expires_in: 1.day, unless_exist: true)
   end
 
   def scope_document(_nature)

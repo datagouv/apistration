@@ -108,6 +108,16 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
       expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-associations-unknown-attachment', 'Décision administrative', 'nouveau libelle'])
       expect(MonitoringService.instance).to have_received(:track).with('warning', any_args).exactly(2).times
     end
+
+    it 'raises the warning of an unknown label once a day, however many calls serve it' do
+      2.times do
+        get "/v3/ministere_interieur/siaf/associations/#{siaf_association_rna_id}",
+          params: { recipient: valid_siret, context: 'test', object: 'test' },
+          headers: { 'Authorization' => "Bearer #{TokenFactory.new(scopes).valid}", 'Cache-Control' => 'no-cache' }
+      end
+
+      expect(MonitoringService.instance).to have_received(:track).with('warning', any_args).exactly(2).times
+    end
   end
 
   describe 'a served attachment' do
