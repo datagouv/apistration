@@ -20,4 +20,8 @@ module ProviderStubs::SIAF
   def stub_siaf_association_not_found(path: non_existing_rna_id)
     stub_siaf_association(path:, status: 404, body: read_payload_file('mi/siaf/associations/not_found.json'))
   end
+
+  def stub_siaf_association_dossiers(rna: siaf_association_rna_id, status: 200, body: read_payload_file('mi/siaf/associations_dossiers/valid.json'))
+    stub_siaf_association(path: "#{rna}/dossiers", status:, body:)
+  end
 end

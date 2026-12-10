@@ -596,6 +596,18 @@ shared:
         params:
           siren_or_siret_or_rna: 'W804002832'
 
+    mi/siaf/associations_dossiers:
+      kind: 'retriever'
+      cache: <%= 5.minutes %>
+      provider: 'SIAF'
+      status_page:
+        name: 'SIAF - Journal des démarches des associations'
+        alerts_wait: 3
+      driver_params:
+        retriever: 'MI::SIAF::AssociationsDossiers'
+        params:
+          rna: 'W804002832'
+
     mi/siaf/fondations:
       kind: 'retriever'
       cache: <%= 5.minutes %>

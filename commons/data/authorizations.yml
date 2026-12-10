@@ -163,6 +163,11 @@ shared:
     - associations_mi_siaf_beneficiaires_effectifs
     - associations_mi_siaf_comptes
     - associations_mi_siaf_controle
+  api_entreprise/v3_and_more/mi/siaf/associations_dossiers:
+    - associations_mi_siaf
+    - associations_mi_siaf_beneficiaires_effectifs
+    - associations_mi_siaf_comptes
+    - associations_mi_siaf_controle
   api_entreprise/v3_and_more/mi/unites_legales_open_data:
     - associations
     - open_data

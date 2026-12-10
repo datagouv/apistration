@@ -26,6 +26,7 @@ class UnprocessableEntityError < ApplicationError
       nom_commune_naissance: '00317',
       siren_or_siret_or_rna: '00330',
       siren_or_siret_or_rnf: '00331',
+      rna: '00332',
       uuid: '00314',
       token_id: '00316',
       # DGFIP entreprise

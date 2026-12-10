@@ -60,6 +60,8 @@ fiche:
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes et rapports d'activité à télécharger ;
         - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et récépissés de déclaration.
+
+        Les démarches déposées par l'association (création, modifications, dissolution) et leurs publications au JOAFE sont servies par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -157,3 +159,47 @@ fiche:
         un lien de téléchargement ;
       - l'endpoint open data (`/v3/ministere_interieur/siaf/associations/open_data/…`)
         est supprimé : l'endpoint unique sert à chaque jeton les données de ses scopes.
+  - uid: 'siaf/associations_dossiers'
+    path: '/v3/ministere_interieur/siaf/associations/{rna}/dossiers'
+    controller: 'api_entreprise/v3_and_more/mi/siaf/associations_dossiers'
+    ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations_dossiers'
+    position: 157
+    novelty: true
+    perimeter: *siaf_associations_perimeter
+    call_id: "RNA"
+    provider_uids: *siaf_associations_provider_uids
+    keywords: *siaf_associations_keywords
+    data:
+      description: |+
+        <div class="fr-alert fr-alert--warning fr-mb-3w">
+          <h3 class="fr-alert__title">Des clés peuvent encore changer d'ici février-mars 2027</h3>
+          <p>
+            Le type de dissolution, la date de décision administrative et la date de décision répressive ne sont pas encore alimentés par le référentiel : ils sont servis <code>null</code>, et leur nom ou leur forme peut encore changer lorsqu'ils seront alimentés. Les autres données ne changeront pas.
+          </p>
+        </div>
+
+        Cette API délivre le **journal des démarches** déposées par une association au **Répertoire National des Associations (RNA)** :
+
+        - **le type et l'intitulé** de chaque démarche : création, modification statutaire, dissolution ;
+        - **son instruction** : statut, dates de dépôt et de décision ;
+        - **sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE)** : date, numéro de parution et numéro d'annonce.
+
+        Selon les données cochées dans la demande d'habilitation, la réponse sert en plus la date de décision répressive (subventions publiques, marchés publics et lutte contre la fraude).
+    opening: protected
+    parameters:
+      - Identifiant RNA de l'association
+    format: *siaf_associations_format
+    faq:
+      - q: "Où trouver la date de publication au Journal officiel de la création d'une association ?"
+        a: |+
+          Dans la démarche de type `Création` du journal, sous
+          `publication_joafe.date`. Le référentiel rattache chaque publication à sa
+          démarche : la fiche de l'[API Données associations](/catalogue/siaf/associations)
+          ne la porte pas. Elle est vide pour une démarche non publiée, et peut l'être
+          pour les associations de Nouvelle-Calédonie, de Polynésie française et de
+          Wallis-et-Futuna, publiées à leur journal officiel local.
+      - q: "Pourquoi l'API n'accepte-t-elle pas de SIREN ou de SIRET ?"
+        a: |+
+          Le journal est indexé par identifiant RNA au Ministère de l'Intérieur.
+          Pour retrouver l'identifiant RNA d'une association à partir de son SIREN ou
+          de son SIRET, appelez l'[API Données associations](/catalogue/siaf/associations).

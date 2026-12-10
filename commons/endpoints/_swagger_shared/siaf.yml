@@ -1060,3 +1060,92 @@ siaf:
               description: "Lien servi par API Entreprise, valable 1 heure et lié au jeton qui l'a obtenu, dont les scopes sont revérifiés à l'appel. Il renvoie une URL de téléchargement du fichier (document_url), valable 24 heures. Sur l'environnement de test, il pointe directement vers un document d'exemple."
               type: "string"
               example: "https://entreprise.api.gouv.fr/proxy/siaf/associations/download/%2FV+svyVVJGVCJroamyqjOrECaXHorkxJ39vZH1IMHz4N+6gvit9zgoQ=--rJ1ss+Brc7oVhloH--huyvWA83YgMFqOnjyKDmXQ=="
+
+  associations_dossiers:
+    title: "Journal des démarches d'une association"
+    description: "Journal des démarches déposées par une association au Répertoire National des Associations (RNA), opéré par le Ministère de l'Intérieur via le SIAF : création, modifications et dissolution, avec leur instruction et leur publication au Journal officiel des associations et fondations d'entreprise (JOAFE)."
+    tags:
+      - "Informations générales"
+    attributes:
+      rna:
+        title: "Identifiant RNA de l'association"
+        type: "string"
+        example: "W442001747"
+      dossiers:
+        title: "Démarches déposées"
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            type:
+              title: "Type de dossier"
+              description: "Valeurs servies à ce jour : Création, Modification, Dissolution."
+              type: "string"
+              nullable: true
+              example: "Modification"
+            demarche:
+              title: "Démarche"
+              description: "Intitulé de la démarche, qui précise le type de modification statutaire."
+              type: "string"
+              nullable: true
+              example: "Modification d'une association loi 1901 (numérique)"
+            statut:
+              title: "Statut d'instruction du dossier"
+              type: "string"
+              nullable: true
+              example: "accepté"
+            date_depot:
+              title: "Date de dépôt du dossier"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2023-01-19"
+            date_decision:
+              title: "Date de décision sur le dossier"
+              description: "Date d'effet de la modification ou de la dissolution. Null tant que le dossier n'est pas instruit."
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2023-01-30"
+            publication_joafe:
+              title: "Publication au JOAFE"
+              description: "Valeurs nulles lorsque le dossier n'a pas été publié."
+              type: "object"
+              properties:
+                date:
+                  title: "Date de publication"
+                  type: "string"
+                  format: "date"
+                  nullable: true
+                  example: "2023-02-07"
+                numero_parution:
+                  title: "Numéro de parution"
+                  type: "string"
+                  nullable: true
+                  example: "20230006"
+                numero_annonce:
+                  title: "Numéro d'annonce dans la parution"
+                  type: "string"
+                  nullable: true
+                  example: "2"
+            type_dissolution:
+              title: "Type de dissolution"
+              description: "Arrivée du terme, volontaire, judiciaire ou administrative. Pas encore alimenté, sujet à changement : servi null."
+              type: "string"
+              nullable: true
+              example: null
+            date_decision_administrative:
+              title: "Date de décision administrative"
+              description: "Pas encore alimenté, sujet à changement : servi null."
+              type: "string"
+              format: "date"
+              nullable: true
+              example: null
+            date_decision_repressive:
+              title: "Date de décision répressive"
+              scope: associations_mi_siaf_comptes
+              description: "Date du courrier adressé par l'administration. Pas encore alimenté, sujet à changement : servi null."
+              type: "string"
+              format: "date"
+              nullable: true
+              example: null
