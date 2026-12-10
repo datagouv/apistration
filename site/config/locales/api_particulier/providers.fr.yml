@@ -42,6 +42,17 @@ fr:
           - cnaf_enfants
           - cnaf_quotient_familial
 
+      - uid: 'ccmsa'
+        name: 'CCMSA'
+        external_link: 'https://www.msa.fr/'
+        scopes:
+          - cnav_ressources_totaux
+          - cnav_ressources_revenus_activite
+          - cnav_ressources_revenus_remplacement
+          - cnav_ressources_prestations_sociales
+        routes_or_uid_to_match:
+          - 'api_particulier/v3_and_more/cnav/ressources_with_civility'
+          - 'api_particulier/v3_and_more/cnav/ressources_with_france_connect'
       - uid: 'sphere_sociale'
         name: 'CCMSA, CNAM, CPRPSNCF, CRPCEN, CNMSS & CNAV'
         scopes:
