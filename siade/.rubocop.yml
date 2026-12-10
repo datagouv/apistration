@@ -146,6 +146,10 @@ Rails/ApplicationRecord:
   Exclude:
     - 'app/models/access_log_writer_record.rb'
 
+Rails/SkipsModelValidations:
+  Exclude:
+    - 'app/models/writable_access_log.rb'
+
 Rails/Inquiry:
   Exclude:
     - 'spec/**/*_spec.rb'
