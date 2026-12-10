@@ -13,17 +13,28 @@ fiche:
         Elle n'est pas encore disponible en production.
     perimeter:
       entity_type_description: |+
-        ✅ L'API restitue les ressources perçues par un particulier, quel que soit l'organisme qui les lui verse :
-        - les **revenus d'activité**, par employeur ;
-        - les **revenus de remplacement** (allocation chômage, retraite, indemnités journalières...), par organisme payeur ;
-        - les **prestations sociales**, par organisme payeur.
+        ✅ Cette API concerne les particuliers percevant au moins une ressource connue des organismes sources, quelle que soit leur nationalité :
+        - les salariés du secteur public, privé et agricole ;
+        - les retraités des régimes de base et complémentaires ;
+        - les bénéficiaires d'allocations et de prestations versées par la CAF, la MSA, la CPAM et France Travail.
 
-        Les montants sont restitués mois par mois, en net social et en net fiscal.
+        ❌ Ne sont pas concernés :
+        - les travailleurs indépendants ;
+        - les revenus du capital ;
+        - les revenus perçus à l'étranger ;
+        - les pensions alimentaires.
+
+        Pour les personnes qui n'ont pas de ressources connues dans le Dispositif de Ressources Mensuelles (DRM), l'API indique qu'aucune ressource n'est connue.
       geographical_scope_description: |+
         - ✅ France métropolitaine
-        - ✅ Départements et régions d'outre-mer
+        - ✅ Départements et régions d'outre-mer (DROM)
       updating_rules_description: |+
-        Les données sont issues du Point National des Données Sociales (PNDS), opéré par la MSA, et transmises par API Sécu.
+        Les données couvrent une période glissante allant du mois M-4 au mois M-2. Aucun paramètre d'appel ne permet de choisir la période souhaitée.
+
+        Les données sont mises à jour au minimum une fois par mois, et évoluent en fonction :
+        - des évolutions des ressources DRM proposées par le PNDS ;
+        - des déclarations rectificatives des déclarants ;
+        - des traitements de mise à jour de la DRM (CNAV).
     parameters_details:
       description: |+
         <p class="fr-badge fr-badge--brown-cafe-creme">Identité pivot</p>
@@ -38,14 +49,22 @@ fiche:
         </span>
     data:
       description: |+
-        Cette API restitue, sur une période de quelques mois dont les dates de début et de fin sont renvoyées avec la réponse (`meta.periode`, au format AAAA-MM-JJ) :
+        L'API délivre, pour la personne appelée, ses ressources mois par mois sur la période M-4 à M-2, en montant net fiscal et en montant net social, ainsi que le détail par employeur ou organisme verseur.
+    faq:
+      - q: L'API renvoie-t-elle les ressources du foyer ?
+        a: |+
+          Non : seules les ressources de la personne appelée sont renvoyées.
+      - q: Quelle différence entre montant net fiscal et montant net social ?
+        a: |+
+          Les deux montants sont exprimés avant déduction du prélèvement à la source (PAS).
 
-        - les **totaux mensuels** des ressources perçues, en net social et en net fiscal, par nature (revenus d'activité, revenus de remplacement, prestations sociales) et au total ;
-        - le **détail des revenus d'activité**, par employeur (nom et SIRET), mois par mois ;
-        - le **détail des revenus de remplacement**, par organisme payeur, mois par mois ;
-        - le **détail des prestations sociales**, par organisme payeur, mois par mois.
+          - **Montant net fiscal** (ou net imposable) : il correspond au montant des revenus soumis à l'impôt sur le revenu. Il est calculé en tenant compte des cotisations et contributions sociales déductibles et non déductibles, ainsi que de certains éléments fiscalement imposables. Il constitue la base de calcul du prélèvement à la source. Plus d'informations : [FAQ du montant net social](https://www.mesdroitssociaux.gouv.fr/accueil/faq-net-social){:target="_blank"}{:rel="noopener external"}.
+          - **Montant net social** (MNS) : il correspond au revenu net après déduction des cotisations et contributions sociales obligatoires. Il constitue le montant de référence utilisé pour déterminer les droits au RSA et à la prime d'activité.
 
-        Un particulier identifié qui n'a perçu aucune ressource sur la période reçoit des listes vides.
+          Les montants restitués par l'API sont donc des montants avant prélèvement à la source : ils ne doivent pas être assimilés aux montants nets effectivement versés aux bénéficiaires.
+      - q: Le montant d'un mois donné peut-il changer dans le temps ?
+        a: |+
+          Oui, en cas de rappels, de régularisations ou de déclarations rectificatives : voir l'actualisation de la donnée, dans le périmètre de l'API.
     provider_uids:
       - 'ccmsa'
     keywords:
@@ -58,6 +77,11 @@ fiche:
       - chômage
       - retraite
       - logement
+      - DRM
+      - Dispositif de Ressources Mensuelles
+      - PNDS
+      - net social
+      - net fiscal
     call_id:
       - Identité pivot
     parameters:

@@ -1,4 +1,4 @@
-# [Identité] Ressources perçues
+# [Identité] Synthèse des revenus et prestations mensuels issus du Dispositif de Ressources Mensuelles (DRM)
 * [200-identite-cas-nominal.yaml](200-identite-cas-nominal.yaml)
 
   Status `200`

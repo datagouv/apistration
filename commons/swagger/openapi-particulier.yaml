@@ -11561,7 +11561,8 @@ paths:
           x-summary: Mauvaise requête
   "/v3/dss/ressources/identite":
     get:
-      summary: "[Identité] Ressources perçues"
+      summary: "[Identité] Synthèse des revenus et prestations mensuels issus du Dispositif
+        de Ressources Mensuelles (DRM)"
       tags:
       - Ressources
       - Prochainement
@@ -11705,10 +11706,9 @@ paths:
         required: false
       security:
       - jwt_bearer_token: []
-      description: "Ressources perçues par un particulier, mois par mois et par payeur
-        : revenus d'activité, revenus de remplacement et prestations sociales, en
-        net social et en net fiscal, telles que déclarées à la Sécurité sociale. \n
-        Un particulier identifié sans ressource sur la période reçoit des listes vides."
+      description: "Ressources, issues du Dispositif de Ressources Mensuelles (DRM),
+        qui servent à calculer les aides et prestations sociales uniquement. \n Un
+        particulier identifié sans ressource sur la période reçoit des listes vides."
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la

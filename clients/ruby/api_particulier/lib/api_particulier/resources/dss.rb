@@ -268,7 +268,7 @@ module ApiParticulier
         @client.get(path, params: { "recipient" => recipient, "delegation_id" => delegation_id, "nomNaissance" => nom_naissance, "nomUsage" => nom_usage, "prenoms" => prenoms, "anneeDateNaissance" => annee_date_naissance, "moisDateNaissance" => mois_date_naissance, "jourDateNaissance" => jour_date_naissance, "sexeEtatCivil" => sexe_etat_civil, "codeCogInseePaysNaissance" => code_cog_insee_pays_naissance, "codeCogInseeCommuneNaissance" => code_cog_insee_commune_naissance, "nomCommuneNaissance" => nom_commune_naissance, "codeCogInseeDepartementNaissance" => code_cog_insee_departement_naissance, "annee" => annee, "mois" => mois }.compact)
       end
 
-      # [Identité] Ressources perçues
+      # [Identité] Synthèse des revenus et prestations mensuels issus du Dispositif de Ressources Mensuelles (DRM)
       # Logical endpoint: /dss/ressources/identite
       # Versions available: [3] — default: 3
       def ressources(version: nil, recipient: nil, delegation_id: nil, nom_naissance:, nom_usage: nil, prenoms:, annee_date_naissance:, mois_date_naissance:, jour_date_naissance:, sexe_etat_civil:, code_cog_insee_pays_naissance:, code_cog_insee_commune_naissance: nil)
