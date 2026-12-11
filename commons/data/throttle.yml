@@ -77,6 +77,7 @@ shared:
       - api_particulier_v3_cnav_prime_activite_with_france_connect
       - api_particulier_v3_cnav_quotient_familial_with_civility
       - api_particulier_v3_cnav_quotient_familial_with_france_connect
+      - api_particulier_v3_cnav_ressources_with_civility
       - api_particulier_v3_cnav_revenu_solidarite_active_with_civility
       - api_particulier_v3_cnav_revenu_solidarite_active_with_france_connect
       - api_particulier_v3_cnous_etudiant_boursier_with_civility

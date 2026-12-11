@@ -1,0 +1,79 @@
+Titre,Description,Paramètres,Status,Réponse
+,Salarié percevant aussi une allocation chômage et une prestation familiale,"{""nomNaissance"":""Dupont"",""prenoms"":[""jean"",""charlie""],""anneeDateNaissance"":1980,""moisDateNaissance"":1,""jourDateNaissance"":1,""sexeEtatCivil"":""M"",""codeCogInseePaysNaissance"":""99100""}",200,"{
+  ""data"": {
+    ""totaux_mensuels"": [
+      {
+        ""mois"": ""2025-01"",
+        ""net_social"": { ""revenus_activite"": 1250.1, ""revenus_remplacement"": 480, ""prestations_sociales"": 120, ""total"": 1850.1 },
+        ""net_fiscal"": { ""revenus_activite"": 1320.55, ""revenus_remplacement"": 500, ""prestations_sociales"": 0, ""total"": 1820.55 }
+      },
+      {
+        ""mois"": ""2025-02"",
+        ""net_social"": { ""revenus_activite"": 1250.1, ""revenus_remplacement"": 0, ""prestations_sociales"": 120, ""total"": 1370.1 },
+        ""net_fiscal"": { ""revenus_activite"": 1320.55, ""revenus_remplacement"": 0, ""prestations_sociales"": 0, ""total"": 1320.55 }
+      },
+      {
+        ""mois"": ""2025-03"",
+        ""net_social"": { ""revenus_activite"": 1300, ""revenus_remplacement"": 0, ""prestations_sociales"": 120, ""total"": 1420 },
+        ""net_fiscal"": { ""revenus_activite"": 1374.2, ""revenus_remplacement"": 0, ""prestations_sociales"": 0, ""total"": 1374.2 }
+      }
+    ],
+    ""revenus_activite"": [
+      {
+        ""payeur"": { ""nom"": ""Entreprise Exemple"", ""siret"": ""39929935300011"" },
+        ""montants_mensuels"": [
+          { ""mois"": ""2025-01"", ""net_social"": 1250.1, ""net_fiscal"": 1320.55 },
+          { ""mois"": ""2025-02"", ""net_social"": 1250.1, ""net_fiscal"": 1320.55 },
+          { ""mois"": ""2025-03"", ""net_social"": 1300, ""net_fiscal"": 1374.2 }
+        ]
+      }
+    ],
+    ""revenus_remplacement"": [
+      {
+        ""payeur"": { ""nom"": ""France Travail"", ""siret"": ""13000548100010"" },
+        ""montants_mensuels"": [
+          { ""mois"": ""2025-01"", ""net_social"": 480, ""net_fiscal"": 500 }
+        ]
+      }
+    ],
+    ""prestations_sociales"": [
+      {
+        ""payeur"": { ""nom"": ""CAF Exemple"", ""siret"": ""77567131600098"" },
+        ""montants_mensuels"": [
+          { ""mois"": ""2025-01"", ""net_social"": 120, ""net_fiscal"": 0 },
+          { ""mois"": ""2025-02"", ""net_social"": 120, ""net_fiscal"": 0 },
+          { ""mois"": ""2025-03"", ""net_social"": 120, ""net_fiscal"": 0 }
+        ]
+      }
+    ]
+  },
+  ""links"": {},
+  ""meta"": {
+    ""periode"": { ""date_debut"": ""2025-01-01"", ""date_fin"": ""2025-03-31"" }
+  }
+}"
+,Personne identifiée sans aucune ressource sur la période,"{""nomNaissance"":""Martin"",""prenoms"":[""alice""],""anneeDateNaissance"":1985,""moisDateNaissance"":6,""jourDateNaissance"":15,""sexeEtatCivil"":""F"",""codeCogInseePaysNaissance"":""99100""}",200,"{
+  ""data"": {
+    ""totaux_mensuels"": [],
+    ""revenus_activite"": [],
+    ""revenus_remplacement"": [],
+    ""prestations_sociales"": []
+  },
+  ""links"": {},
+  ""meta"": {
+    ""periode"": { ""date_debut"": ""2025-01-01"", ""date_fin"": ""2025-03-31"" }
+  }
+}"
+,Personne non trouvée,"{""nomNaissance"":""Lefebvre"",""prenoms"":[""claire""],""anneeDateNaissance"":1980,""moisDateNaissance"":1,""jourDateNaissance"":1,""sexeEtatCivil"":""M"",""codeCogInseePaysNaissance"":""99100""}",404,"{
+  ""errors"": [
+    {
+      ""code"": ""36003"",
+      ""title"": ""Personne non trouvée"",
+      ""detail"": ""Les paramètres fournis ne permettent pas de trouver la personne auprès de la Sécurité sociale."",
+      ""source"": null,
+      ""meta"": {
+        ""provider"": ""Sécurité sociale""
+      }
+    }
+  ]
+}"

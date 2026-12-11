@@ -295,6 +295,14 @@ fr:
             label: CNAV || API Composition Foyer RSA || Bénéficiaires du foyer
           cnav_foyer_rsa_personnes_a_charge:
             label: CNAV || API Composition Foyer RSA || Personnes à charge du foyer
+          cnav_ressources_totaux:
+            label: CNAV || API Ressources || Totaux mensuels
+          cnav_ressources_revenus_activite:
+            label: CNAV || API Ressources || Revenus d'activité
+          cnav_ressources_revenus_remplacement:
+            label: CNAV || API Ressources || Revenus de remplacement
+          cnav_ressources_prestations_sociales:
+            label: CNAV || API Ressources || Prestations sociales
           cnav_allocation_enfant_handicape:
             label: CNAV || API Allocation enfant handicapé || Statut Allocation enfant handicapé
           cnav_allocation_rentree_scolaire:
