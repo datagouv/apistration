@@ -57,6 +57,22 @@ RSpec.describe 'DGFIP: Numéro de TVA intracommunautaire', api: :entreprise, typ
           end
         end
 
+        context 'when the DGFIP dataset published on tabular-api is empty' do
+          before do
+            mock_dgfip_tva_empty_table(siren)
+          end
+
+          let(:siren) { valid_siren(:dgfip) }
+
+          response '502', 'Base des numéros de TVA vide' do
+            schema '$ref' => '#/components/schemas/Error'
+
+            build_rswag_example(DGFIPTVAError.new(:empty_table))
+
+            run_test!
+          end
+        end
+
         describe 'server errors' do
           unprocessable_content_error_request(:siren)
 
