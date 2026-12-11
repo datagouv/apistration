@@ -12,7 +12,7 @@
       </span>
     <% end %>
 
-    <% if properties['example'] %>
+    <% unless properties['example'].nil? %>
       <span class="fr-ml-2w fr-ml-md-0 fr-text--regular fr-text--alt">
         <%= t('.example.label') %>
         <%= properties['example'] %>
@@ -40,18 +40,22 @@
         <% end %>
       </div>
     <% elsif properties['type'] == 'array' %>
+      <% scalar_items_type = properties.dig('items', 'type').presence_in(%w[string integer number boolean]) %>
+
       <div class="sub-properties fr-mt-1w">
         <div class="fr-text--xs">
-          <%= t('.array.label') %>
+          <%= scalar_items_type ? t('.scalar_array.label', type: t(".scalar_array.types.#{scalar_items_type}")) : t('.array.label') %>
         </div>
 
-        <%=
-          render partial: 'shared/endpoints/property', locals: {
-            key: "items_#{key}",
-            kind: 'array',
-            properties: properties['items']
-          }
-        %>
+        <% if scalar_items_type.nil? || properties['items'].except('type').any? %>
+          <%=
+            render partial: 'shared/endpoints/property', locals: {
+              key: "items_#{key}",
+              kind: 'array',
+              properties: properties['items']
+            }
+          %>
+        <% end %>
       </div>
     <% end %>
   </div>

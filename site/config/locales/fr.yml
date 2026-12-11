@@ -582,6 +582,13 @@ fr:
       property:
         array:
           label: "Cette propriété contient 1 ou plusieurs éléments ayant les spécifications suivantes :"
+        scalar_array:
+          label: "Liste de valeurs de type %{type}."
+          types:
+            integer: "entier"
+            number: "nombre"
+            string: "texte"
+            boolean: "booléen"
         example:
           label: 'ex:'
         scope_badge: "%{name}"

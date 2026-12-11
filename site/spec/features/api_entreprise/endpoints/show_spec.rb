@@ -57,6 +57,27 @@ RSpec.describe 'Endpoints show', app: :api_entreprise do
     end
   end
 
+  describe 'attribute with a false example' do
+    let(:uid) { 'siaf/fondations' }
+
+    it 'shows the example' do
+      within('#property_activites_activite_internationale_prevue_par_statuts') do
+        expect(page).to have_text('ex: false')
+      end
+    end
+  end
+
+  describe 'attribute listing plain values' do
+    let(:uid) { 'siaf/fondations' }
+
+    it 'tells the type of the values instead of an empty specification' do
+      within('#property_situation_financiere_annees_subventions_publiques') do
+        expect(page).to have_text('Liste de valeurs de type entier.')
+        expect(page).to have_no_text('ayant les spécifications suivantes')
+      end
+    end
+  end
+
   it "displays links to cas d'usage" do
     allow(SimplifionsStore.instance).to receive(:for_endpoint).and_return([
       APIEntreprise::CasUsage.new(name: 'Marchés publics', url: 'https://simplifions.data.gouv.fr/cas-d-usages/marches-publics', icon: nil, description: nil, administrations: [], public_cible: [])
