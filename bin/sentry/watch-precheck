@@ -1,6 +1,8 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
+File.write(ENV['AGS_PRECHECK_LOG'], "#{Time.now.utc.strftime('%H:%M:%S.%L')} interpreter started\n", mode: 'a') if ENV['AGS_PRECHECK_LOG']
+
 require 'fileutils'
 require 'json'
 require 'net/http'
@@ -54,6 +56,7 @@ class SentryWatchPrecheck
   end
 
   def run
+    progress("libraries loaded, #{RUN_BUDGET}s budget started")
     looping, candidates = PROJECTS.flat_map { |project| candidates(project) }.partition { |candidate| looping?(candidate) }
     exit_code = report(*claim(candidates), looping)
     FileUtils.rm_f(outage_file)
@@ -233,7 +236,10 @@ class SentryWatchPrecheck
   end
 
   def call(verb, path, params: {}, body: nil, token: read_token)
-    response = transmit(build_request(verb, path, params, body, token))
+    request = build_request(verb, path, params, body, token)
+    progress("#{request.method} #{path} sent, #{remaining_budget.round(1)}s of budget left")
+    response = transmit(request)
+    progress("#{request.method} #{path} answered #{response.code}")
     ensure_available(response)
     raise "Sentry API error #{response.code}: #{response.body.to_s[0, 200]}" unless response.code.start_with?('2')
 
@@ -262,6 +268,11 @@ class SentryWatchPrecheck
     end
   rescue Timeout::Error, SocketError, SystemCallError, EOFError, IOError, OpenSSL::SSL::SSLError, Net::HTTPBadResponse => e
     raise UnavailableAPI, "Sentry API unreachable: #{e.class}"
+  end
+
+  def progress(message)
+    log = ENV.fetch('AGS_PRECHECK_LOG', '')
+    File.write(log, "#{Time.now.utc.strftime('%H:%M:%S.%L')} #{message}\n", mode: 'a') unless log.empty?
   end
 
   def remaining_budget
