@@ -8,7 +8,6 @@ fiche:
       comment: |-
         Retrouver les établissements prédécesseurs et successeurs d'un établissement, la date d'effet de la succession, et précise s'il s'agit d'un changement de siège ou s'il y a continuité économique.
     position: 143
-    novelty: true
     path: "/v3/insee/sirene/etablissements/{siret}/successions"
     controller: 'api_entreprise/v3_and_more/insee/successions'
     ping_url: "https://entreprise.api.gouv.fr/ping/insee/sirene"

@@ -6,7 +6,6 @@ fiche:
     path: '/v3/gip_mds/unites_legales/{siren}/effectifs_annuels/{year}'
     controller: 'api_entreprise/v3_and_more/gip_mds/effectifs_annuels_entreprise'
     ping_url: 'https://entreprise.api.gouv.fr/ping/gip_mds/effectifs'
-    new_version: true
     historique: |+
       **Ce que change cette nouvelle version de l'API par rapport à la précédente :**
       L'ajout de nouvelles natures d'effectifs accessibles via le paramètre `nature_effectif` :
@@ -167,7 +166,6 @@ fiche:
     path: '/v3/gip_mds/etablissements/{siret}/effectifs_mensuels/{month}/annee/{year}'
     controller: 'api_entreprise/v3_and_more/gip_mds/effectifs_mensuels_etablissement'
     ping_url: 'https://entreprise.api.gouv.fr/ping/gip_mds/effectifs'
-    new_version: true
     historique: |+
       **Ce que change cette nouvelle version de l'API par rapport à la précédente :**
       L'ajout de nouvelles natures d'effectifs accessibles via le paramètre `nature_effectif` :

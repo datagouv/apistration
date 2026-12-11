@@ -203,7 +203,6 @@ fiche:
     socle_de_base:
       comment: |-
         Accéder au certificat Qualibat en PDF.
-    new_version: true
     old_endpoint_uids:
       - 'qualibat/v3/certifications_batiment'
     path: '/v4/qualibat/etablissements/{siret}/certification_batiment'
