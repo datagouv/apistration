@@ -83,6 +83,19 @@ module ProviderStubs::DGFIP
 
   def mock_dgfip_numero_tva_not_found(siren)
     stub_dgfip_numero_tva_rows(siren, [])
+    stub_dgfip_tva_table_size(4_864_386)
+  end
+
+  def mock_dgfip_tva_empty_table(siren)
+    stub_dgfip_numero_tva_rows(siren, [])
+    stub_dgfip_tva_table_size(0)
+    Rails.cache.delete(DGFIP::TVA::EnsureTableIsPopulated::POPULATED_CACHE_KEY)
+  end
+
+  def stub_dgfip_tva_table_size(total)
+    stub_request(:get, %r{#{DGFIP::TVA::MakeRequest::BASE_URL}/api/resources/.+/data/})
+      .with { |request| request.uri.query_values.exclude?('vat_no__in') }
+      .to_return(status: 200, body: { data: Array.new([total, 1].min) { { vat_no: '72217500016' } }, meta: { total: } }.to_json)
   end
 
   def stub_dgfip_numero_tva_rows(siren, rows)

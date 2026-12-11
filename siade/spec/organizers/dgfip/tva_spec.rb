@@ -73,6 +73,16 @@ RSpec.describe DGFIP::TVA, type: :retriever_organizer do
     its(:errors) { is_expected.to include(an_instance_of(NotFoundError)) }
   end
 
+  describe 'when the DGFIP dataset published on tabular-api is empty' do
+    let(:siren) { '217500016' }
+
+    before { mock_dgfip_tva_empty_table(siren) }
+
+    it { is_expected.to be_a_failure }
+    its(:errors) { is_expected.to contain_exactly(an_instance_of(DGFIPTVAError)) }
+    its(:cacheable) { is_expected.to be(false) }
+  end
+
   describe 'in sandbox, for the SIREN of the alphanumeric key mock' do
     subject(:call) { described_class.call(params:, operation_id: 'api_entreprise_v3_dgfip_tva', recipient: '13002526500013') }
 
