@@ -11,8 +11,8 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
   SCOPE_PAR_NATURE_DE_PIECE = {
     'statuts' => SCOPE_SOCLE,
     'reglement_interieur' => SCOPE_SOCLE,
-    'comptes' => SCOPE_COMPTES,
-    'rapport_activite' => SCOPE_COMPTES
+    'rapport_activite' => SCOPE_SOCLE,
+    'comptes' => SCOPE_COMPTES
   }.freeze
 
   RNA_ADDRESS_FIELDS = {

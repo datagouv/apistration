@@ -36726,8 +36726,8 @@ paths:
                         title: Pièces jointes déposées par l'association
                         description: |
                           Pièces déposées par l'association dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
-                          - avec le scope socle `associations_mi_siaf` : statuts et règlement intérieur ;
-                          - avec le scope `associations_mi_siaf_comptes` en plus : comptes et rapports d'activité ;
+                          - avec le scope socle `associations_mi_siaf` : statuts, règlement intérieur et rapports d'activité ;
+                          - avec le scope `associations_mi_siaf_comptes` en plus : comptes ;
                           - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux, listes des dirigeants, des établissements et des biens immobiliers. Les récépissés délivrés par les préfectures ne sont servis à aucun cas d'usage.
                           La nature d'une pièce se lit sur son type, la rubrique de la démarche dans laquelle l'usager l'a déposée, et sur son emplacement dans cette rubrique : les statuts sont servis sous le type Décision administrative. Une pièce dont la nature n'est pas prévue par le tableau des droits du ministère n'est servie à aucun cas d'usage, lutte contre la fraude comprise, tant qu'elle n'y a pas été ajoutée. Le contenu du fichier n'est pas contrôlé : une pièce déposée au mauvais endroit est servie comme la pièce attendue à cet endroit.
                         type: array

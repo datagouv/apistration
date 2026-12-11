@@ -53,12 +53,12 @@ fiche:
         - **ses dirigeants en fonction** : nom, prénom, fonction et qualité ;
         - **ses établissements** et sa **conformité comptable** ;
         - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques ou des libéralités** ;
-        - **ses statuts et son règlement intérieur**, à télécharger.
+        - **ses statuts, son règlement intérieur et ses rapports d'activité**, à télécharger.
 
         Selon les données cochées dans la demande d'habilitation, la réponse sert en plus :
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
-        - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes et rapports d'activité à télécharger ;
+        - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
         - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et récépissés de déclaration.
 
         Les démarches déposées par l'association (création, modifications, dissolution) et leurs publications au JOAFE sont servies par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
@@ -102,7 +102,7 @@ fiche:
       - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
           Les pièces sont servies selon leur **nature** et les scopes de votre jeton :
-          statuts et règlement intérieur pour tous, comptes et rapports d'activité à
+          statuts, règlement intérieur et rapports d'activité pour tous, comptes à
           partir des subventions publiques, procès-verbaux et listes des dirigeants,
           des établissements et des biens immobiliers pour la lutte contre la fraude.
           Ces listes, déposées avant l'ouverture des démarches en ligne, sont souvent
