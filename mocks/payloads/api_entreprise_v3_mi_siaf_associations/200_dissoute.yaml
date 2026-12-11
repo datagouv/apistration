@@ -13,15 +13,16 @@ payload: |-
       },
       "identite": {
         "nom": "ASSOCIATION BOURGUIGNONNE POUR LE PATRIMOINE",
-        "etat": "Dissoute",
-        "service_instructeur": {
-          "code": "21",
-          "libelle": "Côte-d'Or"
+        "etat": {
+          "statut": "Dissoute",
+          "date_effet": "2024-11-08"
         },
         "date_creation": "1998-02-11",
         "date_dissolution": "2024-11-08",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -41,6 +42,10 @@ payload: |-
         "adresse_siege_etranger": null,
         "courriel": null,
         "telephone": null
+      },
+      "service_instructeur": {
+        "code": "21",
+        "libelle": "Côte-d'Or"
       },
       "activites": {
         "objet": "Etudier, faire connaitre et mettre en valeur le patrimoine bati et naturel de la region bourguignonne.",

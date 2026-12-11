@@ -29,17 +29,17 @@
         "siret_siege": null
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FDD",
         "nom": "MEET MY MAMA FUND",
-        "etat": "Active",
-        "date_effet_etat": "2023-03-08",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2023-03-08"
+        },
         "date_creation": "2023-03-08",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -55,6 +55,10 @@
         },
         "courriel": "contact@fonds-exemple.fr",
         "telephone": "+33198765432"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "Conduire et soutenir toutes missions d'intérêt général à caractère social, philanthropique, éducatif et humanitaire concourant à faciliter l'inclusion sociale, notamment des femmes.",
@@ -170,17 +174,17 @@
         "siret_siege": "98765432100012"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FE",
         "nom": "FONDATION D'ENTREPRISE EXEMPLE",
-        "etat": "Active",
-        "date_effet_etat": "2019-05-15",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2019-05-15"
+        },
         "date_creation": "2019-05-15",
-        "duree_determinee": true,
-        "date_terme": "2029-05-14",
+        "duree": {
+          "determinee": true,
+          "date_terme": "2029-05-14"
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -196,6 +200,10 @@
         },
         "courriel": "fondation@entreprise-exemple.fr",
         "telephone": "+33144556677"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "Financer des actions d'intérêt général dans le domaine de l'éducation et de l'insertion professionnelle des jeunes.",
@@ -343,17 +351,17 @@
         "siret_siege": "78430893400016"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "MAISON DE LA CHIMIE",
-        "etat": "Active",
-        "date_effet_etat": "1928-08-12",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1928-08-12"
+        },
         "date_creation": "1928-08-12",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -369,6 +377,10 @@
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33123456789"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "L'aménagement et l'entretien d'un immeuble destiné à permettre la jouissance de locaux et de salles de réunions aux organismes de chimie pure et appliquée, en vue de contribuer à l'avancement de la science chimique et au développement de ses applications.",
@@ -557,17 +569,17 @@
         "siret_siege": "78430893400016"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "MAISON DE LA CHIMIE",
-        "etat": "Active",
-        "date_effet_etat": "1928-08-12",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1928-08-12"
+        },
         "date_creation": "1928-08-12",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -583,6 +595,10 @@
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33123456789"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "L'aménagement et l'entretien d'un immeuble destiné à permettre la jouissance de locaux et de salles de réunions aux organismes de chimie pure et appliquée, en vue de contribuer à l'avancement de la science chimique et au développement de ses applications.",
@@ -771,17 +787,17 @@
         "siret_siege": "78430893400016"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "MAISON DE LA CHIMIE",
-        "etat": "Active",
-        "date_effet_etat": "1928-08-12",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1928-08-12"
+        },
         "date_creation": "1928-08-12",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -797,6 +813,10 @@
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33123456789"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "L'aménagement et l'entretien d'un immeuble destiné à permettre la jouissance de locaux et de salles de réunions aux organismes de chimie pure et appliquée, en vue de contribuer à l'avancement de la science chimique et au développement de ses applications.",
@@ -985,17 +1005,17 @@
         "siret_siege": null
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "FONDATION EXEMPLE ISSUE D'UNE ASSOCIATION",
-        "etat": "Active",
-        "date_effet_etat": "2026-06-20",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2026-06-20"
+        },
         "date_creation": "2026-06-20",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 6,
           "jour": 30
@@ -1011,6 +1031,10 @@
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "Soutenir la diffusion de la culture scientifique auprès des jeunes publics.",

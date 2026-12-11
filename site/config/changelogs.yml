@@ -1,3 +1,9 @@
+- date: 2026-12-11
+  scope: api_entreprise
+  title: "Données fondations et Données associations : état, durée et service instructeur réorganisés"
+  description: |
+    Suite à la relecture métier, les API [Données fondations](<%= endpoint_path(uid: 'siaf/fondations') %>) et [Données associations](<%= endpoint_path(uid: 'siaf/associations') %>) regroupent l'état et la durée en objets : `identite.etat` devient `identite.etat.statut`, avec sa date d'effet dans `identite.etat.date_effet` (`identite.date_effet_etat` pour les fondations), et `identite.duree_determinee` et `identite.date_terme` deviennent `identite.duree.determinee` et `identite.duree.date_terme`. Le service instructeur, service de l'État qui suit le dossier, sort de l'identité : `identite.service_instructeur` devient `service_instructeur`, au premier niveau. Un appelant de ces API doit lire les nouvelles clés.
+
 - date: 2026-12-10
   scope: api_particulier
   title: "Statut étudiant : nouvelle version v4 avec la formation suivie"

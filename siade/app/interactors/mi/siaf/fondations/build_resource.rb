@@ -38,6 +38,7 @@ class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
     {
       identifiants:,
       identite:,
+      service_instructeur:,
       activites:,
       filiation:,
       dirigeants:,
@@ -57,17 +58,13 @@ class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
     }
   end
 
-  # rubocop:disable-next Metrics/AbcSize
   def identite
     {
-      service_instructeur:,
       type_fondation: fondation['foundationType'],
       nom: fondation['title'],
-      etat: fondation['state'],
-      date_effet_etat: date(fondation['stateEffectiveAt']),
+      etat:,
       date_creation: date(fondation['creationAt']),
-      duree_determinee: fondation['dueDate'].present?,
-      date_terme: date(fondation['dueDate']),
+      duree:,
       cloture_exercice:,
       adresse_siege:,
       courriel: fondation['email'],

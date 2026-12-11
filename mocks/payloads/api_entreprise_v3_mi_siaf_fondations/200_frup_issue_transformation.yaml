@@ -12,17 +12,17 @@ payload: |-
         "siret_siege": null
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "FONDATION EXEMPLE ISSUE D'UNE ASSOCIATION",
-        "etat": "Active",
-        "date_effet_etat": "2026-06-20",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2026-06-20"
+        },
         "date_creation": "2026-06-20",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 6,
           "jour": 30
@@ -38,6 +38,10 @@ payload: |-
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "Soutenir la diffusion de la culture scientifique auprès des jeunes publics.",

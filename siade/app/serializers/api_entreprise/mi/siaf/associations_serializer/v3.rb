@@ -11,6 +11,7 @@ class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::S
 
   attributes :identifiants,
     :identite,
+    :service_instructeur,
     :activites,
     :utilite_publique,
     :grande_capacite_juridique,

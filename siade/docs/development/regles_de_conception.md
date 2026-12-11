@@ -205,7 +205,7 @@ nouvelle version, avec les SDKs ; chacun sort de la liste avec sa PR.
 
 Restent déclarés `nullable` le temps de les corriger, sur SIAF
 associations et associations open data, en mode prochainement :
-`identite.service_instructeur`, `identite.cloture_exercice` et
+`service_instructeur`, `identite.cloture_exercice` et
 `groupement` sur les deux, `dirigeants[].personne_morale` sur
 associations seul, à mettre en conformité avant la sortie du mode
 prochainement.

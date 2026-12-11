@@ -35802,32 +35802,26 @@ paths:
                             example: ASSOCIATION EXEMPLE
                           etat:
                             title: État de l'association
-                            description: 'Valeurs servies à ce jour : Active et Dissoute.
-                              Le référentiel métier en prévoit d''autres (suspendue,
-                              transformée, fusionnée, scindée), jamais observées ;
-                              le vocabulaire n''est donc pas figé en enum.'
-                            type: string
-                            example: Active
-                          service_instructeur:
-                            title: Service instructeur
-                            description: Département du service instructeur, préfecture
-                              ou sous-préfecture ayant instruit la déclaration. Valeurs
-                              nulles lorsque le référentiel ne le sert pas.
                             type: object
                             properties:
-                              code:
-                                title: Code du département
+                              statut:
+                                title: Statut
+                                description: 'Valeurs servies à ce jour : Active et
+                                  Dissoute. Le référentiel métier en prévoit d''autres
+                                  (suspendue, transformée, fusionnée, scindée), jamais
+                                  observées ; le vocabulaire n''est donc pas figé
+                                  en enum.'
                                 type: string
-                                nullable: true
-                                example: '21'
-                              libelle:
-                                title: Libellé du département
+                                example: Active
+                              date_effet:
+                                title: Date d'effet du statut
                                 type: string
+                                format: date
                                 nullable: true
-                                example: Côte-d'Or
+                                example: '1928-08-12'
                             required:
-                            - code
-                            - libelle
+                            - statut
+                            - date_effet
                           date_creation:
                             title: Date de création de l'association
                             type: string
@@ -35842,22 +35836,31 @@ paths:
                             format: date
                             nullable: true
                             example:
-                          duree_determinee:
-                            title: Durée déterminée
-                            description: Vrai lorsque les statuts fixent un terme
-                              à l'organisme, faux lorsque sa durée est indéterminée.
-                            type: boolean
-                            nullable: true
-                            example: false
-                          date_terme:
-                            title: Date du terme
-                            description: Échéance fixée par les statuts, notamment
-                              pour les fondations d'entreprise créées pour une durée
-                              déterminée. Null lorsque la durée est indéterminée.
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
+                          duree:
+                            title: Durée de l'organisme
+                            description: 'Durée fixée par les statuts : indéterminée,
+                              ou déterminée jusqu''à un terme.'
+                            type: object
+                            properties:
+                              determinee:
+                                title: Durée déterminée
+                                description: Vrai lorsque les statuts fixent un terme
+                                  à l'organisme, faux lorsque sa durée est indéterminée.
+                                type: boolean
+                                nullable: true
+                                example: false
+                              date_terme:
+                                title: Date du terme
+                                description: Échéance fixée par les statuts, notamment
+                                  pour les fondations d'entreprise créées pour une
+                                  durée déterminée. Null lorsque la durée est indéterminée.
+                                type: string
+                                format: date
+                                nullable: true
+                                example:
+                            required:
+                            - determinee
+                            - date_terme
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
@@ -35973,17 +35976,36 @@ paths:
                         required:
                         - nom
                         - etat
-                        - service_instructeur
                         - date_creation
                         - date_dissolution
-                        - duree_determinee
-                        - date_terme
+                        - duree
                         - cloture_exercice
                         - adresse_siege
                         - association_etrangere
                         - adresse_siege_etranger
                         - courriel
                         - telephone
+                      service_instructeur:
+                        title: Service instructeur
+                        description: 'Département du service de l''État qui suit le
+                          dossier de l''organisme : préfecture ou sous-préfecture
+                          ayant instruit sa déclaration. Valeurs nulles lorsque le
+                          référentiel ne le sert pas.'
+                        type: object
+                        properties:
+                          code:
+                            title: Code du département
+                            type: string
+                            nullable: true
+                            example: '21'
+                          libelle:
+                            title: Libellé du département
+                            type: string
+                            nullable: true
+                            example: Côte-d'Or
+                        required:
+                        - code
+                        - libelle
                       activites:
                         title: Activités de l'association
                         type: object
@@ -36792,6 +36814,7 @@ paths:
                     required:
                     - identifiants
                     - identite
+                    - service_instructeur
                     - activites
                     - utilite_publique
                     - grande_capacite_juridique
@@ -37639,25 +37662,6 @@ paths:
                         title: Identité de la fondation
                         type: object
                         properties:
-                          service_instructeur:
-                            title: Service instructeur
-                            description: Département du service instructeur, préfecture
-                              ou sous-préfecture ayant instruit la déclaration.
-                            type: object
-                            properties:
-                              code:
-                                title: Code du département
-                                type: string
-                                nullable: true
-                                example: '21'
-                              libelle:
-                                title: Libellé du département
-                                type: string
-                                nullable: true
-                                example: Côte-d'Or
-                            required:
-                            - code
-                            - libelle
                           type_fondation:
                             title: Type de fondation
                             description: 'FRUP : fondation reconnue d''utilité publique
@@ -37674,40 +37678,57 @@ paths:
                             example: MAISON DE LA CHIMIE
                           etat:
                             title: État de la fondation
-                            description: 'Valeurs servies à ce jour : Active et Dissoute.
-                              Le référentiel métier en prévoit d''autres (suspendue,
-                              transformée, fusionnée, scindée), jamais observées ;
-                              le vocabulaire n''est donc pas figé en enum.'
-                            type: string
-                            example: Active
-                          date_effet_etat:
-                            title: Date d'effet de l'état
-                            type: string
-                            format: date
-                            nullable: true
-                            example: '1928-08-12'
+                            type: object
+                            properties:
+                              statut:
+                                title: Statut
+                                description: 'Valeurs servies à ce jour : Active et
+                                  Dissoute. Le référentiel métier en prévoit d''autres
+                                  (suspendue, transformée, fusionnée, scindée), jamais
+                                  observées ; le vocabulaire n''est donc pas figé
+                                  en enum.'
+                                type: string
+                                example: Active
+                              date_effet:
+                                title: Date d'effet du statut
+                                type: string
+                                format: date
+                                nullable: true
+                                example: '1928-08-12'
+                            required:
+                            - statut
+                            - date_effet
                           date_creation:
                             title: Date de création de la fondation
                             type: string
                             format: date
                             nullable: true
                             example: '1928-08-12'
-                          duree_determinee:
-                            title: Durée déterminée
-                            description: Vrai lorsque les statuts fixent un terme
-                              à l'organisme, faux lorsque sa durée est indéterminée.
-                            type: boolean
-                            nullable: true
-                            example: false
-                          date_terme:
-                            title: Date du terme
-                            description: Échéance fixée par les statuts, notamment
-                              pour les fondations d'entreprise créées pour une durée
-                              déterminée. Null lorsque la durée est indéterminée.
-                            type: string
-                            format: date
-                            nullable: true
-                            example:
+                          duree:
+                            title: Durée de l'organisme
+                            description: 'Durée fixée par les statuts : indéterminée,
+                              ou déterminée jusqu''à un terme.'
+                            type: object
+                            properties:
+                              determinee:
+                                title: Durée déterminée
+                                description: Vrai lorsque les statuts fixent un terme
+                                  à l'organisme, faux lorsque sa durée est indéterminée.
+                                type: boolean
+                                nullable: true
+                                example: false
+                              date_terme:
+                                title: Date du terme
+                                description: Échéance fixée par les statuts, notamment
+                                  pour les fondations d'entreprise créées pour une
+                                  durée déterminée. Null lorsque la durée est indéterminée.
+                                type: string
+                                format: date
+                                nullable: true
+                                example:
+                            required:
+                            - determinee
+                            - date_terme
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
@@ -37791,18 +37812,35 @@ paths:
                             nullable: true
                             example: "+33123456789"
                         required:
-                        - service_instructeur
                         - type_fondation
                         - nom
                         - etat
-                        - date_effet_etat
                         - date_creation
-                        - duree_determinee
-                        - date_terme
+                        - duree
                         - cloture_exercice
                         - adresse_siege
                         - courriel
                         - telephone
+                      service_instructeur:
+                        title: Service instructeur
+                        description: 'Département du service de l''État qui suit le
+                          dossier de l''organisme : préfecture ou sous-préfecture
+                          ayant instruit sa déclaration.'
+                        type: object
+                        properties:
+                          code:
+                            title: Code du département
+                            type: string
+                            nullable: true
+                            example: '21'
+                          libelle:
+                            title: Libellé du département
+                            type: string
+                            nullable: true
+                            example: Côte-d'Or
+                        required:
+                        - code
+                        - libelle
                       activites:
                         title: Activités de la fondation
                         type: object
@@ -38100,6 +38138,7 @@ paths:
                     required:
                     - identifiants
                     - identite
+                    - service_instructeur
                     - activites
                     - filiation
                     - dirigeants

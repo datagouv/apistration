@@ -13,15 +13,16 @@ payload: |-
       },
       "identite": {
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "44",
-          "libelle": "Loire-Atlantique"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1981-01-16"
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -41,6 +42,10 @@ payload: |-
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "44",
+        "libelle": "Loire-Atlantique"
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",

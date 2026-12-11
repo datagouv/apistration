@@ -1,6 +1,7 @@
 class APIEntreprise::MI::SIAF::FondationsSerializer::V3 < APIEntreprise::MI::SIAF::BaseSerializer
   attributes :identifiants,
     :identite,
+    :service_instructeur,
     :activites,
     :filiation,
     :dirigeants

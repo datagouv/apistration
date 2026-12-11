@@ -30,15 +30,16 @@
       },
       "identite": {
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "44",
-          "libelle": "Loire-Atlantique"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1981-01-16"
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -58,6 +59,10 @@
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "44",
+        "libelle": "Loire-Atlantique"
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -322,15 +327,16 @@
       },
       "identite": {
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "44",
-          "libelle": "Loire-Atlantique"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1981-01-16"
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -350,6 +356,10 @@
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "44",
+        "libelle": "Loire-Atlantique"
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -614,15 +624,16 @@
       },
       "identite": {
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "44",
-          "libelle": "Loire-Atlantique"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1981-01-16"
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -642,6 +653,10 @@
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
         "telephone": "+33102030405"
+      },
+      "service_instructeur": {
+        "code": "44",
+        "libelle": "Loire-Atlantique"
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -906,15 +921,16 @@
       },
       "identite": {
         "nom": "ASSOCIATION BOURGUIGNONNE POUR LE PATRIMOINE",
-        "etat": "Dissoute",
-        "service_instructeur": {
-          "code": "21",
-          "libelle": "Côte-d'Or"
+        "etat": {
+          "statut": "Dissoute",
+          "date_effet": "2024-11-08"
         },
         "date_creation": "1998-02-11",
         "date_dissolution": "2024-11-08",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -934,6 +950,10 @@
         "adresse_siege_etranger": null,
         "courriel": null,
         "telephone": null
+      },
+      "service_instructeur": {
+        "code": "21",
+        "libelle": "Côte-d'Or"
       },
       "activites": {
         "objet": "Etudier, faire connaitre et mettre en valeur le patrimoine bati et naturel de la region bourguignonne.",
@@ -1198,15 +1218,16 @@
       },
       "identite": {
         "nom": "DEPRESSIFS ANONYMES FRANCE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "22",
-          "libelle": "Côtes-d'Armor"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2008-04-10"
         },
         "date_creation": "2008-04-10",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -1226,6 +1247,10 @@
         "adresse_siege_etranger": null,
         "courriel": null,
         "telephone": null
+      },
+      "service_instructeur": {
+        "code": "22",
+        "libelle": "Côtes-d'Armor"
       },
       "activites": {
         "objet": "1) d'assurer la representation et de gerer les services d'interet commun de l'ensemble des groupes locaux, qui appliquent, en France, les principes de l'association : depressifs anonymes. 2) de permettre a ses membres de sortir de la depression et d'aider d'autres depressifs a en sortir",

@@ -29,6 +29,20 @@ class MI::SIAF::BuildResource < BuildResource
     }
   end
 
+  def etat
+    {
+      statut: json_body['state'],
+      date_effet: date(json_body['stateEffectiveAt'])
+    }
+  end
+
+  def duree
+    {
+      determinee: json_body['dueDate'].present?,
+      date_terme: date(json_body['dueDate'])
+    }
+  end
+
   def date(iso8601_timestamp)
     return if iso8601_timestamp.blank?
 

@@ -34,6 +34,7 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     {
       identifiants:,
       identite:,
+      service_instructeur:,
       activites:,
       utilite_publique: [],
       grande_capacite_juridique: [],
@@ -71,24 +72,16 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
   def identite
     {
       nom: association['title'],
-      etat: association['state'],
-      service_instructeur:,
+      etat:,
       date_creation: date(association['creationAt']),
       date_dissolution:,
-      **duree_et_exercice,
+      duree:,
+      cloture_exercice:,
       adresse_siege:,
       association_etrangere: nil,
       adresse_siege_etranger: nil,
       courriel: association['email'].presence,
       telephone: association['phone'].presence
-    }
-  end
-
-  def duree_et_exercice
-    {
-      duree_determinee: association['dueDate'].present?,
-      date_terme: date(association['dueDate']),
-      cloture_exercice:
     }
   end
 

@@ -12,17 +12,17 @@ payload: |-
         "siret_siege": "78430893400016"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FRUP",
         "nom": "MAISON DE LA CHIMIE",
-        "etat": "Active",
-        "date_effet_etat": "1928-08-12",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "1928-08-12"
+        },
         "date_creation": "1928-08-12",
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -38,6 +38,10 @@ payload: |-
         },
         "courriel": "contact@fondation-exemple.fr",
         "telephone": "+33123456789"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "L'aménagement et l'entretien d'un immeuble destiné à permettre la jouissance de locaux et de salles de réunions aux organismes de chimie pure et appliquée, en vue de contribuer à l'avancement de la science chimique et au développement de ses applications.",
