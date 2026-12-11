@@ -10,8 +10,6 @@ fiche:
     path: '/v3/data_subvention/associations/{siren_or_siret_or_rna}/subventions'
     controller: 'api_entreprise/v3_and_more/data_subvention/subventions'
     position: 152
-    beta: true
-    novelty: true # ou new_version: true / ou beta: true
     extra_description: |+
       Informations des dossiers de subventions déposés par les associations et de l'instruction avec les montants finalement accordés, avec parfois des données sur le paiement.
     perimeter:
