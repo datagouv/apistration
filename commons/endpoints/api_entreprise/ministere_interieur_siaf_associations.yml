@@ -5,7 +5,7 @@ fiche:
     controller: 'api_entreprise/v3_and_more/mi/siaf/associations'
     ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations'
     position: 156
-    novelty: true
+    beta: true
     perimeter: &siaf_associations_perimeter
       entity_type_description: |+
         Cette API concerne ✅ **les associations inscrites au Répertoire National des Associations (RNA)**, tenu par le Ministère de l'Intérieur.
@@ -168,7 +168,7 @@ fiche:
     controller: 'api_entreprise/v3_and_more/mi/siaf/associations_dossiers'
     ping_url: 'https://entreprise.api.gouv.fr/ping/mi/siaf/associations_dossiers'
     position: 157
-    novelty: true
+    beta: true
     perimeter: *siaf_associations_perimeter
     call_id: "RNA"
     provider_uids: *siaf_associations_provider_uids
