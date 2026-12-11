@@ -5,16 +5,39 @@ default: &default
   password: wow*verysecret
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 15 } %>
 
+access_logs_writer: &access_logs_writer
+  database_tasks: false
+  connect_timeout: 2
+  checkout_timeout: 2
+  variables:
+    statement_timeout: 5000
+
 development:
-  <<: *default
-  gssencmode: disable
-  host: <%= ENV.fetch("POSTGRES_HOST") { 'localhost' } %>
-  database: <%= ENV.fetch("DATABASE_NAME_DEVELOPMENT") { 'siade_development' } %>
+  primary: &development
+    <<: *default
+    gssencmode: disable
+    host: <%= ENV.fetch("POSTGRES_HOST") { 'localhost' } %>
+    database: <%= ENV.fetch("DATABASE_NAME_DEVELOPMENT") { 'siade_development' } %>
+<% if ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].present? %>
+  access_logs_writer:
+    <<: *access_logs_writer
+    username: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].to_json %>
+    password: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_PASSWORD"].to_json %>
+<% end %>
 
-test: &test
-  <<: *default
-  gssencmode: disable
-  host: <%= ENV.fetch("POSTGRES_HOST") { 'localhost' } %>
-  database: <%= ENV.fetch("DATABASE_NAME_TEST") { 'siade_test' } %>
+test:
+  primary: &test
+    <<: *default
+    gssencmode: disable
+    host: <%= ENV.fetch("POSTGRES_HOST") { 'localhost' } %>
+    database: <%= ENV.fetch("DATABASE_NAME_TEST") { 'siade_test' } %>
+  access_logs_writer: *access_logs_writer
 
-production: *test
+production:
+  primary: *test
+<% if ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].present? %>
+  access_logs_writer:
+    <<: *access_logs_writer
+    username: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].to_json %>
+    password: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_PASSWORD"].to_json %>
+<% end %>
