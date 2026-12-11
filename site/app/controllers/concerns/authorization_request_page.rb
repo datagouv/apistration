@@ -8,6 +8,7 @@ module AuthorizationRequestPage
   def render_authorization_request_page(authorization_request, status: :ok)
     @authorization_request = authorization_request
     @tokens = authorization_request.tokens.includes(:creator).order(created_at: :desc).decorate
+    @simple_view_token = @tokens.select(&:active?).min_by(&:card_end_timestamp)
     load_delegations_data
 
     render 'shared/authorization_requests/show', status:

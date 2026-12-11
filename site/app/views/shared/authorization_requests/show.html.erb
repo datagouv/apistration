@@ -24,7 +24,7 @@
         </div>
       </header>
 
-      <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, tokens: @tokens %>
+      <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, token: @simple_view_token %>
 
       <div class="account-view__expert">
         <%= render 'shared/authorization_requests/token_manager', authorization_request: @authorization_request, tokens: @tokens %>
