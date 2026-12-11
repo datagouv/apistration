@@ -13,15 +13,16 @@ payload: |-
       },
       "identite": {
         "nom": "DEPRESSIFS ANONYMES FRANCE",
-        "etat": "Active",
-        "service_instructeur": {
-          "code": "22",
-          "libelle": "Côtes-d'Armor"
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2008-04-10"
         },
         "date_creation": "2008-04-10",
         "date_dissolution": null,
-        "duree_determinee": false,
-        "date_terme": null,
+        "duree": {
+          "determinee": false,
+          "date_terme": null
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -41,6 +42,10 @@ payload: |-
         "adresse_siege_etranger": null,
         "courriel": null,
         "telephone": null
+      },
+      "service_instructeur": {
+        "code": "22",
+        "libelle": "Côtes-d'Armor"
       },
       "activites": {
         "objet": "1) d'assurer la representation et de gerer les services d'interet commun de l'ensemble des groupes locaux, qui appliquent, en France, les principes de l'association : depressifs anonymes. 2) de permettre a ses membres de sortir de la depression et d'aider d'autres depressifs a en sortir",

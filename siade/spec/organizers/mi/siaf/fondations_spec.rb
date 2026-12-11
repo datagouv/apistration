@@ -17,7 +17,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     it { is_expected.to be_a_success }
 
     it 'never serves the accounting compliance' do
-      expect(fondation.to_h.keys).to eq(%i[identifiants identite activites filiation dirigeants beneficiaires_effectifs situation_financiere documents])
+      expect(fondation.to_h.keys).to eq(%i[identifiants identite service_instructeur activites filiation dirigeants beneficiaires_effectifs situation_financiere documents])
     end
 
     it 'serves only the directors still in office, with name, first name, function and quality' do
@@ -71,7 +71,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'names the instructing department' do
-      expect(fondation.identite[:service_instructeur]).to eq(code: '75', libelle: 'Paris')
+      expect(fondation.service_instructeur).to eq(code: '75', libelle: 'Paris')
     end
 
     it 'gives the fiscal year end as month and day' do
@@ -79,7 +79,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'derives an indefinite duration from the absence of term date' do
-      expect(fondation.identite).to include(duree_determinee: false, date_terme: nil)
+      expect(fondation.identite[:duree]).to eq(determinee: false, date_terme: nil)
     end
 
     it 'serves the head office address on a single clean line' do
@@ -114,7 +114,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'serves the term date' do
-      expect(fondation.identite).to include(duree_determinee: true, date_terme: Date.new(2029, 5, 14))
+      expect(fondation.identite[:duree]).to eq(determinee: true, date_terme: Date.new(2029, 5, 14))
     end
 
     it 'serves an empty filiation' do
@@ -137,7 +137,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'keeps serving an instructing department object, with null code and label' do
-      expect(fondation.identite[:service_instructeur]).to eq(code: nil, libelle: nil)
+      expect(fondation.service_instructeur).to eq(code: nil, libelle: nil)
     end
   end
 

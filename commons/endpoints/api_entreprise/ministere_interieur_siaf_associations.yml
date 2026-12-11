@@ -51,7 +51,8 @@ fiche:
 
         Cette API délivre les données de référence d'une association inscrite au **répertoire national des associations (RNA)** :
 
-        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, service instructeur, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
+        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
+        - **son service instructeur** : le département de la préfecture ou sous-préfecture qui suit son dossier ;
         - **ses activités et agréments** : objet, objet social selon la nomenclature Waldec, domaines d'intérêt général, activité internationale, reconnaissance d'utilité publique, grande capacité juridique ;
         - **sa filiation**, son **union ou fédération** et son **liquidateur** ;
         - **ses dirigeants en fonction** : nom, prénom, fonction et qualité ;
@@ -152,6 +153,17 @@ fiche:
           subventions publiques, mais pas à la lutte contre la fraude. Elles seront
           ajoutées avec un scope dédié lorsque le référentiel les alimentera.
     historique: |+
+      **Payload réorganisé suite à la relecture métier :** l'état et la durée
+      deviennent des objets : `identite.etat` devient `identite.etat.statut`,
+      complété de sa date d'effet `identite.etat.date_effet` ;
+      `identite.duree_determinee` et `identite.date_terme` deviennent
+      `identite.duree.determinee` et `identite.duree.date_terme`. Le service
+      instructeur, service de l'État qui suit le dossier et non attribut de
+      l'association, sort de `identite` : `service_instructeur` est désormais au
+      premier niveau. Ces clés étaient déjà alimentées : ce changement fait
+      exception à l'engagement de stabilité de l'encadré, pris pour une API
+      encore très peu appelée.
+
       **Ce qui change par rapport à la version proposée en environnement de test :**
       la réponse expose toutes les données que le ministère de l'Intérieur prévoit de
       diffuser, réparties en scopes comme pour l'[API Données fondations](/catalogue/siaf/fondations),

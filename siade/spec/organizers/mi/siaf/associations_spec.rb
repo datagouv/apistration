@@ -44,7 +44,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'names the instructing department' do
-      expect(association.identite[:service_instructeur]).to eq(code: '44', libelle: 'Loire-Atlantique')
+      expect(association.service_instructeur).to eq(code: '44', libelle: 'Loire-Atlantique')
     end
 
     it 'serves the head office address on a single line, without the RNA empty field markers' do
@@ -66,7 +66,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves no dissolution date for an active association' do
-      expect(association.identite).to include(etat: 'Active', date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
+      expect(association.identite).to include(etat: { statut: 'Active', date_effet: Date.new(1981, 1, 16) }, date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
     end
 
     it 'serves the Waldec social object without its double spaces' do
@@ -84,7 +84,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves the date it was dissolved' do
-      expect(association.identite).to include(etat: 'Dissoute', date_dissolution: Date.new(2024, 11, 8))
+      expect(association.identite).to include(etat: { statut: 'Dissoute', date_effet: Date.new(2024, 11, 8) }, date_dissolution: Date.new(2024, 11, 8))
     end
   end
 
@@ -104,7 +104,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves the instructing department with null values' do
-      expect(association.identite[:service_instructeur]).to eq(code: nil, libelle: nil)
+      expect(association.service_instructeur).to eq(code: nil, libelle: nil)
     end
   end
 

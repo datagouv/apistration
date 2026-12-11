@@ -140,6 +140,15 @@ fiche:
           déclaration n'a été enregistrée, pas que la fondation n'a reçu aucune
           subvention.
     historique: |+
+      **Payload réorganisé suite à la relecture métier :** l'état et la durée
+      deviennent des objets, `identite.etat` et `identite.date_effet_etat`
+      deviennent `identite.etat.statut` et `identite.etat.date_effet`,
+      `identite.duree_determinee` et `identite.date_terme` deviennent
+      `identite.duree.determinee` et `identite.duree.date_terme`. Le service
+      instructeur, service de l'État qui suit le dossier et non attribut de la
+      fondation, sort de `identite` : `service_instructeur` est désormais au
+      premier niveau.
+
       **Pièces jointes filtrées sur leur nature :** une pièce de la rubrique
       « Comptes » n'est plus servie au scope des comptes si c'est un compte
       d'emploi des ressources collectées auprès du public, une déclaration de

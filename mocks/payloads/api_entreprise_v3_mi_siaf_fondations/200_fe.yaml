@@ -12,17 +12,17 @@ payload: |-
         "siret_siege": "98765432100012"
       },
       "identite": {
-        "service_instructeur": {
-          "code": "75",
-          "libelle": "Paris"
-        },
         "type_fondation": "FE",
         "nom": "FONDATION D'ENTREPRISE EXEMPLE",
-        "etat": "Active",
-        "date_effet_etat": "2019-05-15",
+        "etat": {
+          "statut": "Active",
+          "date_effet": "2019-05-15"
+        },
         "date_creation": "2019-05-15",
-        "duree_determinee": true,
-        "date_terme": "2029-05-14",
+        "duree": {
+          "determinee": true,
+          "date_terme": "2029-05-14"
+        },
         "cloture_exercice": {
           "mois": 12,
           "jour": 31
@@ -38,6 +38,10 @@ payload: |-
         },
         "courriel": "fondation@entreprise-exemple.fr",
         "telephone": "+33144556677"
+      },
+      "service_instructeur": {
+        "code": "75",
+        "libelle": "Paris"
       },
       "activites": {
         "objet": "Financer des actions d'intérêt général dans le domaine de l'éducation et de l'insertion professionnelle des jeunes.",
