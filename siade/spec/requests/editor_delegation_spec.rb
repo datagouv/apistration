@@ -127,6 +127,101 @@ RSpec.describe 'Editor delegation', api: :entreprise do
     end
   end
 
+  describe 'recipient of the same SIREN as the delegated authorization request' do
+    let(:same_siren_siret) { '13002526500021' }
+    let(:accept_same_siren_recipients) { true }
+    let!(:delegation) { EditorDelegation.create!(editor:, authorization_request:) }
+
+    def expect_delegation_mismatch
+      expect(response).to have_http_status(:forbidden)
+      expect(response.parsed_body['errors'].first['code']).to eq('00213')
+    end
+
+    def expect_past_the_delegation_check
+      expect(response_json[:errors].pluck(:code)).to eq(['00301'])
+    end
+
+    def expect_resolved_delegation(expected_delegation)
+      allow(LogStasher).to receive(:build_logstash_event).and_call_original
+
+      yield
+
+      expect_past_the_delegation_check
+      expect(LogStasher).to have_received(:build_logstash_event).with(hash_including(delegation_id: expected_delegation.id), anything)
+    end
+
+    before do
+      AuthorizationRequestSecuritySettings.create!(authorization_request:, accept_same_siren_recipients:)
+    end
+
+    it 'still accepts the recipient equal to the SIRET of the authorization request' do
+      expect_resolved_delegation(delegation) { get url, params:, headers: headers_params }
+    end
+
+    it 'accepts another establishment of the same SIREN when the authorization request allows it' do
+      expect_resolved_delegation(delegation) { get url, params: params.merge(recipient: same_siren_siret), headers: headers_params }
+    end
+
+    it 'accepts another establishment of the same SIREN with its delegation_id' do
+      expect_resolved_delegation(delegation) { get url, params: params.merge(recipient: same_siren_siret, delegation_id: delegation.id), headers: headers_params }
+    end
+
+    it 'refuses a recipient of another SIREN even when the authorization request allows same-SIREN recipients' do
+      get url, params: params.merge(recipient: '55210055400013'), headers: headers_params
+
+      expect_delegation_mismatch
+    end
+
+    context 'when the authorization request does not allow same-SIREN recipients' do
+      let(:accept_same_siren_recipients) { false }
+
+      it 'refuses another establishment of the same SIREN' do
+        get url, params: params.merge(recipient: same_siren_siret), headers: headers_params
+
+        expect_delegation_mismatch
+      end
+
+      it 'refuses another establishment of the same SIREN even with its delegation_id' do
+        get url, params: params.merge(recipient: same_siren_siret, delegation_id: delegation.id), headers: headers_params
+
+        expect_delegation_mismatch
+      end
+    end
+
+    context 'when another delegation matches the recipient SIRET exactly' do
+      let(:exact_authorization_request) { AuthorizationRequest.create!(siret: same_siren_siret, scopes: Scope.all) }
+      let!(:exact_delegation) { EditorDelegation.create!(editor:, authorization_request: exact_authorization_request) }
+
+      it 'resolves the exact SIRET delegation rather than the same-SIREN one' do
+        expect_resolved_delegation(exact_delegation) { get url, params: params.merge(recipient: same_siren_siret), headers: headers_params }
+      end
+
+      it 'still resolves the same-SIREN delegation when its delegation_id is given' do
+        expect_resolved_delegation(delegation) { get url, params: params.merge(recipient: same_siren_siret, delegation_id: delegation.id), headers: headers_params }
+      end
+    end
+
+    context 'when several delegations match the recipient by SIREN only' do
+      let(:other_authorization_request) { AuthorizationRequest.create!(siret: '13002526500005', scopes: Scope.all) }
+      let!(:other_delegation) { EditorDelegation.create!(editor:, authorization_request: other_authorization_request) }
+
+      before do
+        AuthorizationRequestSecuritySettings.create!(authorization_request: other_authorization_request, accept_same_siren_recipients: true)
+      end
+
+      it 'returns the ambiguous delegation error without delegation_id' do
+        get url, params: params.merge(recipient: same_siren_siret), headers: headers_params
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body['errors'].first['code']).to eq('00212')
+      end
+
+      it 'accepts the delegation named by delegation_id' do
+        expect_resolved_delegation(other_delegation) { get url, params: params.merge(recipient: same_siren_siret, delegation_id: other_delegation.id), headers: headers_params }
+      end
+    end
+  end
+
   context 'without delegation for the recipient SIRET' do
     let(:other_ar) { AuthorizationRequest.create!(siret: '99999999999999', scopes: Scope.all) }
 

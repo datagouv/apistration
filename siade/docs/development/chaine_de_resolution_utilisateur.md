@@ -57,7 +57,7 @@ Les tokens qui ne sont pas des JWT valides ne peuvent pas être décodés par `J
 Fichier : `app/services/editor_delegation_resolver.rb`
 
 Service dédié à la résolution de la délégation éditeur. Encapsule :
-- Lookup délégation par `editor_id` + `recipient` SIRET
+- Lookup délégation par `editor_id` + `recipient` SIRET, puis par SIREN pour les habilitations qui l'acceptent
 - Disambiguation via `delegation_id` (avec validation UUID)
 - Enrichissement du user avec les scopes/allowed_ips/rate_limit de l'AR
 
@@ -98,7 +98,7 @@ Fichier : `app/controllers/concerns/handle_editor_delegation.rb`
 Ne fait **aucune requête DB**. Lit l'état de la délégation depuis `request.env` et gère les réponses d'erreur :
 
 - Délégation absente → 403
-- Délégation dont le SIRET de l'habilitation diffère de `params[:recipient]` → 403 (même erreur). Le middleware lit déjà les mêmes params que les controllers ; cette vérification garantit qu'une requête n'est jamais autorisée sous une délégation et transmise aux fournisseurs avec un autre SIRET si ces deux lectures divergeaient à nouveau.
+- Délégation dont l'habilitation n'accepte pas `params[:recipient]` (SIRET différent, ou SIREN différent quand elle accepte les recipients du même SIREN, cf. `AuthorizationRequest#accepts_recipient?`) → 403 (même erreur). Le middleware lit déjà les mêmes params que les controllers ; cette vérification garantit qu'une requête n'est jamais autorisée sous une délégation et transmise aux fournisseurs avec un autre SIRET si ces deux lectures divergeaient à nouveau.
 - Délégation ambiguë → 422
 
 Inclus dans les base controllers V3+ (API Entreprise, API Particulier) **après** `before_action :verify_recipient_is_a_siret!` pour que la validation du format SIRET prime.

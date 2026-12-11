@@ -34,6 +34,6 @@ module HandleEditorDelegation
   def delegation_matches_recipient?
     delegation = request.env[UserResolutionMiddleware::DELEGATION_ENV_KEY]
 
-    delegation.present? && delegation.authorization_request.siret == params[:recipient]
+    delegation.present? && delegation.authorization_request.accepts_recipient?(params[:recipient])
   end
 end
