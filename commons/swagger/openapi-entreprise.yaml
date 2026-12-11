@@ -7835,6 +7835,49 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Non trouvé
+        '502':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_dgfip_tva),
+            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/dgfip/numero_tva#erreurs).'
+          content:
+            application/json:
+              examples:
+                base_des_numeros_de_tva_indisponible_43501:
+                  value:
+                    errors:
+                    - code: '43501'
+                      title: Base des numéros de TVA indisponible
+                      detail: 'La table des numéros de TVA intracommunautaire publiée
+                        par la DGFIP sur data.gouv.fr est vide, probablement à la
+                        suite d''un échec de sa mise à jour. Le numéro ne peut pas
+                        être recherché pour le moment : réessayez plus tard.'
+                      source:
+                      meta:
+                        provider: DGFIP - TVA
+                  summary: Base des numéros de TVA indisponible
+                  description: 'La table des numéros de TVA intracommunautaire publiée
+                    par la DGFIP sur data.gouv.fr est vide, probablement à la suite
+                    d''un échec de sa mise à jour. Le numéro ne peut pas être recherché
+                    pour le moment : réessayez plus tard.'
+                erreur_inconnue_du_fournisseur_de_donnees_43999:
+                  value:
+                    errors:
+                    - code: '43999'
+                      title: Erreur inconnue du fournisseur de données
+                      detail: La réponse retournée par le fournisseur de données est
+                        invalide et inconnue de notre service. L'équipe technique
+                        a été notifiée de cette erreur pour investigation.
+                      source:
+                      meta:
+                        provider: DGFIP - TVA
+                  summary: Erreur inconnue du fournisseur de données
+                  description: La réponse retournée par le fournisseur de données
+                    est invalide et inconnue de notre service. L'équipe technique
+                    a été notifiée de cette erreur pour investigation.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Erreur du fournisseur
         '422':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
@@ -7857,32 +7900,6 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Paramètre(s) invalide(s)
-        '502':
-          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
-            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://entreprise.api.gouv.fr/v3/errors?operation_id=api_entreprise_v3_dgfip_tva),
-            et commentée dans la [section « Erreurs » de la fiche](https://entreprise.api.gouv.fr/catalogue/dgfip/numero_tva#erreurs).'
-          content:
-            application/json:
-              examples:
-                erreur_inconnue_du_fournisseur_de_donnees_43999:
-                  value:
-                    errors:
-                    - code: '43999'
-                      title: Erreur inconnue du fournisseur de données
-                      detail: La réponse retournée par le fournisseur de données est
-                        invalide et inconnue de notre service. L'équipe technique
-                        a été notifiée de cette erreur pour investigation.
-                      source:
-                      meta:
-                        provider: DGFIP - TVA
-                  summary: Erreur inconnue du fournisseur de données
-                  description: La réponse retournée par le fournisseur de données
-                    est invalide et inconnue de notre service. L'équipe technique
-                    a été notifiée de cette erreur pour investigation.
-              schema:
-                "$ref": "#/components/schemas/Error"
-          x-summary: Erreur du fournisseur
         '504':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
