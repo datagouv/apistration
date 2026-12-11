@@ -103,13 +103,17 @@ fiche:
         a: |+
           Les pièces sont servies selon leur **nature** et les scopes de votre jeton :
           statuts et règlement intérieur pour tous, comptes et rapports d'activité à
-          partir des subventions publiques, procès-verbaux et récépissés de déclaration
-          pour la lutte contre la fraude. La nature se lit sur le **type**, c'est-à-dire
-          la rubrique de la démarche dans laquelle l'association a déposé la pièce, et
-          sur l'emplacement de la pièce dans cette rubrique : les statuts sont servis
-          sous le type « Décision administrative ». Une pièce dont la nature n'est pas
-          prévue par le tableau des droits du Ministère de l'Intérieur, comme la liste
-          des dirigeants, n'est servie à aucun cas d'usage, pas même la lutte contre la
+          partir des subventions publiques, procès-verbaux et listes des dirigeants,
+          des établissements et des biens immobiliers pour la lutte contre la fraude.
+          Ces listes, déposées avant l'ouverture des démarches en ligne, sont souvent
+          obsolètes : la donnée à jour est celle des blocs structurés. Les récépissés
+          délivrés par les préfectures ne sont pas servis : ils ne font que confirmer
+          des données déjà servies par l'API. La nature se lit sur le **type**,
+          c'est-à-dire la rubrique de la démarche dans laquelle l'association a déposé
+          la pièce, et sur l'emplacement de la pièce dans cette rubrique : les statuts
+          sont servis sous le type « Décision administrative ». Une pièce dont la
+          nature n'est pas prévue par le tableau des droits du Ministère de
+          l'Intérieur n'est servie à aucun cas d'usage, pas même la lutte contre la
           fraude, tant qu'elle n'y a pas été ajoutée. Le contenu d'un fichier n'est pas
           contrôlé : une pièce déposée au mauvais endroit de la démarche est servie
           comme la pièce attendue à cet endroit.

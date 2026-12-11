@@ -2,13 +2,13 @@ Statuts:
   statuts: statuts
 Décision administrative:
   statuts: statuts
-  recepisse: decision_administration
-  recepisse creation: decision_administration
+  recepisse: non_diffusee
+  recepisse creation: non_diffusee
 Procès verbal:
   pv: proces_verbal
 Dirigeants:
-  dirigeants: non_diffusee
+  dirigeants: dirigeants
 Etablissements:
-  etablissements: non_diffusee
+  etablissements: etablissements
 Patrimoine:
-  immeubles: non_diffusee
+  immeubles: biens_immobiliers

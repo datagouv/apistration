@@ -20,9 +20,10 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
   let(:files) do
     [
       ['Décision administrative', '16.01.1981_Statuts'],
-      ['Décision administrative', '16.01.1981_Récépissé création'],
-      ['Décision administrative', '12.03.2024_Récépissé'],
-      ['Procès verbal', '12.03.2024_PV']
+      ['Procès verbal', '12.03.2024_PV'],
+      ['Dirigeants', '12.03.2024_Dirigeants'],
+      ['Etablissements', '12.03.2024_Etablissements'],
+      ['Patrimoine', '12.03.2024_Immeubles']
     ]
   end
   let(:served_names) { association[:documents].pluck(:id).map { |id| files[id.delete_prefix('file-').to_i].last } }
@@ -72,7 +73,7 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
   context 'with the control scope, granted to fraud only' do
     let(:scopes) { %w[associations_mi_siaf associations_mi_siaf_comptes associations_mi_siaf_beneficiaires_effectifs associations_mi_siaf_controle] }
 
-    it 'serves the patrimony, public generosity, foreign financing, the receipts and the minutes' do
+    it 'serves the patrimony, public generosity, foreign financing, the minutes and the directors, establishments and buildings lists' do
       call_endpoint
 
       expect(association[:patrimoine]).to eq(liberalites: [], biens_immobiliers: [])
@@ -86,8 +87,8 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
     let(:files) do
       [
         ['Décision administrative', '16.01.1981_Statuts'],
-        ['Dirigeants', '12.03.2024_Dirigeants'],
-        ['Dirigeants', '12.03.2025_Dirigeants'],
+        ['Décision administrative', '16.01.1981_Récépissé création'],
+        ['Décision administrative', '12.03.2024_Récépissé'],
         ['Rubrique ajoutée par le ministère', '16.01.1981_Statuts'],
         ['Décision administrative', '12.03.2024_Nouveau libellé']
       ]
@@ -95,13 +96,13 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
 
     before { allow(MonitoringService.instance).to receive(:track) }
 
-    it 'serves neither a directors list nor a label unknown to the access table, fraud included' do
+    it 'serves neither a receipt nor a label unknown to the access table, fraud included' do
       call_endpoint
 
       expect(served_names).to eq(%w[16.01.1981_Statuts])
     end
 
-    it 'raises a Sentry warning per unknown label, but none for a directors list, kept from every use case until settled' do
+    it 'raises a Sentry warning per unknown label, but none for a receipt, which the ministry keeps from every use case' do
       call_endpoint
 
       expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-associations-unknown-attachment', 'Rubrique ajoutée par le ministère', 'statuts'])
