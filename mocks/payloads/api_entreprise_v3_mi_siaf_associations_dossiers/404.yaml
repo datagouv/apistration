@@ -1,7 +1,7 @@
 ---
 description: 'Association non trouvée'
 params:
-  siren_or_siret_or_rna: 'W432543654'
+  rna: 'W432543654'
 status: 404
 payload: |-
   {

@@ -17,9 +17,13 @@ class APIEntreprise::SIAFFondationsProxyController < APIEntreprise::DownloadProx
 
   def organizer_params
     {
-      rnf: decrypted_params['rnf'],
+      **organisme_param,
       file_id: decrypted_params['file_id'],
       mime_type: decrypted_params['mime_type']
     }
+  end
+
+  def organisme_param
+    { rnf: decrypted_params['rnf'] }
   end
 end

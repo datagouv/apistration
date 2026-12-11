@@ -36,6 +36,12 @@ Procès verbal:
 Patrimoine:
   pv modification statutaire: proces_verbal
   autorisation emprunt tutelle: decision_administration
+  emprunt: non_diffusee
+  tableau amortissement emprunt: non_diffusee
+  projet alienation: non_diffusee
+  dotation initiale: non_diffusee
+  versements numeraire integres dotation: non_diffusee
+  ressources augmentant la dotation: non_diffusee
 Décision administrative:
   arrete autorisation apg du au: decision_administration
   arrete autorisation creation: decision_administration
@@ -52,5 +58,13 @@ Décision administrative:
   recepisse modification statutaire: decision_administration
   recepisse pv: decision_administration
   recipisse autorisation creation: decision_administration
+  attestation immatriculation fdd pdf: non_diffusee
+  attestation immatriculation fe pdf: non_diffusee
+  projet statuts administration: non_diffusee
 Décision juridictionnelle:
   jugement dissolution: jugement_dissolution_judiciaire
+Dirigeants:
+  absence condamnation dirigeants: non_diffusee
+  projet liste dirigeants: non_diffusee
+Reconnaissance d'utilité publique:
+  statuts organisme transforme: non_diffusee

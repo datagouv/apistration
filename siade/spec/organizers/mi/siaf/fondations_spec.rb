@@ -126,6 +126,21 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
   end
 
+  describe 'with a fondation whose instructing department is unknown to the referential' do
+    let(:fondation) { subject.bundled_data.data }
+
+    before do
+      payload = JSON.parse(read_payload_file('mi/siaf/fondations/valid.json'))
+      payload['department'] = nil
+
+      stub_siaf_fondation(body: payload.to_json)
+    end
+
+    it 'keeps serving an instructing department object, with null code and label' do
+      expect(fondation.identite[:service_instructeur]).to eq(code: nil, libelle: nil)
+    end
+  end
+
   describe 'with directors whose term starts or ends in the future' do
     let(:fondation) { subject.bundled_data.data }
 

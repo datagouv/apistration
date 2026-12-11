@@ -35,16 +35,12 @@ payload: |-
           "distribution": null,
           "code_insee": "44109",
           "code_postal": "44300",
-          "commune": "NANTES",
-          "pays": "France"
+          "commune": "NANTES"
         },
+        "association_etrangere": false,
+        "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
         "telephone": "+33102030405"
-      },
-      "utilite_publique": {
-        "reconnue": false,
-        "date_publication": null,
-        "date_fin": null
       },
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
@@ -52,111 +48,208 @@ payload: |-
           "code": "011020",
           "libelle": "Athlétisme (triathlon, pentathlon, footing, jogging)"
         },
+        "domaines_interet_general": [
+          "Sportif"
+        ],
         "activite_internationale_prevue_par_statuts": false
+      },
+      "utilite_publique": [
+        {
+          "date_reconnaissance": "2018-04-10",
+          "date_fin": null
+        }
+      ],
+      "grande_capacite_juridique": [],
+      "filiation": [],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
+      "liquidateur": {
+        "nom": null,
+        "prenom": null
       },
       "dirigeants": [
         {
           "nom": "DUPONT",
           "prenom": "Marie",
-          "fonction": "Presidente",
+          "fonction": "Président",
+          "qualite": "Membre du conseil d'administration"
+        }
+      ],
+      "beneficiaires_effectifs": [
+        {
+          "nom": "DUPONT",
+          "prenom": "Marie",
+          "fonction": "Président",
           "qualite": "Membre du conseil d'administration",
-          "date_naissance": "1968-03-24",
-          "nationalite": "Francaise",
+          "date_naissance": "1975-04-12",
+          "nationalite": "France",
           "pays_residence": "France",
-          "profession": "Enseignante",
-          "date_entree_fonction": "2022-03-19",
+          "profession": "Juriste",
+          "date_entree_fonction": "2018-06-23",
           "date_sortie_fonction": null,
           "fondateur": false,
           "adresse_domiciliation": {
-            "adresse_complete": "8 RUE EXEMPLE 44000 NANTES",
-            "complement": null,
-            "numero_voie": "8",
-            "type_voie": "RUE",
-            "libelle_voie": "EXEMPLE",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44000",
-            "commune": "NANTES",
+            "adresse_complete": "20 Rue Exemple 75001 Paris",
             "pays": "France"
-          },
-          "personne_morale": null
+          }
         },
         {
           "nom": "MARTIN",
           "prenom": "Paul",
-          "fonction": "Tresorier",
+          "fonction": "Trésorier",
           "qualite": "Membre du conseil d'administration",
-          "date_naissance": "1974-11-02",
-          "nationalite": "Francaise",
+          "date_naissance": "1960-01-30",
+          "nationalite": "France",
           "pays_residence": "France",
           "profession": "Comptable",
-          "date_entree_fonction": "2022-03-19",
-          "date_sortie_fonction": null,
-          "fondateur": false,
+          "date_entree_fonction": "2010-03-01",
+          "date_sortie_fonction": "2021-12-31",
+          "fondateur": true,
           "adresse_domiciliation": {
-            "adresse_complete": "3 BD EXEMPLE 44300 NANTES",
-            "complement": null,
-            "numero_voie": "3",
-            "type_voie": "BD",
-            "libelle_voie": "EXEMPLE",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
-            "pays": "France"
-          },
-          "personne_morale": null
-        }
-      ],
-      "filiation": [],
-      "groupement": null,
-      "etablissements": [
-        {
-          "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
-          "adresse": {
-            "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
-            "complement": null,
-            "numero_voie": "19",
-            "type_voie": "AV",
-            "libelle_voie": "DU CLOS DU CENS",
-            "distribution": null,
-            "code_insee": "44109",
-            "code_postal": "44300",
-            "commune": "NANTES",
+            "adresse_complete": "3 Chemin Exemple 44000 Nantes",
             "pays": "France"
           }
         }
       ],
-      "conformite_comptable": {
-        "etat_transmission_comptes": "En règle",
-        "annees_exercices_comptables_transmis": [
+      "personnes_morales_liees": {
+        "fondees": [
+          {
+            "type": "Association",
+            "identifiant": "W442001750",
+            "nom": "ASSOCIATION EXEMPLE JEUNES"
+          }
+        ],
+        "siegeant": [
+          {
+            "type": "Entreprise",
+            "identifiant": "98765432100012",
+            "nom": "ENTREPRISE EXEMPLE",
+            "adresse_complete": "1 Place Exemple 69001 Lyon"
+          }
+        ]
+      },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
+      "situation_financiere": {
+        "annees_subventions_publiques": [
           2023,
-          2024,
-          2025
+          2024
+        ],
+        "annees_liberalites": [
+          2024
+        ],
+        "periodes_autorisation_appel_generosite_publique": [
+          {
+            "date_debut": "2023-01-01",
+            "date_fin": "2023-12-31"
+          }
+        ],
+        "comptes_annuels": [
+          {
+            "annee": 2024,
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
+          }
+        ],
+        "annees_appel_generosite_publique": [
+          2023
+        ],
+        "appels_generosite_publique": [
+          {
+            "annee": 2023,
+            "montant_ressources": 50000,
+            "montant_ressources_appel": 45000,
+            "causes": [
+              "Sportif"
+            ],
+            "modalites": [
+              "Internet"
+            ],
+            "objectifs": "Financer les équipements des clubs",
+            "motif_declaration": null,
+            "collecte_pour_autres_organismes": false
+          }
+        ],
+        "annees_financements_etrangers": [],
+        "financements_etrangers": [],
+        "activites_internationales": []
+      },
+      "patrimoine": {
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
+        ]
+      },
+      "conformite_comptable": {
+        "en_regle": true,
+        "exercices_transmis": [
+          2023,
+          2024
         ]
       },
       "documents": [
         {
-          "id": "9b4edadb-89c0-11f1-9645-27365eec5438",
+          "id": "statuts-1",
           "type": "Statuts",
-          "sous_type": {
-            "code": "STC",
-            "libelle": "Statuts certifiés"
-          },
-          "date_depot": "2009-05-14",
-          "annee_depot": 2009,
-          "url": "https://staging.entreprise.api.gouv.fr/proxy/files/8f1c0a2e-6b34-4d95-9f77-2c5a1e0b7d43"
+          "nom_original": "Statuts 2018.pdf",
+          "type_mime": "application/pdf",
+          "taille": 120000,
+          "date_effet": "2024-03-12",
+          "date_depot": "2024-03-20",
+          "url": "https://raw.githubusercontent.com/datagouv/apistration/refs/heads/develop/mocks/payloads/api_entreprise_v3_mi_siaf_fondations/exemple-piece-jointe-fondation.pdf"
         },
         {
-          "id": "9b4edadc-89c0-11f1-9645-27365eec5438",
-          "type": "Autre",
-          "sous_type": {
-            "code": "LDC",
-            "libelle": "Liste des dirigeants"
-          },
-          "date_depot": "2011-04-19",
-          "annee_depot": 2011,
-          "url": "https://staging.entreprise.api.gouv.fr/proxy/files/b27d4e19-0a5c-4f38-8e61-9d3f4a7c0b12"
+          "id": "comptes-2024",
+          "type": "Comptes",
+          "nom_original": "Comptes 2024.pdf",
+          "type_mime": "application/pdf",
+          "taille": 120000,
+          "date_effet": "2024-03-12",
+          "date_depot": "2024-03-20",
+          "url": "https://raw.githubusercontent.com/datagouv/apistration/refs/heads/develop/mocks/payloads/api_entreprise_v3_mi_siaf_fondations/exemple-piece-jointe-fondation.pdf"
+        },
+        {
+          "id": "pv-ag-2024",
+          "type": "Procès verbal",
+          "nom_original": "PV AG 2024.pdf",
+          "type_mime": "application/pdf",
+          "taille": 120000,
+          "date_effet": "2024-03-12",
+          "date_depot": "2024-03-20",
+          "url": "https://raw.githubusercontent.com/datagouv/apistration/refs/heads/develop/mocks/payloads/api_entreprise_v3_mi_siaf_fondations/exemple-piece-jointe-fondation.pdf"
         }
       ]
     },

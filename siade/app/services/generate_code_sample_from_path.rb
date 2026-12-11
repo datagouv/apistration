@@ -33,6 +33,8 @@ class GenerateCodeSampleFromPath
         example_siret
       when 'siren', 'siren_or_rna'
         example_siret.first(9)
+      when 'rna'
+        'W751212517'
       when 'year'
         2019
       when 'month'

@@ -160,7 +160,7 @@ RSpec.describe 'MI - SIAF : Fondations, data served per scope', api: :entreprise
       end
     end
 
-    context 'when an attachment is unknown to the access table of the Ministère de l\'Intérieur' do
+    context 'when an attachment is not served to any use case' do
       let(:scopes) { %w[fondations_mi_siaf fondations_mi_siaf_comptes fondations_mi_siaf_controle] }
       let(:foundation_type) { 'FRUP' }
       let(:files) do
@@ -179,13 +179,12 @@ RSpec.describe 'MI - SIAF : Fondations, data served per scope', api: :entreprise
         expect(served_types).to eq(%w[Statuts Comptes])
       end
 
-      it 'raises a Sentry warning per unknown label, but none for a label the table reserves to fraud' do
+      it 'raises a Sentry warning per unknown label, but none for a label the table reserves to fraud nor for one kept from every use case until settled' do
         served_types
 
         expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-fondations-unknown-attachment', 'Comptes', 'nouveau libelle comptes'])
-        expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-fondations-unknown-attachment', 'Dirigeants', 'absence condamnation dirigeants'])
         expect(MonitoringService.instance).to have_received(:track).with('warning', /not served/, fingerprint: ['siaf-fondations-unknown-attachment', 'Rubrique ajoutée par le ministère', 'statuts initiaux'])
-        expect(MonitoringService.instance).to have_received(:track).with('warning', any_args).exactly(3).times
+        expect(MonitoringService.instance).to have_received(:track).with('warning', any_args).exactly(2).times
       end
     end
 

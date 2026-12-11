@@ -1,0 +1,52 @@
+Titre,Description,Paramètres,Status,Réponse
+,Association ayant déposé une création puis une modification,"{""rna"":""W442001747""}",200,"{
+  ""data"": {
+    ""rna"": ""W442001747"",
+    ""dossiers"": [
+      {
+        ""type"": ""Création"",
+        ""demarche"": ""Création d'une association loi 1901 (numérique)"",
+        ""statut"": ""accepté"",
+        ""date_depot"": ""2023-01-19"",
+        ""date_decision"": ""2023-01-30"",
+        ""publication_joafe"": {
+          ""date"": ""2023-02-07"",
+          ""numero_parution"": ""20230006"",
+          ""numero_annonce"": ""2""
+        },
+        ""type_dissolution"": null,
+        ""date_decision_administrative"": null,
+        ""date_decision_repressive"": null
+      },
+      {
+        ""type"": ""Modification"",
+        ""demarche"": ""Modification d'une association loi 1901 (numérique)"",
+        ""statut"": ""en instruction"",
+        ""date_depot"": ""2025-07-15"",
+        ""date_decision"": null,
+        ""publication_joafe"": {
+          ""date"": null,
+          ""numero_parution"": null,
+          ""numero_annonce"": null
+        },
+        ""type_dissolution"": null,
+        ""date_decision_administrative"": null,
+        ""date_decision_repressive"": null
+      }
+    ]
+  },
+  ""links"": {},
+  ""meta"": {}
+}"
+,Association non trouvée,"{""rna"":""W432543654""}",404,"{
+  ""errors"": [
+    {
+      ""code"": ""44003"",
+      ""title"": ""Entité non trouvée"",
+      ""detail"": ""Le ou les paramètre(s) d'entrée n'existent pas, ne sont pas connus, ou ne comportent aucune information pour cet appel. Veuillez vérifier que votre recherche est couverte par le périmètre de l'API."",
+      ""meta"": {
+        ""provider"": ""SIAF""
+      }
+    }
+  ]
+}"

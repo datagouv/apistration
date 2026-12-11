@@ -1,0 +1,68 @@
+{
+  "hub_timestamp": "2026-12-08T05:54:58.510071",
+  "id": "W442001747",
+  "last_record_date": "2025-07-15T10:17:43.000Z",
+  "records": [
+    {
+      "targetType": "Association",
+      "targetId": "W442001747",
+      "source": "RNA",
+      "action": "Création",
+      "nature": "Nominal",
+      "status": "accepté",
+      "author": "USAGER",
+      "demarcheTitle": "Création d'une association loi 1901 (numérique)",
+      "demarcheId": "CreationNumerique",
+      "externalId": "9186004",
+      "depositedAt": "2023-01-19T00:00:00Z",
+      "decisionAt": "2023-01-30T07:47:15Z",
+      "publishedAt": "2023-02-07T00:00:00Z",
+      "publication": {
+        "status": "Procédure terminée",
+        "statusAt": "2023-02-07T00:00:00Z",
+        "parutionNumber": "20230006",
+        "pageNumber": "1",
+        "noticeNumber": "2"
+      },
+      "impactedContents": [],
+      "createdAt": "2023-01-13T00:00:00Z",
+      "updatedAt": "2023-02-07T11:45:12.021000Z",
+      "instructeurGroup": "44 - PREFECTURE DE LOIRE-ATLANTIQUE",
+      "observation": "TELE-DECLA",
+      "files": [
+        {
+          "id": "file-pv",
+          "name": "PV",
+          "originalName": "",
+          "mimeType": "pdf",
+          "prefixS3": "rna",
+          "uploadedAt": "2023-01-30T07:47:18.000Z",
+          "typeFile": "Procès verbal",
+          "effectiveAt": "2023-01-13T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "targetType": "Association",
+      "targetId": "W442001747",
+      "source": "RNA",
+      "action": "Modification",
+      "nature": "Nominal",
+      "status": "en instruction",
+      "author": "USAGER",
+      "demarcheTitle": "Modification d'une association loi 1901 (numérique)",
+      "demarcheId": "ModificationNumerique",
+      "externalId": "9186005",
+      "depositedAt": "2025-07-15T00:00:00Z",
+      "decisionAt": null,
+      "publishedAt": null,
+      "publication": null,
+      "impactedContents": [],
+      "createdAt": "2025-07-15T00:00:00Z",
+      "updatedAt": "2025-07-15T10:17:43.000Z",
+      "instructeurGroup": "44 - PREFECTURE DE LOIRE-ATLANTIQUE",
+      "observation": null,
+      "files": []
+    }
+  ]
+}

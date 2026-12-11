@@ -1,17 +1,4 @@
-class MI::SIAF::Fondations::BuildResource < BuildResource
-  DOMAINES_INTERET_GENERAL = [
-    'Culturel',
-    "Défense de l'environnement naturel",
-    'Diffusion de la culture, de la langue et des connaissances scientifiques françaises',
-    'Éducatif',
-    'Familial',
-    'Humanitaire',
-    'Mise en valeur du patrimoine artistique',
-    'Scientifique',
-    'Social',
-    'Sportif'
-  ].freeze
-
+class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
   FONDATION_RECONNUE_UTILITE_PUBLIQUE = 'FRUP'.freeze
   FONDATION_ENTREPRISE = 'FE'.freeze
   FONDS_DE_DOTATION = 'FDD'.freeze
@@ -40,12 +27,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
       FONDS_DE_DOTATION => SCOPE_COMPTES
     }
   }.freeze
-
-  DOMAINE_INTERET_GENERAL_PATTERN = /\s*((?:#{Regexp.union(DOMAINES_INTERET_GENERAL).source})(?=\s*(?:,|\z))|[^,]+)/
-
-  def self.departements
-    AppConfig.yaml_file(Rails.root.join('config/data/insee/departements.yml'))
-  end
 
   def self.natures_des_pieces
     AppConfig.yaml_file(Rails.root.join('config/data/mi/siaf/fondations_natures_des_pieces.yml'))
@@ -94,22 +75,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
     }
   end
 
-  def service_instructeur
-    {
-      code: fondation['department'],
-      libelle: self.class.departements[fondation['department']]
-    }
-  end
-
-  def cloture_exercice
-    fiscal_end_at = date(fondation['fiscalEndAt'])
-
-    {
-      mois: fiscal_end_at&.month,
-      jour: fiscal_end_at&.day
-    }
-  end
-
   def adresse_siege
     address = fondation['address'] || {}
     ds_address = address['dsAddress'] || {}
@@ -133,75 +98,6 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
     }
   end
 
-  def domaines_interet_general
-    fondation['generalInterestDomain'].to_s.scan(DOMAINE_INTERET_GENERAL_PATTERN).flatten.map(&:strip).compact_blank
-  end
-
-  def filiation
-    lineage = fondation['fromLineage']
-
-    return [] if lineage.blank?
-
-    organismes = lineage['organismes'].presence || [{}]
-
-    organismes.map do |organisme|
-      {
-        type_operation: lineage['type'],
-        identifiant: organisme['publicId']
-      }
-    end
-  end
-
-  def dirigeants
-    personnes
-      .select { |personne| en_fonction?(personne) }
-      .map { |personne| dirigeant(personne) }
-  end
-
-  def en_fonction?(personne)
-    entree = date(personne['entryAt'])
-    sortie = date(personne['exitAt'])
-
-    (entree.nil? || entree <= Date.current) && (sortie.nil? || sortie > Date.current)
-  end
-
-  def beneficiaires_effectifs
-    personnes.map do |personne|
-      dirigeant(personne).merge(
-        date_naissance: date(personne['bornAt']),
-        nationalite: personne['nationality'],
-        pays_residence: personne['residenceCountry'],
-        profession: personne['profession'],
-        date_entree_fonction: date(personne['entryAt']),
-        date_sortie_fonction: date(personne['exitAt']),
-        fondateur: personne['isFounder'],
-        adresse_domiciliation: adresse_domiciliation(personne)
-      )
-    end
-  end
-
-  def dirigeant(personne)
-    {
-      nom: personne['lastName'],
-      prenom: personne['firstName'],
-      fonction: personne['jobPosition'],
-      qualite: personne['quality']
-    }
-  end
-
-  def adresse_domiciliation(personne)
-    address = personne['address'] || {}
-
-    {
-      adresse_complete: address['oneLine']&.squish,
-      pays: address.dig('dsAddress', 'countryName')
-    }
-  end
-
-  def personnes
-    fondation['persons'] || []
-  end
-
   def situation_financiere
     {
       annees_subventions_publiques: fondation['publicSubsidyYears'] || [],
@@ -210,51 +106,12 @@ class MI::SIAF::Fondations::BuildResource < BuildResource
     }
   end
 
-  def documents
-    (fondation['files'] || []).filter_map do |file|
-      nature = nature_document(file)
-
-      next signaler_piece_inconnue(file) if nature.nil?
-
-      document(file, nature)
-    end
+  def scope_document(nature)
+    SCOPES_PAR_NATURE_DE_PIECE.dig(nature, fondation['foundationType']) || SCOPE_FRAUDE
   end
 
-  def document(file, nature)
-    {
-      id: file['id'],
-      type: file['typeFile'],
-      nom_original: file['originalName'],
-      type_mime: file['mimeType'],
-      taille: file['byteSize'],
-      date_effet: date(file['effectiveAt']),
-      date_depot: date(file['uploadedAt']),
-      scope: SCOPES_PAR_NATURE_DE_PIECE.dig(nature, fondation['foundationType']) || SCOPE_FRAUDE
-    }
-  end
-
-  def nature_document(file)
-    self.class.natures_des_pieces.dig(file['typeFile'], nom_normalise(file['name']))
-  end
-
-  def nom_normalise(name)
-    I18n.transliterate(name.to_s).downcase.gsub(/[^a-z]+/, ' ').squish
-  end
-
-  def signaler_piece_inconnue(file)
-    MonitoringService.instance.track(
-      'warning',
-      "[SIAF] Fondation attachment not served, unknown to the access table: #{file['typeFile'].inspect} #{nom_normalise(file['name']).inspect}",
-      fingerprint: ['siaf-fondations-unknown-attachment', file['typeFile'], nom_normalise(file['name'])]
-    )
-
-    nil
-  end
-
-  def date(iso8601_timestamp)
-    return if iso8601_timestamp.blank?
-
-    Date.parse(iso8601_timestamp)
+  def type_organisme
+    'fondation'
   end
 
   def fondation

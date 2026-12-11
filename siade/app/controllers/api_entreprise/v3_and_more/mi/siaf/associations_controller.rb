@@ -1,15 +1,6 @@
 class APIEntreprise::V3AndMore::MI::SIAF::AssociationsController < APIEntreprise::V3AndMore::BaseController
   nomenclature organizers: { 3 => ::MI::SIAF::Associations }
 
-  def show
-    if organizer.success?
-      render json: organizer[:payload],
-        status: organizer[:status]
-    else
-      render_errors
-    end
-  end
-
   private
 
   def organizer_params

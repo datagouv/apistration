@@ -6,7 +6,9 @@ class MI::SIAF::FondationsDownload::UploadDocument < UploadDocumentOrganizer
   end
 
   def file_type
-    Marcel::Magic.new(context.params[:mime_type].to_s.downcase).extensions.first || 'bin'
+    mime_type = context.params[:mime_type].to_s.downcase
+
+    Marcel::Magic.new(mime_type).extensions.first || mime_type[/\A[a-z0-9]{2,5}\z/] || 'bin'
   end
 
   def filename

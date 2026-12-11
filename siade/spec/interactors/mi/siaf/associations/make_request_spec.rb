@@ -1,54 +1,47 @@
 RSpec.describe MI::SIAF::Associations::MakeRequest, type: :make_request do
   describe '.call' do
-    subject { described_class.call(params:, operation_id: 'api_entreprise_v3_mi_siaf_associations') }
+    subject { described_class.call(params:) }
 
     let(:params) do
       {
-        siren_or_siret_or_rna: siaf_association_rna_id
+        siren_or_siret_or_rna:
       }
     end
 
-    it { is_expected.to be_a_success }
+    let(:siren_or_siret_or_rna) { siaf_association_rna_id }
 
-    it 'serves the mocked payload matching the param' do
-      expect(subject.mocked_data[:payload].dig('data', 'identifiants', 'rna')).to eq(siaf_association_rna_id)
+    it_behaves_like 'a make request with working mocking_params'
+
+    context 'with an RNA id given in lowercase' do
+      let(:siren_or_siret_or_rna) { siaf_association_rna_id.downcase }
+      let!(:stubbed_request) { stub_siaf_association(path: siaf_association_rna_id) }
+
+      it 'requests the association by its uppercased RNA id' do
+        subject
+
+        expect(stubbed_request).to have_been_requested
+      end
     end
 
-    it 'sets the mocked status' do
-      expect(subject.status).to eq(200)
+    context 'with a siret' do
+      let(:siren_or_siret_or_rna) { siaf_association_siret }
+      let!(:stubbed_request) { stub_siaf_association(path: "by_siret/#{siaf_association_siret}") }
+
+      it 'requests the association by siret' do
+        subject
+
+        expect(stubbed_request).to have_been_requested
+      end
     end
 
     context 'with a siren' do
-      let(:params) do
-        {
-          siren_or_siret_or_rna: siaf_association_siren
-        }
-      end
+      let(:siren_or_siret_or_rna) { siaf_association_siren }
+      let!(:stubbed_request) { stub_siaf_association(path: "by_siren/#{siaf_association_siren}") }
 
-      it 'serves the same association as its RNA id' do
-        expect(subject.mocked_data[:payload].dig('data', 'identifiants', 'rna')).to eq(siaf_association_rna_id)
-      end
-    end
+      it 'requests the association by siren' do
+        subject
 
-    context 'with an unknown association' do
-      let(:params) do
-        {
-          siren_or_siret_or_rna: non_existing_rna_id
-        }
-      end
-
-      it 'serves the not found payload' do
-        expect(subject.status).to eq(404)
-      end
-    end
-
-    context 'when outside staging and test environments' do
-      before do
-        allow(Rails.env).to receive_messages(staging?: false, test?: false)
-      end
-
-      it 'raises EndpointNotYetImplemented' do
-        expect { subject }.to raise_error(MockedInteractor::EndpointNotYetImplemented)
+        expect(stubbed_request).to have_been_requested
       end
     end
   end

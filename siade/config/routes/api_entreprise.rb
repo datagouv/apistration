@@ -96,7 +96,7 @@ scope path: 'v:api_version', constraints: APIEntrepriseDomainConstraint.new(v3_a
   get 'djepva/api-association/associations/open_data/:siren_or_rna', to: 'api_entreprise/v3_and_more/mi/unites_legales_open_data#show'
 
   get 'ministere_interieur/siaf/fondations/:siren_or_siret_or_rnf', to: 'api_entreprise/v3_and_more/mi/siaf/fondations#show'
-  get 'ministere_interieur/siaf/associations/open_data/:siren_or_siret_or_rna', to: 'api_entreprise/v3_and_more/mi/siaf/associations_open_data#show'
+  get 'ministere_interieur/siaf/associations/:rna/dossiers', to: 'api_entreprise/v3_and_more/mi/siaf/associations_dossiers#show'
   get 'ministere_interieur/siaf/associations/:siren_or_siret_or_rna', to: 'api_entreprise/v3_and_more/mi/siaf/associations#show'
 
   get 'data_subvention/associations/:siren_or_siret_or_rna/subventions', to: 'api_entreprise/v3_and_more/data_subvention/subventions#show'
@@ -137,6 +137,7 @@ end
 get 'proxy/files/:uuid', to: 'api_entreprise/proxied_files#show', constraints: APIEntrepriseDomainConstraint.new
 get 'proxy/inpi/download/:uuid', to: 'api_entreprise/inpi_proxy#show', constraints: APIEntrepriseDomainConstraint.new
 get 'proxy/siaf/fondations/download/:uuid', to: 'api_entreprise/siaf_fondations_proxy#show', constraints: APIEntrepriseDomainConstraint.new
+get 'proxy/siaf/associations/download/:uuid', to: 'api_entreprise/siaf_associations_proxy#show', constraints: APIEntrepriseDomainConstraint.new
 get 'ping/*provider_with_source', to: 'api_entreprise/ping_providers#show', as: 'api_entreprise_ping_provider', constraints: APIEntrepriseDomainConstraint.new
 get 'pings', to: 'api_entreprise/ping_providers#index', as: 'api_entreprise_ping_providers', constraints: APIEntrepriseDomainConstraint.new
 get 'v3/errors', to: 'api_entreprise/errors_nomenclature#index', as: 'api_entreprise_errors_nomenclature', constraints: APIEntrepriseDomainConstraint.new

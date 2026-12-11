@@ -31,6 +31,14 @@ module RSwagParametersAPIEntreprise
       examples: SwaggerData.get('parameters.siren_or_rna.examples')
   end
 
+  def parameter_rna
+    parameter name: :rna,
+      in: :path,
+      type: :string,
+      description: SwaggerData.get('parameters.rna.description'),
+      examples: SwaggerData.get('parameters.rna.examples')
+  end
+
   def parameter_siren_or_siret_or_rna
     parameter name: :siren_or_siret_or_rna,
       in: :path,

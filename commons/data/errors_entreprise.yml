@@ -2937,14 +2937,13 @@ endpoints:
         detail: Temps d’attente d’une réponse du fournisseur de données écoulé.
         meta:
           provider: SIAF
-  api_entreprise_v3_mi_siaf_associations_open_data:
+  api_entreprise_v3_mi_siaf_associations_dossiers:
     provider: SIAF
     errors:
       '422':
-      - code: '00330'
+      - code: '00332'
         title: Entité non traitable
-        detail: Le numéro de siren ou le numéro de siret ou le numéro d'association
-          indiqué n'est pas correctement formatté
+        detail: Le numéro d'association (RNA) indiqué n'est pas correctement formatté
       '404':
       - code: '44003'
         title: Entité non trouvée
