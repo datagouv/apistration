@@ -8,7 +8,7 @@ fiche:
     novelty: true
     perimeter:
       entity_type_description: |+
-        Cette API concerne ✅ **les fondations inscrites au Répertoire National des Fondations (RNF)**, tenu par le Ministère de l'Intérieur :
+        Cette API concerne ✅ **les fondations inscrites au répertoire national des fondations (RNF)** :
 
         - ✅ **les fondations reconnues d'utilité publique (FRUP)** ;
         - ✅ **les fondations d'entreprise (FE)** ;
@@ -21,10 +21,14 @@ fiche:
         - ✅ France métropolitaine
         - ✅ DROM-COM
       updating_rules_description: |+
+        Cette API est reliée au système d'information des associations et fondations
+        (SIAF) du ministère de l'Intérieur, qui gère le répertoire national des
+        associations (RNA) et le répertoire national des fondations (RNF).
+
         Le référentiel est alimenté par les démarches effectuées par les fondations
-        (création, modification statutaire, dépôt annuel des comptes…) via Démarches
-        Numériques. Les données sont donc mises à jour au fil de l'instruction des
-        dossiers par les services de l'État.
+        (création, modification statutaire, dépôt annuel des comptes…). Les données
+        sont donc mises à jour au fil de l'instruction des dossiers par les services
+        de l'État.
       entities:
         - fondations
     call_id: "SIREN / SIRET / RNF"
@@ -46,7 +50,7 @@ fiche:
       - 'SIAF'
     data:
       description: |+
-        Cette API délivre les données de référence d'une fondation inscrite au **Répertoire National des Fondations (RNF)** :
+        Cette API délivre les données de référence d'une fondation inscrite au **répertoire national des fondations (RNF)** :
 
         - **l'identité de la fondation** : identifiant RNF, SIREN/SIRET, type juridique (FRUP, FE, FDD), nom, état, dates de création et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
         - **ses activités** : objet, domaines d'intérêt général, activité internationale prévue par les statuts ;
@@ -55,18 +59,13 @@ fiche:
         - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques** ;
         - **ses statuts**, ainsi que le règlement intérieur et le rapport d'activité d'une FRUP et le rapport d'activité d'une fondation d'entreprise, à télécharger.
 
-        Selon les données cochées dans la demande d'habilitation, la réponse sert en plus :
+        Pour certains cadres juridiques spécifiques (selon les droits obtenus via l'habilitation DataPass), l'API délivre en plus :
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant la fondation, y compris celles sorties de leurs fonctions ;
         - **les comptes**, et le rapport d'activité d'un fonds de dotation (subventions publiques, marchés publics et lutte contre la fraude) ;
-        - **les données de contrôle** (lutte contre la fraude) : années d'appel à la générosité publique et de financements étrangers, et les autres pièces jointes que le tableau des droits du Ministère de l'Intérieur prévoit (procès-verbaux, décisions administratives et juridictionnelles, comptes d'emploi des ressources collectées auprès du public, déclarations de financements étrangers…).
+        - **les données de contrôle** (lutte contre la fraude) : années d'appel à la générosité publique et de financements étrangers, et les autres pièces jointes que le tableau des droits du ministère de l'Intérieur prévoit (procès-verbaux, décisions administratives et juridictionnelles, comptes d'emploi des ressources collectées auprès du public, déclarations de financements étrangers…).
 
         Un bloc auquel le jeton n'a pas droit est absent de la réponse.
-
-        {:.fr-highlight}
-        > La conformité comptable (état de transmission des comptes) n'est pas
-        > servie : elle ne reflète à ce jour que les dépôts faits depuis la
-        > démarche en ligne.
     opening: protected
     parameters:
       - Numéro de SIREN ou de SIRET de la fondation, ou son identifiant RNF
@@ -75,8 +74,8 @@ fiche:
     faq:
       - q: "Qu'est-ce que l'identifiant RNF ?"
         a: |+
-          L'identifiant RNF est l'identifiant officiel d'une fondation au Répertoire
-          National des Fondations, défini par décret. Il est au format
+          L'identifiant RNF est l'identifiant officiel d'une fondation au répertoire
+          national des fondations (RNF), défini par décret. Il est au format
           `{département}-{type}-{numéro}-{suffixe}`, par exemple `075-FRUP-00194-01`.
       - q: "Puis-je toujours appeler l'API avec un SIREN ou un SIRET ?"
         a: |+
@@ -98,23 +97,25 @@ fiche:
           l'[API Données association](/catalogue/djepva/associations).
       - q: "Quelle différence entre dirigeants et bénéficiaires effectifs ?"
         a: |+
-          Ce sont les mêmes personnes : pour une fondation, toute personne exerçant
-          des fonctions d'administration, de surveillance ou de direction est
-          regardée comme bénéficiaire effectif (article R561-3 du code monétaire et
-          financier). Seules les données communicables changent selon le cas
+          Le référentiel ne distingue pas dirigeants, représentants légaux et
+          bénéficiaires effectifs : ce sont les mêmes personnes. Pour une fondation,
+          toute personne exerçant des fonctions d'administration, de surveillance ou
+          de direction est regardée comme bénéficiaire effectif (article R561-3 du
+          code monétaire et financier). `beneficiaires_effectifs` ajoute aux
+          dirigeants en fonction les personnes sorties de leurs fonctions. Seules les données communicables changent selon le cas
           d'usage : nom, prénom, fonction et qualité des dirigeants en fonction pour
           tous, identité complète et historique des fonctions pour les marchés
           publics et la lutte contre la fraude.
       - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
-          Les pièces sont servies selon leur **nature** et les scopes de votre jeton
-          (voir la description des données). La nature se lit sur le **type**,
+          Les pièces sont servies selon leur **nature** et les droits de
+          l'habilitation (voir la description des données). La nature se lit sur le **type**,
           c'est-à-dire la rubrique de la démarche dans laquelle la fondation a déposé
           la pièce, et sur l'emplacement de la pièce dans cette rubrique : la
           rubrique « Comptes » reçoit aussi les comptes d'emploi des ressources
           collectées auprès du public et les déclarations de financements étrangers,
           réservés à la lutte contre la fraude. Une pièce dont la nature n'est pas
-          prévue par le tableau des droits du Ministère de l'Intérieur, y compris une
+          prévue par le tableau des droits du ministère de l'Intérieur, y compris une
           pièce ajoutée depuis à ses démarches, n'est servie à aucun cas d'usage, pas
           même la lutte contre la fraude, tant qu'elle n'y a pas été ajoutée. Le
           contenu d'un fichier n'est pas contrôlé : une pièce déposée au mauvais
@@ -125,7 +126,7 @@ fiche:
           renvoie un `document_url`, valable 24 heures, d'où télécharger le fichier.
           La plupart des pièces sont des PDF ; `type_mime` indique les autres formats
           (documents bureautiques, images, archives).
-      - q: "L'environnement de test applique-t-il les scopes ?"
+      - q: "L'environnement de test applique-t-il les droits de l'habilitation ?"
         a: |+
           Non : l'environnement de test sert toujours la réponse complète, avec des
           données fictives. En production, les blocs auxquels votre jeton n'a pas
@@ -134,7 +135,7 @@ fiche:
         a: |+
           Les années de subventions publiques sont **déclaratives** : elles ne sont
           renseignées que lorsque la fondation a effectué la démarche correspondante
-          auprès du Ministère de l'Intérieur, ce qui n'est le cas que d'une petite
+          auprès du ministère de l'Intérieur, ce qui n'est le cas que d'une petite
           partie des fondations à ce jour. Une liste vide signifie qu'aucune
           déclaration n'a été enregistrée, pas que la fondation n'a reçu aucune
           subvention.
@@ -159,12 +160,12 @@ fiche:
       garde toujours ses clés.
 
       **Retour des pièces jointes :** `documents` est de nouveau servi, filtré
-      selon le type de pièce et les scopes du jeton, avec pour chaque pièce un lien
+      selon le type de pièce et les droits de l'habilitation, avec pour chaque pièce un lien
       de téléchargement (`url`). Par rapport à l'environnement de test, chaque
       pièce gagne `taille`, `date_effet` et le lien de téléchargement.
 
       **Ce qui change par rapport à la version proposée en environnement de test :**
-      La réponse dépend désormais des scopes du jeton :
+      La réponse dépend désormais des droits de l'habilitation :
       - `dirigeants` ne garde que les dirigeants en fonction, avec leur nom,
         prénom, fonction et qualité ; leur identité complète, dirigeants sortis
         compris, est servie dans `beneficiaires_effectifs`, réservé aux marchés
