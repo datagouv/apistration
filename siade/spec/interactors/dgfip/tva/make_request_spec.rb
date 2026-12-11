@@ -44,7 +44,7 @@ RSpec.describe DGFIP::TVA::MakeRequest, type: :make_request do
     def cache_busting_date_at(time)
       Timecop.freeze(time)
 
-      described_class.new.send(:cache_busting_date)
+      described_class.cache_busting_date
     end
 
     it 'changes on the next hour' do

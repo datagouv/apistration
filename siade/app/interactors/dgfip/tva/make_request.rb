@@ -5,6 +5,12 @@ class DGFIP::TVA::MakeRequest < MakeRequest::Get
   CACHE_BUSTING_DATES_COUNT = 300_000
   CACHE_BUSTING_PERIOD_IN_SECONDS = 1.hour.to_i
 
+  def self.cache_busting_date(period_in_seconds: CACHE_BUSTING_PERIOD_IN_SECONDS)
+    bucket = Time.now.to_i / period_in_seconds
+
+    (CACHE_BUSTING_FIRST_DATE + (bucket % CACHE_BUSTING_DATES_COUNT)).iso8601
+  end
+
   protected
 
   def mocking_params
@@ -19,7 +25,7 @@ class DGFIP::TVA::MakeRequest < MakeRequest::Get
     {
       vat_no__in: candidates_without_fr.join(','),
       page_size: candidates_without_fr.size,
-      issued_date__greater: cache_busting_date
+      issued_date__greater: self.class.cache_busting_date
     }
   end
 
@@ -27,11 +33,5 @@ class DGFIP::TVA::MakeRequest < MakeRequest::Get
 
   def candidates_without_fr
     context.tva_number_candidates.map { |candidate| candidate.delete_prefix('FR') }
-  end
-
-  def cache_busting_date
-    hourly_bucket = Time.now.to_i / CACHE_BUSTING_PERIOD_IN_SECONDS
-
-    (CACHE_BUSTING_FIRST_DATE + (hourly_bucket % CACHE_BUSTING_DATES_COUNT)).iso8601
   end
 end
