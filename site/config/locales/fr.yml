@@ -468,6 +468,10 @@ fr:
           "off": Désactivée
       simple_view:
         title: "Que voulez-vous faire de votre jeton ?"
+        title_named: "Que voulez-vous faire du jeton « %{name} » ?"
+        end:
+          expiry_html: "Il expire le <strong>%{date}</strong>. Nous vous préviendrons par e-mail avant son expiration."
+          revoked_later_html: "Sa révocation est programmée le <strong>%{date}</strong>, il cessera alors de fonctionner. Créez-en un autre depuis la vue experte et installez-le avant cette date."
         transfer:
           title: Le transmettre à mon prestataire
           description: "Votre logiciel est installé ou géré par une entreprise. Elle reçoit par e-mail un lien sécurisé, valable 4 heures."
@@ -477,11 +481,17 @@ fr:
         extend:
           title: Le prolonger
           description: "Votre jeton expire le %{date}. Prolongez-le pour que votre logiciel continue de fonctionner."
-        expiry_html: "Jeton « %{name} » : il expire le <strong>%{date}</strong>. Nous vous préviendrons par e-mail avant son expiration."
-        revoked_later_html: "Jeton « %{name} » : sa révocation est programmée le <strong>%{date}</strong>, il cessera alors de fonctionner. Créez-en un autre depuis la vue experte et installez-le avant cette date."
         expert_hint: "Révoquer, créer un autre jeton, consulter les statistiques ou déléguer à un éditeur : activez la vue experte, en haut de la page."
         none: "Aucun jeton actif : créez-en un pour que votre logiciel puisse appeler l'API."
         create: Créer mon jeton
+      simple_token_choice:
+        label: "Vous avez %{count} jetons actifs : lequel voulez-vous utiliser ?"
+        hint: "Les actions ci-dessous portent sur le jeton choisi."
+        submit: Choisir ce jeton
+        announcement: "Actions du jeton « %{name} »"
+        option:
+          expiry: "%{name} (expire le %{date})"
+          revoked_later: "%{name} (révocation programmée le %{date})"
       token_manager:
         title: "Jetons"
         count:

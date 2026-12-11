@@ -1,0 +1,13 @@
+<div class="fr-grid-row fr-grid-row--gutters">
+  <% if token.card_status == 'expiring_soon' && policy(token.object).extend? %>
+    <div class="fr-col-12 fr-col-md-4">
+      <%= render 'shared/authorization_requests/simple_tile', id: dom_id(token, :simple_extend), picto: 'digital/calendar', title: t('shared.authorization_requests.simple_view.extend.title'), description: t('shared.authorization_requests.simple_view.extend.description', date: friendly_date_from_timestamp(token.exp)), path: token_extension_path(id: token.id) %>
+    </div>
+  <% end %>
+  <div class="fr-col-12 fr-col-md">
+    <%= render 'shared/authorization_requests/simple_tile', id: dom_id(token, :simple_transfer), picto: 'digital/mail-send', title: t('shared.authorization_requests.simple_view.transfer.title'), description: t('shared.authorization_requests.simple_view.transfer.description'), path: token_transfer_path(id: token.id) %>
+  </div>
+  <div class="fr-col-12 fr-col-md">
+    <%= render 'shared/authorization_requests/simple_tile', id: dom_id(token, :simple_copy), picto: 'digital/application', title: t('shared.authorization_requests.simple_view.copy.title'), description: t('shared.authorization_requests.simple_view.copy.description'), path: token_path(id: token.id) %>
+  </div>
+</div>

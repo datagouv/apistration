@@ -1,31 +1,28 @@
-<% token = tokens.select(&:active?).min_by(&:card_end_timestamp) %>
-<section id="simple_view" class="account-view__simple fr-mb-6w" aria-labelledby="simple_view_title">
-  <h2 id="simple_view_title" class="fr-h3"><%= t('.title') %></h2>
+<section id="simple_view" class="account-view__simple fr-mb-6w" aria-labelledby="simple_view_title" data-controller="token-choice">
   <% if token %>
-    <div class="fr-grid-row fr-grid-row--gutters">
-      <% if token.card_status == 'expiring_soon' && policy(token.object).extend? %>
-        <div class="fr-col-12 fr-col-md-4">
-          <%= render 'shared/authorization_requests/simple_tile', id: :simple_extend, picto: 'digital/calendar', title: t('.extend.title'), description: t('.extend.description', date: friendly_date_from_timestamp(token.exp)), path: token_extension_path(id: token.id) %>
-        </div>
+    <h2 id="simple_view_title" class="fr-h3 fr-mb-1w">
+      <% active_tokens.each do |choice| %>
+        <%= tag.span t('.title_named', name: choice.name), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
       <% end %>
-      <div class="fr-col-12 fr-col-md">
-        <%= render 'shared/authorization_requests/simple_tile', id: :simple_transfer, picto: 'digital/mail-send', title: t('.transfer.title'), description: t('.transfer.description'), path: token_transfer_path(id: token.id) %>
-      </div>
-      <div class="fr-col-12 fr-col-md">
-        <%= render 'shared/authorization_requests/simple_tile', id: :simple_copy, picto: 'digital/application', title: t('.copy.title'), description: t('.copy.description'), path: token_path(id: token.id) %>
-      </div>
-    </div>
+    </h2>
+    <p class="fr-mb-3w">
+      <% active_tokens.each do |choice| %>
+        <%= tag.span t(".end.#{choice.card_end_kind}_html", date: friendly_date_from_timestamp(choice.card_end_timestamp)), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
+      <% end %>
+    </p>
+    <% if active_tokens.many? %>
+      <%= render 'shared/authorization_requests/simple_token_choice', token:, active_tokens: %>
+    <% end %>
+    <% active_tokens.each do |choice| %>
+      <%= tag.div hidden: choice != token, data: { token_choice_token_id: choice.id } do %>
+        <%= render 'shared/authorization_requests/simple_tiles', token: choice %>
+      <% end %>
+    <% end %>
     <div class="account-view__notice fr-mt-3w">
-      <p class="fr-text--sm fr-mb-1v">
-        <% if token.card_status == 'revoked_later' %>
-          <%= t('.revoked_later_html', name: token.name, date: friendly_date_from_timestamp(token.card_end_timestamp)) %>
-        <% else %>
-          <%= t('.expiry_html', name: token.name, date: friendly_date_from_timestamp(token.exp)) %>
-        <% end %>
-      </p>
       <p class="fr-text--sm fr-text-mention--grey fr-mb-0"><%= t('.expert_hint') %></p>
     </div>
   <% else %>
+    <h2 id="simple_view_title" class="fr-h3"><%= t('.title') %></h2>
     <% if !authorization_request.eligible_for_token_creation? %>
       <div class="fr-alert fr-alert--info fr-alert--sm">
         <p><%= t("shared.authorization_requests.token_manager.creation_closed.#{authorization_request.status}", default: t('shared.authorization_requests.token_manager.creation_closed.default')) %></p>
