@@ -101,7 +101,7 @@ fiche:
 
           #### Bientôt l'année scolaire N+1 :
           Dans le cadre de démarches administratives, il peut être utile de connaître le statut scolarisé en avance de phase par rapport à la rentrée. _Par exemple, connaître dès juin, le statut de l'élève pour septembre_. À ce jour l'API n'est pas en mesure de délivrer ces informations pour toutes les situations :
-          - ❌ Pour les **élèves du premier degré**, l'information n'est pas disponible. Le Ministère de l'éducation nationale travaille à obtenir cette information dès le mois de mai/juin ; le calendrier de livraison dans l'API n'est pas connu à ce jour.
+          - ❌ Pour les **élèves du premier degré**, l'information n'est pas disponible. Le ministère de l'Éducation nationale travaille à obtenir cette information dès le mois de mai/juin ; le calendrier de livraison dans l'API n'est pas connu à ce jour.
           - ✅ Pour les **élèves du second degré**, il est déjà possible d'interroger l'API sur l'année scolaire N+1 à partir du 6 juillet de chaque année.
 
 
@@ -118,7 +118,7 @@ fiche:
               - le statut boursier est inconnu par l'API.
           - le **statut boursier positif** (`"est_boursier" : "true"`) **est fiable.**
           <br>
-          Le Ministère de l'éducation nationale est en recherche d'une meilleure alternative dont le calendrier pourrait être 2024.
+          Le ministère de l'Éducation nationale est en recherche d'une meilleure alternative dont le calendrier pourrait être 2024.
       - q: <a name="definition-echelons-bourse"></a>À quoi correspondent les échelons de bourse ?
         a:
           "Il existe trois échelons de bourses pour les collégiens, de 1 à 3 et six échelons pour les lycéens, de 1 à 6. Chaque échelon de bourse indique **le montant reçu par l'élève pour l'année scolaire**. Le montant de la bourse dépend d'un barème en fonction du revenu fiscal et du nombre enfants à charge du foyer."
