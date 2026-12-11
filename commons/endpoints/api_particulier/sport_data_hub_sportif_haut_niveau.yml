@@ -111,7 +111,7 @@ fiche:
           identifiant:
             title: Identifiant SDH
             type: string
-            description: Identifiant du sportif dans le système d'information du Ministère
+            description: Identifiant du sportif dans le système d'information du ministère
               des Sports.
             example: '123456789'
             required: true

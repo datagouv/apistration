@@ -91,6 +91,28 @@ documentation). Quand le fournisseur n'en donne pas, poser la question au
 PO et attendre sa reponse avant d'ecrire la definition : une definition
 ecrite par nous devient un contrat envers nos utilisateurs.
 
+## Regles de redaction
+
+Regles de la relecture metier (API-7837), pour la carte du catalogue,
+la fiche et le swagger :
+
+- **Carte du catalogue** : la `description` de l'operation dans le swagger
+  est le texte de la carte. 200 caracteres au plus. Elle dit ce que sont
+  les donnees et d'ou elles viennent, sans detailler la liste des donnees :
+  ce detail va dans `data.description` de la fiche.
+- **Casse** : les noms longs s'ecrivent en minuscules, suivis du sigle
+  entre parentheses : « repertoire national des associations (RNA) »,
+  « le ministere de l'Interieur » (seul le domaine du ministere prend une
+  majuscule).
+- **Vocabulaire** : jamais « scopes du jeton » ni « scopes de votre
+  jeton », qui ne parlent pas a l'utilisateur : dire « droits de
+  l'habilitation ».
+
+La longueur de la carte, la casse et le vocabulaire sont verifies par
+`site/spec/endpoint_documentation_wording_spec.rb`. Pas d'exception : une
+carte trop longue se raccourcit. L'absence de liste de donnees dans la
+carte n'est verifiee que par la relecture.
+
 ## Fiche metier
 
 Modifier les champs sous `fiche:` (hors `swagger:`). Valider :

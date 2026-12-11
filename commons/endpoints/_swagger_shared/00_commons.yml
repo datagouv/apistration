@@ -87,7 +87,7 @@ parameters:
         summary: SIREN de la Croix-Rouge France
 
   siren_or_siret_or_rnf:
-    description: "SIREN ou SIRET de la fondation, ou son identifiant au Répertoire National des Fondations (RNF). Environ 22 % des fondations n'ont pas de SIRET dans le référentiel : elles ne sont accessibles que par leur identifiant RNF."
+    description: "SIREN ou SIRET de la fondation, ou son identifiant au répertoire national des fondations (RNF). Environ 22 % des fondations n'ont pas de SIRET dans le référentiel : elles ne sont accessibles que par leur identifiant RNF."
     examples:
       maison_de_la_chimie_rnf:
         value: "075-FRUP-00194-01"
@@ -100,14 +100,14 @@ parameters:
         summary: SIRET de la fondation Maison de la Chimie
 
   rna:
-    description: "Identifiant de l'association au Répertoire National des Associations (RNA)."
+    description: "Identifiant de l'association au répertoire national des associations (RNA)."
     examples:
       randonnee_pedestre_rna:
         value: "W442001747"
         summary: Identifiant RNA du comité départemental de la randonnée pédestre de Loire-Atlantique
 
   siren_or_siret_or_rna:
-    description: "SIREN ou SIRET de l'association, ou son identifiant au Répertoire National des Associations (RNA). Toutes les associations ne sont pas immatriculées au répertoire Sirene : elles ne sont alors accessibles que par leur identifiant RNA."
+    description: "SIREN ou SIRET de l'association, ou son identifiant au répertoire national des associations (RNA). Toutes les associations ne sont pas immatriculées au répertoire Sirene : elles ne sont alors accessibles que par leur identifiant RNA."
     examples:
       randonnee_pedestre_rna:
         value: "W442001747"

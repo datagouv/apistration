@@ -1219,7 +1219,7 @@ Pour en savoir plus sur le CEC : https://www.associations.gouv.fr/le-compte-d-en
     meta: &unite_legale_meta
       internal_id:
         type: "string"
-        title: "Identifiant interne de l'entité au sein de l'API manager du Ministère de l'Intérieur"
+        title: "Identifiant interne de l'entité au sein de l'API manager du ministère de l'Intérieur"
         example: "1234567890"
       date_derniere_mise_a_jour_sirene:
         title: "Date de dernière mise à jour de l'association dans le répertoire Sirene"

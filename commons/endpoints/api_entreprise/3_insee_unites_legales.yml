@@ -148,7 +148,7 @@ fiche:
           **La non-diffusion totale disponibles pour des cas spécifiques :**
           Certaines entités ne sont pas diffusibles pour d'autres raisons que la non-diffusion commerciale. C'est par exemple le cas :
           - des établissements de gestion de paye de la fonction publique immatriculés pour les seuls besoins de certaines administrations (les impôts, les URSSAF, la DGCP …) et donc uniquement accessibles à ces administrations fiscales.
-          - des unités de la Défense nationale, accessibles sur autorisation du Ministère de la Défense, conformément à l'[article A 123-95 du Code du commerce](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020165032/2010-07-02){:target="_blank"}. **Ces unités ne sont pas diffusées par l'API Entreprise**.
+          - des unités de la Défense nationale, accessibles sur autorisation du ministère de la Défense, conformément à l'[article A 123-95 du Code du commerce](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000020165032/2010-07-02){:target="_blank"}. **Ces unités ne sont pas diffusées par l'API Entreprise**.
 
       - q: &insee_unites_legales_faq_q5 <a name="utilisation-diffusion-partielle"></a>Comment utiliser les informations des unités légales "en diffusion partielle" ?
         a: &insee_unites_legales_faq_a5 |+

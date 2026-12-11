@@ -8,7 +8,7 @@ fiche:
     beta: true
     perimeter: &siaf_associations_perimeter
       entity_type_description: |+
-        Cette API concerne ✅ **les associations inscrites au Répertoire National des Associations (RNA)**, tenu par le Ministère de l'Intérieur.
+        Cette API concerne ✅ **les associations inscrites au répertoire national des associations (RNA)**.
 
         **Ne sont pas couvertes par l'API :**
         - ❌ les fondations et fonds de dotation — consulter l'[API Données fondations](/catalogue/siaf/fondations) ;
@@ -16,8 +16,12 @@ fiche:
       geographical_scope_description: |+
         - ✅ France métropolitaine
         - ✅ DROM-COM, y compris la Nouvelle-Calédonie, la Polynésie française et Wallis-et-Futuna. Les associations de ces trois collectivités, généralement absentes du répertoire Sirene, ne sont alors accessibles que par leur identifiant RNA.
-        - ❌ Bas-Rhin, Haut-Rhin et Moselle : les associations de droit local d'Alsace-Moselle, inscrites au registre des associations des tribunaux judiciaires et non au RNA, ne sont pas encore intégrées au référentiel. Le Ministère de l'Intérieur prévoit de les diffuser à terme.
+        - ❌ Bas-Rhin, Haut-Rhin et Moselle : les associations de droit local d'Alsace-Moselle, inscrites au registre des associations des tribunaux judiciaires et non au RNA, ne sont pas encore intégrées au référentiel. Le ministère de l'Intérieur prévoit de les diffuser à terme.
       updating_rules_description: |+
+        Cette API est reliée au système d'information des associations et fondations
+        (SIAF) du ministère de l'Intérieur, qui gère le répertoire national des
+        associations (RNA) et le répertoire national des fondations (RNF).
+
         Le référentiel est alimenté par les déclarations effectuées par les associations
         auprès des greffes des associations en préfecture (création, modification
         statutaire, dissolution, dépôt des comptes). Les données sont donc mises à jour
@@ -45,7 +49,7 @@ fiche:
           </p>
         </div>
 
-        Cette API délivre les données de référence d'une association inscrite au **Répertoire National des Associations (RNA)** :
+        Cette API délivre les données de référence d'une association inscrite au **répertoire national des associations (RNA)** :
 
         - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, service instructeur, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
         - **ses activités et agréments** : objet, objet social selon la nomenclature Waldec, domaines d'intérêt général, activité internationale, reconnaissance d'utilité publique, grande capacité juridique ;
@@ -55,7 +59,7 @@ fiche:
         - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques ou des libéralités** ;
         - **ses statuts, son règlement intérieur et ses rapports d'activité**, à télécharger.
 
-        Selon les données cochées dans la demande d'habilitation, la réponse sert en plus :
+        Pour certains cadres juridiques spécifiques (selon les droits obtenus via l'habilitation DataPass), l'API délivre en plus :
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
@@ -70,8 +74,8 @@ fiche:
     faq: &siaf_associations_faq
       - q: "Qu'est-ce que l'identifiant RNA ?"
         a: |+
-          L'identifiant RNA est l'identifiant officiel d'une association au Répertoire
-          National des Associations. Il est composé de la lettre `W` suivie de 9
+          L'identifiant RNA est l'identifiant officiel d'une association au répertoire
+          national des associations (RNA). Il est composé de la lettre `W` suivie de 9
           caractères, dont les trois premiers encodent le département de déclaration,
           par exemple `W442001747` pour une association déclarée en Loire-Atlantique.
       - q: "Puis-je toujours appeler l'API avec un SIREN ou un SIRET ?"
@@ -86,22 +90,24 @@ fiche:
           L'[API Données association](/catalogue/djepva/associations) distribue les données
           du RNA enrichies par le répertoire Sirene et par les démarches déposées dans
           Le Compte Asso. Cette API-ci distribue les données du RNA telles que tenues par
-          le Ministère de l'Intérieur.
+          le ministère de l'Intérieur.
           Les données Sirene (sigle, activité principale NAF, tranche d'effectif, appartenance
           à l'économie sociale et solidaire) restent disponibles sur les endpoints
           [unités légales](/catalogue/insee/unites_legales) et
           [établissements](/catalogue/insee/etablissements) de l'Insee.
       - q: "Quelle différence entre dirigeants et bénéficiaires effectifs ?"
         a: |+
-          Ce sont les mêmes personnes : toute personne exerçant des fonctions
-          d'administration ou de direction de l'association est regardée comme
-          bénéficiaire effectif. Seules les données communicables changent selon le cas
+          Le référentiel ne distingue pas dirigeants, représentants légaux et
+          bénéficiaires effectifs : ce sont les mêmes personnes. Toute personne
+          exerçant des fonctions d'administration ou de direction de l'association est
+          regardée comme bénéficiaire effectif. `beneficiaires_effectifs` ajoute aux
+          dirigeants en fonction les personnes sorties de leurs fonctions. Seules les données communicables changent selon le cas
           d'usage : nom, prénom, fonction et qualité des dirigeants en fonction pour
           tous, identité complète et historique des fonctions pour les marchés publics
           et la lutte contre la fraude.
       - q: "Quelles pièces jointes sont servies, et comment les télécharger ?"
         a: |+
-          Les pièces sont servies selon leur **nature** et les scopes de votre jeton :
+          Les pièces sont servies selon leur **nature** et les droits de l'habilitation :
           statuts, règlement intérieur et rapports d'activité pour tous, comptes à
           partir des subventions publiques, procès-verbaux et listes des dirigeants,
           des établissements et des biens immobiliers pour la lutte contre la fraude.
@@ -112,7 +118,7 @@ fiche:
           c'est-à-dire la rubrique de la démarche dans laquelle l'association a déposé
           la pièce, et sur l'emplacement de la pièce dans cette rubrique : les statuts
           sont servis sous le type « Décision administrative ». Une pièce dont la
-          nature n'est pas prévue par le tableau des droits du Ministère de
+          nature n'est pas prévue par le tableau des droits du ministère de
           l'Intérieur n'est servie à aucun cas d'usage, pas même la lutte contre la
           fraude, tant qu'elle n'y a pas été ajoutée. Le contenu d'un fichier n'est pas
           contrôlé : une pièce déposée au mauvais endroit de la démarche est servie
@@ -121,14 +127,14 @@ fiche:
           Chaque pièce porte un lien `url`, valable **1 heure** et lié au jeton qui
           l'a obtenu, dont les scopes sont vérifiés à nouveau à l'appel. Ce lien
           renvoie un `document_url`, valable 24 heures, d'où télécharger le fichier.
-      - q: "L'environnement de test applique-t-il les scopes ?"
+      - q: "L'environnement de test applique-t-il les droits de l'habilitation ?"
         a: |+
           Non : l'environnement de test sert toujours la réponse complète, avec des
           données fictives. En production, les blocs auxquels votre jeton n'a pas
           droit sont absents de la réponse.
       - q: "Pourquoi tant de données sont-elles vides ?"
         a: |+
-          La réponse expose dès maintenant toutes les données que le Ministère de
+          La réponse expose dès maintenant toutes les données que le ministère de
           l'Intérieur prévoit de diffuser. La plupart dépendent de démarches en ligne
           qui ouvrent en **février-mars 2027** (dirigeants, utilité publique,
           établissements, comptes, patrimoine…) : d'ici là, elles sont servies `null`
@@ -142,12 +148,12 @@ fiche:
           l'association n'est pas immatriculée au répertoire Sirene.
       - q: "Pourquoi la qualité cultuelle et les associations politiques ne sont-elles pas servies ?"
         a: |+
-          Le Ministère de l'Intérieur les ouvre au « Dites-le-nous une fois » et aux
+          Le ministère de l'Intérieur les ouvre au « Dites-le-nous une fois » et aux
           subventions publiques, mais pas à la lutte contre la fraude. Elles seront
           ajoutées avec un scope dédié lorsque le référentiel les alimentera.
     historique: |+
       **Ce qui change par rapport à la version proposée en environnement de test :**
-      la réponse expose toutes les données que le Ministère de l'Intérieur prévoit de
+      la réponse expose toutes les données que le ministère de l'Intérieur prévoit de
       diffuser, réparties en scopes comme pour l'[API Données fondations](/catalogue/siaf/fondations),
       et servies vides tant que le référentiel ne les alimente pas.
       - `dirigeants` ne garde que les dirigeants en fonction, avec leur nom, prénom,
@@ -159,7 +165,7 @@ fiche:
         périodes de reconnaissance ; `conformite_comptable` change de forme ;
       - `grande_capacite_juridique`, `liquidateur`, `personnes_morales_liees`,
         `situation_financiere` et `patrimoine` sont ajoutés ;
-      - `documents` est servi selon la nature de la pièce et les scopes du jeton, avec
+      - `documents` est servi selon la nature de la pièce et les droits de l'habilitation, avec
         un lien de téléchargement ;
       - l'endpoint open data (`/v3/ministere_interieur/siaf/associations/open_data/…`)
         est supprimé : l'endpoint unique sert à chaque jeton les données de ses scopes.
@@ -182,13 +188,13 @@ fiche:
           </p>
         </div>
 
-        Cette API délivre le **journal des démarches** déposées par une association au **Répertoire National des Associations (RNA)** :
+        Cette API délivre le **journal des démarches** déposées par une association au **répertoire national des associations (RNA)** :
 
         - **le type et l'intitulé** de chaque démarche : création, modification statutaire, dissolution ;
         - **son instruction** : statut, dates de dépôt et de décision ;
         - **sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE)** : date, numéro de parution et numéro d'annonce.
 
-        Selon les données cochées dans la demande d'habilitation, la réponse sert en plus la date de décision répressive (subventions publiques, marchés publics et lutte contre la fraude).
+        Pour certains cadres juridiques spécifiques (selon les droits obtenus via l'habilitation DataPass), l'API délivre en plus la date de décision répressive (subventions publiques, marchés publics et lutte contre la fraude).
     opening: protected
     parameters:
       - Identifiant RNA de l'association
@@ -204,6 +210,6 @@ fiche:
           Wallis-et-Futuna, publiées à leur journal officiel local.
       - q: "Pourquoi l'API n'accepte-t-elle pas de SIREN ou de SIRET ?"
         a: |+
-          Le journal est indexé par identifiant RNA au Ministère de l'Intérieur.
+          Le journal est indexé par identifiant RNA au ministère de l'Intérieur.
           Pour retrouver l'identifiant RNA d'une association à partir de son SIREN ou
           de son SIRET, appelez l'[API Données associations](/catalogue/siaf/associations).
