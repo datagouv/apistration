@@ -59,7 +59,7 @@ fiche:
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
-        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et récépissés de déclaration.
+        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
 
         Les démarches déposées par l'association (création, modifications, dissolution) et leurs publications au JOAFE sont servies par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
     opening: protected
