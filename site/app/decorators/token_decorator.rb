@@ -24,6 +24,10 @@ class TokenDecorator < ApplicationDecorator
     'active'
   end
 
+  def card_end_kind
+    card_status == 'revoked_later' ? 'revoked_later' : 'expiry'
+  end
+
   private
 
   def banned_first?

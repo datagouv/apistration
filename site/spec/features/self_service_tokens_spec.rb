@@ -116,6 +116,74 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       end
     end
 
+    it 'names the token in its title, without asking to choose one' do
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_css('h2', text: 'Que voulez-vous faire du jeton « Production » ?')
+        expect(page).to have_no_css('#simple_token_choice')
+      end
+    end
+
+    describe 'with several active tokens' do
+      let!(:recette) { create(:token, authorization_request:, name: 'Recette', exp: 18.months.from_now.to_i) }
+      let(:token_choice) { 'Vous avez 2 jetons actifs : lequel voulez-vous utiliser ?' }
+
+      it 'asks which token to act on, the one expiring first chosen by default' do
+        visit authorization_request_path(authorization_request)
+
+        within('#simple_view') do
+          expect(page).to have_select(token_choice, selected: "Production (expire le #{6.months.from_now.strftime('%d/%m/%Y')})")
+          expect(page).to have_css('h2', text: 'du jeton « Production »')
+          expect(page).to have_link('Le copier dans mon logiciel', href: token_path(id: token.id))
+          expect(page).to have_no_link(href: token_path(id: recette.id))
+        end
+      end
+
+      it 'points every tile and the title to the token chosen, without JavaScript' do
+        visit authorization_request_path(authorization_request)
+
+        within('#simple_view') do
+          select "Recette (expire le #{18.months.from_now.strftime('%d/%m/%Y')})", from: token_choice
+          click_on 'Choisir ce jeton'
+        end
+
+        within('#simple_view') do
+          expect(page).to have_css('h2', text: 'Que voulez-vous faire du jeton « Recette » ?')
+          expect(page).to have_text("Il expire le #{18.months.from_now.strftime('%d/%m/%Y')}")
+          expect(page).to have_link('Le transmettre à mon prestataire', href: token_transfer_path(id: recette.id))
+          expect(page).to have_link('Le copier dans mon logiciel', href: token_path(id: recette.id))
+        end
+      end
+
+      it 'switches the title and the tiles as soon as another token is chosen', :js do
+        visit authorization_request_path(authorization_request)
+
+        within('#simple_view') do
+          expect(page).to have_no_button('Choisir ce jeton')
+
+          select "Recette (expire le #{18.months.from_now.strftime('%d/%m/%Y')})", from: token_choice
+
+          expect(page).to have_css('h2', text: 'Que voulez-vous faire du jeton « Recette » ?')
+          expect(page).to have_link('Le copier dans mon logiciel', href: token_path(id: recette.id))
+          expect(page).to have_no_link(href: token_path(id: token.id))
+        end
+      end
+
+      it 'ignores a token of another habilitation, keeping the default one' do
+        foreign_token = create(:token, name: 'Ailleurs')
+
+        visit authorization_request_path(authorization_request, token_id: foreign_token.id)
+
+        within('#simple_view') do
+          expect(page).to have_css('h2', text: 'du jeton « Production »')
+          expect(page).to have_no_text('Ailleurs')
+          expect(page).to have_no_link(href: token_path(id: foreign_token.id))
+          expect(page).to have_link('Le copier dans mon logiciel', href: token_path(id: token.id))
+        end
+      end
+    end
+
     it 'also offers to extend a token expiring within 30 days' do
       token.update!(exp: 20.days.from_now.to_i)
 
@@ -134,7 +202,7 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
 
       within('#simple_view') do
         expect(page).to have_link('Le prolonger', href: token_extension_path(id: token.id))
-        expect(page).to have_text("il expire le #{20.days.from_now.strftime('%d/%m/%Y')}")
+        expect(page).to have_text("Il expire le #{20.days.from_now.strftime('%d/%m/%Y')}")
       end
     end
 
@@ -144,8 +212,8 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       visit authorization_request_path(authorization_request)
 
       within('#simple_view') do
-        expect(page).to have_text("sa révocation est programmée le #{2.days.from_now.strftime('%d/%m/%Y')}")
-        expect(page).to have_no_text('il expire le')
+        expect(page).to have_text("Sa révocation est programmée le #{2.days.from_now.strftime('%d/%m/%Y')}")
+        expect(page).to have_no_text('Il expire le')
       end
     end
 
@@ -155,7 +223,7 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       visit authorization_request_path(authorization_request)
 
       within('#simple_view') do
-        expect(page).to have_text("il expire le #{5.days.from_now.strftime('%d/%m/%Y')}")
+        expect(page).to have_text("Il expire le #{5.days.from_now.strftime('%d/%m/%Y')}")
         expect(page).to have_no_text('révocation est programmée')
       end
     end

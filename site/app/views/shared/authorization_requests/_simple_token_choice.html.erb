@@ -1,0 +1,17 @@
+<%= form_with url: "#{request.path}#simple_view", method: :get, id: :simple_token_choice, class: 'fr-mb-4w', data: { turbo: false } do |f| %>
+  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
+    <div class="fr-col-12 fr-col-md-6">
+      <div class="fr-select-group fr-mb-0">
+        <%= f.label :token_id, for: :simple_token_choice_select, class: 'fr-label' do %>
+          <%= t('.label', count: active_tokens.size) %>
+          <span class="fr-hint-text"><%= t('.hint') %></span>
+        <% end %>
+        <%= f.select :token_id, active_tokens.map { |choice| [t(".option.#{choice.card_end_kind}", name: choice.name, date: friendly_date_from_timestamp(choice.card_end_timestamp)), choice.id, { data: { announcement: t('.announcement', name: choice.name) } }] }, { selected: token.id }, id: :simple_token_choice_select, class: 'fr-select', data: { token_choice_target: 'select', action: 'token-choice#choose' } %>
+      </div>
+    </div>
+    <div class="fr-col-12 fr-col-md-3">
+      <%= f.submit t('.submit'), name: nil, class: 'fr-btn fr-btn--secondary', data: { token_choice_target: 'submit' } %>
+    </div>
+  </div>
+  <p class="fr-sr-only" aria-live="polite" data-token-choice-target="status"></p>
+<% end %>

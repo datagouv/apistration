@@ -8,7 +8,8 @@ module AuthorizationRequestPage
   def render_authorization_request_page(authorization_request, status: :ok)
     @authorization_request = authorization_request
     @tokens = authorization_request.tokens.includes(:creator).order(created_at: :desc).decorate
-    @simple_view_token = @tokens.select(&:active?).min_by(&:card_end_timestamp)
+    @active_tokens = @tokens.select(&:active?).sort_by(&:card_end_timestamp)
+    @simple_view_token = chosen_active_token || @active_tokens.first
     load_delegations_data
 
     render 'shared/authorization_requests/show', status:
@@ -23,6 +24,10 @@ module AuthorizationRequestPage
     else
       render 'shared/authorization_requests/token_form_page', locals:, status:
     end
+  end
+
+  def chosen_active_token
+    @active_tokens.find { |token| token.id.to_s == params[:token_id] }
   end
 
   def load_delegations_data
