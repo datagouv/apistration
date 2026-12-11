@@ -9624,7 +9624,7 @@ paths:
                       internal_id:
                         type: string
                         title: Identifiant interne de l'entité au sein de l'API manager
-                          du Ministère de l'Intérieur
+                          du ministère de l'Intérieur
                         example: '1234567890'
                       date_derniere_mise_a_jour_sirene:
                         title: Date de dernière mise à jour de l'association dans
@@ -11043,7 +11043,7 @@ paths:
                       internal_id:
                         type: string
                         title: Identifiant interne de l'entité au sein de l'API manager
-                          du Ministère de l'Intérieur
+                          du ministère de l'Intérieur
                         example: '1234567890'
                       date_derniere_mise_a_jour_sirene:
                         title: Date de dernière mise à jour de l'association dans
@@ -12060,9 +12060,8 @@ paths:
       security:
       - jwt_bearer_token: []
       description: Effectifs annuels des régimes général et agricole d'une unité légale,
-        issus de l'Urssaf et de la MSA depuis le répertoire commun des déclarants
-        opéré par le GIP-MDS. Inclut l'effectif moyen et les effectifs liés à l'obligation
-        d'emploi des travailleurs handicapés.
+        issus de l'Urssaf et de la MSA via le répertoire commun des déclarants opéré
+        par le GIP-MDS.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -12575,9 +12574,8 @@ paths:
       security:
       - jwt_bearer_token: []
       description: Effectifs mensuels des régimes général et agricole d'un établissement,
-        issus de l'Urssaf et de la MSA depuis le répertoire commun des déclarants
-        opéré par le GIP-MDS. Inclut l'effectif moyen et les effectifs liés à l'obligation
-        d'emploi travailleurs handicapés.
+        issus de l'Urssaf et de la MSA via le répertoire commun des déclarants opéré
+        par le GIP-MDS.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -15194,9 +15192,9 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: Liste des actes et bilans d'une unité légale inscrite au répertoire
-        national des entreprises (RNE). Seuls les actes et bilans publiques sont distribués.
-        L'INPI peut potentiellement posséder des actes et bilans "partiellement confidentiels".
+      description: Actes et bilans publics d'une unité légale inscrite au répertoire
+        national des entreprises (RNE). Les actes et bilans confidentiels ne sont
+        pas distribués.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -20358,9 +20356,8 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: Informations générales concernant un établissement inscrit au répertoire
-        Sirene. Avec les données protégées des établissements en diffusion partielle.
-        Cette version utilise la nomenclature NAF2025 pour l'activité principale.
+      description: Informations générales d'un établissement inscrit au répertoire
+        Sirene, données protégées incluses. Activité principale en NAF2025.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -29054,10 +29051,8 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: Informations générales concernant le siège social d'une unité légale
-        inscrite au répertoire Sirene. Avec les données protégées des sièges sociaux
-        en diffusion partielle. Cette version utilise la nomenclature NAF2025 pour
-        l'activité principale.
+      description: Informations générales du siège social d'une unité légale inscrite
+        au répertoire Sirene, données protégées incluses. Activité principale en NAF2025.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -31789,9 +31784,8 @@ paths:
       security:
       - jwt_bearer_token: []
       description: Informations de référence d'une unité légale (entreprise, association
-        ou administration) inscrite au répertoire Sirene. Avec les données protégées
-        des unités légales en diffusion partielle. Cette version utilise la nomenclature
-        NAF2025 pour l'activité principale.
+        ou administration) inscrite au répertoire Sirene, données protégées incluses.
+        Activité principale en NAF2025.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -33561,8 +33555,8 @@ paths:
       security:
       - jwt_bearer_token: []
       description: Informations de référence publiques d'une unité légale (entreprise,
-        association ou administration) inscrite au répertoire Sirene. Cette version
-        utilise la nomenclature NAF2025 pour l'activité principale.
+        association ou administration) inscrite au répertoire Sirene. Activité principale
+        en NAF2025.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -35590,8 +35584,8 @@ paths:
       parameters:
       - name: siren_or_siret_or_rna
         in: path
-        description: 'SIREN ou SIRET de l''association, ou son identifiant au Répertoire
-          National des Associations (RNA). Toutes les associations ne sont pas immatriculées
+        description: 'SIREN ou SIRET de l''association, ou son identifiant au répertoire
+          national des associations (RNA). Toutes les associations ne sont pas immatriculées
           au répertoire Sirene : elles ne sont alors accessibles que par leur identifiant
           RNA.'
         examples:
@@ -35650,13 +35644,8 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: 'Données de référence d''une association issues du Répertoire National
-        des Associations (RNA), opéré par le Ministère de l''Intérieur via le SIAF
-        : identité, activités et agréments, dirigeants, personnes morales liées, situation
-        financière, patrimoine, établissements et pièces jointes, servis selon les
-        scopes du jeton. Une partie des blocs n''est pas encore alimentée par le référentiel
-        : ils sont servis vides (null ou liste vide) jusqu''à l''ouverture des démarches
-        correspondantes, prévue en février-mars 2027.'
+      description: Données de référence d'une association issues du répertoire national
+        des associations (RNA), opéré par le ministère de l'Intérieur via le SIAF.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -35759,7 +35748,8 @@ paths:
                         type: object
                         properties:
                           rna:
-                            title: Identifiant au Répertoire National des Associations
+                            title: Identifiant au répertoire national des associations
+                              (RNA)
                             description: Identifiant officiel de l'association, au
                               format W suivi de 9 caractères dont les 3 premiers encodent
                               le département de déclaration.
@@ -36161,11 +36151,7 @@ paths:
                         title: Dirigeants en fonction
                         description: 'Personnes siégeant dans les organes de gouvernance
                           ou exerçant des fonctions de direction, encore en fonction.
-                          Le référentiel ne distingue pas dirigeants, représentants
-                          légaux et bénéficiaires effectifs : ce sont les mêmes personnes,
-                          dont seuls les champs communicables varient selon le cas
-                          d''usage. Non alimenté à ce jour pour les associations :
-                          liste vide.'
+                          Non alimenté à ce jour pour les associations : liste vide.'
                         type: array
                         items:
                           type: object
@@ -36199,10 +36185,10 @@ paths:
                               nullable: true
                               example: Membre du conseil d'administration
                       beneficiaires_effectifs:
-                        title: Bénéficiaires effectifs
-                        description: 'Identité complète des personnes siégeant dans
-                          les organes de gouvernance ou exerçant des fonctions de
-                          direction, y compris celles sorties de leurs fonctions.
+                        title: 'Bénéficiaires effectifs : dirigeants actuels et passés,
+                          identité complète'
+                        description: 'Mêmes personnes que dirigeants, auxquelles s''ajoutent
+                          celles sorties de leurs fonctions, avec leur identité complète.
                           Non alimenté à ce jour : liste vide.'
                         type: array
                         items:
@@ -36383,9 +36369,9 @@ paths:
                       situation_financiere:
                         title: Situation financière déclarative
                         description: 'Données déclarées par l''association via des
-                          démarches dédiées, servies selon les scopes du jeton : elles
-                          ne sont renseignées que lorsque l''association a effectué
-                          la démarche correspondante.'
+                          démarches dédiées, servies selon les droits de l''habilitation
+                          : elles ne sont renseignées que lorsque l''association a
+                          effectué la démarche correspondante.'
                         type: object
                         properties:
                           annees_subventions_publiques:
@@ -36725,7 +36711,7 @@ paths:
                       documents:
                         title: Pièces jointes déposées par l'association
                         description: |
-                          Pièces déposées par l'association dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+                          Pièces déposées par l'association dans ses démarches, filtrées selon leur nature et les droits de l'habilitation, tels que le ministère de l'Intérieur les ouvre par cas d'usage :
                           - avec le scope socle `associations_mi_siaf` : statuts, règlement intérieur et rapports d'activité ;
                           - avec le scope `associations_mi_siaf_comptes` en plus : comptes ;
                           - avec le scope `associations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux, listes des dirigeants, des établissements et des biens immobiliers. Les récépissés délivrés par les préfectures ne sont servis à aucun cas d'usage.
@@ -37007,7 +36993,7 @@ paths:
       parameters:
       - name: rna
         in: path
-        description: Identifiant de l'association au Répertoire National des Associations
+        description: Identifiant de l'association au répertoire national des associations
           (RNA).
         examples:
           randonnee_pedestre_rna:
@@ -37059,11 +37045,9 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: 'Journal des démarches déposées par une association au Répertoire
-        National des Associations (RNA), opéré par le Ministère de l''Intérieur via
-        le SIAF : création, modifications et dissolution, avec leur instruction et
-        leur publication au Journal officiel des associations et fondations d''entreprise
-        (JOAFE).'
+      description: Journal des démarches déposées par une association au répertoire
+        national des associations (RNA), opéré par le ministère de l'Intérieur via
+        le SIAF.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -37448,8 +37432,8 @@ paths:
       parameters:
       - name: siren_or_siret_or_rnf
         in: path
-        description: 'SIREN ou SIRET de la fondation, ou son identifiant au Répertoire
-          National des Fondations (RNF). Environ 22 % des fondations n''ont pas de
+        description: 'SIREN ou SIRET de la fondation, ou son identifiant au répertoire
+          national des fondations (RNF). Environ 22 % des fondations n''ont pas de
           SIRET dans le référentiel : elles ne sont accessibles que par leur identifiant
           RNF.'
         examples:
@@ -37507,13 +37491,8 @@ paths:
           type: string
       security:
       - jwt_bearer_token: []
-      description: 'Données de référence d''une fondation (FRUP, fondation d''entreprise
-        ou fonds de dotation) issues du Répertoire National des Fondations (RNF),
-        opéré par le Ministère de l''Intérieur via le SIAF : identité, activités,
-        filiation, dirigeants et années de subventions publiques. Selon les scopes
-        du jeton, la réponse sert en plus les bénéficiaires effectifs, les données
-        de contrôle (années d''appel à la générosité publique et de financements étrangers)
-        et les pièces jointes (statuts, comptes, rapports d''activité…).'
+      description: Données de référence d'une fondation issues du répertoire national
+        des fondations (RNF), opéré par le ministère de l'Intérieur via le SIAF.
       responses:
         '401':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
@@ -37616,7 +37595,8 @@ paths:
                         type: object
                         properties:
                           rnf:
-                            title: Identifiant au Répertoire National des Fondations
+                            title: Identifiant au répertoire national des fondations
+                              (RNF)
                             description: Identifiant officiel de la fondation, au
                               format {département}-{type}-{numéro}-{suffixe}.
                             type: string
@@ -37871,12 +37851,8 @@ paths:
                               example: W751000001
                       dirigeants:
                         title: Dirigeants en fonction
-                        description: 'Personnes siégeant dans les organes de gouvernance
+                        description: Personnes siégeant dans les organes de gouvernance
                           ou exerçant des fonctions de direction, encore en fonction.
-                          Le référentiel ne distingue pas dirigeants, représentants
-                          légaux et bénéficiaires effectifs : ce sont les mêmes personnes,
-                          dont seuls les champs communicables varient selon le cas
-                          d''usage.'
                         type: array
                         items:
                           type: object
@@ -37910,13 +37886,13 @@ paths:
                               nullable: true
                               example: Membre du conseil d'administration
                       beneficiaires_effectifs:
-                        title: Bénéficiaires effectifs
-                        description: Identité complète des personnes siégeant dans
-                          les organes de gouvernance ou exerçant des fonctions de
-                          direction, y compris celles sorties de leurs fonctions.
-                          Au sens de l'article R561-3 du code monétaire et financier,
-                          toutes ces personnes sont regardées comme bénéficiaires
-                          effectifs d'une fondation.
+                        title: 'Bénéficiaires effectifs : dirigeants actuels et passés,
+                          identité complète'
+                        description: Mêmes personnes que dirigeants, auxquelles s'ajoutent
+                          celles sorties de leurs fonctions, avec leur identité complète.
+                          Pour une fondation, toute personne qui administre, surveille
+                          ou dirige est bénéficiaire effectif (art. R561-3 du code
+                          monétaire et financier).
                         type: array
                         items:
                           type: object
@@ -38043,7 +38019,7 @@ paths:
                       documents:
                         title: Pièces jointes déposées par la fondation
                         description: |
-                          Pièces déposées par la fondation dans ses démarches, filtrées selon leur nature et les scopes du jeton, tels que le Ministère de l'Intérieur les ouvre par cas d'usage :
+                          Pièces déposées par la fondation dans ses démarches, filtrées selon leur nature et les droits de l'habilitation, tels que le ministère de l'Intérieur les ouvre par cas d'usage :
                           - avec le scope socle `fondations_mi_siaf` : statuts, règlement intérieur d'une FRUP, rapport d'activité d'une FRUP ou d'une fondation d'entreprise ;
                           - avec le scope `fondations_mi_siaf_comptes` en plus : comptes, et rapport d'activité d'un fonds de dotation ;
                           - avec le scope `fondations_mi_siaf_controle`, réservé à la lutte contre la fraude : procès-verbaux, décisions administratives et juridictionnelles, comptes d'emploi des ressources collectées auprès du public, déclarations de financements étrangers, budgets prévisionnels, comptes et rapport d'activité de l'organisme transformé en fondation, et rapports de fondation abritante.
