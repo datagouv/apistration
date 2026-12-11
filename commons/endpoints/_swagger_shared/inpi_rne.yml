@@ -771,7 +771,7 @@ inpi_rne:
 
   actes_bilans:
     title: "Actes et bilans"
-    description: 'Liste des actes et bilans d''une unité légale inscrite au répertoire national des entreprises (RNE). Seuls les actes et bilans publiques sont distribués. L''INPI peut potentiellement posséder des actes et bilans "partiellement confidentiels".'
+    description: 'Actes et bilans publics d''une unité légale inscrite au répertoire national des entreprises (RNE). Les actes et bilans confidentiels ne sont pas distribués.'
     tags:
       - "Informations générales"
     attributes:
