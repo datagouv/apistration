@@ -16,7 +16,7 @@ class EditorDelegationCampaignCsvFormatter < CsvFormatter
   end
 
   def statut(row)
-    row.request.submitted? ? 'soumise' : 'brouillon'
+    I18n.t(row.request.status, scope: 'editor_delegation_campaigns.request_status').downcase
   end
 
   def absent_du_dernier_import(row)

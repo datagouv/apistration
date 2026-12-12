@@ -29,6 +29,10 @@ fr:
       too_large: "Fichiers de plus de 10 Mo"
       over_limit: "Au-delà de 6 fichiers pour un SIRET"
   editor_delegation_campaigns:
+    request_status:
+      draft: "Brouillon"
+      submitted: "Soumise"
+      superseded: "Remplacée par une habilitation DataPass"
     missing:
       contact_metier: "contact métier"
       contact_technique: "contact technique"

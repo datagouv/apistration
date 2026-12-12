@@ -65,7 +65,20 @@ class EditorDelegationRequest < ApplicationRecord
     submitted_at.present?
   end
 
+  def superseded?
+    superseded_at.present?
+  end
+
+  def status
+    return 'submitted' if submitted?
+    return 'superseded' if superseded?
+
+    'draft'
+  end
+
   def missing_for_signature(campaign_data: editor_delegation_campaign.datapass_data)
+    return [] if superseded?
+
     signature_data = campaign_data.merge(data)
     missing = SIGNATURE_REQUIREMENTS.filter_map { |requirement, key| requirement if signature_data[key].blank? }
     missing << 'cadre_juridique_document' if missing_cadre_juridique_document?

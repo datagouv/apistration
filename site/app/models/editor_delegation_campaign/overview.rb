@@ -16,7 +16,7 @@ class EditorDelegationCampaign::Overview
   end
 
   def complete_count
-    rows.count { |row| row.missing.empty? }
+    rows.count { |row| !row.request.superseded? && row.missing.empty? }
   end
 
   private

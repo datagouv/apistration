@@ -126,6 +126,18 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       end
     end
 
+    it 'shows an establishment whose own DataPass habilitation replaced the draft, without what the signature would lack' do
+      superseded = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '35600000000048', superseded_at: Time.zone.now)
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      within("##{ActionView::RecordIdentifier.dom_id(superseded)}") do
+        expect(page).to have_text('Remplacée par une habilitation DataPass')
+        expect(page).to have_no_text('DPO')
+      end
+      expect(page).to have_css('#establishments-summary', text: 'Sans DPO : 1')
+    end
+
     it 'exports the establishments to follow up with the editor' do
       visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
 

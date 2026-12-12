@@ -7,5 +7,6 @@ class DatapassWebhook::CreateEditorDelegation < ApplicationOrganizer
     context.delegation_source = 'datapass_webhook'
   end
 
-  organize DatapassWebhook::CreateEditorDelegationModel
+  organize DatapassWebhook::CreateEditorDelegationModel,
+    EditorDelegation::CloseSupersededImportDrafts
 end

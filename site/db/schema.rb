@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_100200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_100300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -164,6 +164,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_100200) do
     t.datetime "submitted_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "superseded_at"
     t.index ["authorization_request_id"], name: "index_editor_delegation_requests_on_authorization_request_id", unique: true
     t.index ["contact_email"], name: "index_editor_delegation_requests_on_contact_email"
     t.index ["editor_delegation_campaign_id", "siret"], name: "idx_on_editor_delegation_campaign_id_siret_6d9a74dd1c", unique: true

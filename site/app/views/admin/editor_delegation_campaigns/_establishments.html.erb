@@ -35,7 +35,7 @@
           <td><code><%= request.siret %></code></td>
           <td><%= request.contact_email %></td>
           <td>
-            <%= request.submitted? ? 'Soumise' : 'Brouillon' %>
+            <%= t(request.status, scope: 'editor_delegation_campaigns.request_status') %>
             <% if row.absent_from_last_import %>
               <p class="fr-badge fr-badge--sm fr-badge--warning fr-mt-1v">Absent du dernier fichier</p>
             <% end %>
