@@ -70,6 +70,17 @@ RSpec.describe Admin::EditorDelegationCampaigns::Import, type: :organizer do
     end
   end
 
+  context 'when an establishment of the campaign got replaced by its own habilitation' do
+    let!(:superseded) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret:, contact_email: 'directrice@creche.fr', superseded_at: 1.day.ago) }
+    let(:rows) { [{ 'siret' => siret, 'contact_email' => 'autre@creche.fr' }] }
+
+    it 'leaves it out of the import, as an existing habilitation' do
+      expect(result.analysis.rows.map { |row| [row.status, row.reason] }).to eq([%w[existing_authorization active_delegation]])
+      expect(result.analysis.batch_sizes).to eq({})
+      expect(superseded.reload.contact_email).to eq('directrice@creche.fr')
+    end
+  end
+
   context 'with a La Poste establishment, whose SIRET fails the Luhn key, and a malformed contact email' do
     let(:rows) do
       [
