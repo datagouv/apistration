@@ -1,4 +1,6 @@
 class Seeds
+  KEPT_TABLES = /\Agood_job/
+
   def perform
     @user = create_main_user
     @contact = create_contact
@@ -21,14 +23,13 @@ class Seeds
   def flushdb
     raise 'Not in production!' if Rails.env.production?
 
-    load_all_models!
+    connection = ActiveRecord::Base.connection
+    connection.truncate_tables(*seeded_tables(connection))
+  end
 
-    ActiveRecord::Base.connection.transaction do
-      MagicLink.delete_all
-      views = ActiveRecord::Base.connection.views
-      ApplicationRecord.descendants.reject { |k| views.include?(k.table_name) }.each(&:delete_all)
-      AccessLog.delete_all
-    end
+  def seeded_tables(connection)
+    (connection.tables - [ActiveRecord::Base.schema_migrations_table_name, ActiveRecord::Base.internal_metadata_table_name])
+      .grep_v(KEPT_TABLES)
   end
 
   def create_scopes(api)
@@ -562,9 +563,5 @@ class Seeds
         siret: attrs[:siret]
       )
     end
-  end
-
-  def load_all_models!
-    Rails.root.glob('app/models/**/*.rb').each { |f| require f }
   end
 end
