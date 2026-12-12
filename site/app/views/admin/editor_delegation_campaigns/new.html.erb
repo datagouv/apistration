@@ -1,5 +1,5 @@
 <% content_for :page_title, "#{@editor.name} – Nouvelle campagne de délégations" %>
-<%= link_to 'Retour à la fiche éditeur', admin_editor_path(@editor), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+<%= link_to 'Retour à la fiche éditeur', admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
 
 <h1 class="fr-mt-2w">Nouvelle campagne de délégations</h1>
 <p class="fr-text--lead">
@@ -33,6 +33,6 @@
 
   <ul class="fr-btns-group fr-btns-group--inline-md">
     <li><%= f.submit 'Créer la campagne', class: 'fr-btn' %></li>
-    <li><%= link_to 'Annuler', admin_editor_path(@editor), class: 'fr-btn fr-btn--secondary' %></li>
+    <li><%= link_to 'Annuler', admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB), class: 'fr-btn fr-btn--secondary' %></li>
   </ul>
 <% end %>

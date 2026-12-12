@@ -7,21 +7,26 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     login_as(admin)
   end
 
-  it 'creates a campaign from the editor page, taking the technical contact of the editor' do
+  it 'creates a campaign from the campaigns tab of the editor page, taking the technical contact of the editor', :js do
     create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr', phone: nil)
 
     visit admin_editor_path(editor)
+    click_on 'Campagnes de délégations'
     click_on 'Créer une campagne'
     select 'Tarification d’accueil du jeune enfant (api-particulier-tarification-eaje)', from: 'Formulaire DataPass'
     fill_in 'URL du cadre juridique', with: 'https://www.legifrance.gouv.fr/eaje'
-    check '« Cadre juridique document » requis pour chaque établissement', exact: false
-    check 'Contact technique pris sur l’éditeur', exact: false
+    find('label', text: '« Cadre juridique document » requis pour chaque établissement').click
+    find('label', text: 'Contact technique pris sur l’éditeur').click
     click_on 'Créer la campagne'
 
     expect(page).to have_css('h1', text: 'Campagne Tarification d’accueil du jeune enfant')
     expect(page).to have_text('Pris sur l\'éditeur : tech@creches.fr (faux numéro de téléphone)')
     expect(editor.delegation_campaigns.sole).to have_attributes(api: 'particulier', cadre_juridique_document_required: true, technical_contact_from_editor: true)
     expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_created', admin:)
+
+    click_on 'Retour à la fiche éditeur'
+    expect(page).to have_css('#editor-profile-campagnes[aria-selected="true"]')
+    expect(page).to have_link('Tarification d’accueil du jeune enfant (API Particulier)')
   end
 
   it 'offers only formulaires with data to check, and requires one' do
