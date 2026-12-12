@@ -70,6 +70,23 @@ RSpec.describe Admin::EditorDelegationCampaigns::Import, type: :organizer do
     end
   end
 
+  context 'with a La Poste establishment, whose SIRET fails the Luhn key, and a malformed contact email' do
+    let(:rows) do
+      [
+        { 'siret' => '35600000000001', 'contact_email' => 'bureau@laposte.fr' },
+        { 'siret' => '35600000000002', 'contact_email' => 'bureau@laposte.fr' },
+        { 'siret' => other_siret, 'contact_email' => 'directrice.creche.fr' }
+      ]
+    end
+
+    it 'accepts the La Poste SIRET, rejects one breaking the La Poste rule and rejects the malformed email' do
+      expect(result.analysis.rows.map { |row| [row.line, row.status, row.reason] }).to eq(
+        [[2, 'create', nil], [3, 'rejected', 'invalid_siret'], [4, 'rejected', 'invalid_contact_email']]
+      )
+      expect(EditorDelegationRequest.pluck(:siret)).to eq(['35600000000001'])
+    end
+  end
+
   context 'with the all-zero placeholder SIRET' do
     let(:rows) { [{ 'siret' => '00000000000000', 'contact_email' => 'a@creche.fr' }] }
 
