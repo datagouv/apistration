@@ -1,0 +1,23 @@
+fr:
+  editor_delegation_import:
+    errors:
+      empty: "Le fichier ne contient aucune ligne."
+      missing_columns: "Colonnes obligatoires absentes : %{columns}."
+      unknown_columns: "Colonnes inconnues : %{columns}. Seules siret, contact_email, delegue_protection_donnees_*, contact_metier_* et contact_technique_* sont acceptées."
+      column_without_header: "(sans en-tête)"
+      unreadable: "Fichier CSV illisible : %{message}"
+      duplicate_columns: "colonnes en double, %{columns}"
+      unknown_encoding: "encodage non reconnu, enregistrez-le en UTF-8"
+    statuses:
+      create: "À créer"
+      update: "Contacts mis à jour"
+      submitted: "Déjà soumise, inchangée"
+      existing_authorization: "Habilitation existante"
+      duplicate: "Doublon"
+      rejected: "Rejetée"
+    reasons:
+      invalid_siret: "SIRET invalide (14 chiffres, clé de contrôle)"
+      missing_contact_email: "contact_email manquant"
+      invalid_contact_email: "contact_email invalide"
+      active_delegation: "L'éditeur a déjà une délégation active sur ce SIRET"
+      authorization_for_use_case: "Le client a déjà une habilitation pour ce cas d'usage"

@@ -17,6 +17,7 @@ class AdminActivity < ApplicationRecord
     editor_use_case_updated
     editor_use_case_removed
     audit_notification_created
+    editor_delegation_campaign_imported
   ].freeze
 
   belongs_to :admin, class_name: 'User'
