@@ -118,6 +118,9 @@ RSpec.describe 'API Particulier: facilitators dashboard', app: :api_particulier 
     let!(:eaje_request_in_progress) do
       create(:authorization_request, api: 'particulier', demarche: 'api-particulier-tarification-eaje', status: 'submitted', external_id: '1002')
     end
+    let!(:eaje_draft_request) do
+      create(:authorization_request, api: 'particulier', demarche: 'api-particulier-tarification-eaje', status: 'draft', external_id: nil)
+    end
     let!(:revoked_ccas_authorization) do
       create(:authorization_request, api: 'particulier', demarche: 'api-particulier-ccas-paxtel', status: 'revoked', external_id: '1003')
     end
@@ -143,10 +146,11 @@ RSpec.describe 'API Particulier: facilitators dashboard', app: :api_particulier 
       end
     end
 
-    it 'lists the validated, revoked and in progress requests of the facilitated use cases only' do
+    it 'lists the validated, revoked and submitted requests of the facilitated use cases, never drafts' do
       expect(page).to have_css("##{dom_id(transport_authorization)}")
       expect(page).to have_css("##{dom_id(eaje_request_in_progress)}", text: 'En cours')
       expect(page).to have_css("##{dom_id(revoked_ccas_authorization)}", text: 'Révoquée')
+      expect(page).to have_no_css("##{dom_id(eaje_draft_request)}")
       expect(page).to have_no_css("##{dom_id(refused_request)}")
       expect(page).to have_no_css("##{dom_id(archived_request)}")
       expect(page).to have_no_css("##{dom_id(request_outside_facilitated_use_cases)}")
@@ -170,12 +174,13 @@ RSpec.describe 'API Particulier: facilitators dashboard', app: :api_particulier 
       expect(page).to have_no_css("##{dom_id(revoked_ccas_authorization)}")
     end
 
-    it 'filters on validated authorizations and requests in progress' do
+    it 'filters on validated authorizations and submitted requests, without drafts' do
       select 'Validées et en cours', from: 'Statut'
       click_on 'Filtrer'
 
       expect(page).to have_css("##{dom_id(transport_authorization)}")
       expect(page).to have_css("##{dom_id(eaje_request_in_progress)}")
+      expect(page).to have_no_css("##{dom_id(eaje_draft_request)}")
       expect(page).to have_no_css("##{dom_id(revoked_ccas_authorization)}")
     end
   end

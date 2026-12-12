@@ -546,7 +546,7 @@ fr:
       show:
         page_title: Espace facilitateurs
         title: Demandes d'habilitation par cas d'usage
-        description: Le statut affiché est celui de l'habilitation, une habilitation validée en cours de mise à jour sur DataPass reste « Validée ». Les demandes refusées ou archivées ne sont pas listées.
+        description: Le statut affiché est celui de l'habilitation, une habilitation validée en cours de mise à jour sur DataPass reste « Validée ». Les brouillons et les demandes refusées ou archivées ne sont pas listés.
         logout: Se déconnecter
         filters:
           use_case: Cas d'usage
