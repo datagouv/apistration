@@ -97,4 +97,49 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#documents-unknown-siret', text: '13002526500013.pdf')
     end
   end
+
+  describe 'campaign page' do
+    let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
+    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr' }) }
+    let!(:without_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013', contact_email: 'directrice@creche.fr', imported_at: 1.day.ago) }
+
+    before { with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: '21750001600019.pdf', content_type: 'application/pdf') }
+
+    it 'shows per establishment the documents attached and what the signature will lack' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#establishments-summary', text: 'Sans Cadre juridique document : 1')
+      expect(page).to have_css('#establishments-no-token', text: 'aucun jeton actif')
+      within("##{ActionView::RecordIdentifier.dom_id(without_document)}") do
+        expect(page).to have_text('Cadre juridique document')
+        expect(page).to have_text('DPO')
+        expect(page).to have_text('Absent du dernier fichier')
+      end
+      within("##{ActionView::RecordIdentifier.dom_id(with_document)}") do
+        expect(page).to have_link('21750001600019.pdf')
+        expect(page).to have_no_text('DPO')
+      end
+    end
+
+    it 'exports the establishments to follow up with the editor' do
+      visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
+
+      expect(page.body).to start_with(CsvFormatter::BOM)
+      lines = CSV.parse(page.body.delete_prefix(CsvFormatter::BOM), col_sep: ';', headers: true)
+      expect(lines.find { |line| line['siret'] == '13002526500013' }.to_h).to include(
+        'contact_email' => 'directrice@creche.fr',
+        'statut' => 'brouillon',
+        'absent_du_dernier_import' => 'oui',
+        'documents' => '0',
+        'manquant' => 'contact métier, contact technique, DPO, Cadre juridique document'
+      )
+    end
+
+    it 'serves an attached document to the admin' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      click_on '21750001600019.pdf'
+
+      expect(page.body).to eq('%PDF-1.4')
+    end
+  end
 end

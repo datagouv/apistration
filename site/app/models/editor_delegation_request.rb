@@ -76,8 +76,9 @@ class EditorDelegationRequest < ApplicationRecord
     submitted_at.present?
   end
 
-  def missing_for_signature
-    missing = SIGNATURE_REQUIREMENTS.filter_map { |requirement, key| requirement if datapass_data[key].blank? }
+  def missing_for_signature(campaign_data: editor_delegation_campaign.datapass_data)
+    signature_data = campaign_data.merge(data)
+    missing = SIGNATURE_REQUIREMENTS.filter_map { |requirement, key| requirement if signature_data[key].blank? }
     missing << 'cadre_juridique_document' if missing_cadre_juridique_document?
     missing
   end
@@ -87,6 +88,6 @@ class EditorDelegationRequest < ApplicationRecord
   end
 
   def absent_from_last_import?
-    imported_at < editor_delegation_campaign.last_imported_at
+    editor_delegation_campaign.imported? && imported_at < editor_delegation_campaign.last_imported_at
   end
 end

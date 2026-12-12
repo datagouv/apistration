@@ -10,3 +10,5 @@
 <% if @campaign.imported? && @campaign.cadre_juridique_document_required %>
   <%= render 'admin/editor_delegation_campaigns/documents_form', editor: @editor, campaign: @campaign %>
 <% end %>
+
+<%= render 'admin/editor_delegation_campaigns/establishments', editor: @editor, campaign: @campaign, overview: @overview %>

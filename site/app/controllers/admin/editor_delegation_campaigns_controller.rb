@@ -2,7 +2,14 @@ class Admin::EditorDelegationCampaignsController < AdminController
   before_action :set_editor
   before_action :set_campaign, only: %i[show]
 
-  def show; end
+  def show
+    @overview = EditorDelegationCampaign::Overview.new(@campaign)
+
+    respond_to do |format|
+      format.html
+      format.csv { send_data EditorDelegationCampaignCsvFormatter.new(@overview.rows).to_csv, filename: "campagne-#{@editor.name.parameterize}-#{@campaign.datapass_form_uid}-#{Date.current}.csv", type: 'text/csv' }
+    end
+  end
 
   def new
     @campaign = @editor.delegation_campaigns.build(api: @editor.serves_api?(namespace) ? namespace : @editor.apis.first)

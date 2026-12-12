@@ -28,3 +28,9 @@ fr:
       unknown_siret: "SIRET absents de la campagne"
       too_large: "Fichiers de plus de 10 Mo"
       over_limit: "Au-delà de 6 fichiers pour un SIRET"
+  editor_delegation_campaigns:
+    missing:
+      contact_metier: "contact métier"
+      contact_technique: "contact technique"
+      data_protection_officer: "DPO"
+      cadre_juridique_document: "Cadre juridique document"
