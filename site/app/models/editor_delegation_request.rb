@@ -5,13 +5,6 @@ class EditorDelegationRequest < ApplicationRecord
   IMPORTED_DATA_ATTRIBUTES = (DATA_PROTECTION_OFFICER_ATTRIBUTES + CONTACT_ATTRIBUTES).freeze
   DOWNCASED_ATTRIBUTES = %w[delegue_protection_donnees_email contact_metier_email contact_technique_email].freeze
 
-  DATA_PROTECTION_OFFICER_DEFAULTS = {
-    'delegue_protection_donnees_given_name' => '.',
-    'delegue_protection_donnees_family_name' => '.',
-    'delegue_protection_donnees_job_title' => 'Délégué à la protection des données',
-    'delegue_protection_donnees_phone_number' => '0100000000'
-  }.freeze
-
   SIGNATURE_REQUIREMENTS = {
     'contact_metier' => 'contact_metier_email',
     'contact_technique' => 'contact_technique_email',
@@ -66,10 +59,6 @@ class EditorDelegationRequest < ApplicationRecord
 
   def datapass_data
     editor_delegation_campaign.datapass_data.merge(data)
-  end
-
-  def datapass_data_protection_officer
-    DATA_PROTECTION_OFFICER_DEFAULTS.merge(data.slice(*DATA_PROTECTION_OFFICER_ATTRIBUTES).compact_blank)
   end
 
   def submitted?
