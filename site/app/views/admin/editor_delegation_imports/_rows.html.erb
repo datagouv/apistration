@@ -1,0 +1,11 @@
+<%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption:, headers: ['Ligne', 'SIRET', 'Email du demandeur', 'Résultat', 'Motif'] } do %>
+  <% rows.each do |row| %>
+    <tr>
+      <td><%= row.line %></td>
+      <td><code><%= row.siret.presence || '–' %></code></td>
+      <td><%= row.contact_email %></td>
+      <td><%= t(row.status, scope: 'editor_delegation_import.statuses') %></td>
+      <td><%= t(row.reason, scope: 'editor_delegation_import.reasons') if row.reason %></td>
+    </tr>
+  <% end %>
+<% end %>

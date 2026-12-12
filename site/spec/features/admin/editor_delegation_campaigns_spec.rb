@@ -34,4 +34,52 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     expect(page).to have_text('Erreur lors de la création de la campagne')
     expect(EditorDelegationCampaign.count).to eq(0)
   end
+
+  describe 'import' do
+    let(:campaign) { create(:editor_delegation_campaign, editor:) }
+    let(:csv) do
+      <<~CSV
+        siret;contact_email;delegue_protection_donnees_email
+        21750001600019;directrice@creche.fr;dpo@creche.fr
+        13002526500013;directrice@creche.fr;
+        21750001600018;autre@creche.fr;
+        13002526500013;autre@creche.fr;
+      CSV
+    end
+
+    def upload(content)
+      file = Tempfile.new(%w[etablissements .csv])
+      file.write(content)
+      file.close
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichier CSV', file.path
+      click_on 'Voir l’aperçu'
+    end
+
+    it 'previews the file without creating anything, then creates the drafts and delegations once confirmed', :js do
+      upload(csv)
+
+      expect(page).to have_css('#import-summary', text: 'À créer : 2')
+      expect(page).to have_css('#import-summary', text: 'Rejetée : 1')
+      expect(page).to have_css('#import-summary', text: 'Doublon : 1')
+      expect(page).to have_css('#import-batches', text: '1 lot de 2 établissements')
+      expect(page).to have_text('SIRET invalide')
+      expect(EditorDelegationRequest.count).to eq(0)
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_text('Import terminé : 2 créées')
+      expect(editor.editor_delegations.active.count).to eq(2)
+      expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
+    end
+
+    it 'refuses a file with an unknown column at the preview' do
+      upload("siret,contact_email,contact_metier_mail\n21750001600019,a@creche.fr,typo@creche.fr\n")
+
+      expect(page).to have_css('#import-error', text: 'contact_metier_mail')
+      expect(page).to have_no_button('Confirmer l’import')
+      expect(ActiveStorage::Blob.count).to eq(0)
+    end
+  end
 end
