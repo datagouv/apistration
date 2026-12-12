@@ -98,7 +98,7 @@ class EditorDelegationImport::Analysis
 
   def classification(siret)
     request = campaign_requests[siret]
-    return { status: 'existing_authorization', reason: 'active_delegation', request: nil } if request&.superseded?
+    return { status: 'existing_authorization', reason: 'superseded', request: nil } if request&.superseded?
     return { status: request.submitted? ? 'submitted' : 'update', reason: nil, request: } if request
     return { status: 'existing_authorization', reason: existing_authorizations[siret], request: nil } if existing_authorizations.key?(siret)
 

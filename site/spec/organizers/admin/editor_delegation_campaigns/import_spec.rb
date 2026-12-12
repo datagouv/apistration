@@ -75,7 +75,7 @@ RSpec.describe Admin::EditorDelegationCampaigns::Import, type: :organizer do
     let(:rows) { [{ 'siret' => siret, 'contact_email' => 'autre@creche.fr' }] }
 
     it 'leaves it out of the import, as an existing habilitation' do
-      expect(result.analysis.rows.map { |row| [row.status, row.reason] }).to eq([%w[existing_authorization active_delegation]])
+      expect(result.analysis.rows.map { |row| [row.status, row.reason] }).to eq([%w[existing_authorization superseded]])
       expect(result.analysis.batch_sizes).to eq({})
       expect(superseded.reload.contact_email).to eq('directrice@creche.fr')
     end

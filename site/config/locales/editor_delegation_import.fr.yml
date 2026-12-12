@@ -21,6 +21,7 @@ fr:
       invalid_contact_email: "contact_email invalide"
       active_delegation: "L'éditeur a déjà une délégation active sur ce SIRET"
       authorization_for_use_case: "Le client a déjà une habilitation pour ce cas d'usage"
+      superseded: "Remplacé dans cette campagne par une habilitation DataPass du client"
   editor_delegation_documents:
     outcomes:
       attached: "Fichiers rattachés"
