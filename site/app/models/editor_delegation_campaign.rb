@@ -1,5 +1,6 @@
 class EditorDelegationCampaign < ApplicationRecord
   CADRE_JURIDIQUE_URL_KEY = 'cadre_juridique_url'.freeze
+  SETTINGS = %w[api datapass_form_uid cadre_juridique_url cadre_juridique_document_required technical_contact_from_editor].freeze
 
   belongs_to :editor
 

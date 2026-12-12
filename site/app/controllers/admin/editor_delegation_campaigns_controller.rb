@@ -39,6 +39,6 @@ class Admin::EditorDelegationCampaignsController < AdminController
   end
 
   def campaign_params
-    params.expect(editor_delegation_campaign: %i[api datapass_form_uid cadre_juridique_url cadre_juridique_document_required technical_contact_from_editor])
+    params.expect(editor_delegation_campaign: EditorDelegationCampaign::SETTINGS)
   end
 end
