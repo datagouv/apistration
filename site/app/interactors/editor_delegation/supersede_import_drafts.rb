@@ -25,7 +25,8 @@ class EditorDelegation::SupersedeImportDrafts < ApplicationInteractor
 
     EditorDelegationRequest.transaction do
       delegations.each { |imported_delegation| imported_delegation.update!(revoked_at:) }
-      request.update!(superseded_at: revoked_at)
+      request.superseded_at = revoked_at
+      request.save!(validate: false)
     end
 
     context.revoked_delegations += delegations
