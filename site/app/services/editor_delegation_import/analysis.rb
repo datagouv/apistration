@@ -26,7 +26,7 @@ class EditorDelegationImport::Analysis
   end
 
   def rows
-    @rows ||= error ? [] : classify_rows
+    @rows ||= classify_rows
   end
 
   def rows_with(status)
@@ -42,12 +42,10 @@ class EditorDelegationImport::Analysis
   end
 
   def present_requests
-    error ? [] : campaign_requests.values
+    campaign_requests.values
   end
 
   def absent_requests
-    return [] if error
-
     campaign.editor_delegation_requests.where.not(siret: rows.map(&:siret)).order(:siret)
   end
 
