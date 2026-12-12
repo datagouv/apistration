@@ -186,6 +186,27 @@ class Seeds
   def create_editor_delegations
     ar = AuthorizationRequest.find_by(demarche: 'api-entreprise-mgdis')
     EditorDelegation.create!(editor: @editor, authorization_request: ar) if ar
+    create_editor_delegation_campaigns
+  end
+
+  def create_editor_delegation_campaigns
+    marches_publics = create_delegation_campaign('Atexo', 'api-entreprise-marches-publics', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000037701019/LEGISCTA000037703587/', technical_contact_from_editor: true)
+    EditorDelegationImport::Run.call(
+      editor_delegation_campaign: marches_publics,
+      admin: User.find_by!(email: 'api-entreprise@yopmail.com'),
+      rows: [
+        { 'siret' => '21350238800019', 'contact_email' => 'achats-ville@yopmail.com', 'delegue_protection_donnees_email' => 'dpo-ville@yopmail.com', 'contact_metier_email' => 'achats-ville@yopmail.com' },
+        { 'siret' => '21350238800027', 'contact_email' => 'achats-ville@yopmail.com' },
+        { 'siret' => '20004182300010', 'contact_email' => 'marches-agglo@yopmail.com' }
+      ]
+    )
+
+    create_delegation_campaign('Aiga', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+  end
+
+  def create_delegation_campaign(editor_name, datapass_form_uid, cadre_juridique_url, **settings)
+    editor = Editor.find_by!(name: editor_name)
+    editor.delegation_campaigns.create!(api: editor.apis.first, datapass_form_uid:, cadre_juridique_url:, **settings)
   end
 
   def create_editor_token
