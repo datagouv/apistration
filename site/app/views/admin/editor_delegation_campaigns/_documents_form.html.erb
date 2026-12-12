@@ -1,0 +1,16 @@
+<section class="fr-mb-6w" id="documents">
+  <h2 class="fr-h4">Déposer des « Cadre juridique document »</h2>
+  <p class="fr-text--sm">
+    Plusieurs PDF ou une archive zip, en autant de dépôts que nécessaire. Chaque fichier est nommé d'après le SIRET de son établissement : <code>siret.pdf</code>, puis <code>siret-2.pdf</code>… jusqu'à 6 fichiers de 10 Mo au plus par établissement, la limite de DataPass. Un fichier déposé à nouveau sous le même nom remplace le précédent.
+  </p>
+  <%= form_with(url: admin_editor_delegation_campaign_documents_path(editor, campaign), multipart: true, data: { turbo: false }) do |f| %>
+    <div class="fr-upload-group fr-mb-3w">
+      <%= label_tag 'files', class: 'fr-label' do %>
+        Fichiers PDF ou zip
+        <span class="fr-hint-text">Formats acceptés : pdf, zip.</span>
+      <% end %>
+      <%= file_field_tag 'files[]', id: 'files', multiple: true, accept: '.pdf,.zip,application/pdf,application/zip', required: true, class: 'fr-upload' %>
+    </div>
+    <%= f.submit 'Déposer', class: 'fr-btn fr-btn--secondary' %>
+  <% end %>
+</section>

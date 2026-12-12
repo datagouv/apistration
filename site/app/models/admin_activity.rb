@@ -19,6 +19,7 @@ class AdminActivity < ApplicationRecord
     audit_notification_created
     editor_delegation_campaign_created
     editor_delegation_campaign_imported
+    editor_delegation_campaign_documents_attached
   ].freeze
 
   belongs_to :admin, class_name: 'User'

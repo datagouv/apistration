@@ -82,4 +82,19 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(ActiveStorage::Blob.count).to eq(0)
     end
   end
+
+  describe 'documents' do
+    let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
+
+    before { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019') }
+
+    it 'deposits several PDF and reports what was attached and what was not', :js do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', [Rails.root.join('spec/fixtures/files/21750001600019.pdf'), Rails.root.join('spec/fixtures/files/13002526500013.pdf')]
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
+      expect(page).to have_css('#documents-unknown-siret', text: '13002526500013.pdf')
+    end
+  end
 end

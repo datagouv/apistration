@@ -29,6 +29,7 @@ Rails.application.routes.draw do
         resource :import, only: %i[create], controller: 'editor_delegation_imports' do
           post :preview
         end
+        resources :documents, only: %i[create show], controller: 'editor_delegation_documents'
       end
     end
     resources :provider_dashboards, only: %i[index show], path: 'providers' do

@@ -21,3 +21,10 @@ fr:
       invalid_contact_email: "contact_email invalide"
       active_delegation: "L'éditeur a déjà une délégation active sur ce SIRET"
       authorization_for_use_case: "Le client a déjà une habilitation pour ce cas d'usage"
+  editor_delegation_documents:
+    outcomes:
+      attached: "Fichiers rattachés"
+      unrecognized: "Fichiers non reconnus (nom attendu siret.pdf ou siret-2.pdf, contenu PDF)"
+      unknown_siret: "SIRET absents de la campagne"
+      too_large: "Fichiers de plus de 10 Mo"
+      over_limit: "Au-delà de 6 fichiers pour un SIRET"

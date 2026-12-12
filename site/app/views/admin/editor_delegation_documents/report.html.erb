@@ -1,0 +1,17 @@
+<%= render 'admin/editor_delegation_campaigns/page_header', editor: @editor, campaign: @campaign, title: 'Rapport du dépôt' %>
+
+<% EditorDelegationDocuments::Deposit::OUTCOMES.each do |status| %>
+  <% outcomes = @outcomes.fetch(status, []) %>
+  <section class="fr-mb-4w" id="documents-<%= status.dasherize %>">
+    <h2 class="fr-h5"><%= t(status, scope: 'editor_delegation_documents.outcomes') %> : <%= outcomes.size %></h2>
+    <% if outcomes.any? %>
+      <ul>
+        <% outcomes.each do |outcome| %>
+          <li><code><%= outcome.name %></code></li>
+        <% end %>
+      </ul>
+    <% end %>
+  </section>
+<% end %>
+
+<%= link_to 'Déposer d’autres fichiers', admin_editor_delegation_campaign_path(@editor, @campaign, anchor: 'documents'), class: 'fr-btn fr-btn--secondary' %>

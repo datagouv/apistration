@@ -7,3 +7,6 @@
 <%= render 'admin/editor_delegation_campaigns/settings', campaign: @campaign %>
 
 <%= render 'admin/editor_delegation_campaigns/import_form', editor: @editor, campaign: @campaign %>
+<% if @campaign.imported? && @campaign.cadre_juridique_document_required %>
+  <%= render 'admin/editor_delegation_campaigns/documents_form', editor: @editor, campaign: @campaign %>
+<% end %>

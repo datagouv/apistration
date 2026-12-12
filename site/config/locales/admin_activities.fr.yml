@@ -20,6 +20,7 @@ fr:
       audit_notification_created: "Notification d'audit"
       editor_delegation_campaign_created: "Création d'une campagne de délégations éditeur"
       editor_delegation_campaign_imported: "Import des clients d'une campagne de délégations éditeur"
+      editor_delegation_campaign_documents_attached: "Dépôt de « Cadre juridique document » d'une campagne de délégations éditeur"
   admin:
     admin_activities:
       index:
