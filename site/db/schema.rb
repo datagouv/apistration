@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_100200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -139,6 +139,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["editor_id"], name: "index_editor_contacts_on_editor_id"
+  end
+
+  create_table "editor_delegation_campaigns", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "editor_id", null: false
+    t.string "api", null: false
+    t.string "datapass_form_uid", null: false
+    t.string "cadre_juridique_url"
+    t.boolean "cadre_juridique_document_required", default: false, null: false
+    t.boolean "technical_contact_from_editor", default: false, null: false
+    t.datetime "last_imported_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["editor_id", "datapass_form_uid"], name: "idx_on_editor_id_datapass_form_uid_52da00b36b", unique: true
+  end
+
+  create_table "editor_delegation_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "editor_delegation_campaign_id", null: false
+    t.string "siret", null: false
+    t.string "contact_email", null: false
+    t.uuid "authorization_request_id", null: false
+    t.jsonb "data", default: {}, null: false
+    t.datetime "imported_at", null: false
+    t.datetime "submitted_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorization_request_id"], name: "index_editor_delegation_requests_on_authorization_request_id", unique: true
+    t.index ["contact_email"], name: "index_editor_delegation_requests_on_contact_email"
+    t.index ["editor_delegation_campaign_id", "siret"], name: "idx_on_editor_delegation_campaign_id_siret_6d9a74dd1c", unique: true
   end
 
   create_table "editor_delegations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -465,6 +493,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_100000) do
   add_foreign_key "authorization_request_security_settings", "authorization_requests"
   add_foreign_key "changelog_subscriptions", "users", validate: false
   add_foreign_key "editor_contacts", "editors"
+  add_foreign_key "editor_delegation_campaigns", "editors"
+  add_foreign_key "editor_delegation_requests", "authorization_requests"
+  add_foreign_key "editor_delegation_requests", "editor_delegation_campaigns"
   add_foreign_key "editor_delegations", "authorization_requests"
   add_foreign_key "editor_delegations", "editors"
   add_foreign_key "editor_use_cases", "editors"

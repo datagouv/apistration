@@ -1,0 +1,58 @@
+class EditorDelegationCampaign < ApplicationRecord
+  CADRE_JURIDIQUE_URL_KEY = 'cadre_juridique_url'.freeze
+
+  belongs_to :editor
+
+  has_many :editor_delegation_requests,
+    dependent: :restrict_with_exception
+
+  normalizes :datapass_form_uid, :cadre_juridique_url, with: ->(value) { value.strip.presence }
+
+  validates :api, inclusion: { in: Editor::APIS }
+  validates :datapass_form_uid, presence: true, uniqueness: { scope: :editor_id }
+  validates :cadre_juridique_url, presence: true, web_address: true
+  validate :editor_serves_api
+  validate :datapass_form_with_scopes, if: -> { datapass_form_uid_changed? || api_changed? }
+
+  def self.build_for(editor, attributes)
+    campaign = editor.delegation_campaigns.build(attributes)
+    campaign.cadre_juridique_url ||= campaign.datapass_form&.data&.dig(CADRE_JURIDIQUE_URL_KEY)
+    campaign
+  end
+
+  def datapass_form
+    DatapassReferential.new(api).form(datapass_form_uid) if Editor::APIS.include?(api) && datapass_form_uid
+  end
+
+  def datapass_form_name
+    datapass_form&.name || datapass_form_uid
+  end
+
+  def datapass_data
+    datapass_form.data.merge(CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url).merge(editor_technical_contact.datapass_data)
+  end
+
+  def editor_technical_contact
+    EditorDelegationCampaign::TechnicalContact.new(technical_contact_from_editor ? editor.contacts.by_role.find_by(role: 'technical') : nil)
+  end
+
+  def form_uids_of_use_case
+    DatapassUseCase.for_form(datapass_form_uid)&.form_uids || [datapass_form_uid]
+  end
+
+  def imported?
+    last_imported_at.present?
+  end
+
+  private
+
+  def editor_serves_api
+    errors.add(:api, :not_served) if editor && !editor.serves_api?(api)
+  end
+
+  def datapass_form_with_scopes
+    return if datapass_form_uid.blank? || errors.include?(:api)
+
+    errors.add(:datapass_form_uid, :unknown) if datapass_form&.scopes.blank?
+  end
+end

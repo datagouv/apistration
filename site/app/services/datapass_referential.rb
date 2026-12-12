@@ -9,7 +9,7 @@ class DatapassReferential
     end
   end
 
-  Form = Data.define(:uid, :scopes, :data) do
+  Form = Data.define(:uid, :name, :scopes, :data) do
     def editor_specific?
       data.key?('description')
     end
@@ -62,7 +62,7 @@ class DatapassReferential
     formulaires.map do |form|
       data = form['data'] || {}
 
-      Form.new(uid: form.fetch('uid'), scopes: data.fetch('scopes', nil).to_a.map(&:to_s), data: data.to_hash)
+      Form.new(uid: form.fetch('uid'), name: form['name'], scopes: data.fetch('scopes', nil).to_a.map(&:to_s), data: data.to_hash)
     end
   end
 
