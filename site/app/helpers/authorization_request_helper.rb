@@ -5,6 +5,10 @@ module AuthorizationRequestHelper
     end
   end
 
+  def authorization_request_raw_status_badge(authorization_request)
+    tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')
+  end
+
   private
 
   def authorization_request_status_color(authorization_request)

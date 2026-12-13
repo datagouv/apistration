@@ -32,6 +32,7 @@ Rails.application.routes.draw do
         resources :documents, only: %i[create show], controller: 'editor_delegation_documents'
       end
     end
+    resources :authorization_requests, only: %i[index show], path: 'habilitations'
     resources :provider_dashboards, only: %i[index show], path: 'providers' do
       member do
         get :global_section

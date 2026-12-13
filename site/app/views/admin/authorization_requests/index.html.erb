@@ -1,0 +1,36 @@
+<h1>Habilitations</h1>
+
+<%= search_form_for(@q, url: admin_authorization_requests_path, html: { method: :get, data: { turbo: false }, class: 'fr-mb-4w' }) do |f| %>
+  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
+    <div class="fr-col-8">
+      <div class="fr-input-group">
+        <%= f.label :external_id_or_siret_or_intitule_i_cont, 'Rechercher par numéro DataPass, SIRET ou intitulé', class: 'fr-label' %>
+        <%= f.search_field :external_id_or_siret_or_intitule_i_cont, class: 'fr-input' %>
+      </div>
+    </div>
+    <div class="fr-col-4">
+      <%= f.submit 'Rechercher', class: 'fr-btn' %>
+    </div>
+  </div>
+<% end %>
+
+<div class="fr-table fr-table--bordered">
+  <table>
+    <caption>Habilitations (<%= @authorization_requests.total_count %>)</caption>
+    <%= table_head('Intitulé', 'DataPass', 'SIRET', 'Statut', 'Demandeur', 'Créée le') %>
+    <tbody>
+      <% @authorization_requests.each do |authorization_request| %>
+        <tr id="<%= dom_id(authorization_request) %>">
+          <td><%= link_to authorization_request.intitule.presence || 'Sans intitulé', admin_authorization_request_path(authorization_request), class: 'fr-link' %></td>
+          <td><%= authorization_request.external_id.present? ? "##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %></td>
+          <td><%= authorization_request.siret %></td>
+          <td><%= authorization_request_raw_status_badge(authorization_request) %></td>
+          <td><%= authorization_request.demandeur&.email %></td>
+          <td><%= l(authorization_request.created_at.to_date) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= paginate @authorization_requests %>
