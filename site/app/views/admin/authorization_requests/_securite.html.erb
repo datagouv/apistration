@@ -1,0 +1,39 @@
+<%= form_with(model: security_settings, scope: :security_settings, url: admin_authorization_request_security_settings_path(authorization_request), method: :patch) do |f| %>
+  <h2 class="fr-h4">Plages IP autorisées de l'habilitation</h2>
+  <%= editor_profile_field(f, :text_area, :allowed_ips, 'IPs autorisées', hint: 'Une adresse IP ou une plage CIDR par ligne. Vide : appels acceptés depuis toute adresse.', value: Array(security_settings.allowed_ips).join("\n"), rows: 5) %>
+
+  <h2 class="fr-h4 fr-mt-6w">Limites de débit</h2>
+  <%= editor_profile_field(f, :number_field, :rate_limit_per_minute, 'Appels par minute', hint: 'Vide : limite par défaut.', min: 1) %>
+
+  <h3 class="fr-h6 fr-mt-4w">Limites par groupe d'endpoints</h3>
+  <% if security_settings.throttle_overrides.present? %>
+    <div class="fr-table fr-table--bordered">
+      <table id="throttle_overrides">
+        <caption class="fr-sr-only">Limites par groupe d'endpoints</caption>
+        <%= table_head('Groupe', 'Appels', 'Période (secondes)') %>
+        <tbody>
+          <% security_settings.throttle_overrides.each do |name, override| %>
+            <tr>
+              <td><code><%= name %></code></td>
+              <td><%= override['limit'] %></td>
+              <td><%= override['period'] %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p>Aucune limite par groupe.</p>
+  <% end %>
+
+  <h2 class="fr-h4 fr-mt-6w">Éditeurs délégués</h2>
+  <div class="fr-checkbox-group fr-mb-4w">
+    <%= f.check_box :accept_same_siren_recipients %>
+    <%= f.label :accept_same_siren_recipients, class: 'fr-label' do %>
+      Accepter les destinataires du même SIREN
+      <span class="fr-hint-text">Les éditeurs délégués peuvent appeler avec un destinataire (recipient) d'un autre établissement du même SIREN que l'habilitation.</span>
+    <% end %>
+  </div>
+
+  <%= f.submit 'Enregistrer', class: 'fr-btn' %>
+<% end %>

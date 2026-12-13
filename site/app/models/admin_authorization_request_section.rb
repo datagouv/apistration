@@ -1,7 +1,8 @@
 AdminAuthorizationRequestSection = Data.define(:key, :label) do
   def self.all
     [
-      new(key: 'informations', label: 'Informations')
+      new(key: 'informations', label: 'Informations'),
+      new(key: 'securite', label: 'Sécurité')
     ]
   end
 

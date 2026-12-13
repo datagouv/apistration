@@ -64,4 +64,114 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
     expect(page).to have_text("L'élément auquel vous essayez d'accéder est introuvable")
   end
+
+  describe 'security settings' do
+    let(:authorization_request) { create(:authorization_request, :with_demandeur, external_id: '46238', siret: '12000032800019') }
+
+    def within_security_tab(&)
+      within('#authorization-request-securite-panel', &)
+    end
+
+    def save_security_settings
+      within_security_tab { click_on 'Enregistrer' }
+    end
+
+    before { visit admin_authorization_request_path(authorization_request, onglet: 'securite') }
+
+    it 'restricts the habilitation to allowed IPs, traced in the admin journal' do
+      within_security_tab { fill_in 'IPs autorisées', with: "203.0.113.0/24\n198.51.100.5" }
+
+      expect { save_security_settings }.to change(AdminActivity, :count).by(1)
+
+      expect(authorization_request.reload.security_settings.allowed_ips).to contain_exactly('203.0.113.0/24', '198.51.100.5')
+      expect(AdminActivity.last).to have_attributes(name: 'authorization_request_security_settings_updated', admin:, entity: authorization_request)
+      expect(page).to have_current_path(admin_authorization_request_path(authorization_request, onglet: 'securite'))
+    end
+
+    it 'tells the CISRT which settings changed, before and after' do
+      within_security_tab do
+        fill_in 'IPs autorisées', with: '203.0.113.0/24'
+        fill_in 'Appels par minute', with: '120'
+      end
+
+      expect { save_security_settings }.to emit_security_event('access.authorization_request_security.changed').with(
+        actor: { email: admin.email, role: 'admin' },
+        target: { type: 'authorization_request', id: authorization_request.id, datapass_id: '46238' },
+        details: {
+          changed_settings: %w[allowed_ips rate_limit_per_minute],
+          before: { 'allowed_ips' => [], 'rate_limit_per_minute' => nil },
+          after: { 'allowed_ips' => ['203.0.113.0/24'], 'rate_limit_per_minute' => 120 }
+        }
+      )
+    end
+
+    it 'tells the CISRT nothing when no setting changes, while still journaling the save' do
+      expect { save_security_settings }.not_to emit_security_event('access.authorization_request_security.changed')
+
+      expect(AdminActivity.last).to have_attributes(name: 'authorization_request_security_settings_updated', entity: authorization_request)
+      expect(page).to have_css('.fr-alert--success')
+    end
+
+    it 'refuses an invalid IP and keeps the settings unchanged' do
+      within_security_tab { fill_in 'IPs autorisées', with: '203.0.113.0/24, not-an-ip' }
+
+      expect { save_security_settings }.not_to change(AdminActivity, :count)
+
+      expect(authorization_request.reload.security_settings).to be_nil
+      within_security_tab { expect(page).to have_css('.fr-error-text', text: 'not-an-ip') }
+    end
+
+    it 'refuses a per-minute limit that is not a whole number' do
+      within_security_tab { fill_in 'Appels par minute', with: '1.5' }
+      save_security_settings
+
+      expect(authorization_request.reload.security_settings).to be_nil
+    end
+
+    context 'when the habilitation has limits per group of endpoints' do
+      let(:authorization_request) do
+        create(:authorization_request, :with_demandeur, external_id: '94875').tap do |habilitation|
+          create(:authorization_request_security_settings, authorization_request: habilitation, throttle_overrides: { 'gip_mds' => { 'limit' => 100, 'period' => 60 } })
+        end
+      end
+
+      it 'shows them read only, and keeps them when the admin saves the other settings' do
+        within_security_tab do
+          expect(page).to have_css('#throttle_overrides tr', text: /gip_mds\s+100\s+60/)
+          expect(page).to have_no_field('throttle_overrides')
+          fill_in 'Appels par minute', with: '30'
+        end
+        save_security_settings
+
+        expect(authorization_request.reload.security_settings).to have_attributes(rate_limit_per_minute: 30, throttle_overrides: { 'gip_mds' => { 'limit' => 100, 'period' => 60 } })
+      end
+    end
+
+    context 'when a group limited on the habilitation was removed from siade' do
+      let(:authorization_request) do
+        create(:authorization_request, :with_demandeur, external_id: '94875').tap do |habilitation|
+          create(:authorization_request_security_settings, authorization_request: habilitation)
+            .update_column(:throttle_overrides, { 'retired_group' => { 'limit' => 100, 'period' => 60 } })
+        end
+      end
+
+      it 'still lets the admin restrict its IPs during an incident' do
+        within_security_tab { fill_in 'IPs autorisées', with: '203.0.113.0/24' }
+        save_security_settings
+
+        expect(authorization_request.reload.security_settings.allowed_ips).to eq(['203.0.113.0/24'])
+      end
+    end
+
+    it 'says when the habilitation has no limit per group of endpoints' do
+      within_security_tab { expect(page).to have_text('Aucune limite par groupe.') }
+    end
+
+    it 'lets delegated editors call for establishments of the same SIREN' do
+      within_security_tab { check 'Accepter les destinataires du même SIREN' }
+      save_security_settings
+
+      expect(authorization_request.reload.security_settings.accept_same_siren_recipients).to be true
+    end
+  end
 end

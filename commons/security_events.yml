@@ -210,6 +210,15 @@ events:
     details: [changed_settings, before, after]
     since: 2026-11
 
+  access.authorization_request_security.changed:
+    criticality: critical
+    services: [site]
+    description: Un admin modifie les réglages de sécurité d'une habilitation. allowed_ips sont les plages d'IP autorisées pour ses tokens, rate_limit_per_minute sa limite d'appels par minute (null pour la limite par défaut), accept_same_siren_recipients l'acceptation des destinataires du même SIREN pour ses éditeurs délégués. changed_settings liste les réglages modifiés, before et after leurs valeurs avant et après
+    actor_types: [admin]
+    target_type: authorization_request
+    details: [changed_settings, before, after]
+    since: 2026-12
+
   token.editor_token.rotated:
     criticality: notable
     services: [site]
