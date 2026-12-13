@@ -49,13 +49,7 @@
             <%= rehash[0..10] %>...<%= rehash[-30..] %>
           </td>
           <td class="token-status">
-            <% if token.active? && !token.blacklisted_later?%>
-              <span class="fr-badge fr-badge--success">Actif</span>
-            <% elsif token.blacklisted_later? %>
-              <span class="fr-badge fr-badge--warning">Banni à partir du <%= token.blacklisted_at.to_date %></span>
-            <% else %>
-              <span class="fr-badge fr-badge--error">Inactif</span>
-            <% end %>
+            <%= render('admin/tokens/status', token:) %>
           </td>
           <td class="token-actions">
             <% if token.active? && !token.blacklisted_later? %>

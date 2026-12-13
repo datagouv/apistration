@@ -1,0 +1,7 @@
+<% if token.active? && !token.blacklisted_later? %>
+  <span class="fr-badge fr-badge--success">Actif</span>
+<% elsif token.blacklisted_later? %>
+  <span class="fr-badge fr-badge--warning">Banni à partir du <%= token.blacklisted_at.to_date %></span>
+<% else %>
+  <span class="fr-badge fr-badge--error">Inactif</span>
+<% end %>
