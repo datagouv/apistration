@@ -1,9 +1,9 @@
 class APIParticulier::FacilitatorsController < APIParticulierController
   ACCESS_SESSION_KEY = :api_particulier_facilitators_access
-  LISTED_STATUSES = %w[validated revoked changes_requested submitted draft].freeze
+  LISTED_STATUSES = %w[validated revoked changes_requested submitted].freeze
   STATUS_FILTERS = {
     'validated' => %w[validated],
-    'validated_or_in_progress' => %w[validated changes_requested submitted draft]
+    'validated_or_in_progress' => %w[validated changes_requested submitted]
   }.freeze
 
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { render_password_form(:too_many_requests, :too_many_attempts) }

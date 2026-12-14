@@ -3,8 +3,7 @@ module FacilitatorsHelper
     'validated' => 'validated',
     'revoked' => 'revoked',
     'changes_requested' => 'in_progress',
-    'submitted' => 'in_progress',
-    'draft' => 'in_progress'
+    'submitted' => 'in_progress'
   }.freeze
 
   FACILITATOR_STATUS_BADGE_VARIANTS = {
