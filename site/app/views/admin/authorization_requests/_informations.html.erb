@@ -1,0 +1,105 @@
+<h2 class="fr-h4">Demande</h2>
+<dl class="fr-mb-4w">
+  <dt class="fr-text--bold fr-mb-0">SIRET</dt>
+  <dd class="fr-mb-2w">
+    <% if authorization_request.siret.present? %>
+      <%= external_link_to authorization_request.siret, "https://annuaire-entreprises.data.gouv.fr/etablissement/#{authorization_request.siret}", class: 'fr-link' %>
+      <% if authorization_request.organization %>
+        · <%= authorization_request.organization.denomination %>
+      <% end %>
+    <% end %>
+  </dd>
+  <dt class="fr-text--bold fr-mb-0">Démarche</dt>
+  <dd class="fr-mb-2w"><%= authorization_request.demarche.presence || '-' %></dd>
+  <dt class="fr-text--bold fr-mb-0">Description</dt>
+  <dd class="fr-mb-2w"><%= authorization_request.description.presence || '-' %></dd>
+  <% if authorization_request.previous_external_id.present? %>
+    <dt class="fr-text--bold fr-mb-0">Demande DataPass précédente</dt>
+    <dd class="fr-mb-2w">#<%= authorization_request.previous_external_id %></dd>
+  <% end %>
+  <% {
+    'Créée le' => authorization_request.created_at,
+    'Première soumission' => authorization_request.first_submitted_at,
+    'Validée le' => authorization_request.validated_at,
+    'Dernière mise à jour DataPass' => authorization_request.last_update
+  }.each do |label, date| %>
+    <dt class="fr-text--bold fr-mb-0"><%= label %></dt>
+    <dd class="fr-mb-2w"><%= date ? l(date, format: :long) : '-' %></dd>
+  <% end %>
+</dl>
+
+<h2 class="fr-h4">Scopes</h2>
+<% if authorization_request.scopes.present? %>
+  <ul class="fr-tags-group fr-mb-4w">
+    <% authorization_request.scopes.each do |scope| %>
+      <li><p class="fr-tag fr-tag--sm"><%= scope %></p></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="fr-mb-4w">Aucun scope.</p>
+<% end %>
+
+<h2 class="fr-h4">Contacts</h2>
+<% roles = authorization_request.user_authorization_request_roles.includes(:user).order(:role) %>
+<% if roles.empty? %>
+  <p class="fr-mb-4w">Aucun contact.</p>
+<% else %>
+<div class="fr-table fr-table--bordered">
+  <table>
+    <caption class="fr-sr-only">Contacts</caption>
+    <%= table_head('Rôle', 'Nom', 'Email') %>
+    <tbody>
+      <% roles.each do |role| %>
+        <tr id="<%= dom_id(role) %>">
+          <td><%= admin_authorization_request_role_label(role.role) %></td>
+          <td><%= role.user.full_name %></td>
+          <td><%= link_to role.user.email, admin_users_path(q: { email_or_authorization_requests_siret_or_authorization_requests_external_id_eq: role.user.email }), class: 'fr-link' %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% end %>
+
+<h2 class="fr-h4">Jetons</h2>
+<% tokens = authorization_request.tokens.order(created_at: :desc) %>
+<% if tokens.empty? %>
+  <p class="fr-mb-4w">Aucun jeton.</p>
+<% else %>
+<div class="fr-table fr-table--bordered">
+  <table>
+    <caption class="fr-sr-only">Jetons</caption>
+    <%= table_head('ID', 'Nom', 'Créé le', "Expire le", 'Statut') %>
+    <tbody>
+      <% tokens.each do |token| %>
+        <tr id="<%= dom_id(token) %>">
+          <td><code><%= token.id %></code></td>
+          <td><%= token.name %></td>
+          <td><%= l(token.created_at.to_date) %></td>
+          <td><%= friendly_date_from_timestamp(token.exp) %></td>
+          <td><%= render('admin/tokens/status', token:) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% end %>
+
+<h2 class="fr-h4">Éditeurs délégués</h2>
+<% delegations = authorization_request.editor_delegations.includes(:editor).order(created_at: :desc) %>
+<% if delegations.any? %>
+  <ul class="fr-mb-4w">
+    <% delegations.each do |delegation| %>
+      <li id="<%= dom_id(delegation) %>">
+        <%= link_to delegation.editor.name, admin_editor_path(delegation.editor), class: 'fr-link' %>
+        <% if delegation.revoked_at %>
+          · révoquée le <%= l(delegation.revoked_at.to_date) %>
+        <% else %>
+          · active depuis le <%= l(delegation.created_at.to_date) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="fr-mb-4w">Aucune délégation.</p>
+<% end %>

@@ -85,9 +85,9 @@
                 <% user.authorization_requests.where(api: namespace).each do |authorization_request| %>
                   <li>
                     <% if authorization_request.external_id.present? %>
-                      <%= external_link_to "DataPass ##{authorization_request.external_id}", datapass_authorization_request_url(authorization_request) %>
+                      <%= link_to "DataPass ##{authorization_request.external_id}", admin_authorization_request_path(authorization_request) %>
                     <% else %>
-                      <%= authorization_request.intitule %> (<%= t('shared.links.not_on_datapass_yet') %>)
+                      <%= link_to "#{authorization_request.intitule} (#{t('shared.links.not_on_datapass_yet')})", admin_authorization_request_path(authorization_request) %>
                     <% end %>
                   </li>
                 <% end %>

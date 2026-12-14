@@ -1,0 +1,20 @@
+<div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
+  <div class="fr-col">
+    <%= authorization_request_raw_status_badge(@authorization_request) %>
+    <h1 class="fr-mb-0"><%= @authorization_request.intitule %></h1>
+    <p class="fr-text--sm fr-mb-0">
+      <% if @authorization_request.external_id.present? %>
+        <%= external_link_to "DataPass ##{@authorization_request.external_id}", datapass_authorization_request_url(@authorization_request), class: 'fr-link fr-link--sm' %>
+      <% else %>
+        <%= t('shared.links.not_on_datapass_yet') %>
+      <% end %>
+      · API <%= @authorization_request.api.capitalize %>
+    </p>
+  </div>
+</div>
+
+<%= render 'shared/permalink_tabs',
+  dom_prefix: 'authorization-request',
+  aria_label: 'Fiche habilitation',
+  tabs: AdminAuthorizationRequestSection.all.map { |section| section.tab(authorization_request: @authorization_request, security_settings: @security_settings) },
+  selected_key: @section.key %>

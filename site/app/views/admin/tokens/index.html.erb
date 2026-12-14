@@ -41,7 +41,9 @@
           </td>
           <td class="token-datapass">
             <% if token.authorization_request.external_id %>
-              <%= external_link_to "DataPass ##{token.authorization_request.external_id}", datapass_authorization_request_url(token.authorization_request) %>
+              <%= link_to "DataPass ##{token.authorization_request.external_id}", admin_authorization_request_path(token.authorization_request) %>
+            <% else %>
+              <%= link_to "#{token.authorization_request.intitule} (#{t('shared.links.not_on_datapass_yet')})", admin_authorization_request_path(token.authorization_request) %>
             <% end %>
           </td>
           <td class="token-rehash">
@@ -49,13 +51,7 @@
             <%= rehash[0..10] %>...<%= rehash[-30..] %>
           </td>
           <td class="token-status">
-            <% if token.active? && !token.blacklisted_later?%>
-              <span class="fr-badge fr-badge--success">Actif</span>
-            <% elsif token.blacklisted_later? %>
-              <span class="fr-badge fr-badge--warning">Banni à partir du <%= token.blacklisted_at.to_date %></span>
-            <% else %>
-              <span class="fr-badge fr-badge--error">Inactif</span>
-            <% end %>
+            <%= render('admin/tokens/status', token:) %>
           </td>
           <td class="token-actions">
             <% if token.active? && !token.blacklisted_later? %>

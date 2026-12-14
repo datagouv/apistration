@@ -44,47 +44,20 @@
       <div class="fr-header__menu-links"></div>
       <nav class="fr-nav" id="navigation-header-menu" aria-label="Menu principal">
         <ul class="fr-nav__list">
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_users_path %>" target="_self" >
-              Utilisateurs
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_editors_path %>" target="_self" >
-              Éditeurs
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_provider_dashboards_path %>" target="_self" >
-              Fournisseurs
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_audit_notifications_path %>" target="_self" >
-              Notifications d'audit
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_api_requests_path %>" target="_self" >
-              Requêtes API
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_admin_activities_path %>" target="_self" >
-              Journal
-            </a>
-          </li>
-
-          <li class="fr-nav__item">
-            <a class="fr-nav__link center" href="<%= admin_facilitators_path %>" target="_self" >
-              Facilitateurs
-            </a>
-          </li>
+          <% {
+            'Utilisateurs' => admin_users_path,
+            'Habilitations' => admin_authorization_requests_path,
+            'Éditeurs' => admin_editors_path,
+            'Fournisseurs' => admin_provider_dashboards_path,
+            "Notifications d'audit" => admin_audit_notifications_path,
+            'Requêtes API' => admin_api_requests_path,
+            'Journal' => admin_admin_activities_path,
+            'Facilitateurs' => admin_facilitators_path
+          }.each do |label, path| %>
+            <li class="fr-nav__item">
+              <a class="fr-nav__link center" href="<%= path %>" target="_self"><%= label %></a>
+            </li>
+          <% end %>
         </ul>
       </nav>
     </div>

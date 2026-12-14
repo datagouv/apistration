@@ -1,0 +1,19 @@
+<div class="fr-tabs fr-mt-4w" data-controller="permalink-tabs" data-permalink-tabs-param-value="onglet">
+  <ul class="fr-tabs__list" role="tablist" aria-label="<%= aria_label %>">
+    <% tabs.each do |tab| %>
+      <li role="presentation">
+        <button id="<%= dom_prefix %>-<%= tab.key %>" class="fr-tabs__tab" tabindex="<%= tab.key == selected_key ? '0' : '-1' %>" role="tab" aria-selected="<%= tab.key == selected_key %>" aria-controls="<%= dom_prefix %>-<%= tab.key %>-panel" data-tab-key="<%= tab.key %>" data-action="click->permalink-tabs#select">
+          <%= tab.label %>
+          <% if tab.gaps.positive? %>
+            <span class="fr-badge fr-badge--sm fr-badge--warning fr-badge--no-icon fr-ml-1w"><%= tab.gaps %><span class="fr-sr-only"> à compléter</span></span>
+          <% end %>
+        </button>
+      </li>
+    <% end %>
+  </ul>
+  <% tabs.each do |tab| %>
+    <div id="<%= dom_prefix %>-<%= tab.key %>-panel" class="fr-tabs__panel <%= 'fr-tabs__panel--selected' if tab.key == selected_key %>" role="tabpanel" aria-labelledby="<%= dom_prefix %>-<%= tab.key %>" tabindex="0">
+      <%= render tab.partial, **tab.locals %>
+    </div>
+  <% end %>
+</div>
