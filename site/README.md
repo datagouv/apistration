@@ -8,7 +8,7 @@
 
 - ruby 4.0.10
 - redis-server >= 6
-- postgresql >= 9
+- postgresql >= 15 (strong_migrations refuse de migrer en dessous)
 
 ## Install
 
