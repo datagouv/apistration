@@ -34,6 +34,7 @@ Rails.application.routes.draw do
     end
     resources :authorization_requests, only: %i[index show], path: 'habilitations' do
       resource :security_settings, only: %i[update], controller: 'authorization_request_security_settings'
+      resource :traffic, only: %i[show], controller: 'authorization_request_traffic', path: 'trafic'
     end
     resources :provider_dashboards, only: %i[index show], path: 'providers' do
       member do

@@ -1,0 +1,31 @@
+<% allowed_ips = Array(authorization_request.security_settings&.allowed_ips) %>
+<h2 class="fr-h4">Adresses IP (<%= window.label %>)</h2>
+<% if rows.empty? %>
+  <p>Aucune requête sur cette période.</p>
+<% else %>
+  <% if rows.first['distinct_total'].to_i > rows.size %>
+    <p class="fr-text--sm"><%= rows.size %> adresses les plus actives affichées sur <%= number_with_delimiter(rows.first['distinct_total']) %>.</p>
+  <% end %>
+  <div class="fr-table fr-table--bordered">
+    <table>
+      <caption class="fr-sr-only">Adresses IP d'appel, de la plus active à la moins active</caption>
+      <%= table_head('Adresse IP', 'Requêtes', 'Refus (401/403)', 'Première vue', 'Dernière vue', 'Signaux') %>
+      <tbody>
+        <% rows.each do |row| %>
+          <tr>
+            <td><code><%= row['ip'].presence || 'inconnue' %></code></td>
+            <td><%= number_with_delimiter(row['total']) %></td>
+            <td><%= number_with_delimiter(row['denied']) %></td>
+            <td><%= row['first_seen'] %></td>
+            <td><%= row['last_seen'] %></td>
+            <td>
+              <% traffic_ip_signals(row, allowed_ips:, window:).each do |signal| %>
+                <p class="fr-badge fr-badge--sm fr-badge--warning fr-mb-1v"><%= signal %></p>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
