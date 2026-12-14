@@ -49,7 +49,7 @@ gem 'aws-sdk-s3'
 gem 'interactor'
 
 
-gem 'jwt', '~> 3.3'
+gem 'jwt', '~> 3.4'
 gem 'jwe'
 
 gem 'sentry-ruby'
