@@ -1,0 +1,14 @@
+<% content_for :page_title, "#{@editor.name} – Campagne #{@campaign.datapass_form_name}" %>
+<%= link_to 'Retour à la fiche éditeur', admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w">Campagne <%= @campaign.datapass_form_name %></h1>
+<p class="fr-text--lead">Éditeur : <strong><%= @editor.name %></strong></p>
+
+<%= render 'admin/editor_delegation_campaigns/settings', campaign: @campaign %>
+
+<%= render 'admin/editor_delegation_campaigns/import_form', editor: @editor, campaign: @campaign %>
+<% if @campaign.imported? && @campaign.cadre_juridique_document_required %>
+  <%= render 'admin/editor_delegation_campaigns/documents_form', editor: @editor, campaign: @campaign %>
+<% end %>
+
+<%= render 'admin/editor_delegation_campaigns/establishments', editor: @editor, campaign: @campaign, overview: @overview %>

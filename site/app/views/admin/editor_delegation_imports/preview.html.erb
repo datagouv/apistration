@@ -1,0 +1,46 @@
+<%= render 'admin/editor_delegation_campaigns/page_header', editor: @editor, campaign: @campaign, title: "Aperçu de l'import" %>
+<p>Rien n'est créé avant la confirmation.</p>
+
+<% if @analysis.error %>
+  <div class="fr-alert fr-alert--error fr-mb-4w" id="import-error">
+    <h2 class="fr-alert__title">Fichier refusé</h2>
+    <p><%= @analysis.error %></p>
+  </div>
+  <%= link_to 'Corriger le fichier et recommencer', admin_editor_delegation_campaign_path(@editor, @campaign, anchor: 'import'), class: 'fr-btn fr-btn--secondary' %>
+<% else %>
+  <% counts = @analysis.counts %>
+  <ul id="import-summary">
+    <% EditorDelegationImport::Analysis::STATUSES.each do |status| %>
+      <li><%= t(status, scope: 'editor_delegation_import.statuses') %> : <strong><%= counts[status] %></strong></li>
+    <% end %>
+    <li>SIRET de la campagne absents du fichier, conservés : <strong><%= @analysis.absent_requests.size %></strong></li>
+  </ul>
+
+  <h2 class="fr-h5">Lots par email du demandeur</h2>
+  <p id="import-batches">
+    <% if @analysis.batch_sizes.empty? %>
+      Aucun lot.
+    <% else %>
+      <%= safe_join(@analysis.batch_sizes.map { |size, count| "#{pluralize(count, 'lot', plural: 'lots')} de #{pluralize(size, 'établissement', plural: 'établissements')}" }, ', ') %>
+    <% end %>
+  </p>
+
+  <%= form_with(url: admin_editor_delegation_campaign_import_path(@editor, @campaign)) do |f| %>
+    <%= f.hidden_field :signed_file_id, value: @signed_file_id %>
+    <ul class="fr-btns-group fr-btns-group--inline-md">
+      <li><%= f.submit 'Confirmer l’import', class: 'fr-btn' %></li>
+      <li><%= link_to 'Annuler', admin_editor_delegation_campaign_path(@editor, @campaign), class: 'fr-btn fr-btn--secondary' %></li>
+    </ul>
+  <% end %>
+
+  <% if @analysis.absent_requests.any? %>
+    <h2 class="fr-h5">SIRET absents du fichier</h2>
+    <p id="import-absent"><%= safe_join(@analysis.absent_requests.map { |request| tag.code(request.siret) }, ', ') %></p>
+  <% end %>
+
+  <% problems = @analysis.rows.reject(&:importable?) %>
+  <% if problems.any? %>
+    <%= render 'admin/editor_delegation_imports/rows', rows: problems, caption: 'Lignes écartées' %>
+  <% end %>
+  <%= render 'admin/editor_delegation_imports/rows', rows: @analysis.importable_rows, caption: 'Lignes importées' %>
+<% end %>

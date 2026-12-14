@@ -4,4 +4,9 @@
   </div>
 </div>
 
-<%= render 'shared/editor_profile/tabs', editor: @editor, current_section: @section, admin: true %>
+<%= render 'shared/editor_profile/tabs',
+  editor: @editor,
+  current_section: @section,
+  admin: true,
+  extra_tabs: [editor_delegation_campaigns_tab(@editor)],
+  selected_key: editor_delegation_campaigns_tab_selected? ? EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB : @section.key %>

@@ -1,0 +1,67 @@
+<% rows = overview.rows %>
+<section class="fr-mb-6w" id="establishments">
+  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
+    <div class="fr-col">
+      <h2 class="fr-h4 fr-mb-0">Établissements (<%= rows.size %>)</h2>
+    </div>
+    <% if rows.any? %>
+      <div class="fr-col-auto">
+        <%= link_to 'Exporter en CSV', admin_editor_delegation_campaign_path(editor, campaign, format: :csv), class: 'fr-btn fr-btn--secondary fr-icon-download-line fr-btn--icon-left' %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if rows.empty? %>
+    <p class="fr-mt-2w">Aucun établissement importé.</p>
+  <% else %>
+    <p class="fr-mt-2w" id="establishments-summary">
+      Prêts pour la signature : <strong><%= overview.complete_count %></strong>.
+      <% overview.missing_counts.each do |requirement, count| %>
+        Sans <%= t(requirement, scope: 'editor_delegation_campaigns.missing') %> : <strong><%= count %></strong>.
+      <% end %>
+      <% if editor.tokens.active.exists? %>
+        Le jeton éditeur fonctionne déjà pour chacun d'eux.
+      <% end %>
+    </p>
+    <% unless editor.tokens.active.exists? %>
+      <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w" id="establishments-no-token">
+        <p>L'éditeur n'a aucun jeton actif : il ne peut pas encore appeler l'API pour ces établissements.</p>
+      </div>
+    <% end %>
+    <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['SIRET', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature'] } do %>
+      <% rows.each do |row| %>
+        <% request = row.request %>
+        <tr id="<%= dom_id(request) %>">
+          <td><code><%= request.siret %></code></td>
+          <td><%= request.contact_email %></td>
+          <td>
+            <%= t(request.status, scope: 'editor_delegation_campaigns.request_status') %>
+            <% if row.absent_from_last_import %>
+              <p class="fr-badge fr-badge--sm fr-badge--warning fr-mt-1v">Absent du dernier fichier</p>
+            <% end %>
+          </td>
+          <td>
+            <% if request.cadre_juridique_documents.any? %>
+              <ul class="fr-mb-0">
+                <% request.cadre_juridique_documents.each do |document| %>
+                  <li><%= external_link_to document.filename.to_s, admin_editor_delegation_campaign_document_path(editor, campaign, document) %></li>
+                <% end %>
+              </ul>
+            <% else %>
+              –
+            <% end %>
+          </td>
+          <td>
+            <% if row.missing.any? %>
+              <ul class="fr-badges-group">
+                <% row.missing.each do |requirement| %>
+                  <li><p class="fr-badge fr-badge--sm fr-badge--error fr-badge--no-icon"><%= t(requirement, scope: 'editor_delegation_campaigns.missing') %></p></li>
+                <% end %>
+              </ul>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>

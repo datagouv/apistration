@@ -4,5 +4,6 @@ class EditorDelegation::Grant < ApplicationOrganizer
   end
 
   organize EditorDelegation::Create,
-    EditorDelegation::TrackGrant
+    EditorDelegation::TrackGrant,
+    EditorDelegation::CloseSupersededImportDrafts
 end

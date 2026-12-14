@@ -1,0 +1,23 @@
+<% technical_contact = campaign.editor_technical_contact %>
+<dl class="fr-mb-4w">
+  <dt class="fr-text--bold">API</dt>
+  <dd>API <%= campaign.api.capitalize %></dd>
+  <dt class="fr-text--bold">Formulaire DataPass</dt>
+  <dd><%= campaign.datapass_form_name %> (<code><%= campaign.datapass_form_uid %></code>)</dd>
+  <dt class="fr-text--bold">Cadre juridique</dt>
+  <dd><%= external_link_to campaign.cadre_juridique_url, campaign.cadre_juridique_url %></dd>
+  <dt class="fr-text--bold">« Cadre juridique document »</dt>
+  <dd><%= campaign.cadre_juridique_document_required ? 'Requis pour chaque établissement' : 'Non requis' %></dd>
+  <dt class="fr-text--bold">Contact technique</dt>
+  <dd>
+    <% if !campaign.technical_contact_from_editor %>
+      Pris dans le fichier
+    <% elsif technical_contact.datapass_data.empty? %>
+      Pris sur l'éditeur, qui n'a pas de contact technique avec un email
+    <% else %>
+      Pris sur l'éditeur : <%= technical_contact.datapass_data['contact_technique_email'] %><%= ' (faux numéro de téléphone)' if technical_contact.fake_phone_number? %>
+    <% end %>
+  </dd>
+  <dt class="fr-text--bold">DPO et contact métier</dt>
+  <dd>Pris dans le fichier quand il les donne</dd>
+</dl>

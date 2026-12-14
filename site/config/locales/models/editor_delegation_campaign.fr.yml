@@ -1,0 +1,23 @@
+fr:
+  activerecord:
+    attributes:
+      editor_delegation_campaign:
+        api: "API"
+        datapass_form_uid: "Formulaire DataPass"
+        cadre_juridique_url: "URL du cadre juridique"
+        cadre_juridique_document_required: "« Cadre juridique document » requis pour chaque établissement"
+        technical_contact_from_editor: "Contact technique pris sur l'éditeur"
+      editor_delegation_request:
+        siret: "SIRET"
+        contact_email: "Email du demandeur"
+    errors:
+      models:
+        editor_delegation_campaign:
+          attributes:
+            api:
+              not_served: "n'est pas proposée par cet éditeur"
+            datapass_form_uid:
+              unknown: "introuvable sur DataPass ou sans données cochées"
+              taken: "a déjà une campagne pour cet éditeur"
+            cadre_juridique_url:
+              invalid: "doit être une adresse web commençant par https://"

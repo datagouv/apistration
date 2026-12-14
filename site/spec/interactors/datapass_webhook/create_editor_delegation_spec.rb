@@ -51,4 +51,46 @@ RSpec.describe DatapassWebhook::CreateEditorDelegation do
       expect { result }.not_to emit_security_event('delegation.editor.granted')
     end
   end
+
+  context 'when the editor already holds an imported draft for the same SIRET and API' do
+    let(:campaign) { create(:editor_delegation_campaign, editor:, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics') }
+    let!(:import) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: authorization_request.siret) }
+    let!(:imported_delegation) { create(:editor_delegation, editor:, authorization_request: import.authorization_request, created_via: 'editor_delegation_import') }
+    let!(:other_api_import) { create(:editor_delegation_request, editor_delegation_campaign: create(:editor_delegation_campaign, editor:), siret: authorization_request.siret) }
+    let!(:other_api_delegation) { create(:editor_delegation, editor:, authorization_request: other_api_import.authorization_request) }
+
+    it 'ends the delegation of the draft and marks it replaced, so the editor keeps a single delegation for that SIRET and API' do
+      result
+
+      expect(import.reload).to be_superseded
+      expect(imported_delegation.reload.revoked_at).to be_present
+      expect(EditorDelegation.active.joins(:authorization_request).where(editor:, authorization_requests: { siret: authorization_request.siret, api: 'entreprise' })).to eq([result.delegation])
+    end
+
+    it 'leaves the imported draft of another API untouched' do
+      result
+
+      expect(other_api_import.reload).not_to be_superseded
+      expect(other_api_delegation.reload.revoked_at).to be_nil
+    end
+
+    it 'emits the end of the imported delegation' do
+      expect { result }.to emit_security_event('delegation.editor.revoked').with(
+        details: { source: 'import_superseded', editor_id: editor.id }
+      )
+    end
+  end
+
+  context 'when another editor holds an imported draft for the same SIRET' do
+    let(:other_editor) { create(:editor, name: 'Other editor') }
+    let!(:import) { create(:editor_delegation_request, editor_delegation_campaign: create(:editor_delegation_campaign, editor: other_editor, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics'), siret: authorization_request.siret) }
+    let!(:imported_delegation) { create(:editor_delegation, editor: other_editor, authorization_request: import.authorization_request) }
+
+    it 'leaves that draft and its delegation untouched' do
+      result
+
+      expect(import.reload).not_to be_superseded
+      expect(imported_delegation.reload.revoked_at).to be_nil
+    end
+  end
 end

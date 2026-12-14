@@ -1,0 +1,24 @@
+<% campaigns = editor.delegation_campaigns.order(:created_at).to_a %>
+<section id="delegation-campaigns">
+  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--middle">
+    <div class="fr-col">
+      <h2 class="fr-h4 fr-mb-0">Campagnes de délégations</h2>
+    </div>
+    <div class="fr-col-auto">
+      <%= link_to 'Créer une campagne', new_admin_editor_delegation_campaign_path(editor), class: 'fr-btn fr-btn--secondary fr-icon-add-line fr-btn--icon-left' %>
+    </div>
+  </div>
+  <p class="fr-text--sm fr-mt-2w">Import en masse des clients de l'éditeur pour un formulaire DataPass : chaque établissement reçoit une demande en brouillon déléguée à l'éditeur, qui peut appeler l'API pour lui dès l'import.</p>
+  <% if campaigns.any? %>
+    <ul>
+      <% campaigns.each do |campaign| %>
+        <li>
+          <%= link_to "#{campaign.datapass_form_name} (API #{campaign.api.capitalize})", admin_editor_delegation_campaign_path(editor, campaign) %>
+          – <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Aucune campagne.</p>
+  <% end %>
+</section>

@@ -1,5 +1,13 @@
 fr:
   formatters:
+    editor_delegation_campaign_csv:
+      headers:
+        siret: siret
+        contact_email: contact_email
+        statut: statut
+        absent_du_dernier_import: absent_du_dernier_import
+        documents: documents
+        manquant: manquant
     provider:
       consumers_csv:
         headers:

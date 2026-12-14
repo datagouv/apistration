@@ -1,0 +1,38 @@
+<% content_for :page_title, "#{@editor.name} – Nouvelle campagne de délégations" %>
+<%= link_to 'Retour à la fiche éditeur', admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w">Nouvelle campagne de délégations</h1>
+<p class="fr-text--lead">
+  Éditeur : <strong><%= @editor.name %></strong>
+</p>
+<p>Chaque établissement importé dans la campagne reçoit une demande en brouillon pour ce formulaire DataPass, déléguée à l'éditeur : son jeton éditeur fonctionne pour cet établissement dès l'import, avant la signature.</p>
+
+<%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor)) do |f| %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_select(f, :api, 'API', editor_delegation_campaign_api_options(@editor)) %>
+  <% end %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_input_group(f, :datapass_form_uid, 'Formulaire DataPass', hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande') do %>
+      <%= f.select :datapass_form_uid, grouped_options_for_select(editor_delegation_campaign_form_options(@editor), @campaign.datapass_form_uid), { include_blank: true }, class: 'fr-select' %>
+    <% end %>
+  <% end %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass', placeholder: 'https://') %>
+  <% end %>
+
+  <fieldset class="fr-fieldset">
+    <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Réglages</legend>
+    <div class="fr-fieldset__element">
+      <%= editor_profile_checkbox(f, :cadre_juridique_document_required, '« Cadre juridique document » requis pour chaque établissement (par exemple la convention d’une crèche) ; inutile quand le cadre est un texte de loi') %>
+    </div>
+    <div class="fr-fieldset__element">
+      <%= editor_profile_checkbox(f, :technical_contact_from_editor, 'Contact technique pris sur l’éditeur, sauf quand le fichier en donne un pour l’établissement') %>
+    </div>
+  </fieldset>
+  <p class="fr-text--sm">Le DPO et le contact métier sont repris du fichier importé quand il les donne.</p>
+
+  <ul class="fr-btns-group fr-btns-group--inline-md">
+    <li><%= f.submit 'Créer la campagne', class: 'fr-btn' %></li>
+    <li><%= link_to 'Annuler', admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB), class: 'fr-btn fr-btn--secondary' %></li>
+  </ul>
+<% end %>

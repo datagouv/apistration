@@ -1,0 +1,20 @@
+<section class="fr-mb-6w" id="import">
+  <h2 class="fr-h4"><%= campaign.imported? ? 'Réimporter le fichier des établissements' : 'Importer le fichier des établissements' %></h2>
+  <p class="fr-text--sm">
+    CSV normalisé, une ligne par établissement : colonnes <code>siret</code> et <code>contact_email</code> (le signataire, qui regroupe les établissements en lots), et au choix <code>delegue_protection_donnees_*</code>, <code>contact_metier_*</code>, <code>contact_technique_*</code> (<code>family_name</code>, <code>given_name</code>, <code>email</code>, <code>phone_number</code>, <code>job_title</code>).
+    <% if campaign.imported? %>
+      Un réimport met à jour les contacts des demandes pas encore soumises ; un SIRET absent du nouveau fichier est signalé, jamais supprimé.
+    <% end %>
+    Un aperçu s'affiche avant toute création.
+  </p>
+  <%= form_with(url: preview_admin_editor_delegation_campaign_import_path(editor, campaign), multipart: true, data: { turbo: false }) do |f| %>
+    <div class="fr-upload-group fr-mb-3w">
+      <%= f.label :file, class: 'fr-label' do %>
+        Fichier CSV
+        <span class="fr-hint-text">Séparateur virgule ou point-virgule, UTF-8 ou export Excel.</span>
+      <% end %>
+      <%= f.file_field :file, accept: '.csv,text/csv', required: true, class: 'fr-upload' %>
+    </div>
+    <%= f.submit 'Voir l’aperçu', class: 'fr-btn fr-btn--secondary' %>
+  <% end %>
+</section>

@@ -1,0 +1,33 @@
+class EditorDelegationCampaignCsvFormatter < CsvFormatter
+  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents manquant].freeze
+
+  private
+
+  def columns
+    COLUMNS.index_with { |column| method(column) }
+  end
+
+  def siret(row)
+    row.request.siret
+  end
+
+  def contact_email(row)
+    row.request.contact_email
+  end
+
+  def statut(row)
+    I18n.t(row.request.status, scope: 'editor_delegation_campaigns.request_status').downcase
+  end
+
+  def absent_du_dernier_import(row)
+    row.absent_from_last_import ? 'oui' : 'non'
+  end
+
+  def documents(row)
+    row.request.cadre_juridique_documents.size
+  end
+
+  def manquant(row)
+    row.missing.map { |requirement| I18n.t(requirement, scope: 'editor_delegation_campaigns.missing') }.join(', ')
+  end
+end

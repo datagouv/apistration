@@ -22,4 +22,21 @@ RSpec.describe EditorDelegation::Grant, type: :organizer do
       expect { grant }.not_to emit_security_event('delegation.editor.granted')
     end
   end
+
+  context 'when the editor holds an imported draft for the same SIRET and API' do
+    let(:campaign) { create(:editor_delegation_campaign, editor:, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics') }
+    let!(:import) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: authorization_request.siret) }
+    let!(:imported_delegation) { create(:editor_delegation, editor:, authorization_request: import.authorization_request, created_via: 'editor_delegation_import') }
+
+    it 'ends the delegation of the draft and marks it replaced, attributed to the applicant' do
+      expect { grant }.to emit_security_event('delegation.editor.revoked').with(
+        actor: { email: applicant.email, role: 'user' },
+        details: { source: 'import_superseded', editor_id: editor.id }
+      )
+
+      expect(import.reload).to be_superseded
+      expect(imported_delegation.reload.revoked_at).to be_present
+      expect(grant.delegation.reload.revoked_at).to be_nil
+    end
+  end
 end
