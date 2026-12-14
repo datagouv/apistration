@@ -10,3 +10,4 @@ site/node_modules/
 worktrees/*
 !worktrees/.gitkeep
 **/.claude/settings.local.json
+*.local.yml
