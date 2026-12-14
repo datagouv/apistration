@@ -38,6 +38,10 @@ Pour lancer l'application :
 make start
 ```
 
+Un conteneur `db` créé avant le passage à Postgres 17 garde des données
+Postgres 12 que Postgres 17 refuse de lire : relancer `make install`, qui
+supprime le conteneur et recharge la base.
+
 **L'application doit être lancée pour exécuter les autres commandes.**
 
 Pour arrêter:
