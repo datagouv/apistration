@@ -1,0 +1,59 @@
+---
+fiche:
+  - uid: 'dgefp/diplomes_certifications'
+    opening: protected
+    path: '/v3/dgefp/diplomes_certifications/identite'
+    controller: 'api_particulier/v3_and_more/dgefp/diplomes_certifications_with_civility'
+    position: 650
+    perimeter:
+      entity_type_description: |+
+        Cette API concerne les **✅ personnes ayant obtenu un diplôme ou une certification professionnelle** déclarés par leur organisme certificateur au système d'information du compte personnel de formation (SI CPF), opéré pour la délégation générale à l'emploi et à la formation professionnelle (DGEFP).
+
+        **Ne sont pas couverts par cette API** :
+        - ❌ les certifications délivrées avant le 1er juillet 2021, date de l'obligation de transmission pour les organismes certificateurs, sauf exceptions ;
+        - ❌ les certifications dont l'identité du titulaire n'a pas pu être rapprochée du référentiel des personnes physiques.
+
+        Les diplômes de l'Éducation nationale sont transmis par les académies depuis 1998.
+      geographical_scope_description: |+
+        Périmètre géographique en cours de vérification avec le fournisseur.
+      updating_rules_description: |+
+        Les organismes certificateurs doivent transmettre les certifications délivrées dans un délai de 3 mois maximum. **Une certification récente peut donc ne pas encore être disponible**.
+
+    data:
+      description: |+
+        Cette API délivre **la liste des diplômes et certifications obtenus par une personne** à l'issue d'une formation réussie :
+        - la certification (code, libellé, type, niveau) et le diplôme (type, libellé) ;
+        - les dates de début et de fin de validité ;
+        - la mention obtenue ;
+        - l'organisme certificateur (SIRET, raison sociale).
+
+        {:.fr-highlight}
+        > **L'absence de résultat ne prouve pas l'absence de diplôme** : la couverture dépend de la date de délivrance et de la qualité des données d'identité transmises par les certificateurs. Permettez toujours à l'usager de transmettre un justificatif.
+
+    parameters_details:
+      description: |+
+        Cette API propose deux modalités d'appel&nbsp;:
+        <p class="fr-badge fr-badge--blue-ecume">![Cette API est FranceConnectée](<%= image_path('api_particulier/cas_usages/pictos/modalite_appel_france_connect.svg') %>){:width="20px"} FranceConnect</p>
+        **Avec la [modalité d'appel FranceConnect](<%= cas_usage_path('modalite_appel_france_connect') %>)**.
+
+        <p class="fr-badge fr-badge--brown-cafe-creme">Identité pivot</p>
+        **Avec les données d'identité** : nom de naissance<sup>*</sup>, prénoms<sup>*</sup>, sexe<sup>*</sup>, date de naissance<sup>*</sup> et, si la personne est née en France, code COG de la commune de naissance.
+
+        <span class="fr-text--xs"><sup>*</sup> Obligatoire</span>
+
+        Le code COG de la commune de naissance n'est pas obligatoire mais réduit le risque d'homonymie.
+
+    provider_uids:
+      - 'dgefp'
+    call_id:
+      - Identité pivot
+      - FranceConnect
+    parameters:
+      - Identité pivot
+      - FranceConnect
+    keywords:
+      - diplôme
+      - certification
+      - formation
+      - RNCP
+      - compte personnel de formation

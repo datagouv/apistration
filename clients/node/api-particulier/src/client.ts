@@ -6,6 +6,7 @@ import { VERSION } from './version.js';
 // <scaffold:imports:begin>
 import { Ants } from './resources/ants.js';
 import { Cnous } from './resources/cnous.js';
+import { Dgefp } from './resources/dgefp.js';
 import { Dsnj } from './resources/dsnj.js';
 import { Dss } from './resources/dss.js';
 import { FranceTravail } from './resources/france_travail.js';
@@ -76,6 +77,7 @@ export class Client extends ClientBase {
   // <scaffold:fields:begin>
   private _ants?: Ants;
   private _cnous?: Cnous;
+  private _dgefp?: Dgefp;
   private _dsnj?: Dsnj;
   private _dss?: Dss;
   private _france_travail?: FranceTravail;
@@ -94,6 +96,10 @@ export class Client extends ClientBase {
   get cnous(): Cnous {
     if (!this._cnous) this._cnous = new Cnous(this);
     return this._cnous;
+  }
+  get dgefp(): Dgefp {
+    if (!this._dgefp) this._dgefp = new Dgefp(this);
+    return this._dgefp;
   }
   get dsnj(): Dsnj {
     if (!this._dsnj) this._dsnj = new Dsnj(this);

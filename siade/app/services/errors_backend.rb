@@ -89,6 +89,7 @@ class ErrorsBackend
       '42' => 'ANTS',
       '43' => 'DGFIP - TVA',
       '44' => 'SIAF',
+      '45' => 'DGEFP',
       '51' => 'FranceConnect',
       '52' => 'DataSubvention'
     }

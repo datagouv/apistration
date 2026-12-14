@@ -1,0 +1,56 @@
+---
+description: |-
+  ## PERSONNE TITULAIRE DE DEUX CERTIFICATIONS
+
+  Ce cas représente une personne ayant obtenu un titre professionnel
+  puis une certification du répertoire spécifique.
+
+params:
+  nomNaissance: 'DUPONT'
+  prenoms:
+    - 'MARIE'
+    - 'LOUISE'
+  anneeDateNaissance: 1990
+  moisDateNaissance: 3
+  jourDateNaissance: 14
+  sexeEtatCivil: 'F'
+status: 200
+payload: |-
+  {
+    "data": {
+      "diplomes_et_certifications": [
+        {
+          "code_certification": "RNCP37805",
+          "libelle_certification": "Développeur web et web mobile",
+          "type_certification": "RNCP",
+          "niveau_certification": "5",
+          "type_diplome": "Titre professionnel",
+          "libelle_diplome": "Titre professionnel développeur web et web mobile",
+          "date_debut_validite": "2023-06-30",
+          "date_fin_validite": null,
+          "mention": "Admis",
+          "certificateur": {
+            "siret": "13002526500013",
+            "raison_sociale": "DIRECTION INTERMINISTERIELLE DU NUMERIQUE"
+          }
+        },
+        {
+          "code_certification": "RS5487",
+          "libelle_certification": "Sauveteur secouriste du travail",
+          "type_certification": "RS",
+          "niveau_certification": null,
+          "type_diplome": null,
+          "libelle_diplome": null,
+          "date_debut_validite": "2024-02-09",
+          "date_fin_validite": "2026-02-09",
+          "mention": "Admis",
+          "certificateur": {
+            "siret": "13002526500013",
+            "raison_sociale": "DIRECTION INTERMINISTERIELLE DU NUMERIQUE"
+          }
+        }
+      ]
+    },
+    "links": {},
+    "meta": {}
+  }
