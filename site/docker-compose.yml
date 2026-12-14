@@ -1,7 +1,7 @@
 version: "3"
 services:
   db:
-    image: postgres:12.4
+    image: postgres:17
     environment:
       - POSTGRES_USER=admin_apientreprise
       - POSTGRES_PASSWORD=wow*verysecret
