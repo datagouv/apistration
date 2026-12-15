@@ -1,0 +1,7 @@
+<%= render partial: "greetings", locals: { entity: "demandeur" } -%>
+
+La demande d'habilitation <%= api_full_name %> n°<%= @authorization_request.external_id %> de votre organisation (SIRET <%= @authorization_request.siret %>) a bien été soumise. Notre service juridique va en prendre connaissance dans les meilleurs délais.
+
+Rien ne change en attendant : <%= @editor.name.strip %> continue de récupérer les données de l'<%= api_full_name %> pour le compte de votre organisation. Vous n'avez rien à faire.
+
+<%= render partial: "signature" %>
