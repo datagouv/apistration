@@ -34,8 +34,7 @@ class Admin::AuthorizationRequestTrafficQuery
              count(*) AS total,
              count(*) FILTER (WHERE status LIKE '2%') AS success,
              count(*) FILTER (WHERE status IN ('401', '403')) AS denied,
-             count(*) FILTER (WHERE status = '429') AS throttled,
-             count(*) FILTER (WHERE status LIKE '4%' AND status NOT IN ('401', '403', '429')) AS client_errors,
+             count(*) FILTER (WHERE status LIKE '4%' AND status NOT IN ('401', '403')) AS client_errors,
              count(*) FILTER (WHERE status LIKE '5%') AS server_errors,
              count(*) FILTER (WHERE status IS NULL OR NOT (status LIKE '2%' OR status LIKE '4%' OR status LIKE '5%')) AS other,
              count(*) FILTER (WHERE NOT COALESCE(#{own_tokens_condition}, false)) AS delegated

@@ -7,8 +7,8 @@
     <li>Jour le plus chargé : <%= rows[:peak_day]['moment'].first(10) %>, <%= number_with_delimiter(rows[:peak_day]['total']) %> requêtes</li>
     <li>
       Minute la plus chargée : <%= rows[:peak_minute]['moment'] %>, <%= number_with_delimiter(rows[:peak_minute]['total']) %> requêtes
-      <% if rate_limit && rows[:peak_minute]['total'].to_i > rate_limit %>
-        <span class="fr-badge fr-badge--sm fr-badge--warning">au-dessus de la limite de <%= rate_limit %> / min</span>
+      <% if rate_limit && rows[:peak_minute]['total'].to_i >= rate_limit %>
+        <span class="fr-badge fr-badge--sm fr-badge--warning">limite actuelle de <%= rate_limit %> / min atteinte</span>
       <% end %>
     </li>
     <li>Week-end : <%= number_with_delimiter(rows[:weekend]['weekend']) %> requêtes sur <%= number_with_delimiter(rows[:weekend]['total']) %></li>

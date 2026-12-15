@@ -20,6 +20,8 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
   end
 
   it 'opens the traffic tab on the chosen window, warning that requests blocked before the API are absent' do
+    token
+
     visit admin_authorization_request_path(authorization_request, onglet: 'trafic', fenetre: '30j')
 
     expect(page).to have_css('#authorization-request-trafic[aria-selected="true"]')
@@ -53,7 +55,7 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
     expect(page).to have_text('198.51.100.7')
   end
 
-  it 'counts calls per day by kind of status, unclassified ones apart' do
+  it 'counts calls per day by kind of status, throttled ones with other client errors and unclassified ones apart' do
     log_call(address: '203.0.113.10', logged_at: moment)
     %w[401 403].each { |status| log_call(address: '203.0.113.10', status:, logged_at: moment) }
     3.times { log_call(address: '203.0.113.10', status: '429', logged_at: moment) }
@@ -62,7 +64,7 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
 
     traffic('volumes')
 
-    expect(page.all('tbody tr td').map(&:text).drop(1)).to eq(%w[8 0 1 2 3 1 0 1])
+    expect(page.all('tbody tr td').map(&:text).drop(1)).to eq(%w[8 0 1 2 4 0 1])
   end
 
   describe 'calls of an editor through a delegation' do
@@ -124,12 +126,21 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
     ])
   end
 
-  it 'flags a minute busier than the rate limit of the habilitation' do
-    2.times { log_call(address: '203.0.113.10', logged_at: moment) }
+  it 'flags a minute reaching the rate limit of the habilitation' do
+    log_call(address: '203.0.113.10', logged_at: moment)
 
     traffic('temporality')
 
-    expect(page).to have_text('au-dessus de la limite de 1 / min')
+    expect(page).to have_text('limite actuelle de 1 / min atteinte')
+  end
+
+  it 'says there is no traffic to show for a habilitation without token nor delegation' do
+    visit admin_authorization_request_path(authorization_request, onglet: 'trafic')
+
+    within('#authorization-request-trafic-panel') do
+      expect(page).to have_text('Aucun jeton ni délégation éditeur pour cette habilitation')
+      expect(page).to have_no_css('turbo-frame')
+    end
   end
 
   it 'ranks the most frequent recipients first' do

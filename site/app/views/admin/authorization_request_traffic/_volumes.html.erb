@@ -5,12 +5,12 @@
   <div class="fr-table fr-table--bordered">
     <table>
       <caption class="fr-sr-only">Volumes par période et statut</caption>
-      <%= table_head('Période', 'Total', 'Dont via un éditeur', 'Succès (2xx)', 'Refus (401/403)', 'Débit dépassé (429)', 'Autres 4xx', 'Erreurs (5xx)', 'Autres') %>
+      <%= table_head('Période', 'Total', 'Dont via un éditeur', 'Succès (2xx)', 'Refus (401/403)', 'Autres 4xx', 'Erreurs (5xx)', 'Autres') %>
       <tbody>
         <% rows.each do |row| %>
           <tr>
             <td><%= row['bucket'] %></td>
-            <% %w[total delegated success denied throttled client_errors server_errors other].each do |column| %>
+            <% %w[total delegated success denied client_errors server_errors other].each do |column| %>
               <td><%= number_with_delimiter(row[column]) %></td>
             <% end %>
           </tr>
