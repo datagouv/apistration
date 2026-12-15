@@ -48,7 +48,9 @@ class EditorDelegationRequest::DatapassSubmission
   end
 
   def data
-    request.editor_delegation_campaign.datapass_data.merge(request.datapass_contacts, request.datapass_data_protection_officer)
+    campaign_data = request.editor_delegation_campaign.datapass_data
+
+    campaign_data.merge(request.datapass_contacts, request.contact_metier(campaign_data:), request.datapass_data_protection_officer)
   end
 
   def documents

@@ -40,9 +40,12 @@
       <% else %>
         <div class="fr-col-12 fr-col-md-6">
           <p class="fr-text--bold fr-mb-1v"><%= label %></p>
-          <p class="fr-mb-0">Propre à chaque établissement, transmis par <%= @batch.editor.name %></p>
+          <p class="fr-mb-0">Propre à chaque établissement</p>
         </div>
       <% end %>
     <% end %>
   </div>
+  <% if @batch.requests_asking_contact_metier.any? %>
+    <p class="fr-mt-2w fr-mb-0"><%= link_to 'Modifier le contact métier', editor_delegation_request_contact_metier_path, class: 'fr-link' %></p>
+  <% end %>
 <% end %>

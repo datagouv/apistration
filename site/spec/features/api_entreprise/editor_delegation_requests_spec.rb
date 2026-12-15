@@ -4,7 +4,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
   let(:editor) { create(:editor, name: 'Omnikles ') }
   let(:editor_delegation_campaign) { create(:editor_delegation_campaign, editor:, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics') }
   let(:editor_delegation_request) do
-    create(:editor_delegation_request, editor_delegation_campaign:, siret: '21340172201787', contact_email: 'achats@saint-exemple.fr')
+    create(:editor_delegation_request, :with_contact_metier, editor_delegation_campaign:, siret: '21340172201787', contact_email: 'achats@saint-exemple.fr')
   end
   let(:user) { create(:user, :with_full_name, email: 'achats@saint-exemple.fr') }
 
@@ -15,13 +15,23 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
     fill_in 'Téléphone', with: phone
   end
 
+  def fill_in_contact_metier(email: 'metier@saint-exemple.fr')
+    { 'Prénom' => 'Camille', 'Nom' => 'Martin', 'Fonction' => 'Directrice des achats', 'Adresse électronique' => email, 'Téléphone' => '0467000000' }.each do |label, value|
+      fill_in label, with: value if page.has_field?(label, wait: false)
+    end
+  end
+
+  def contact_metier_email_of(request)
+    request.reload.contact_metier(campaign_data: editor_delegation_campaign.datapass_data)['contact_metier_email']
+  end
+
   def consent
     check 'terms_of_service_accepted'
     check 'data_protection_officer_informed'
   end
 
   def create_request(siret, *traits, contact_email: 'achats@saint-exemple.fr')
-    create(:editor_delegation_request, *traits, editor_delegation_campaign:, siret:, contact_email:)
+    create(:editor_delegation_request, :with_contact_metier, *traits, editor_delegation_campaign:, siret:, contact_email:)
   end
 
   it 'answers 404 to an invalid link' do
@@ -61,7 +71,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
 
       expect(page).to have_text('Vos 2 habilitations DataPass')
       expect(page).to have_css('.fr-stepper__title', text: 'S’identifier')
-      expect(page).to have_text('Complétez ou vérifiez le délégué à la protection des données')
+      expect(page).to have_text('Complétez ou vérifiez vos contacts')
       expect(page).to have_text('Vous allez soumettre 2 demandes d’habilitation DataPass, une par établissement, pour la démarche « API Entreprise - Marchés publics », en déléguant l’accès technique à l’API Entreprise à l’éditeur Omnikles.')
       expect(page).to have_css('blockquote', text: 'Marchés publics')
       expect(page).to have_text('a***@saint-exemple.fr')
@@ -69,7 +79,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
 
       click_on 'login_pro_connect'
 
-      expect(page).to have_css('.fr-stepper__title', text: 'Compléter le DPD')
+      expect(page).to have_css('.fr-stepper__title', text: 'Compléter les contacts')
       expect(page).to have_text('Vos 2 établissements')
       expect(page).to have_text('21340172201787')
     end
@@ -106,7 +116,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
     it 'completes the data protection officer, then shows what is signed before signing' do
       visit editor_delegation_request.invitation_path
 
-      expect(page).to have_css('.fr-stepper__title', text: 'Compléter le DPD')
+      expect(page).to have_css('.fr-stepper__title', text: 'Compléter les contacts')
       expect(page).to have_no_field('Prénom')
       expect(page).to have_no_field('Fonction')
       expect(page).to have_text('support@entreprise.api.gouv.fr')
@@ -174,6 +184,63 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       click_on 'Continuer'
 
       expect(page).to have_text('momentanément indisponible')
+    end
+
+    it 'asks the signatory for the business contact the editor has not sent, then submits it' do
+      editor_delegation_request.update!(contact_metier_given_name: nil, contact_metier_family_name: nil, contact_metier_job_title: nil, contact_metier_email: nil, contact_metier_phone_number: nil)
+
+      visit editor_delegation_request.invitation_path
+      fill_in_data_protection_officer
+      click_on 'Continuer'
+
+      expect(page).to have_text('Omnikles ne nous a pas toutes transmises.')
+
+      fill_in 'Adresse électronique', with: 'metier@saint-exemple.fr'
+      click_on 'Continuer'
+
+      expect(page).to have_css('.fr-error-text')
+      expect(page).to have_field('Adresse électronique', with: 'metier@saint-exemple.fr')
+
+      fill_in_contact_metier
+      click_on 'Continuer'
+
+      expect(page).to have_css('.fr-stepper__title', text: 'Vérifier et soumettre')
+      expect(page).to have_text('Camille Martin')
+
+      consent
+      click_on 'Soumettre la demande'
+
+      expect(editor_delegation_request.reload).to be_submitted
+      expect(editor_delegation_request.contact_metier(campaign_data: editor_delegation_campaign.datapass_data)).to include('contact_metier_email' => 'metier@saint-exemple.fr', 'contact_metier_job_title' => 'Directrice des achats', 'contact_metier_phone_number' => '0467000000')
+    end
+
+    it 'asks only what the editor left out of the business contact, and keeps what it sent' do
+      editor_delegation_request.update!(contact_metier_given_name: nil, contact_metier_family_name: nil, contact_metier_job_title: nil, contact_metier_phone_number: nil)
+
+      visit editor_delegation_request.invitation_path
+      fill_in_data_protection_officer
+      click_on 'Continuer'
+
+      expect(page).to have_text('Ce que Omnikles nous a déjà transmis est conservé')
+      expect(all('.fr-label').map { |label| label.text.split(' *').first }).to eq(%w[Prénom Nom Fonction Téléphone])
+      expect(page).to have_no_field('Adresse électronique')
+
+      fill_in 'Prénom', with: 'Camille'
+      fill_in 'Nom', with: 'Martin'
+      fill_in 'Fonction', with: 'Directrice des achats'
+      fill_in 'Téléphone', with: '0467000000'
+      click_on 'Continuer'
+      consent
+      perform_enqueued_jobs { click_on 'Soumettre la demande' }
+
+      expect(datapass).to have_received(:create_demande).with(
+        hash_including(
+          data: hash_including(
+            'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice des achats',
+            'contact_metier_email' => 'achats-metier@saint-exemple.fr', 'contact_metier_phone_number' => '0467000000'
+          )
+        )
+      )
     end
 
     it 'shows the data protection officer the campaign took from the CNIL list, for the client to check' do
@@ -276,7 +343,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       visit editor_delegation_request.invitation_path
 
       expect(page).to have_text('Vos 3 habilitations DataPass')
-      expect(page).to have_css('.fr-stepper__title', text: 'Compléter le DPD')
+      expect(page).to have_css('.fr-stepper__title', text: 'Compléter les contacts')
       expect(page).to have_text('21030190500018')
       expect(page).to have_no_text('21030190500026')
       expect(page).to have_no_text('21030190500034')
@@ -294,6 +361,60 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       expect([editor_delegation_request, same_organization, other_organization].map(&:delegue_protection_donnees_email)).to all(eq('dpo@saint-exemple.fr'))
       expect(already_submitted.reload.submitted_by_user).not_to eq(user)
       expect(of_another_contact.reload).not_to be_submitted
+    end
+
+    it 'asks one business contact for every establishment the editor sent none for, which the signatory can change for one of them' do
+      same_organization.update!(contact_metier_email: nil, contact_metier_given_name: nil, contact_metier_job_title: nil, contact_metier_phone_number: nil)
+      other_organization.update!(contact_metier_email: nil)
+
+      visit editor_delegation_request.invitation_path
+      fill_in_data_protection_officer
+      click_on 'Continuer'
+
+      expect(page).to have_text('pour 2 de vos établissements')
+
+      fill_in_contact_metier
+      click_on 'Continuer'
+
+      expect(page).to have_css('.fr-stepper__title', text: 'Vérifier et soumettre')
+
+      click_on 'Modifier le contact métier'
+      click_on 'Indiquer un contact par établissement'
+      click_on 'Contact métier du SIRET 21030190500018'
+      fill_in 'Adresse électronique', with: 'metier@autre-commune.fr'
+      click_on 'Enregistrer'
+
+      expect(page).to have_text('metier@saint-exemple.fr')
+      expect(page).to have_text('metier@autre-commune.fr')
+
+      click_on 'Continuer'
+      consent
+      click_on 'Soumettre les 3 demandes'
+
+      expect(page).to have_text('Vos demandes d’habilitation sont soumises')
+      expect(contact_metier_email_of(same_organization)).to eq('metier@saint-exemple.fr')
+      expect(same_organization.contact_metier(campaign_data: editor_delegation_campaign.datapass_data)['contact_metier_family_name']).to eq('Petit')
+      expect(contact_metier_email_of(other_organization)).to eq('metier@autre-commune.fr')
+      expect(contact_metier_email_of(editor_delegation_request)).to eq('achats-metier@saint-exemple.fr')
+    end
+
+    it 'keeps to one establishment at a time once the signatory chose so, without a shared form overwriting the contact already given' do
+      same_organization.update!(contact_metier_email: nil)
+      other_organization.update!(contact_metier_email: nil)
+
+      visit editor_delegation_request.invitation_path
+      fill_in_data_protection_officer
+      click_on 'Continuer'
+      click_on 'Indiquer un contact par établissement'
+      click_on 'Contact métier du SIRET 21030190500018'
+      fill_in_contact_metier(email: 'metier@autre-commune.fr')
+      click_on 'Enregistrer'
+
+      visit "#{editor_delegation_request.invitation_path}/contact-metier"
+
+      expect(page).to have_text('À compléter')
+      expect(page).to have_no_field('Adresse électronique')
+      expect(contact_metier_email_of(other_organization)).to eq('metier@autre-commune.fr')
     end
 
     it 'leaves the excluded establishments pending' do
@@ -377,6 +498,7 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
 
       it 'asks the signatory to come back later' do
         visit editor_delegation_request.invitation_path
+
         fill_in_data_protection_officer
         click_on 'Continuer'
 

@@ -6,11 +6,13 @@ module EditorDelegationRequestsManagement
 
     before_action :load_editor_delegation_batch
     before_action :redirect_to_show, unless: -> { @batch.signatory?(current_user) }, except: :show
-    before_action :refuse_impersonation, if: -> { true_user != current_user }, only: %i[update_data_protection_officer sign update_organization]
-    before_action :redirect_to_confirmation, if: -> { @batch.pending_requests.empty? }, only: %i[update_data_protection_officer verification sign organizations edit_organization update_organization]
-    before_action :load_organization, only: %i[edit_organization update_organization]
+    before_action :refuse_impersonation, if: -> { true_user != current_user }, only: %i[update_data_protection_officer sign update_organization update_contact_metier update_establishment_contact_metier]
+    before_action :redirect_to_confirmation, if: -> { @batch.pending_requests.empty? }, only: %i[update_data_protection_officer verification sign organizations edit_organization update_organization contact_metier update_contact_metier establishments_contact_metier edit_establishment_contact_metier update_establishment_contact_metier]
 
     rescue_from DatapassAPIClient::Error, EditorDelegationCampaign::DatapassFormUnavailable, with: :datapass_unavailable
+
+    include EditorDelegationOrganizationSteps
+    include EditorDelegationContactMetierSteps
   end
 
   class_methods do
@@ -32,7 +34,7 @@ module EditorDelegationRequestsManagement
 
   def update_data_protection_officer
     if @batch.update_data_protection_officer(data_protection_officer_params)
-      redirect_to editor_delegation_request_verification_path
+      redirect_to_next_step
     else
       render :data_protection_officer, status: :unprocessable_content
     end
@@ -40,6 +42,7 @@ module EditorDelegationRequestsManagement
 
   def verification
     return redirect_to_show if @batch.organizations_without_data_protection_officer.any?
+    return redirect_to_contact_metier if @batch.requests_without_contact_metier.any?
 
     @signature = EditorDelegationBatch::Signature.new(batch: @batch, user: current_user)
   end
@@ -64,19 +67,6 @@ module EditorDelegationRequestsManagement
     send_data document.download, filename: document.filename.to_s, type: document.content_type, disposition: :inline
   end
 
-  def organizations; end
-
-  def edit_organization; end
-
-  def update_organization
-    if @organization.update_data_protection_officer(data_protection_officer_params)
-      success_message(title: "Le délégué à la protection des données de #{@organization.name} est enregistré.")
-      redirect_to editor_delegation_request_organizations_path
-    else
-      render :edit_organization, status: :unprocessable_content
-    end
-  end
-
   private
 
   def render_pending_requests
@@ -97,14 +87,12 @@ module EditorDelegationRequestsManagement
     @batch = EditorDelegationBatch.of(@editor_delegation_request)
   end
 
-  def load_organization
-    @organization = @batch.organization(params[:siren])
-
-    raise ActionController::RoutingError, 'Not Found' if @organization.nil?
-  end
-
   def redirect_to_show
     redirect_to editor_delegation_request_path
+  end
+
+  def redirect_to_next_step
+    @batch.requests_without_contact_metier.any? ? redirect_to_contact_metier : redirect_to(editor_delegation_request_verification_path)
   end
 
   def redirect_to_confirmation

@@ -1,6 +1,7 @@
 class EditorDelegationRequest < ApplicationRecord
   CONTACT_FIELDS = %w[family_name given_name email phone_number job_title].freeze
   DATA_PROTECTION_OFFICER_ATTRIBUTES = CONTACT_FIELDS.map { |field| "delegue_protection_donnees_#{field}" }.freeze
+  CONTACT_METIER_ATTRIBUTES = CONTACT_FIELDS.map { |field| "contact_metier_#{field}" }.freeze
   CONTACT_ATTRIBUTES = %w[contact_metier contact_technique].product(CONTACT_FIELDS).map { |kind, field| "#{kind}_#{field}" }.freeze
   IMPORTED_DATA_ATTRIBUTES = (DATA_PROTECTION_OFFICER_ATTRIBUTES + CONTACT_ATTRIBUTES).freeze
   DOWNCASED_ATTRIBUTES = %w[delegue_protection_donnees_email contact_metier_email contact_technique_email].freeze
@@ -44,6 +45,8 @@ class EditorDelegationRequest < ApplicationRecord
 
   store_accessor :data, *IMPORTED_DATA_ATTRIBUTES
 
+  include ContactMetier
+
   normalizes :contact_email, with: ->(email) { anonymized_in_staging('email', email.strip.downcase.presence) }
 
   validates :siret, format: { with: /\A\d{14}\z/ }, uniqueness: { scope: :editor_delegation_campaign_id }
@@ -78,6 +81,7 @@ class EditorDelegationRequest < ApplicationRecord
   def imported_data=(attributes)
     self.data = {}
     self.data_protection_officer_from_cnil = false
+    self.signatory_contact_metier = {}
     assign_attributes(attributes.to_h.slice(*IMPORTED_DATA_ATTRIBUTES))
     data.compact_blank!
   end
@@ -166,10 +170,6 @@ class EditorDelegationRequest < ApplicationRecord
     missing = SIGNATURE_REQUIREMENTS.filter_map { |requirement, key| requirement if signature_data[key].blank? }
     missing << 'cadre_juridique_document' if missing_cadre_juridique_document?
     missing
-  end
-
-  def contact_metier_missing?(campaign_data:)
-    campaign_data.merge(data)['contact_metier_email'].blank?
   end
 
   def missing_cadre_juridique_document?

@@ -34,8 +34,8 @@
   <% if @analysis.without_contact_metier_count.positive? %>
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-without-contact-metier">
       <p>
-        <%= pluralize(@analysis.without_contact_metier_count, 'ligne importée', plural: 'lignes importées') %> sans contact métier :
-        il sera demandé au signataire. Mieux vaut l'obtenir de l'éditeur et réimporter.
+        <%= pluralize(@analysis.without_contact_metier_count, 'ligne importée', plural: 'lignes importées') %> sans contact métier complet :
+        ce qui manque sera demandé au signataire. Mieux vaut l'obtenir de l'éditeur et réimporter.
       </p>
     </div>
   <% end %>
