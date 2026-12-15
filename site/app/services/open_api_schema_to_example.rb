@@ -33,7 +33,6 @@ class OpenAPISchemaToExample
   private
 
   def extract_value(sub_schema, default)
-    sub_schema['example'] ||
-      default
+    sub_schema.fetch('example', default)
   end
 end
