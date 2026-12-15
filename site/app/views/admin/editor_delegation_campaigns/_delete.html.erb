@@ -1,0 +1,17 @@
+<section class="fr-mt-6w" id="delete-campaign">
+  <h2 class="fr-h4">Supprimer la campagne</h2>
+  <% if campaign.deletable? %>
+    <p class="fr-text--sm">Supprime la campagne et, pour chacun de ses <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>, la demande en brouillon, ses documents et la délégation à l'éditeur, qui ne la voit plus dans l'API. Irréversible.</p>
+    <%= form_with(url: admin_editor_delegation_campaign_path(editor, campaign), method: :delete) do |f| %>
+      <div class="fr-input-group">
+        <%= f.label :confirmation, class: 'fr-label' do %>
+          Saisissez <code><%= campaign.datapass_form_uid %></code> pour confirmer
+        <% end %>
+        <%= f.text_field :confirmation, class: 'fr-input', required: true, autocomplete: 'off', spellcheck: false %>
+      </div>
+      <%= f.button 'Supprimer la campagne', type: 'submit', class: 'fr-btn fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left' %>
+    <% end %>
+  <% else %>
+    <p class="fr-text--sm">Impossible : une demande de la campagne a déjà été envoyée à DataPass.</p>
+  <% end %>
+</section>

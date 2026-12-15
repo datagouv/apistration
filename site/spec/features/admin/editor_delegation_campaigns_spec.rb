@@ -165,4 +165,87 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page.body).to eq('%PDF-1.4')
     end
   end
+
+  describe 'deletion' do
+    let(:campaign) { create(:editor_delegation_campaign, :imported, editor:) }
+    let!(:imported) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019') }
+    let!(:imported_delegation) { create(:editor_delegation, editor:, authorization_request: imported.authorization_request, created_via: 'editor_delegation_import') }
+    let!(:superseded) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013', superseded_at: Time.zone.now) }
+    let!(:own_delegation) { create(:editor_delegation, editor:, authorization_request: create(:authorization_request, api: 'particulier', siret: '13002526500013')) }
+
+    before do
+      create(:organization, siret: '21750001600019')
+      create(:editor_delegation, editor:, authorization_request: superseded.authorization_request, created_via: 'editor_delegation_import', revoked_at: Time.zone.now)
+      imported.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: '21750001600019.pdf', content_type: 'application/pdf')
+    end
+
+    it 'deletes a campaign with its drafts, documents and import delegations, and warns the CISRT of each delegation still active' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      fill_in 'confirmation', with: campaign.datapass_form_uid
+
+      expect { click_on 'Supprimer la campagne' }.to emit_security_event('delegation.editor.revoked').with(
+        actor: { email: admin.email, role: 'admin' },
+        target: hash_including(type: 'editor_delegation', id: imported_delegation.id),
+        details: { source: 'campaign_deleted', editor_id: editor.id }
+      )
+
+      expect(page).to have_text('Campagne supprimée')
+      expect(page).to have_css('#editor-profile-campagnes[aria-selected="true"]')
+      expect(EditorDelegationCampaign.exists?(campaign.id)).to be(false)
+      expect(EditorDelegationRequest.count).to eq(0)
+      expect(AuthorizationRequest.where(id: [imported.authorization_request_id, superseded.authorization_request_id])).to be_empty
+      expect(EditorDelegation.all).to contain_exactly(own_delegation)
+      expect(ActiveStorage::Attachment.where(record_type: 'EditorDelegationRequest')).to be_empty
+      expect(Organization.exists?(siret: '21750001600019')).to be(true)
+      expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_deleted', admin:, entity: editor, after_attributes: {})
+      expect(AdminActivity.last.before_attributes).to include('datapass_form_uid' => campaign.datapass_form_uid, 'establishments_count' => 2)
+    end
+
+    it 'names the admin as the author of the revocations while impersonating a user' do
+      impersonated_user = create(:user)
+      visit admin_users_path
+      click_on dom_id(impersonated_user, :impersonate)
+
+      expect { page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), { confirmation: campaign.datapass_form_uid } }.to emit_security_event('delegation.editor.revoked').with(
+        actor: { email: admin.email, role: 'admin' }
+      )
+    end
+
+    it 'sends back to the campaigns of the editor when the campaign was already deleted from another tab' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      Admin::EditorDelegationCampaigns::Destroy.call(editor:, record_id: campaign.id, confirmation: campaign.datapass_form_uid, admin:, namespace: 'particulier')
+
+      fill_in 'confirmation', with: campaign.datapass_form_uid
+      click_on 'Supprimer la campagne'
+
+      expect(page).to have_text('Campagne non supprimée')
+      expect(page).to have_css('#editor-profile-campagnes[aria-selected="true"]')
+    end
+
+    it 'keeps the campaign when the admin did not type its formulaire to confirm' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      fill_in 'confirmation', with: 'supprimer'
+
+      expect { click_on 'Supprimer la campagne' }.not_to emit_security_event('delegation.editor.revoked')
+
+      expect(page).to have_text("Saisissez « #{campaign.datapass_form_uid} » pour confirmer la suppression")
+      expect(EditorDelegationCampaign.exists?(campaign.id)).to be(true)
+      expect(imported_delegation.reload.revoked_at).to be_nil
+    end
+
+    it 'keeps a campaign one of whose requests already went to DataPass' do
+      imported.authorization_request.update!(external_id: '4242', status: 'submitted')
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      expect(page).to have_text('une demande de la campagne a déjà été envoyée à DataPass')
+      expect(page).to have_no_button('Supprimer la campagne')
+
+      page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), { confirmation: campaign.datapass_form_uid }
+
+      expect(page).to have_text('Campagne non supprimée')
+      expect(EditorDelegationCampaign.exists?(campaign.id)).to be(true)
+      expect(EditorDelegationRequest.count).to eq(2)
+      expect(imported_delegation.reload.revoked_at).to be_nil
+    end
+  end
 end

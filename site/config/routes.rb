@@ -25,7 +25,7 @@ Rails.application.routes.draw do
       resources :members, only: %i[create destroy], controller: 'editor_members'
       resources :contacts, only: %i[create edit update destroy], controller: 'editor_contacts'
       resources :use_cases, only: %i[new create edit update destroy], controller: 'editor_use_cases'
-      resources :delegation_campaigns, only: %i[new create show], controller: 'editor_delegation_campaigns' do
+      resources :delegation_campaigns, only: %i[new create show destroy], controller: 'editor_delegation_campaigns' do
         get :preview, on: :collection
         resource :import, only: %i[create], controller: 'editor_delegation_imports' do
           post :preview

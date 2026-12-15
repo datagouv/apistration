@@ -41,6 +41,15 @@ class EditorDelegationCampaign < ApplicationRecord
     DatapassUseCase.for_form(datapass_form_uid)&.form_uids || [datapass_form_uid]
   end
 
+  def deletable?
+    campaign_requests = editor_delegation_requests.joins(:authorization_request)
+
+    campaign_requests.where.not(submitted_at: nil)
+      .or(campaign_requests.where.not(authorization_requests: { external_id: nil }))
+      .or(campaign_requests.where.not(authorization_requests: { status: 'draft' }))
+      .none?
+  end
+
   def imported?
     last_imported_at.present?
   end
