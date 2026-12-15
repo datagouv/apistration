@@ -24,5 +24,17 @@ RSpec.describe OpenAPISchemaToExample, type: :service do
         expect(subject).to eq('fin' => nil, 'en_cours' => false)
       end
     end
+
+    context 'with a list carrying its own example' do
+      let(:schema) { { 'type' => 'array', 'items' => { 'type' => 'string' }, 'example' => %w[Social Culturel] } }
+
+      it { is_expected.to eq(%w[Social Culturel]) }
+    end
+
+    context 'with a list whose example is empty' do
+      let(:schema) { { 'type' => 'array', 'items' => { 'type' => 'string', 'example' => 'Social' }, 'example' => [] } }
+
+      it { is_expected.to eq(%w[Social]) }
+    end
   end
 end

@@ -9,7 +9,7 @@ class OpenAPISchemaToExample
   def perform
     case schema['type']
     when 'array'
-      [
+      schema['example'].presence || [
         self.class.new(schema['items']).perform
       ].flatten
     when 'object'
