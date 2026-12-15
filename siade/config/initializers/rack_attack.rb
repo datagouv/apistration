@@ -12,6 +12,8 @@ require_relative '../../app/errors/forbidden_error'
 require_relative '../../app/errors/forbidden_ip_error'
 
 class Rack::Attack
+  cache.store = ActiveSupport::Cache.lookup_store(*Rails.configuration.rack_attack_cache_store)
+
   class << self
     def throttle_by_group_of_endpoints(group_name:, limit:, endpoints:, period:)
       throttle(group_name, limit:, period:) do |req|
