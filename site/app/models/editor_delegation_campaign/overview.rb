@@ -24,6 +24,10 @@ class EditorDelegationCampaign::Overview
     rows.count(&:contact_metier_asked)
   end
 
+  def data_protection_officer_from_cnil_count
+    rows.count { |row| row.request.data_protection_officer_from_cnil }
+  end
+
   def complete_count
     rows.count { |row| !row.request.superseded? && row.missing.empty? }
   end

@@ -1,5 +1,5 @@
 class EditorDelegationCampaignCsvFormatter < CsvFormatter
-  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents contact_metier_demande_au_signataire manquant].freeze
+  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents dpo_pris_a_la_cnil contact_metier_demande_au_signataire manquant].freeze
 
   private
 
@@ -25,6 +25,10 @@ class EditorDelegationCampaignCsvFormatter < CsvFormatter
 
   def documents(row)
     row.request.cadre_juridique_documents.size
+  end
+
+  def dpo_pris_a_la_cnil(row)
+    row.request.data_protection_officer_from_cnil ? 'oui' : 'non'
   end
 
   def contact_metier_demande_au_signataire(row)

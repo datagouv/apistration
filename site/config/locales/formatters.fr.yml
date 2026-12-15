@@ -7,6 +7,7 @@ fr:
         statut: statut
         absent_du_dernier_import: absent_du_dernier_import
         documents: documents
+        dpo_pris_a_la_cnil: dpo_pris_a_la_cnil
         contact_metier_demande_au_signataire: contact_metier_demande_au_signataire
         manquant: manquant
     provider:

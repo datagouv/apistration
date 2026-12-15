@@ -69,6 +69,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     end
 
     it 'previews the file without creating anything, then creates the drafts and delegations once confirmed', :js do
+      stub_cnil_data_protection_officers([{ 'Moyen contact DPO email' => 'dpo@etat.fr', 'Moyen contact DPO téléphone' => '144556677' }])
       upload(csv)
 
       expect(page).to have_css('#import-summary', text: 'À créer : 2')
@@ -76,6 +77,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#import-summary', text: 'Doublon : 1')
       expect(page).to have_css('#import-batches', text: '1 lot de 2 établissements')
       expect(page).to have_text('SIRET invalide')
+      expect(page).to have_css('#import-without-data-protection-officer', text: '1 ligne importée sans DPO : il sera cherché à la CNIL')
       expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier : il sera demandé au signataire')
       expect(EditorDelegationRequest.count).to eq(0)
 
@@ -84,6 +86,15 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_text('Import terminé : 2 créées')
       expect(editor.editor_delegations.active.count).to eq(2)
       expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
+
+      perform_enqueued_jobs(only: PrefillDataProtectionOfficersJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#establishments-summary', text: 'DPO pris à la CNIL : 1')
+      within("##{ActionView::RecordIdentifier.dom_id(campaign.editor_delegation_requests.find_by!(siret: '13002526500013'))}") do
+        expect(page).to have_css('.fr-badge', text: /DPO pris à la CNIL/i)
+      end
+      expect(campaign.editor_delegation_requests.find_by!(siret: '21750001600019').delegue_protection_donnees_email).to eq('dpo@creche.fr')
     end
 
     it 'refuses a file with an unknown column at the preview' do
@@ -159,6 +170,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         'statut' => 'brouillon',
         'absent_du_dernier_import' => 'oui',
         'documents' => '0',
+        'dpo_pris_a_la_cnil' => 'non',
         'contact_metier_demande_au_signataire' => 'oui',
         'manquant' => 'contact technique, DPO, Cadre juridique document'
       )

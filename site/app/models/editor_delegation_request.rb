@@ -35,6 +35,7 @@ class EditorDelegationRequest < ApplicationRecord
   validates :contact_email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
 
   scope :not_submitted, -> { where(submitted_at: nil) }
+  scope :awaiting_data_protection_officer, -> { not_submitted.where(superseded_at: nil).where.not('jsonb_exists_any(data, array[:keys])', keys: DATA_PROTECTION_OFFICER_ATTRIBUTES) }
 
   IMPORTED_DATA_ATTRIBUTES.each do |attribute|
     define_method(:"#{attribute}=") do |value|
@@ -52,12 +53,30 @@ class EditorDelegationRequest < ApplicationRecord
 
   def imported_data=(attributes)
     self.data = {}
+    self.data_protection_officer_from_cnil = false
     assign_attributes(attributes.to_h.slice(*IMPORTED_DATA_ATTRIBUTES))
     data.compact_blank!
   end
 
   def datapass_data
     editor_delegation_campaign.datapass_data.merge(data)
+  end
+
+  def siren
+    siret.first(9)
+  end
+
+  def prefill_data_protection_officer_from_cnil!(contact)
+    with_lock do
+      next if submitted? || superseded? || data_protection_officer_given?
+
+      assign_attributes(contact.slice(*DATA_PROTECTION_OFFICER_ATTRIBUTES))
+      update!(data_protection_officer_from_cnil: true)
+    end
+  end
+
+  def data_protection_officer_given?
+    data.slice(*DATA_PROTECTION_OFFICER_ATTRIBUTES).compact_blank.any?
   end
 
   def submitted?
