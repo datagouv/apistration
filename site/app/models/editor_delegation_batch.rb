@@ -22,6 +22,34 @@ class EditorDelegationBatch
     @pending_requests ||= requests.not_submitted.to_a
   end
 
+  def requests_without_contact_metier
+    pending_requests.select { |request| request.contact_metier_missing?(campaign_data: datapass_data) }
+  end
+
+  def requests_asking_contact_metier
+    @requests_asking_contact_metier ||= pending_requests.select { |request| request.asks_contact_metier?(campaign_data: datapass_data) }
+  end
+
+  def request_asking_contact_metier(siret)
+    requests_asking_contact_metier.find { |request| request.siret == siret }
+  end
+
+  def contact_metier_shared_form?
+    contacts = requests_asking_contact_metier.map(&:signatory_contact_metier).compact_blank
+
+    contacts.empty? || (contacts.uniq.one? && requests_without_contact_metier.none?)
+  end
+
+  def contact_metier_form(requests = requests_asking_contact_metier)
+    EditorDelegationRequest::ContactMetierForm.for(requests, campaign_data: datapass_data)
+  end
+
+  def update_contact_metier(form, requests = requests_asking_contact_metier)
+    return false unless form.valid?
+
+    EditorDelegationRequest.transaction { requests.each { |request| request.update!(signatory_contact_metier: form.values) } }
+  end
+
   def submitted_requests
     requests.where.not(submitted_at: nil).includes(:submitted_by_user)
   end
@@ -115,13 +143,13 @@ class EditorDelegationBatch
 
   def contact(kind)
     attributes = EditorDelegationRequest::CONTACT_FIELDS.map { |field| "#{kind}_#{field}" }
-    contacts = pending_requests.map { |request| datapass_data.slice(*attributes).merge(request.datapass_contacts.slice(*attributes)) }.uniq
+    contacts = pending_requests.map { |request| datapass_data.slice(*attributes).merge(request.datapass_contacts.slice(*attributes), request.contact_metier(campaign_data: datapass_data).slice(*attributes)) }.uniq
 
     contacts.first if contacts.one?
   end
 
   def establishment_contacts?
-    pending_requests.any? { |request| request.datapass_contacts.any? }
+    pending_requests.any? { |request| request.datapass_contacts.any? || request.signatory_contact_metier.present? }
   end
 
   private

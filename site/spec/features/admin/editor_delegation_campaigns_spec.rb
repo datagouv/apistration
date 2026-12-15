@@ -78,7 +78,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#import-batches', text: '1 lot de 2 établissements')
       expect(page).to have_text('SIRET invalide')
       expect(page).to have_css('#import-without-data-protection-officer', text: '1 ligne importée sans DPO : il sera cherché à la CNIL')
-      expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier : il sera demandé au signataire')
+      expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier complet : ce qui manque sera demandé au signataire')
       expect(EditorDelegationRequest.count).to eq(0)
 
       click_on 'Confirmer l’import'
@@ -123,7 +123,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
   describe 'campaign page' do
     let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
-    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_email' => 'metier@creche.fr' }) }
+    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice', 'contact_metier_email' => 'metier@creche.fr', 'contact_metier_phone_number' => '0467000000' }) }
     let!(:without_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013', contact_email: 'directrice@creche.fr', imported_at: 1.day.ago) }
 
     before { with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: '21750001600019.pdf', content_type: 'application/pdf') }

@@ -132,4 +132,19 @@ RSpec.describe EditorDelegationRequest do
       expect(editor_delegation_request).not_to be_valid(:submission)
     end
   end
+
+  describe 'business contact' do
+    let(:editor_delegation_request) { create(:editor_delegation_request, contact_metier_email: 'metier@editeur.fr') }
+
+    it 'counts as missing while one of the fields DataPass requires is missing, even with the email the editor sent' do
+      expect(editor_delegation_request.contact_metier_missing?(campaign_data: {})).to be(true)
+    end
+
+    it 'completes the contact the editor sent with what the signatory entered, without replacing the editor values' do
+      editor_delegation_request.update!(signatory_contact_metier: { 'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice', 'contact_metier_email' => 'autre@saint-exemple.fr', 'contact_metier_phone_number' => '0467000000' })
+
+      expect(editor_delegation_request.contact_metier(campaign_data: {})).to include('contact_metier_email' => 'metier@editeur.fr', 'contact_metier_given_name' => 'Camille')
+      expect(editor_delegation_request.contact_metier_missing?(campaign_data: {})).to be(false)
+    end
+  end
 end

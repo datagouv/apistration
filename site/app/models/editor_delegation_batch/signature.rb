@@ -11,6 +11,7 @@ class EditorDelegationBatch::Signature
   validates :terms_of_service_accepted, :data_protection_officer_informed, acceptance: { accept: true, allow_nil: false }
   validate :some_establishment_included
   validate :data_protection_officers_complete
+  validate :contacts_metier_complete
 
   def initialize(batch:, user:, **attributes)
     @batch = batch
@@ -66,5 +67,11 @@ class EditorDelegationBatch::Signature
     missing = batch.organizations_without_data_protection_officer.select { |organization| organization.requests.any? { |request| included?(request) } }
 
     errors.add(:base, "Renseignez le délégué à la protection des données de #{missing.map(&:name).to_sentence} avant de soumettre.") if missing.any?
+  end
+
+  def contacts_metier_complete
+    missing = batch.requests_without_contact_metier.select { |request| included?(request) }
+
+    errors.add(:base, "Renseignez le contact métier du SIRET #{missing.map(&:siret).to_sentence} avant de soumettre.") if missing.any?
   end
 end

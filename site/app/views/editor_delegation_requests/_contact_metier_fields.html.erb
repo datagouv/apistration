@@ -1,0 +1,12 @@
+<%# locals: (form:) -%>
+<% labels = { 'contact_metier_given_name' => 'Prénom', 'contact_metier_family_name' => 'Nom', 'contact_metier_job_title' => 'Fonction', 'contact_metier_email' => 'Adresse électronique', 'contact_metier_phone_number' => 'Téléphone' } %>
+<% types = { 'contact_metier_email' => 'email', 'contact_metier_phone_number' => 'tel' } %>
+<p class="fr-text--sm">
+  Tous les champs sont obligatoires&nbsp;: DataPass les demande.
+  <% if form.object.fields.size < labels.size %>
+    Ce que <%= @batch.editor.name.strip %> nous a déjà transmis est conservé.
+  <% end %>
+</p>
+<% labels.select { |attribute, _| form.object.fields.include?(attribute) }.each do |attribute, label| %>
+  <%= render 'field', form:, attribute:, label:, required: true, type: types.fetch(attribute, 'text'), autocomplete: 'off' %>
+<% end %>

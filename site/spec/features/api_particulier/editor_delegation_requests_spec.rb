@@ -5,7 +5,7 @@ RSpec.describe 'Editor delegation request journey on API Particulier', app: :api
     create(:editor_delegation_campaign, api: 'particulier', datapass_form_uid: 'api-particulier-tarification-eaje', editor: create(:editor, name: 'Hoptis'))
   end
   let(:editor_delegation_request) do
-    create(:editor_delegation_request, :with_dpo, editor_delegation_campaign:, siret: '21340172201787', contact_email: 'creches@saint-exemple.fr')
+    create(:editor_delegation_request, :with_dpo, :with_contact_metier, editor_delegation_campaign:, siret: '21340172201787', contact_email: 'creches@saint-exemple.fr')
   end
   let(:user) { create(:user, :with_full_name, email: 'creches@saint-exemple.fr') }
 
@@ -31,7 +31,7 @@ RSpec.describe 'Editor delegation request journey on API Particulier', app: :api
   end
 
   it 'shows the legal frame documents the editor provided for each establishment, then sends them to DataPass with the request' do
-    other_establishment = create(:editor_delegation_request, :with_dpo, editor_delegation_campaign:, siret: '21340172200011', contact_email: user.email)
+    other_establishment = create(:editor_delegation_request, :with_dpo, :with_contact_metier, editor_delegation_campaign:, siret: '21340172200011', contact_email: user.email)
     editor_delegation_request.cadre_juridique_documents.attach(io: Rails.root.join('spec/fixtures/files/convention.pdf').open, filename: '21340172201787.pdf', content_type: 'application/pdf')
     other_establishment.cadre_juridique_documents.attach(io: Rails.root.join('spec/fixtures/files/convention.pdf').open, filename: '21340172200011.pdf', content_type: 'application/pdf')
     other_establishment.cadre_juridique_documents.attach(io: Rails.root.join('spec/fixtures/files/convention.pdf').open, filename: '21340172200011-2.pdf', content_type: 'application/pdf')

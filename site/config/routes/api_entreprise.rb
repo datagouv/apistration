@@ -51,6 +51,11 @@ constraints(APIEntrepriseDomainConstraint.new) do
       get '/organisations', action: :organizations, as: :organizations
       get '/organisations/:siren', action: :edit_organization, as: :organization, constraints: { siren: /\d{9}/ }
       patch '/organisations/:siren', action: :update_organization, constraints: { siren: /\d{9}/ }
+      get '/contact-metier', action: :contact_metier, as: :contact_metier
+      patch '/contact-metier', action: :update_contact_metier
+      get '/contact-metier/etablissements', action: :establishments_contact_metier, as: :establishments_contact_metier
+      get '/contact-metier/:siret', action: :edit_establishment_contact_metier, as: :establishment_contact_metier, constraints: { siret: /\d{14}/ }
+      patch '/contact-metier/:siret', action: :update_establishment_contact_metier, constraints: { siret: /\d{14}/ }
     end
 
     post '/compte/jetons/:id/partager', to: 'transfer_tokens#create', as: :token_create_magic_link

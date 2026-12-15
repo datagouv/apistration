@@ -4,7 +4,7 @@ module EditorDelegationRequestsHelper
     'particulier' => 'des données sur les particuliers'
   }.freeze
 
-  DELEGATION_STEPS = ['S’identifier', 'Compléter le DPD', 'Vérifier et soumettre'].freeze
+  DELEGATION_STEPS = ['S’identifier', 'Compléter les contacts', 'Vérifier et soumettre'].freeze
 
   def delegation_stepper(step)
     dsfr_stepper(current_step: DELEGATION_STEPS.fetch(step), steps: DELEGATION_STEPS)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_130200) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -170,6 +170,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130200) do
     t.boolean "data_protection_officer_from_cnil", default: false, null: false
     t.uuid "submitted_by_user_id"
     t.text "datapass_error"
+    t.jsonb "signatory_contact_metier", default: {}, null: false
     t.index ["authorization_request_id"], name: "index_editor_delegation_requests_on_authorization_request_id", unique: true
     t.index ["contact_email"], name: "index_editor_delegation_requests_on_contact_email"
     t.index ["editor_delegation_campaign_id", "siret"], name: "idx_on_editor_delegation_campaign_id_siret_6d9a74dd1c", unique: true
