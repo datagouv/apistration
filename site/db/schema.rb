@@ -115,6 +115,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_091000) do
     t.string "siret"
     t.string "status"
     t.datetime "validated_at", precision: nil
+    t.datetime "datapass_updated_at"
     t.index ["external_id"], name: "index_authorization_requests_on_external_id", unique: true, where: "(external_id IS NOT NULL)"
     t.index ["scopes"], name: "index_authorization_requests_on_scopes", using: :gin
     t.check_constraint "NOT status::text IS DISTINCT FROM 'draft'::text OR COALESCE(btrim(external_id::text), ''::text) <> ''::text", name: "external_id_required_outside_draft"
