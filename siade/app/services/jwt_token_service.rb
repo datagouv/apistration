@@ -4,6 +4,14 @@ class JwtTokenService
   DINUM_SIRET = '13002526500013'.freeze
   STAGING_TOKEN_SUBJECT = 'staging'.freeze
   STAGING_TOKEN_JTI = '00000000-0000-0000-0000-000000000000'.freeze
+  RETENTION = 1.hour
+  RELOAD_STATEMENT_TIMEOUT = '500ms'.freeze
+  TRANSIENT_DATABASE_ERRORS = [
+    ActiveRecord::ConnectionNotEstablished,
+    ActiveRecord::ConnectionFailed,
+    ActiveRecord::QueryCanceled,
+    ActiveRecord::PreparedStatementCacheExpired
+  ].freeze
 
   class ExtractionError < StandardError
     attr_reader :reason
@@ -15,23 +23,20 @@ class JwtTokenService
   end
 
   def extract_user(jwt_token)
-    cached_token = cached_user(jwt_token)
-    return cached_token if cached_token.present?
+    cached = cache.read(jwt_token)
+    return cached.user if cached&.fresh?
 
-    decoded_token = decode_token(jwt_token)
+    load_and_cache_user!(jwt_token)
+  rescue *TRANSIENT_DATABASE_ERRORS => e
+    raise if cached.nil?
 
-    jwt_data = decoded_token.slice(:uid, :roles, :scopes, :jti, :iat, :exp, :mcp)
-
-    jwt_data[:scopes] ||= jwt_data.delete(:roles) if jwt_data[:roles].present?
-
-    jwt_data = enhance_jwt_data(jwt_data, decoded_token)
-
-    build_and_cache_user!(jwt_token, jwt_data)
+    serve_stale_user(cached, e)
   rescue JWT::VerificationError
     raise ExtractionError, invalid_signature_reason(jwt_token)
   rescue JWT::DecodeError
     raise ExtractionError, :malformed
   rescue ActiveRecord::RecordNotFound
+    cache.write(jwt_token, nil)
     raise ExtractionError, :not_found
   end
 
@@ -41,14 +46,32 @@ class JwtTokenService
     EncryptedCache.instance
   end
 
+  def load_and_cache_user!(jwt_token)
+    decoded_token = decode_token(jwt_token)
+
+    jwt_data = decoded_token.slice(:uid, :roles, :scopes, :jti, :iat, :exp, :mcp)
+
+    jwt_data[:scopes] ||= jwt_data.delete(:roles) if jwt_data[:roles].present?
+
+    jwt_data = enhance_jwt_data(jwt_data, decoded_token)
+
+    build_and_cache_user!(jwt_token, jwt_data)
+  end
+
   def enhance_jwt_data(jwt_data, decoded_token)
-    if decoded_token[:editor]
-      enhanced_jwt_data_for_editor_token(jwt_data, decoded_token)
-    elsif internal_token?(decoded_token[:jti])
-      enhanced_jwt_data_with_token_for_internal_token(jwt_data, decoded_token)
-    else
-      enhanced_jwt_data_with_token_from_database(jwt_data, decoded_token)
+    return enhanced_jwt_data_with_token_for_internal_token(jwt_data, decoded_token) if internal_token?(decoded_token[:jti])
+
+    with_reload_statement_timeout do
+      if decoded_token[:editor]
+        enhanced_jwt_data_for_editor_token(jwt_data, decoded_token)
+      else
+        enhanced_jwt_data_with_token_from_database(jwt_data, decoded_token)
+      end
     end
+  end
+
+  def with_reload_statement_timeout(&)
+    ApplicationRecord.within_statement_timeout(RELOAD_STATEMENT_TIMEOUT, &)
   end
 
   def enhanced_jwt_data_for_editor_token(jwt_data, decoded_token)
@@ -98,13 +121,28 @@ class JwtTokenService
   def build_and_cache_user!(jwt_token, jwt_data)
     user = JwtUser.new(**jwt_data)
 
-    cache.write(jwt_token, user, expires_in: 1.hour)
+    cache.write(jwt_token, CachedJwtUser.new(user), expires_in: RETENTION)
 
     user
   end
 
-  def cached_user(jwt_token)
-    cache.read(jwt_token)
+  def serve_stale_user(cached, error)
+    track_stale_user(cached.user, error)
+
+    cached.user
+  end
+
+  def track_stale_user(user, error)
+    MonitoringService.instance.track_with_added_context(
+      :warn,
+      'JwtUser served stale: database reload failed',
+      {
+        token_id: user.jti,
+        error_class: error.class.name,
+        error_message: error.message
+      },
+      fingerprint: ['jwt_user_served_stale']
+    )
   end
 
   def internal_token?(jti)
