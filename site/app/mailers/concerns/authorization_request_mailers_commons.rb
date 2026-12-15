@@ -15,6 +15,8 @@ module AuthorizationRequestMailersCommons
     embarquement_demande_refusee
     demande_validee
     jeton_disponible
+    delegation_editeur_demande_recue
+    delegation_editeur_demande_refusee
   ].each do |method|
     define_method(method) { |args| authorization_request_email(args) }
   end
@@ -37,15 +39,20 @@ module AuthorizationRequestMailersCommons
     @full_name_demandeur = authorization_request.demandeur.full_name
     @full_name_contact_technique = authorization_request.contact_technique&.full_name
     @full_name_contact_metier = authorization_request.contact_metier&.full_name
+    @editor = authorization_request.editor_delegation_request&.editor
   end
 
   def assign_editors(authorization_request)
     form_editors = Editor.for_demarche(authorization_request.demarche).to_a
 
-    @delegated_editor = authorization_request.editor_delegations.active.map(&:editor).find(&:editor_tokens_ready?)
+    @delegated_editor = delegated_editor(authorization_request)
     @token_generating_editor = form_editors.find(&:copy_token?) unless @delegated_editor
     @client_software_editor = form_editors.find(&:client_manages_token?)
     @token_created = !@delegated_editor && authorization_request.tokens.active.exists?
+  end
+
+  def delegated_editor(authorization_request)
+    @editor || authorization_request.editor_delegations.active.map(&:editor).find(&:editor_tokens_ready?)
   end
 
   def validation_button_label
