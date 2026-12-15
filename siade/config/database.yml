@@ -36,8 +36,16 @@ test:
 production:
   primary: *test
 <% if ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].present? %>
-  access_logs_writer:
+  access_logs_writer: &deployed_access_logs_writer
     <<: *access_logs_writer
     username: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].to_json %>
     password: <%= ENV["ACCESS_LOGS_WRITER_DATABASE_PASSWORD"].to_json %>
 <% end %>
+
+sandbox: &url_only
+  primary: {}
+<% if ENV["ACCESS_LOGS_WRITER_DATABASE_USERNAME"].present? %>
+  access_logs_writer: *deployed_access_logs_writer
+<% end %>
+
+staging: *url_only
