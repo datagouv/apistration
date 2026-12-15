@@ -30,7 +30,7 @@ class EditorDelegationCampaign < ApplicationRecord
   end
 
   def datapass_data
-    datapass_form.data.merge(CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url).merge(editor_technical_contact.datapass_data)
+    datapass_form.prefilled_data.merge(CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url).merge(editor_technical_contact.datapass_data)
   end
 
   def editor_technical_contact

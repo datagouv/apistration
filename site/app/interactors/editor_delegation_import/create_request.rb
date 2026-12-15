@@ -37,9 +37,9 @@ class EditorDelegationImport::CreateRequest < ApplicationInteractor
       demarche: campaign.datapass_form_uid,
       siret: row.siret,
       status: 'draft',
-      intitule: datapass_data['intitule'] || campaign.datapass_form_name,
+      intitule: datapass_data['intitule'],
       description: datapass_data['description'],
-      scopes: DatapassScopes.normalize(Array(datapass_data['scopes']))
+      scopes: datapass_data['scopes']
     }
   end
 

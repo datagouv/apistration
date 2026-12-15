@@ -22,7 +22,7 @@ module EditorDelegationCampaignsHelper
   end
 
   def editor_delegation_campaign_form_yaml(form)
-    form.data.to_yaml.delete_prefix("---\n")
+    form.prefilled_data.to_yaml.delete_prefix("---\n")
   end
 
   def editor_delegation_campaign_api_options(editor)

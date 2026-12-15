@@ -27,7 +27,7 @@
 
       <% forms.values.flatten.each do |form| %>
         <%= tag.div class: 'fr-mt-2w', hidden: form.uid != @campaign.datapass_form_uid, data: { datapass_form_preview_target: 'form', uid: form.uid } do %>
-          <p class="fr-text--sm fr-text--bold fr-mb-1v" id="datapass-form-data-<%= form.uid %>">Données du formulaire <%= form.uid %>, reprises dans chaque demande</p>
+          <p class="fr-text--sm fr-text--bold fr-mb-1v" id="datapass-form-data-<%= form.uid %>">Données pré-remplies dans chaque demande par le formulaire <%= form.uid %></p>
           <pre class="fr-p-2w fr-mb-0 fr-background-alt--blue-france" style="max-height: 50vh; overflow: auto; white-space: pre;" tabindex="0" role="region" aria-labelledby="datapass-form-data-<%= form.uid %>"><code><%= editor_delegation_campaign_form_yaml(form) %></code></pre>
         <% end %>
       <% end %>
