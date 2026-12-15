@@ -10,6 +10,10 @@ RSpec.describe APIController do
       render json: { siret: }, status: :ok
     end
 
+    def coming_soon
+      raise MockedInteractor::EndpointNotYetImplemented
+    end
+
     protected
 
     def content_type_header
@@ -37,6 +41,19 @@ RSpec.describe APIController do
     it 'renders json_api format errors' do
       subject
 
+      expect(response_json).to have_json_api_format_errors
+    end
+  end
+
+  describe 'on an endpoint not implemented yet outside staging' do
+    before { request.headers['Authorization'] = "Bearer #{yes_jwt}" }
+
+    it 'answers 501 with the not implemented error' do
+      routes.draw { get 'coming_soon' => 'api#coming_soon' }
+
+      get :coming_soon
+
+      expect(response).to have_http_status(:not_implemented)
       expect(response_json).to have_json_api_format_errors
     end
   end
