@@ -20,6 +20,6 @@ payload: |-
     },
     "links": {},
     "meta": {
-      "periode": { "date_debut": "2025-01-01", "date_fin": "2025-03-31" }
+      "periode": { "date_debut": null, "date_fin": null }
     }
   }

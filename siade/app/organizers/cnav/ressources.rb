@@ -1,6 +1,9 @@
 class CNAV::Ressources < CNAV::RetrieverOrganizer
   organize CNAV::ValidateParams,
-    CNAV::Ressources::MakeRequest
+    CNAV::Authenticate,
+    CNAV::Ressources::MakeRequest,
+    CNAV::Ressources::ValidateResponse,
+    CNAV::Ressources::BuildResource
 
   def provider_name
     'Sécurité sociale'

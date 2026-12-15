@@ -1,0 +1,15 @@
+{
+  "statutRestitution": "AUCUNE_RESSOURCE",
+  "message": "Aucune ressource DRM n'a été restituée pour cet usager sur la période demandée.",
+  "dateCreation": "2025-04-15T16:27:24.59781091",
+  "nomNaissance": "CHAMPION",
+  "prenoms": [
+    "Jean-Pascal"
+  ],
+  "dateNaissance": "1980-06-12",
+  "totauxMontants": {
+    "montantsNetSocialParAnnee": [],
+    "montantsNetFiscalParAnnee": []
+  },
+  "ressources": []
+}

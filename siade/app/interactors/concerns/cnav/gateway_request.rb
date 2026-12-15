@@ -54,8 +54,12 @@ module CNAV::GatewayRequest
     request['X-APIPART-FSFINAL'] = context.recipient
   end
 
-  # rubocop:disable-next Metrics/AbcSize
   def request_params
+    identity_params
+  end
+
+  # rubocop:disable-next Metrics/AbcSize
+  def identity_params
     {
       nomUsage: transliterate(context.params[:nom_usage]),
       nomNaissance: transliterate(context.params[:nom_naissance]),
