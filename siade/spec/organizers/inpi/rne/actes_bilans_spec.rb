@@ -71,7 +71,7 @@ RSpec.describe INPI::RNE::ActesBilans, type: :retriever_organizer do
           describe 'tracking url' do
             let(:dummy_user_context) do
               {
-                blacklisted: false,
+                blacklisted_at: nil,
                 exp: 3.hours.from_now.to_i,
                 iat: Time.zone.at(2.hours.ago.to_i),
                 id: token_id,

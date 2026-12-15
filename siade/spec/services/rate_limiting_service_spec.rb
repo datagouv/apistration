@@ -163,7 +163,7 @@ RSpec.describe RateLimitingService do
 
     context 'when user is resolved and blacklisted' do
       let(:user) do
-        JwtUser.new(uid: SecureRandom.uuid, jti: SecureRandom.uuid, scopes: [], iat: 1.day.ago.to_i, blacklisted: true)
+        JwtUser.new(uid: SecureRandom.uuid, jti: SecureRandom.uuid, scopes: [], iat: 1.day.ago.to_i, blacklisted_at: 1.day.ago)
       end
 
       before { env[UserResolutionMiddleware::USER_ENV_KEY] = user }

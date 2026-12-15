@@ -16,7 +16,7 @@ class EditorToken < ApplicationRecord
       scopes: [],
       iat:,
       exp:,
-      blacklisted: blacklisted?,
+      blacklisted_at:,
       editor_id:,
       editor_name: editor.name,
       editor_siret: editor.siret.presence,

@@ -12,7 +12,7 @@ class JwtUser
     '11111111-1111-1111-1111-111111111111'
   end
 
-  def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted: false, siret: nil, mcp: false,
+  def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted_at: nil, siret: nil, mcp: false,
                  rate_limit_per_minute: nil, allowed_ips: nil, token_allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
                  editor_id: nil, editor_name: nil, editor_siret: nil,
                  authorization_request_id: nil, datapass_id: nil, throttle_overrides: nil)
@@ -21,7 +21,7 @@ class JwtUser
     @jti = jti
     @iat = Time.zone.at iat
     @exp = exp
-    @blacklisted = blacklisted
+    @blacklisted_at = blacklisted_at
     @siret = siret
     @mcp = mcp
     @rate_limit_per_minute = rate_limit_per_minute
@@ -102,7 +102,7 @@ class JwtUser
   end
 
   def blacklisted?
-    @blacklisted
+    @blacklisted_at.present? && @blacklisted_at < Time.zone.now
   end
 
   def mcp?
@@ -144,7 +144,7 @@ class JwtUser
       jti:,
       iat: iat.to_i,
       exp:,
-      blacklisted: blacklisted?,
+      blacklisted_at: @blacklisted_at,
       siret:,
       mcp: mcp?,
       token_allowed_ips:,

@@ -69,7 +69,7 @@ class JwtTokenService
 
     jwt_data[:siret] = token.siret
     jwt_data[:scopes] = token.scopes
-    jwt_data[:blacklisted] = token.blacklisted?
+    jwt_data[:blacklisted_at] = token.blacklisted_at
     jwt_data[:exp] = token.exp
     jwt_data[:mcp] = jwt_data[:mcp] || token.mcp
 
