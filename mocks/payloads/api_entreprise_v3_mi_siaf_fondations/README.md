@@ -41,8 +41,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "10 Rue de Penthièvre 75008 Paris",
@@ -186,8 +186,8 @@
           "date_terme": "2029-05-14"
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "25 Avenue Exemple 75008 Paris",
@@ -363,8 +363,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
@@ -581,8 +581,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
@@ -799,8 +799,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
@@ -1017,8 +1017,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 6,
-          "jour": 30
+          "jour": 30,
+          "mois": 6
         },
         "adresse_siege": {
           "adresse_complete": "12 Boulevard Exemple 75011 Paris",

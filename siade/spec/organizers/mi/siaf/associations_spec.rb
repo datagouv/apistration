@@ -25,18 +25,17 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
 
     it 'serves the blocks the referential does not feed yet empty, so that the signature stays when they are fed' do
       expect(association.to_h).to include(
-        utilite_publique: [],
-        grande_capacite_juridique: [],
+        periodes_utilite_publique: [],
+        periodes_grande_capacite_juridique: [],
         union: { type: nil, date_entree: nil, associations_membres: [] },
-        liquidateur: { nom: nil, prenom: nil },
         dirigeants: [],
         beneficiaires_effectifs: [],
         personnes_morales_liees: { fondees: [], siegeant: [] },
         etablissements: [],
-        patrimoine: { liberalites: [], biens_immobiliers: [] },
+        patrimoine: { biens_immobiliers: [] },
         conformite_comptable: { en_regle: nil, exercices_transmis: [] }
       )
-      expect(association.identite).to include(association_etrangere: nil, adresse_siege_etranger: nil, cloture_exercice: { mois: nil, jour: nil })
+      expect(association.identite).to include(association_etrangere: nil, adresse_siege_etranger: nil, cloture_exercice: { jour: nil, mois: nil })
     end
 
     it 'deduces the siren from the siret' do
@@ -66,7 +65,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves no dissolution date for an active association' do
-      expect(association.identite).to include(etat: { statut: 'Active', date_effet: Date.new(1981, 1, 16) }, date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
+      expect(association.identite).to include(etat: { statut: 'Active', date_effet: Date.new(1981, 1, 16), liquidateur: { nom: nil, prenom: nil } }, date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
     end
 
     it 'serves the Waldec social object without its double spaces' do
@@ -84,7 +83,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves the date it was dissolved' do
-      expect(association.identite).to include(etat: { statut: 'Dissoute', date_effet: Date.new(2024, 11, 8) }, date_dissolution: Date.new(2024, 11, 8))
+      expect(association.identite).to include(etat: { statut: 'Dissoute', date_effet: Date.new(2024, 11, 8), liquidateur: { nom: nil, prenom: nil } }, date_dissolution: Date.new(2024, 11, 8))
     end
   end
 

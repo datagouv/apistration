@@ -53,8 +53,8 @@ class MI::SIAF::BuildResource < BuildResource
     fiscal_end_at = date(json_body['fiscalEndAt'])
 
     {
-      mois: fiscal_end_at&.month,
-      jour: fiscal_end_at&.day
+      jour: fiscal_end_at&.day,
+      mois: fiscal_end_at&.month
     }
   end
 

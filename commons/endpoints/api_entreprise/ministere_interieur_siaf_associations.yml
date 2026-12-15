@@ -12,7 +12,7 @@ fiche:
 
         **Ne sont pas couvertes par l'API :**
         - ❌ les fondations et fonds de dotation — consulter l'[API Données fondations](/catalogue/siaf/fondations) ;
-        - ❌ les associations non déclarées, qui n'ont pas la personnalité morale.
+        - ❌ les associations de fait, c'est-à-dire non déclarées en préfecture : elles n'ont pas la personnalité morale et ne figurent dans aucun répertoire.
       geographical_scope_description: |+
         - ✅ France métropolitaine
         - ✅ DROM-COM, y compris la Nouvelle-Calédonie, la Polynésie française et Wallis-et-Futuna. Les associations de ces trois collectivités, généralement absentes du répertoire Sirene, ne sont alors accessibles que par leur identifiant RNA.
@@ -24,8 +24,11 @@ fiche:
 
         Le référentiel est alimenté par les déclarations effectuées par les associations
         auprès des greffes des associations en préfecture (création, modification
-        statutaire, dissolution, dépôt des comptes). Les données sont donc mises à jour
-        au fil de l'instruction des dossiers par les services de l'État.
+        statutaire, dissolution, dépôt des comptes).
+
+        L'API interroge le référentiel **en temps réel** : une donnée y est visible dès
+        que l'agent de préfecture a validé la démarche. Le délai entre le dépôt d'une
+        déclaration et sa validation dépend de la préfecture qui l'instruit.
       entities:
         - associations
     call_id: &siaf_associations_call_id "SIREN / SIRET / RNA"
@@ -43,18 +46,18 @@ fiche:
     data:
       description: |+
         <div class="fr-alert fr-alert--warning fr-mb-3w">
-          <h3 class="fr-alert__title">Des clés peuvent encore changer d'ici février-mars 2027</h3>
+          <h3 class="fr-alert__title">Certaines données ne seront alimentées qu'à partir de février-mars 2027, leurs clés peuvent évoluer d'ici là</h3>
           <p>
-            La plupart des données de cette API ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides (<code>null</code> ou liste vide) d'ici là. Leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées : chacune est signalée « Pas encore alimenté, sujet à changement » dans la description des données. Les données déjà alimentées ne changeront pas.
+            La plupart des données de cette API ne sont pas encore alimentées par le référentiel. La démarche en ligne permettant aux associations de déposer leurs déclarations ouvre en février-mars 2027. D'ici là, les informations qui ne sont pas alimentées sont servies vides (<code>null</code> ou liste vide) et leurs clés sont susceptibles de changer. Chacune est déjà signalée « Pas encore alimenté, sujet à changement » dans la description des données. Les données déjà alimentées ne changeront pas.
           </p>
         </div>
 
         Cette API délivre les données de référence d'une association inscrite au **répertoire national des associations (RNA)** :
 
-        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
+        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état et liquidateur le cas échéant, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
         - **son service instructeur** : le département de la préfecture ou sous-préfecture qui suit son dossier ;
         - **ses activités et agréments** : objet, objet social selon la nomenclature Waldec, domaines d'intérêt général, activité internationale, reconnaissance d'utilité publique, grande capacité juridique ;
-        - **sa filiation**, son **union ou fédération** et son **liquidateur** ;
+        - **sa filiation** et son **union ou fédération** ;
         - **ses dirigeants en fonction** : nom, prénom, fonction et qualité ;
         - **ses établissements** et sa **conformité comptable** ;
         - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques ou des libéralités** ;
@@ -64,9 +67,9 @@ fiche:
 
         - **les bénéficiaires effectifs** (marchés publics et lutte contre la fraude) : identité complète de toutes les personnes siégeant ou dirigeant l'association, y compris celles sorties de leurs fonctions ;
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
-        - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
+        - **les données de contrôle** (lutte contre la fraude) : détail des libéralités reçues, biens immobiliers, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
 
-        Les démarches déposées par l'association (création, modifications, dissolution) et leurs publications au JOAFE sont servies par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
+        Cette API sert l'état courant de l'association, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail de chaque démarche déposée (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers) : son statut d'instruction, ses dates de dépôt et de décision, et sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE) avec sa date, son numéro de parution et son numéro d'annonce.
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -153,6 +156,17 @@ fiche:
           subventions publiques, mais pas à la lutte contre la fraude. Elles seront
           ajoutées avec un scope dédié lorsque le référentiel les alimentera.
     historique: |+
+      **Payload réorganisé suite à la seconde relecture métier :**
+      `liquidateur` passe sous l'état : `identite.etat.liquidateur` ;
+      `utilite_publique` et `grande_capacite_juridique` deviennent
+      `periodes_utilite_publique` et `periodes_grande_capacite_juridique` ;
+      `patrimoine.liberalites` devient `situation_financiere.liberalites`,
+      toujours réservé à la lutte contre la fraude ; les clés de
+      `situation_financiere` sont regroupées par sujet et
+      `conformite_comptable` la suit ; la clôture de l'exercice sert le jour
+      avant le mois, seul l'ordre des clés changeant. Les clés renommées ou
+      déplacées n'étaient pas encore alimentées.
+
       **Payload réorganisé suite à la relecture métier :** l'état et la durée
       deviennent des objets : `identite.etat` devient `identite.etat.statut`,
       complété de sa date d'effet `identite.etat.date_effet` ;

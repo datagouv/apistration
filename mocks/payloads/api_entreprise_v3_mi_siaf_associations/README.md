@@ -32,7 +32,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -41,8 +45,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -75,13 +79,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -90,10 +94,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -172,26 +172,17 @@
         "annees_liberalites": [
           2024
         ],
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
         "periodes_autorisation_appel_generosite_publique": [
           {
             "date_debut": "2023-01-01",
             "date_fin": "2023-12-31"
-          }
-        ],
-        "comptes_annuels": [
-          {
-            "annee": 2024,
-            "total_actif_immobilise": 120000,
-            "fonds_propres": 80000,
-            "total_bilan": 250000,
-            "concours_publics_subventions_exploitation": 40000,
-            "subventions_publiques": 35000,
-            "total_produits": 310000,
-            "total_charges": 300000,
-            "resultat": 10000,
-            "observation_commissaire_aux_comptes": false,
-            "nature_information_commissaire_aux_comptes": null,
-            "detention_parts_societes": false
           }
         ],
         "annees_appel_generosite_publique": [
@@ -215,23 +206,21 @@
         ],
         "annees_financements_etrangers": [],
         "financements_etrangers": [],
-        "activites_internationales": []
-      },
-      "patrimoine": {
-        "liberalites": [
+        "activites_internationales": [],
+        "comptes_annuels": [
           {
             "annee": 2024,
-            "type": "Legs",
-            "valeur": 25000
-          }
-        ],
-        "biens_immobiliers": [
-          {
-            "description": "Local associatif",
-            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
-            "valeur": 300000,
-            "type_acquisition": "Onéreux",
-            "finalite": "Administration"
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
           }
         ]
       },
@@ -240,6 +229,17 @@
         "exercices_transmis": [
           2023,
           2024
+        ]
+      },
+      "patrimoine": {
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
         ]
       },
       "documents": [
@@ -329,7 +329,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -338,8 +342,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -372,13 +376,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -387,10 +391,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -469,26 +469,17 @@
         "annees_liberalites": [
           2024
         ],
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
         "periodes_autorisation_appel_generosite_publique": [
           {
             "date_debut": "2023-01-01",
             "date_fin": "2023-12-31"
-          }
-        ],
-        "comptes_annuels": [
-          {
-            "annee": 2024,
-            "total_actif_immobilise": 120000,
-            "fonds_propres": 80000,
-            "total_bilan": 250000,
-            "concours_publics_subventions_exploitation": 40000,
-            "subventions_publiques": 35000,
-            "total_produits": 310000,
-            "total_charges": 300000,
-            "resultat": 10000,
-            "observation_commissaire_aux_comptes": false,
-            "nature_information_commissaire_aux_comptes": null,
-            "detention_parts_societes": false
           }
         ],
         "annees_appel_generosite_publique": [
@@ -512,23 +503,21 @@
         ],
         "annees_financements_etrangers": [],
         "financements_etrangers": [],
-        "activites_internationales": []
-      },
-      "patrimoine": {
-        "liberalites": [
+        "activites_internationales": [],
+        "comptes_annuels": [
           {
             "annee": 2024,
-            "type": "Legs",
-            "valeur": 25000
-          }
-        ],
-        "biens_immobiliers": [
-          {
-            "description": "Local associatif",
-            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
-            "valeur": 300000,
-            "type_acquisition": "Onéreux",
-            "finalite": "Administration"
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
           }
         ]
       },
@@ -537,6 +526,17 @@
         "exercices_transmis": [
           2023,
           2024
+        ]
+      },
+      "patrimoine": {
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
         ]
       },
       "documents": [
@@ -626,7 +626,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -635,8 +639,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -669,13 +673,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -684,10 +688,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -766,26 +766,17 @@
         "annees_liberalites": [
           2024
         ],
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
         "periodes_autorisation_appel_generosite_publique": [
           {
             "date_debut": "2023-01-01",
             "date_fin": "2023-12-31"
-          }
-        ],
-        "comptes_annuels": [
-          {
-            "annee": 2024,
-            "total_actif_immobilise": 120000,
-            "fonds_propres": 80000,
-            "total_bilan": 250000,
-            "concours_publics_subventions_exploitation": 40000,
-            "subventions_publiques": 35000,
-            "total_produits": 310000,
-            "total_charges": 300000,
-            "resultat": 10000,
-            "observation_commissaire_aux_comptes": false,
-            "nature_information_commissaire_aux_comptes": null,
-            "detention_parts_societes": false
           }
         ],
         "annees_appel_generosite_publique": [
@@ -809,23 +800,21 @@
         ],
         "annees_financements_etrangers": [],
         "financements_etrangers": [],
-        "activites_internationales": []
-      },
-      "patrimoine": {
-        "liberalites": [
+        "activites_internationales": [],
+        "comptes_annuels": [
           {
             "annee": 2024,
-            "type": "Legs",
-            "valeur": 25000
-          }
-        ],
-        "biens_immobiliers": [
-          {
-            "description": "Local associatif",
-            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
-            "valeur": 300000,
-            "type_acquisition": "Onéreux",
-            "finalite": "Administration"
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
           }
         ]
       },
@@ -834,6 +823,17 @@
         "exercices_transmis": [
           2023,
           2024
+        ]
+      },
+      "patrimoine": {
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
         ]
       },
       "documents": [
@@ -923,7 +923,11 @@
         "nom": "ASSOCIATION BOURGUIGNONNE POUR LE PATRIMOINE",
         "etat": {
           "statut": "Dissoute",
-          "date_effet": "2024-11-08"
+          "date_effet": "2024-11-08",
+          "liquidateur": {
+            "nom": "DURAND",
+            "prenom": "Jean"
+          }
         },
         "date_creation": "1998-02-11",
         "date_dissolution": "2024-11-08",
@@ -932,8 +936,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "12 PLACE DE LA MAIRIE 21000 DIJON",
@@ -966,13 +970,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -981,10 +985,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": "DURAND",
-        "prenom": "Jean"
       },
       "dirigeants": [
         {
@@ -1063,26 +1063,17 @@
         "annees_liberalites": [
           2024
         ],
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
         "periodes_autorisation_appel_generosite_publique": [
           {
             "date_debut": "2023-01-01",
             "date_fin": "2023-12-31"
-          }
-        ],
-        "comptes_annuels": [
-          {
-            "annee": 2024,
-            "total_actif_immobilise": 120000,
-            "fonds_propres": 80000,
-            "total_bilan": 250000,
-            "concours_publics_subventions_exploitation": 40000,
-            "subventions_publiques": 35000,
-            "total_produits": 310000,
-            "total_charges": 300000,
-            "resultat": 10000,
-            "observation_commissaire_aux_comptes": false,
-            "nature_information_commissaire_aux_comptes": null,
-            "detention_parts_societes": false
           }
         ],
         "annees_appel_generosite_publique": [
@@ -1106,23 +1097,21 @@
         ],
         "annees_financements_etrangers": [],
         "financements_etrangers": [],
-        "activites_internationales": []
-      },
-      "patrimoine": {
-        "liberalites": [
+        "activites_internationales": [],
+        "comptes_annuels": [
           {
             "annee": 2024,
-            "type": "Legs",
-            "valeur": 25000
-          }
-        ],
-        "biens_immobiliers": [
-          {
-            "description": "Local associatif",
-            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
-            "valeur": 300000,
-            "type_acquisition": "Onéreux",
-            "finalite": "Administration"
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
           }
         ]
       },
@@ -1131,6 +1120,17 @@
         "exercices_transmis": [
           2023,
           2024
+        ]
+      },
+      "patrimoine": {
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
         ]
       },
       "documents": [
@@ -1220,7 +1220,11 @@
         "nom": "DEPRESSIFS ANONYMES FRANCE",
         "etat": {
           "statut": "Active",
-          "date_effet": "2008-04-10"
+          "date_effet": "2008-04-10",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "2008-04-10",
         "date_dissolution": null,
@@ -1229,8 +1233,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "1 RUE DE LA REPUBLIQUE 22950 TREGUEUX",
@@ -1263,13 +1267,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -1278,10 +1282,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -1360,26 +1360,17 @@
         "annees_liberalites": [
           2024
         ],
+        "liberalites": [
+          {
+            "annee": 2024,
+            "type": "Legs",
+            "valeur": 25000
+          }
+        ],
         "periodes_autorisation_appel_generosite_publique": [
           {
             "date_debut": "2023-01-01",
             "date_fin": "2023-12-31"
-          }
-        ],
-        "comptes_annuels": [
-          {
-            "annee": 2024,
-            "total_actif_immobilise": 120000,
-            "fonds_propres": 80000,
-            "total_bilan": 250000,
-            "concours_publics_subventions_exploitation": 40000,
-            "subventions_publiques": 35000,
-            "total_produits": 310000,
-            "total_charges": 300000,
-            "resultat": 10000,
-            "observation_commissaire_aux_comptes": false,
-            "nature_information_commissaire_aux_comptes": null,
-            "detention_parts_societes": false
           }
         ],
         "annees_appel_generosite_publique": [
@@ -1403,23 +1394,21 @@
         ],
         "annees_financements_etrangers": [],
         "financements_etrangers": [],
-        "activites_internationales": []
-      },
-      "patrimoine": {
-        "liberalites": [
+        "activites_internationales": [],
+        "comptes_annuels": [
           {
             "annee": 2024,
-            "type": "Legs",
-            "valeur": 25000
-          }
-        ],
-        "biens_immobiliers": [
-          {
-            "description": "Local associatif",
-            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
-            "valeur": 300000,
-            "type_acquisition": "Onéreux",
-            "finalite": "Administration"
+            "total_actif_immobilise": 120000,
+            "fonds_propres": 80000,
+            "total_bilan": 250000,
+            "concours_publics_subventions_exploitation": 40000,
+            "subventions_publiques": 35000,
+            "total_produits": 310000,
+            "total_charges": 300000,
+            "resultat": 10000,
+            "observation_commissaire_aux_comptes": false,
+            "nature_information_commissaire_aux_comptes": null,
+            "detention_parts_societes": false
           }
         ]
       },
@@ -1428,6 +1417,17 @@
         "exercices_transmis": [
           2023,
           2024
+        ]
+      },
+      "patrimoine": {
+        "biens_immobiliers": [
+          {
+            "description": "Local associatif",
+            "adresse_complete": "19 Avenue du Clos du Cens 44300 Nantes",
+            "valeur": 300000,
+            "type_acquisition": "Onéreux",
+            "finalite": "Administration"
+          }
         ]
       },
       "documents": [

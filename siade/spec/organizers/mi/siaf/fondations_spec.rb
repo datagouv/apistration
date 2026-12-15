@@ -75,7 +75,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'gives the fiscal year end as month and day' do
-      expect(fondation.identite[:cloture_exercice]).to eq(mois: 6, jour: 30)
+      expect(fondation.identite[:cloture_exercice]).to eq(jour: 30, mois: 6)
     end
 
     it 'derives an indefinite duration from the absence of term date' do
@@ -122,7 +122,7 @@ RSpec.describe MI::SIAF::Fondations, type: :retriever_organizer do
     end
 
     it 'keeps the fiscal year end with null month and day' do
-      expect(fondation.identite[:cloture_exercice]).to eq(mois: nil, jour: nil)
+      expect(fondation.identite[:cloture_exercice]).to eq(jour: nil, mois: nil)
     end
   end
 

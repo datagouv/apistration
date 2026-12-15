@@ -35819,9 +35819,31 @@ paths:
                                 format: date
                                 nullable: true
                                 example: '1928-08-12'
+                              liquidateur:
+                                title: Liquidateur
+                                description: 'Personne chargée de la liquidation de
+                                  l''association dissoute. Valeurs nulles lorsque
+                                  l''association n''est pas en liquidation. Pas encore
+                                  alimenté, sujet à changement : valeurs nulles.'
+                                type: object
+                                properties:
+                                  nom:
+                                    title: Nom
+                                    type: string
+                                    nullable: true
+                                    example: DUPONT
+                                  prenom:
+                                    title: Prénom
+                                    type: string
+                                    nullable: true
+                                    example: Jean
+                                required:
+                                - nom
+                                - prenom
                             required:
                             - statut
                             - date_effet
+                            - liquidateur
                           date_creation:
                             title: Date de création de l'association
                             type: string
@@ -35868,19 +35890,19 @@ paths:
                               la sert pas.
                             type: object
                             properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                nullable: true
-                                example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
                                 nullable: true
                                 example: 31
+                              mois:
+                                title: Mois de clôture
+                                type: integer
+                                nullable: true
+                                example: 12
                             required:
-                            - mois
                             - jour
+                            - mois
                           adresse_siege:
                             title: Adresse du siège de l'association
                             type: object
@@ -36051,8 +36073,9 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: Social
-                            example: []
+                            example:
+                            - Social
+                            - Culturel
                           activite_internationale_prevue_par_statuts:
                             title: Activité internationale prévue par les statuts
                             description: Renseignée pour une association reconnue
@@ -36067,12 +36090,11 @@ paths:
                         - objet_social1
                         - domaines_interet_general
                         - activite_internationale_prevue_par_statuts
-                      utilite_publique:
-                        title: Reconnaissance d'utilité publique
-                        description: 'Périodes de reconnaissance d''utilité publique.
-                          Liste vide lorsque l''association n''est pas reconnue d''utilité
-                          publique. Pas encore alimenté, sujet à changement : liste
-                          vide.'
+                      periodes_utilite_publique:
+                        title: Périodes de reconnaissance d'utilité publique
+                        description: 'Liste vide lorsque l''association n''est pas
+                          reconnue d''utilité publique. Pas encore alimenté, sujet
+                          à changement : liste vide.'
                         type: array
                         items:
                           type: object
@@ -36090,8 +36112,8 @@ paths:
                               nullable: true
                               example:
                         example: []
-                      grande_capacite_juridique:
-                        title: Grande capacité juridique
+                      periodes_grande_capacite_juridique:
+                        title: Périodes de grande capacité juridique
                         description: 'Périodes pendant lesquelles l''association bénéficie
                           de la grande capacité juridique. Pas encore alimenté, sujet
                           à changement : liste vide.'
@@ -36160,32 +36182,12 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: W987654321
+                            example:
+                            - W987654321
                         required:
                         - type
                         - date_entree
                         - associations_membres
-                      liquidateur:
-                        title: Liquidateur
-                        description: 'Personne chargée de la liquidation de l''association
-                          dissoute. Valeurs nulles lorsque l''association n''est pas
-                          en liquidation. Pas encore alimenté, sujet à changement
-                          : valeurs nulles.'
-                        type: object
-                        properties:
-                          nom:
-                            title: Nom
-                            type: string
-                            nullable: true
-                            example: DUPONT
-                          prenom:
-                            title: Prénom
-                            type: string
-                            nullable: true
-                            example: Jean
-                        required:
-                        - nom
-                        - prenom
                       dirigeants:
                         title: Dirigeants en fonction
                         description: 'Personnes siégeant dans les organes de gouvernance
@@ -36429,6 +36431,30 @@ paths:
                             items:
                               type: integer
                             example: []
+                          liberalites:
+                            title: Libéralités reçues, par année
+                            description: 'Legs et donations reçus. Pas encore alimenté,
+                              sujet à changement : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Année
+                                  type: integer
+                                  example: 2024
+                                type:
+                                  title: Type de libéralité
+                                  description: Legs ou donation.
+                                  type: string
+                                  nullable: true
+                                  example: Legs
+                                valeur:
+                                  title: Valeur, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 103890
+                            x-scope: associations_mi_siaf_controle
                           periodes_autorisation_appel_generosite_publique:
                             title: Périodes d'autorisation de faire appel à la générosité
                               du public
@@ -36450,81 +36476,6 @@ paths:
                                   format: date
                                   nullable: true
                                   example: '2023-12-01'
-                            x-scope: associations_mi_siaf_comptes
-                          comptes_annuels:
-                            title: Comptes annuels, par exercice
-                            description: 'Renseignés pour une association reconnue
-                              d''utilité publique. Pas encore alimenté, sujet à changement
-                              : liste vide.'
-                            type: array
-                            items:
-                              type: object
-                              properties:
-                                annee:
-                                  title: Exercice
-                                  type: integer
-                                  example: 2024
-                                total_actif_immobilise:
-                                  title: Montant total des actifs immobilisés, en
-                                    euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                fonds_propres:
-                                  title: Montant total des fonds propres, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_bilan:
-                                  title: Montant total du bilan, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                concours_publics_subventions_exploitation:
-                                  title: Montant total des concours publics et subventions
-                                    d'exploitation, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                subventions_publiques:
-                                  title: Montant total des subventions publiques,
-                                    en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_produits:
-                                  title: Montant total des produits, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_charges:
-                                  title: Montant total des charges, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                resultat:
-                                  title: Résultat, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 0
-                                observation_commissaire_aux_comptes:
-                                  title: Présence d'une observation du commissaire
-                                    aux comptes
-                                  type: boolean
-                                  nullable: true
-                                  example: false
-                                nature_information_commissaire_aux_comptes:
-                                  title: Nature de l'information du commissaire aux
-                                    comptes
-                                  description: Observation, réserve ou refus de certification.
-                                  type: string
-                                  nullable: true
-                                  example:
-                                detention_parts_societes:
-                                  title: Détention de parts de sociétés ou d'actions
-                                  type: boolean
-                                  nullable: true
-                                  example: false
                             x-scope: associations_mi_siaf_comptes
                           annees_appel_generosite_publique:
                             title: Années pendant lesquelles l'association a fait
@@ -36563,13 +36514,15 @@ paths:
                                   type: array
                                   items:
                                     type: string
-                                    example: Humanitaire
+                                  example:
+                                  - Humanitaire
                                 modalites:
                                   title: Modalités de collecte
                                   type: array
                                   items:
                                     type: string
-                                    example: Internet
+                                  example:
+                                  - Internet
                                 objectifs:
                                   title: Objectifs poursuivis
                                   type: string
@@ -36647,45 +36600,125 @@ paths:
                                   type: array
                                   items:
                                     type: string
-                                    example: Sénégal
+                                  example:
+                                  - Sénégal
                             x-scope: associations_mi_siaf_controle
-                        required:
-                        - annees_subventions_publiques
-                        - annees_liberalites
-                        - periodes_autorisation_appel_generosite_publique
-                        - comptes_annuels
-                        - annees_appel_generosite_publique
-                        - appels_generosite_publique
-                        - annees_financements_etrangers
-                        - financements_etrangers
-                        - activites_internationales
-                      patrimoine:
-                        title: Patrimoine de l'association
-                        description: 'Libéralités reçues et biens immobiliers détenus.
-                          Pas encore alimenté, sujet à changement : liste vide.'
-                        type: object
-                        properties:
-                          liberalites:
-                            title: Libéralités reçues
+                          comptes_annuels:
+                            title: Comptes annuels, par exercice
+                            description: 'Renseignés pour une association reconnue
+                              d''utilité publique. Pas encore alimenté, sujet à changement
+                              : liste vide.'
                             type: array
                             items:
                               type: object
                               properties:
                                 annee:
-                                  title: Année
+                                  title: Exercice
                                   type: integer
                                   example: 2024
-                                type:
-                                  title: Type de libéralité
-                                  description: Legs ou donation.
-                                  type: string
-                                  nullable: true
-                                  example: Legs
-                                valeur:
-                                  title: Valeur, en euros
+                                total_actif_immobilise:
+                                  title: Montant total des actifs immobilisés, en
+                                    euros
                                   type: number
                                   nullable: true
-                                  example: 103890
+                                  example: 100000
+                                fonds_propres:
+                                  title: Montant total des fonds propres, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_bilan:
+                                  title: Montant total du bilan, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                concours_publics_subventions_exploitation:
+                                  title: Montant total des concours publics et subventions
+                                    d'exploitation, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                subventions_publiques:
+                                  title: Montant total des subventions publiques,
+                                    en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_produits:
+                                  title: Montant total des produits, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_charges:
+                                  title: Montant total des charges, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                resultat:
+                                  title: Résultat, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 0
+                                observation_commissaire_aux_comptes:
+                                  title: Présence d'une observation du commissaire
+                                    aux comptes
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                                nature_information_commissaire_aux_comptes:
+                                  title: Nature de l'information du commissaire aux
+                                    comptes
+                                  description: Observation, réserve ou refus de certification.
+                                  type: string
+                                  nullable: true
+                                  example:
+                                detention_parts_societes:
+                                  title: Détention de parts de sociétés ou d'actions
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                            x-scope: associations_mi_siaf_comptes
+                        required:
+                        - annees_subventions_publiques
+                        - annees_liberalites
+                        - liberalites
+                        - periodes_autorisation_appel_generosite_publique
+                        - annees_appel_generosite_publique
+                        - appels_generosite_publique
+                        - annees_financements_etrangers
+                        - financements_etrangers
+                        - activites_internationales
+                        - comptes_annuels
+                      conformite_comptable:
+                        title: Conformité comptable
+                        description: 'État de transmission des comptes et exercices
+                          transmis, pour une association reconnue d''utilité publique
+                          : valeur nulle et liste vide pour les autres. Pas encore
+                          alimenté, sujet à changement : valeur nulle et liste vide.'
+                        type: object
+                        properties:
+                          en_regle:
+                            title: Comptes transmis dans les délais
+                            type: boolean
+                            nullable: true
+                            example: true
+                          exercices_transmis:
+                            title: Exercices comptables transmis
+                            type: array
+                            items:
+                              type: integer
+                            example:
+                            - 2023
+                            - 2024
+                        required:
+                        - en_regle
+                        - exercices_transmis
+                      patrimoine:
+                        title: Patrimoine de l'association
+                        description: 'Biens immobiliers détenus par l''association.
+                          Pas encore alimenté, sujet à changement : liste vide.'
+                        type: object
+                        properties:
                           biens_immobiliers:
                             title: Biens immobiliers
                             type: array
@@ -36721,32 +36754,7 @@ paths:
                                   example: Objet social
                         x-scope: associations_mi_siaf_controle
                         required:
-                        - liberalites
                         - biens_immobiliers
-                      conformite_comptable:
-                        title: Conformité comptable
-                        description: 'État de transmission des comptes et exercices
-                          transmis, pour une association reconnue d''utilité publique
-                          : valeur nulle et liste vide pour les autres. Pas encore
-                          alimenté, sujet à changement : valeur nulle et liste vide.'
-                        type: object
-                        properties:
-                          en_regle:
-                            title: Comptes transmis dans les délais
-                            type: boolean
-                            nullable: true
-                            example: true
-                          exercices_transmis:
-                            title: Exercices comptables transmis
-                            type: array
-                            items:
-                              type: integer
-                            example:
-                            - 2023
-                            - 2024
-                        required:
-                        - en_regle
-                        - exercices_transmis
                       documents:
                         title: Pièces jointes déposées par l'association
                         description: |
@@ -36816,18 +36824,17 @@ paths:
                     - identite
                     - service_instructeur
                     - activites
-                    - utilite_publique
-                    - grande_capacite_juridique
+                    - periodes_utilite_publique
+                    - periodes_grande_capacite_juridique
                     - filiation
                     - union
-                    - liquidateur
                     - dirigeants
                     - beneficiaires_effectifs
                     - personnes_morales_liees
                     - etablissements
                     - situation_financiere
-                    - patrimoine
                     - conformite_comptable
+                    - patrimoine
                     - documents
                     additionalProperties: false
                   links:
@@ -37732,23 +37739,23 @@ paths:
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
-                              sans année. Mois et jour à null lorsque le référentiel
+                              sans année. Jour et mois à null lorsque le référentiel
                               ne renseigne pas la date de clôture.
                             type: object
                             properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                nullable: true
-                                example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
                                 nullable: true
                                 example: 31
+                              mois:
+                                title: Mois de clôture
+                                type: integer
+                                nullable: true
+                                example: 12
                             required:
-                            - mois
                             - jour
+                            - mois
                           adresse_siege:
                             title: Adresse du siège de la fondation
                             description: 'Le référentiel ne sert ni type de voie,
@@ -37865,7 +37872,6 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: Scientifique
                             example:
                             - Social
                             - Scientifique

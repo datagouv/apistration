@@ -36,18 +36,17 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       identite:,
       service_instructeur:,
       activites:,
-      utilite_publique: [],
-      grande_capacite_juridique: [],
+      periodes_utilite_publique: [],
+      periodes_grande_capacite_juridique: [],
       filiation:,
       union: { type: nil, date_entree: nil, associations_membres: [] },
-      liquidateur: { nom: nil, prenom: nil },
       dirigeants:,
       beneficiaires_effectifs:,
       personnes_morales_liees:,
       etablissements: [],
       situation_financiere:,
-      patrimoine:,
       conformite_comptable: { en_regle: nil, exercices_transmis: [] },
+      patrimoine:,
       documents:,
       date_derniere_mise_a_jour: date(association['updatedAt'])
     }
@@ -85,8 +84,12 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     }
   end
 
+  def etat
+    super.merge(liquidateur: { nom: nil, prenom: nil })
+  end
+
   def cloture_exercice
-    super || { mois: nil, jour: nil }
+    super || { jour: nil, mois: nil }
   end
 
   def date_dissolution
@@ -155,19 +158,19 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     {
       annees_subventions_publiques: association['publicSubsidyYears'] || [],
       annees_liberalites: [],
+      liberalites: [],
       periodes_autorisation_appel_generosite_publique: [],
-      comptes_annuels: [],
       annees_appel_generosite_publique: association['publicGenerosityYears'] || [],
       appels_generosite_publique: [],
       annees_financements_etrangers: association['foreignFinancingYears'] || [],
       financements_etrangers: [],
-      activites_internationales: []
+      activites_internationales: [],
+      comptes_annuels: []
     }
   end
 
   def patrimoine
     {
-      liberalites: [],
       biens_immobiliers: []
     }
   end
