@@ -1,4 +1,10 @@
 - date: 2026-12-15
+  scope: api_entreprise
+  title: "Données associations : liquidateur, périodes et situation financière réorganisés"
+  description: |
+    Suite à la seconde relecture métier, l'API [Données associations](<%= endpoint_path(uid: 'siaf/associations') %>) range le liquidateur sous l'état : `liquidateur` devient `identite.etat.liquidateur`. `utilite_publique` et `grande_capacite_juridique` deviennent `periodes_utilite_publique` et `periodes_grande_capacite_juridique`. Le détail des libéralités rejoint leurs années : `patrimoine.liberalites` devient `situation_financiere.liberalites`, toujours réservé à la lutte contre la fraude. Ces clés ne sont pas encore alimentées par le référentiel. La fiche précise aussi l'actualisation des données, lues en temps réel, et ce que sert l'API [Journal des démarches des associations](<%= endpoint_path(uid: 'siaf/associations_dossiers') %>).
+
+- date: 2026-12-15
   scope: both
   title: "IP autorisées obligatoires à la création d'un jeton"
   description: |
