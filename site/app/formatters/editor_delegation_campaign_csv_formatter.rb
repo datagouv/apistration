@@ -1,5 +1,5 @@
 class EditorDelegationCampaignCsvFormatter < CsvFormatter
-  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents manquant].freeze
+  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents contact_metier_demande_au_signataire manquant].freeze
 
   private
 
@@ -25,6 +25,10 @@ class EditorDelegationCampaignCsvFormatter < CsvFormatter
 
   def documents(row)
     row.request.cadre_juridique_documents.size
+  end
+
+  def contact_metier_demande_au_signataire(row)
+    row.contact_metier_asked ? 'oui' : 'non'
   end
 
   def manquant(row)

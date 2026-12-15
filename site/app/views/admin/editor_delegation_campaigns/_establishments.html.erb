@@ -19,6 +19,9 @@
       <% overview.missing_counts.each do |requirement, count| %>
         Sans <%= t(requirement, scope: 'editor_delegation_campaigns.missing') %> : <strong><%= count %></strong>.
       <% end %>
+      <% if overview.contact_metier_asked_count.positive? %>
+        Contact métier à saisir par le signataire : <strong><%= overview.contact_metier_asked_count %></strong>.
+      <% end %>
       <% if editor.tokens.active.exists? %>
         Le jeton éditeur fonctionne déjà pour chacun d'eux.
       <% end %>
@@ -52,10 +55,13 @@
             <% end %>
           </td>
           <td>
-            <% if row.missing.any? %>
+            <% if row.missing.any? || row.contact_metier_asked %>
               <ul class="fr-badges-group">
                 <% row.missing.each do |requirement| %>
                   <li><p class="fr-badge fr-badge--sm fr-badge--error fr-badge--no-icon"><%= t(requirement, scope: 'editor_delegation_campaigns.missing') %></p></li>
+                <% end %>
+                <% if row.contact_metier_asked %>
+                  <li><p class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon">contact métier à saisir par le signataire</p></li>
                 <% end %>
               </ul>
             <% end %>

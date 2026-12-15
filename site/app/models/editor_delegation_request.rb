@@ -6,7 +6,6 @@ class EditorDelegationRequest < ApplicationRecord
   DOWNCASED_ATTRIBUTES = %w[delegue_protection_donnees_email contact_metier_email contact_technique_email].freeze
 
   SIGNATURE_REQUIREMENTS = {
-    'contact_metier' => 'contact_metier_email',
     'contact_technique' => 'contact_technique_email',
     'data_protection_officer' => 'delegue_protection_donnees_email'
   }.freeze
@@ -83,6 +82,10 @@ class EditorDelegationRequest < ApplicationRecord
     missing = SIGNATURE_REQUIREMENTS.filter_map { |requirement, key| requirement if signature_data[key].blank? }
     missing << 'cadre_juridique_document' if missing_cadre_juridique_document?
     missing
+  end
+
+  def contact_metier_missing?(campaign_data:)
+    campaign_data.merge(data)['contact_metier_email'].blank?
   end
 
   def missing_cadre_juridique_document?

@@ -40,8 +40,8 @@ RSpec.describe EditorDelegationRequest do
     let(:campaign) { create(:editor_delegation_campaign, cadre_juridique_document_required: true) }
     let(:request) { create(:editor_delegation_request, editor_delegation_campaign: campaign) }
 
-    it 'lists the contacts, the DPO and the document still missing' do
-      expect(request.missing_for_signature).to eq(%w[contact_metier contact_technique data_protection_officer cadre_juridique_document])
+    it 'lists the technical contact, the DPO and the document still missing, not the business contact the signatory enters' do
+      expect(request.missing_for_signature).to eq(%w[contact_technique data_protection_officer cadre_juridique_document])
     end
 
     it 'lists nothing once the file and the documents provide everything' do
