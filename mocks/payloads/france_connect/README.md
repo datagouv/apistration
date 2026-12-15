@@ -541,7 +541,7 @@ Plus d'infos dans le [README du projet](../../#cas-de-franceconnect)
   <p>
 
   ```bash
-  curl -H "Authorization: Bearer service_civique" --url "https://staging.particulier.api.gouv.fr/v2/service-civique?recipient=13002526500013"
+  curl -H "Authorization: Bearer service_civique" --url "https://staging.particulier.api.gouv.fr/v3/gip_mds/service_civique/france_connect?recipient=13002526500013"
   ```
 
   </p>

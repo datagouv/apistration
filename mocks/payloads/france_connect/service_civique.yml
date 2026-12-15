@@ -3,7 +3,7 @@ title: 'Service Civique'
 example: true
 params:
   token: 'service_civique'
-api_path: '/v2/service-civique'
+api_path: '/v3/gip_mds/service_civique/france_connect'
 description: 'Réponse FranceConnect permettant de déclencher la réponse des endpoints Service Civique'
 status: 200
 payload: |-

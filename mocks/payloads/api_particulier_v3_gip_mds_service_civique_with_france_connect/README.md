@@ -39,7 +39,7 @@ Identité FranceConnect: Angela DUBOIS.
         "siret": "13002526500013"
       },
       "dates": {
-        "debut": "2025-09-01",
+        "debut": "2026-06-01",
         "fin": null,
         "en_cours": true
       }
@@ -69,7 +69,7 @@ Identité FranceConnect: Angela DUBOIS.
 
 Ce cas représente une personne ayant effectué un service civique par le passé.
 La mission est terminée.
-Identité FranceConnect: Jean MERCIER.
+Identité FranceConnect: Pierre MERCIER.
 
   <details><summary>Paramètres</summary>
   <p>
@@ -77,7 +77,7 @@ Identité FranceConnect: Jean MERCIER.
   ```json
   {
     "prenoms": [
-      "Jean"
+      "Pierre"
     ],
     "nomNaissance": "MERCIER",
     "anneeDateNaissance": 1969,
@@ -214,7 +214,7 @@ Identité FranceConnect: Thomas DELATOUR (token all_fc).
         "siret": "13002526500013"
       },
       "dates": {
-        "debut": "2025-09-01",
+        "debut": "2026-06-01",
         "fin": null,
         "en_cours": true
       }
@@ -274,7 +274,7 @@ Identité FranceConnect: Jean SERVICE CIVIQUE (token service_civique).
         "siret": "13002526500013"
       },
       "dates": {
-        "debut": "2025-09-01",
+        "debut": "2026-06-01",
         "fin": null,
         "en_cours": true
       }

@@ -4,11 +4,11 @@ description: |-
 
   Ce cas représente une personne ayant effectué un service civique par le passé.
   La mission est terminée.
-  Identité FranceConnect: Jean MERCIER.
+  Identité FranceConnect: Pierre MERCIER.
 
 params:
   prenoms:
-    - 'Jean'
+    - 'Pierre'
   nomNaissance: "MERCIER"
   anneeDateNaissance: 1969
   moisDateNaissance: 3
