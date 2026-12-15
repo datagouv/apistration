@@ -34,6 +34,18 @@ class Admin::EditorDelegationCampaignsController < AdminController
     end
   end
 
+  def destroy
+    result = Admin::EditorDelegationCampaigns::Destroy.call(editor: @editor, record_id: params.expect(:id), admin: true_user, namespace:)
+
+    if result.success?
+      success_message(title: 'Campagne supprimée')
+      redirect_to admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB)
+    else
+      error_message(title: 'Campagne non supprimée', description: result.message)
+      redirect_to result.record ? admin_editor_delegation_campaign_path(@editor, result.record) : admin_editor_path(@editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB)
+    end
+  end
+
   private
 
   def set_editor
