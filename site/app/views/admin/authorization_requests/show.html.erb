@@ -16,5 +16,5 @@
 <%= render 'shared/permalink_tabs',
   dom_prefix: 'authorization-request',
   aria_label: 'Fiche habilitation',
-  tabs: AdminAuthorizationRequestSection.all.map { |section| section.tab(authorization_request: @authorization_request, security_settings: @security_settings) },
+  tabs: AdminAuthorizationRequestSection.all.map { |section| section.tab(authorization_request: @authorization_request, security_settings: @security_settings, traffic_window: @traffic_window) },
   selected_key: @section.key %>

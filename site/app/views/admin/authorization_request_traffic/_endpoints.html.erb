@@ -1,0 +1,24 @@
+<h2 class="fr-h4">Endpoints et statuts (<%= window.label %>)</h2>
+<% if rows.empty? %>
+  <p>Aucune requête sur cette période.</p>
+<% else %>
+  <% if rows.first['distinct_total'].to_i > rows.size %>
+    <p class="fr-text--sm"><%= rows.size %> combinaisons les plus fréquentes affichées sur <%= number_with_delimiter(rows.first['distinct_total']) %>.</p>
+  <% end %>
+  <div class="fr-table fr-table--bordered">
+    <table>
+      <caption class="fr-sr-only">Requêtes par endpoint et statut</caption>
+      <%= table_head('Endpoint', 'Version', 'Statut', 'Requêtes') %>
+      <tbody>
+        <% rows.each do |row| %>
+          <tr>
+            <td><code><%= row['controller'] %></code></td>
+            <td><%= row['api_version'] %></td>
+            <td><%= row['status'] %></td>
+            <td><%= number_with_delimiter(row['total']) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

@@ -1,0 +1,35 @@
+<% rate_limit = authorization_request.security_settings&.rate_limit_per_minute %>
+<h2 class="fr-h4">Rythme des appels (<%= window.label %>)</h2>
+<% if rows[:peak_day].nil? || rows[:peak_minute].nil? %>
+  <p>Aucune requête sur cette période.</p>
+<% else %>
+  <ul class="fr-mb-4w">
+    <li>Jour le plus chargé : <%= rows[:peak_day]['moment'].first(10) %>, <%= number_with_delimiter(rows[:peak_day]['total']) %> requêtes</li>
+    <li>
+      Minute la plus chargée : <%= rows[:peak_minute]['moment'] %>, <%= number_with_delimiter(rows[:peak_minute]['total']) %> requêtes
+      <% if rate_limit && rows[:peak_minute]['total'].to_i >= rate_limit %>
+        <span class="fr-badge fr-badge--sm fr-badge--warning">limite actuelle de <%= rate_limit %> / min atteinte</span>
+      <% end %>
+    </li>
+    <li>Week-end : <%= number_with_delimiter(rows[:weekend]['weekend']) %> requêtes sur <%= number_with_delimiter(rows[:weekend]['total']) %></li>
+  </ul>
+  <div class="fr-table fr-table--bordered">
+    <table>
+      <caption class="fr-sr-only">Requêtes par heure de la journée, heure de Paris</caption>
+      <%= table_head('Heure (Paris)', 'Requêtes', 'Signal') %>
+      <tbody>
+        <% rows[:hours].each do |row| %>
+          <tr>
+            <td><%= format('%02dh', row['hour'].to_i) %></td>
+            <td><%= number_with_delimiter(row['total']) %></td>
+            <td>
+              <% if traffic_off_hours?(row['hour']) %>
+                <span class="fr-badge fr-badge--sm fr-badge--warning">hors heures ouvrées</span>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

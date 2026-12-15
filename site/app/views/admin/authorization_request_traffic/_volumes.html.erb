@@ -1,0 +1,35 @@
+<h2 class="fr-h4">Volumes (<%= window.label %>)</h2>
+<% if rows.sum { |row| row['total'].to_i }.zero? %>
+  <p>Aucune requête sur cette période.</p>
+<% else %>
+  <%= render 'shared/dsfr_chart/bar',
+    title: 'Requêtes par statut',
+    categories: rows.map { |row| row['bucket'] },
+    series: traffic_status_series(rows),
+    unit: 'requêtes',
+    stacked: true,
+    downloadable: false %>
+  <section class="fr-accordion">
+    <h3 class="fr-accordion__title">
+      <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="traffic-volumes-detail">Voir le détail par période</button>
+    </h3>
+    <div class="fr-collapse" id="traffic-volumes-detail">
+      <div class="fr-table fr-table--bordered">
+        <table>
+          <caption class="fr-sr-only">Volumes par période et statut</caption>
+          <%= table_head('Période', 'Total', 'Dont via un éditeur', 'Succès (2xx)', 'Refus (401/403)', 'Autres 4xx', 'Erreurs (5xx)', 'Autres') %>
+          <tbody>
+            <% rows.each do |row| %>
+              <tr>
+                <td><%= row['bucket'] %></td>
+                <% Admin::AuthorizationRequestTrafficQuery::VOLUME_COLUMNS.each do |column| %>
+                  <td><%= number_with_delimiter(row[column]) %></td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+<% end %>

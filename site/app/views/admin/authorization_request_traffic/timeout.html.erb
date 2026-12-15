@@ -1,0 +1,5 @@
+<%= turbo_frame_tag "traffic_#{@section}" do %>
+  <div class="fr-alert fr-alert--warning fr-mb-6w">
+    <p>L'analyse « <%= Admin::AuthorizationRequestTrafficQuery::SECTION_LABELS.fetch(@section) %> » a dépassé le délai autorisé sur <%= @window.label %>.<% unless @window == AdminTrafficWindow.all.first %> Choisissez une fenêtre plus courte.<% end %></p>
+  </div>
+<% end %>

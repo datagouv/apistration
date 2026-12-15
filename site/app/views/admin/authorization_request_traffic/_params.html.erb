@@ -1,0 +1,17 @@
+<h2 class="fr-h4">Paramètres d'appel les plus fréquents (<%= window.label %>)</h2>
+<div class="fr-grid-row fr-grid-row--gutters">
+  <% rows.each do |key, values| %>
+    <div class="fr-col-12 fr-col-md-4">
+      <h3 class="fr-h6"><%= key %></h3>
+      <% if values.empty? %>
+        <p>Non transmis sur cette période.</p>
+      <% else %>
+        <ol>
+          <% values.each do |row| %>
+            <li><code><%= row['value'] %></code> : <%= number_with_delimiter(row['total']) %></li>
+          <% end %>
+        </ol>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,5 @@
+<%= turbo_frame_tag "traffic_#{@section}" do %>
+  <section class="fr-mb-6w">
+    <%= render @section, rows: @rows, authorization_request: @authorization_request, window: @window %>
+  </section>
+<% end %>

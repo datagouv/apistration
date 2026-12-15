@@ -1,0 +1,27 @@
+<% window = traffic_window || AdminTrafficWindow.find(nil) %>
+<div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w">
+  <p>Les requêtes refusées avant d'atteindre l'API (IP hors liste autorisée, jeton banni, limite de débit dépassée) ne figurent pas ici.</p>
+  <p>Les appels d'un éditeur délégué comptent ici quand l'API les a rattachés à cette habilitation.</p>
+</div>
+
+<% if authorization_request.tokens.none? && authorization_request.editor_delegations.none? %>
+  <p>Aucun jeton ni délégation éditeur pour cette habilitation : pas de trafic à afficher.</p>
+<% else %>
+  <nav aria-label="Fenêtre d'analyse du trafic" class="fr-mb-4w">
+    <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm">
+      <% AdminTrafficWindow.all.each do |option| %>
+        <li>
+          <%= link_to option.label, admin_authorization_request_path(authorization_request, onglet: 'trafic', fenetre: option.key),
+            class: ['fr-btn', 'fr-btn--sm', ('fr-btn--secondary' unless option == window)],
+            aria: { current: (option == window ? 'true' : nil) } %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+
+  <% Admin::AuthorizationRequestTrafficQuery::SECTIONS.each do |traffic_section| %>
+    <%= turbo_frame_tag "traffic_#{traffic_section}", src: admin_authorization_request_traffic_path(authorization_request, section: traffic_section, fenetre: window.key), loading: :lazy do %>
+      <%= render 'provider/dashboard/loading', section: Admin::AuthorizationRequestTrafficQuery::SECTION_LABELS.fetch(traffic_section) %>
+    <% end %>
+  <% end %>
+<% end %>
