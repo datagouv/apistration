@@ -86,7 +86,7 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
   end
 
   def cloture_exercice
-    super || { mois: nil, jour: nil }
+    super || { jour: nil, mois: nil }
   end
 
   def date_dissolution

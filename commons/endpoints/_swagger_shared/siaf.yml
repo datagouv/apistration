@@ -83,19 +83,19 @@ siaf:
                 example: null
           cloture_exercice:
             title: "Clôture de l'exercice comptable"
-            description: "Jour et mois de clôture de l'exercice comptable, sans année. Mois et jour à null lorsque le référentiel ne renseigne pas la date de clôture."
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Jour et mois à null lorsque le référentiel ne renseigne pas la date de clôture."
             type: "object"
             properties:
-              mois:
-                title: "Mois de clôture"
-                type: "integer"
-                nullable: true
-                example: 12
               jour:
                 title: "Jour de clôture"
                 type: "integer"
                 nullable: true
                 example: 31
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                nullable: true
+                example: 12
           adresse_siege:
             title: "Adresse du siège de la fondation"
             description: "Le référentiel ne sert ni type de voie, ni complément d'adresse, ni mention de distribution : le type de voie est inclus dans libelle_voie. Seule adresse_complete est servie pour les quelques adresses que le référentiel n'a pas pu géolocaliser."
@@ -435,16 +435,16 @@ siaf:
             description: "Jour et mois de clôture de l'exercice comptable, sans année. Valeurs nulles lorsque le référentiel ne la sert pas."
             type: "object"
             properties:
-              mois:
-                title: "Mois de clôture"
-                type: "integer"
-                nullable: true
-                example: 12
               jour:
                 title: "Jour de clôture"
                 type: "integer"
                 nullable: true
                 example: 31
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                nullable: true
+                example: 12
           adresse_siege: &siaf_association_adresse_siege
             title: "Adresse du siège de l'association"
             type: "object"

@@ -24,8 +24,8 @@ payload: |-
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 6,
-          "jour": 30
+          "jour": 30,
+          "mois": 6
         },
         "adresse_siege": {
           "adresse_complete": "12 Boulevard Exemple 75011 Paris",

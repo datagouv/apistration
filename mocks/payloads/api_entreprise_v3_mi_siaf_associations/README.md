@@ -41,8 +41,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -338,8 +338,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -635,8 +635,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
@@ -932,8 +932,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "12 PLACE DE LA MAIRIE 21000 DIJON",
@@ -1229,8 +1229,8 @@
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "1 RUE DE LA REPUBLIQUE 22950 TREGUEUX",

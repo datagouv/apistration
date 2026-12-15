@@ -35868,19 +35868,19 @@ paths:
                               la sert pas.
                             type: object
                             properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                nullable: true
-                                example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
                                 nullable: true
                                 example: 31
+                              mois:
+                                title: Mois de clôture
+                                type: integer
+                                nullable: true
+                                example: 12
                             required:
-                            - mois
                             - jour
+                            - mois
                           adresse_siege:
                             title: Adresse du siège de l'association
                             type: object
@@ -37732,23 +37732,23 @@ paths:
                           cloture_exercice:
                             title: Clôture de l'exercice comptable
                             description: Jour et mois de clôture de l'exercice comptable,
-                              sans année. Mois et jour à null lorsque le référentiel
+                              sans année. Jour et mois à null lorsque le référentiel
                               ne renseigne pas la date de clôture.
                             type: object
                             properties:
-                              mois:
-                                title: Mois de clôture
-                                type: integer
-                                nullable: true
-                                example: 12
                               jour:
                                 title: Jour de clôture
                                 type: integer
                                 nullable: true
                                 example: 31
+                              mois:
+                                title: Mois de clôture
+                                type: integer
+                                nullable: true
+                                example: 12
                             required:
-                            - mois
                             - jour
+                            - mois
                           adresse_siege:
                             title: Adresse du siège de la fondation
                             description: 'Le référentiel ne sert ni type de voie,

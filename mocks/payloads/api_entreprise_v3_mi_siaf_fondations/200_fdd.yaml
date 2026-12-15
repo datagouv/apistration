@@ -24,8 +24,8 @@ payload: |-
           "date_terme": null
         },
         "cloture_exercice": {
-          "mois": 12,
-          "jour": 31
+          "jour": 31,
+          "mois": 12
         },
         "adresse_siege": {
           "adresse_complete": "10 Rue de Penthièvre 75008 Paris",
