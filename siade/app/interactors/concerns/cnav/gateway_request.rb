@@ -80,11 +80,7 @@ module CNAV::GatewayRequest
   end
 
   def date_naissance
-    Civility::FormatDateNaissance.new(
-      context.params[:annee_date_naissance],
-      context.params[:mois_date_naissance],
-      context.params[:jour_date_naissance]
-    ).format
+    Civility::FormatDateNaissance.from_params(context.params)
   end
 
   def int_or_nil(value)
