@@ -181,6 +181,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
     it 'deletes a campaign with its drafts, documents and import delegations, and warns the CISRT of each delegation still active' do
       visit admin_editor_delegation_campaign_path(editor, campaign)
+      fill_in 'confirmation', with: campaign.datapass_form_uid
 
       expect { click_on 'Supprimer la campagne' }.to emit_security_event('delegation.editor.revoked').with(
         actor: { email: admin.email, role: 'admin' },
@@ -205,19 +206,31 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       visit admin_users_path
       click_on dom_id(impersonated_user, :impersonate)
 
-      expect { page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), {} }.to emit_security_event('delegation.editor.revoked').with(
+      expect { page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), { confirmation: campaign.datapass_form_uid } }.to emit_security_event('delegation.editor.revoked').with(
         actor: { email: admin.email, role: 'admin' }
       )
     end
 
     it 'sends back to the campaigns of the editor when the campaign was already deleted from another tab' do
       visit admin_editor_delegation_campaign_path(editor, campaign)
-      Admin::EditorDelegationCampaigns::Destroy.call(editor:, record_id: campaign.id, admin:, namespace: 'particulier')
+      Admin::EditorDelegationCampaigns::Destroy.call(editor:, record_id: campaign.id, confirmation: campaign.datapass_form_uid, admin:, namespace: 'particulier')
 
+      fill_in 'confirmation', with: campaign.datapass_form_uid
       click_on 'Supprimer la campagne'
 
       expect(page).to have_text('Campagne non supprimée')
       expect(page).to have_css('#editor-profile-campagnes[aria-selected="true"]')
+    end
+
+    it 'keeps the campaign when the admin did not type its formulaire to confirm' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      fill_in 'confirmation', with: 'supprimer'
+
+      expect { click_on 'Supprimer la campagne' }.not_to emit_security_event('delegation.editor.revoked')
+
+      expect(page).to have_text("Saisissez « #{campaign.datapass_form_uid} » pour confirmer la suppression")
+      expect(EditorDelegationCampaign.exists?(campaign.id)).to be(true)
+      expect(imported_delegation.reload.revoked_at).to be_nil
     end
 
     it 'keeps a campaign one of whose requests already went to DataPass' do
@@ -227,7 +240,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_text('une demande de la campagne a déjà été envoyée à DataPass')
       expect(page).to have_no_button('Supprimer la campagne')
 
-      page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), {}
+      page.driver.submit :delete, admin_editor_delegation_campaign_path(editor, campaign), { confirmation: campaign.datapass_form_uid }
 
       expect(page).to have_text('Campagne non supprimée')
       expect(EditorDelegationCampaign.exists?(campaign.id)).to be(true)

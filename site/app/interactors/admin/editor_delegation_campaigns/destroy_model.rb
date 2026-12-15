@@ -1,12 +1,17 @@
 class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
   def call
-    context.fail!(message: 'Une demande de la campagne a déjà été envoyée à DataPass') unless campaign.deletable?
+    check_deletable
 
     context.admin_before_attributes = context.admin_before_attributes.merge('establishments_count' => requests.size)
     context.revoked_delegations = ActiveRecord::Base.transaction { destroy_campaign }
   end
 
   private
+
+  def check_deletable
+    context.fail!(message: 'Une demande de la campagne a déjà été envoyée à DataPass') unless campaign.deletable?
+    context.fail!(message: "Saisissez « #{campaign.datapass_form_uid} » pour confirmer la suppression") unless confirmed?
+  end
 
   def destroy_campaign
     delegations = requests.flat_map { |request| destroy_request(request) }
@@ -20,6 +25,10 @@ class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
     request.destroy!
     authorization_request.reload.destroy!
     active_delegations
+  end
+
+  def confirmed?
+    context.confirmation.to_s.strip == campaign.datapass_form_uid
   end
 
   def requests
