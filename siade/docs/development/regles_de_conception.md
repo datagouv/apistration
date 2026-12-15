@@ -45,11 +45,6 @@ retirés.
 - sous-clés filtrées par scope, antérieures à la règle et conservées
   parce que les ramener aux clés racines change le contrat public (sujet
   d'une nouvelle version, règle 2) ; à ne pas reproduire :
-  - `app/serializers/api_particulier/gip_mds/service_civique_serializer/v3.rb:14-18` :
-    `organisme_accueil` (`gip_mds_service_civique_organisme_accueil`),
-    `date_debut_contrat` et `date_fin_contrat`
-    (`gip_mds_service_civique_dates`) dans `statut_actuel` et
-    `statut_passe` ;
   - `app/serializers/api_particulier/mesri/statut_etudiant_serializer/v3.rb:10-13` :
     `est_inscrit`, `code_cog_insee_commune`, `regime_formation` et
     `etablissement_etudes` de chaque élément de `admissions`, un scope

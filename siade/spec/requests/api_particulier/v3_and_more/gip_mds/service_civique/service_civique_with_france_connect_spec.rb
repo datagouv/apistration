@@ -13,7 +13,7 @@ RSpec.describe 'GIPMDS: Servicecivique With FranceConnect', api: :particulier, t
       forbidden_france_connect_request
       missing_france_connect_bearer_token_request
 
-      let(:scopes) { %i[gip_mds_service_civique_statut_actuel gip_mds_service_civique_statut_passe gip_mds_service_civique_organisme_accueil gip_mds_service_civique_dates] }
+      let(:scopes) { %i[gip_mds_service_civique_organisme_accueil gip_mds_service_civique_dates] }
 
       describe 'with a FranceConnect token' do
         before do
@@ -21,11 +21,7 @@ RSpec.describe 'GIPMDS: Servicecivique With FranceConnect', api: :particulier, t
         end
 
         describe 'when identite is found' do
-          before do
-            stub_gip_mds_service_civique_valid
-          end
-
-          response '200', 'Identité trouvée' do
+          response '200', 'Identité trouvée', pending: 'Implement endpoint' do
             description SwaggerData.get('gip_mds.service_civique.description')
 
             rate_limit_headers
@@ -39,10 +35,6 @@ RSpec.describe 'GIPMDS: Servicecivique With FranceConnect', api: :particulier, t
         end
 
         describe 'when identite is not found' do
-          before do
-            stub_gip_mds_service_civique_not_found
-          end
-
           response '404', 'Non trouvée' do
             build_rswag_example(NotFoundError.new('GIP-MDS'))
 

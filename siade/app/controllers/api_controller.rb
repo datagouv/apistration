@@ -97,7 +97,7 @@ class APIController < ApplicationController
   end
 
   def not_implemented_error
-    error_json(NotImplementedYetError.new, status: :not_implemented)
+    render error_json(NotImplementedYetError.new, status: :not_implemented)
   end
 
   def error_format
