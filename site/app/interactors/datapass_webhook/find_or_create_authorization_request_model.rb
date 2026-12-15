@@ -2,17 +2,13 @@
 class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationInteractor
   include DatapassWebhook::PassScopes
 
-  def call # rubocop:disable Metrics/AbcSize
+  def call
     context.authorization_request = AuthorizationRequest.find_or_initialize_by(external_id: context.data['pass']['id'])
     context.role_changes = []
 
     set_reopening_event_flag
 
-    if should_update_authorization_request?
-      context.authorization_request.assign_attributes(authorization_request_attributes)
-
-      create_or_update_contacts_with_roles
-    end
+    assign_webhook_attributes
 
     return if context.authorization_request.save
 
@@ -30,8 +26,38 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
       %w[archive revoke].exclude?(context.event)
   end
 
+  def assign_webhook_attributes
+    if stale_snapshot?
+      context.authorization_request.assign_attributes(missing_event_facts)
+    elsif should_update_authorization_request?
+      context.authorization_request.assign_attributes(authorization_request_attributes)
+
+      create_or_update_contacts_with_roles
+    end
+  end
+
+  def missing_event_facts
+    authorization_request_attributes_for_current_event.select { |attribute, _| context.authorization_request.public_send(attribute).nil? }
+  end
+
   def should_update_authorization_request?
     !context.reopening || (context.reopening && %w[transfer approve validate].include?(context.event))
+  end
+
+  def authorization_request_attributes
+    datapass_attributes.merge('datapass_updated_at' => datapass_updated_at || context.authorization_request.datapass_updated_at)
+  end
+
+  def stale_snapshot?
+    datapass_updated_at.present? &&
+      context.authorization_request.datapass_updated_at.present? &&
+      datapass_updated_at < context.authorization_request.datapass_updated_at
+  end
+
+  def datapass_updated_at
+    return if context.updated_at.blank?
+
+    @datapass_updated_at ||= Time.zone.parse(context.updated_at.to_s)
   end
 
   def create_or_update_contacts_with_roles
@@ -72,7 +98,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     user
   end
 
-  def authorization_request_attributes
+  def datapass_attributes
     context.data['pass'].slice(
       'public_id',
       'intitule',
