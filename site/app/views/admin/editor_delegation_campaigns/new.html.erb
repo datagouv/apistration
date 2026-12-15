@@ -18,7 +18,7 @@
         label: 'Formulaire DataPass',
         hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande',
         errors: @campaign.errors[:datapass_form_uid],
-        grouped_options: editor_delegation_campaign_form_options(editor_delegation_campaign_forms(@editor)),
+        grouped_options: editor_delegation_campaign_form_options(@editor),
         selected: @campaign.datapass_form_uid,
         placeholder: 'Sélectionner un formulaire',
         select_options: {} %>
