@@ -12,7 +12,7 @@ fiche:
 
         **Ne sont pas couvertes par l'API :**
         - ❌ les fondations et fonds de dotation — consulter l'[API Données fondations](/catalogue/siaf/fondations) ;
-        - ❌ les associations non déclarées, qui n'ont pas la personnalité morale.
+        - ❌ les associations de fait, c'est-à-dire non déclarées en préfecture : elles n'ont pas la personnalité morale et ne figurent dans aucun répertoire.
       geographical_scope_description: |+
         - ✅ France métropolitaine
         - ✅ DROM-COM, y compris la Nouvelle-Calédonie, la Polynésie française et Wallis-et-Futuna. Les associations de ces trois collectivités, généralement absentes du répertoire Sirene, ne sont alors accessibles que par leur identifiant RNA.
@@ -24,8 +24,11 @@ fiche:
 
         Le référentiel est alimenté par les déclarations effectuées par les associations
         auprès des greffes des associations en préfecture (création, modification
-        statutaire, dissolution, dépôt des comptes). Les données sont donc mises à jour
-        au fil de l'instruction des dossiers par les services de l'État.
+        statutaire, dissolution, dépôt des comptes).
+
+        L'API interroge le référentiel **en temps réel** : une donnée y est visible dès
+        que l'agent de préfecture a validé la démarche. Le délai entre le dépôt d'une
+        déclaration et sa validation dépend de la préfecture qui l'instruit.
       entities:
         - associations
     call_id: &siaf_associations_call_id "SIREN / SIRET / RNA"
