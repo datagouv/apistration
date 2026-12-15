@@ -1,0 +1,46 @@
+<% missing = @batch.requests_without_contact_metier %>
+<div class="fr-grid-row">
+  <div class="fr-col-12 fr-col-lg-10">
+    <%= render 'journey_header', current_step: 1 %>
+
+    <h2 class="fr-h4">Contact métier</h2>
+    <p>
+      <%= @batch.editor.name.strip %> ne nous a pas transmis le contact métier complet de ces établissements&nbsp;: DataPass le demande.
+      <%= link_to 'Indiquer un même contact pour tous', editor_delegation_request_contact_metier_path(commun: 1), class: 'fr-link' %>
+    </p>
+
+    <div class="fr-table">
+      <table>
+        <caption class="fr-sr-only">Contact métier de <%= @batch.requests_asking_contact_metier.size %> établissements</caption>
+        <thead>
+          <tr>
+            <th scope="col">Établissement</th>
+            <th scope="col">Contact métier</th>
+            <th scope="col"><span class="fr-sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @batch.requests_asking_contact_metier.each do |request| %>
+            <% complete = missing.exclude?(request) %>
+            <tr>
+              <td>
+                <%= @batch.establishment(request.siret)&.denomination || "SIRET #{request.siret}" %><br>
+                <span class="fr-text--xs">SIRET <%= request.siret %></span>
+              </td>
+              <td>
+                <% if complete %>
+                  <%= request.contact_metier(campaign_data: @batch.datapass_data)['contact_metier_email'] %>
+                <% else %>
+                  <p class="fr-badge fr-badge--warning fr-badge--sm">À compléter</p>
+                <% end %>
+              </td>
+              <td><%= link_to complete ? 'Modifier' : 'Compléter', editor_delegation_request_establishment_contact_metier_path(siret: request.siret), class: 'fr-link', title: "Contact métier du SIRET #{request.siret}" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render 'continue_when_complete', complete: missing.none?, missing_message: 'Complétez le contact métier de chaque établissement pour continuer.', back_path: editor_delegation_request_path %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<%= render partial: "greetings", locals: { entity: "demandeur" } -%>
+
+La demande d'habilitation <%= api_full_name %> n°<%= @authorization_request.external_id %> de votre organisation (SIRET <%= @authorization_request.siret %>) a été refusée par notre service juridique.
+
+<%= @editor.name.strip %> ne peut plus interroger l'<%= api_full_name %> pour le compte de votre organisation.
+
+Pour connaître les raisons de ce refus, lisez les commentaires de l'instructeur sur votre demande : <%= @authorization_request_datapass_url %>
+
+<%= render partial: "signature" %>

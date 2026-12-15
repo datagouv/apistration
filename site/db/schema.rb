@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_130300) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -115,6 +115,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.string "siret"
     t.string "status"
     t.datetime "validated_at", precision: nil
+    t.datetime "datapass_updated_at"
     t.index ["external_id"], name: "index_authorization_requests_on_external_id", unique: true, where: "(external_id IS NOT NULL)"
     t.index ["scopes"], name: "index_authorization_requests_on_scopes", using: :gin
     t.check_constraint "NOT status::text IS DISTINCT FROM 'draft'::text OR COALESCE(btrim(external_id::text), ''::text) <> ''::text", name: "external_id_required_outside_draft"
@@ -167,9 +168,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.datetime "updated_at", null: false
     t.datetime "superseded_at"
     t.boolean "data_protection_officer_from_cnil", default: false, null: false
+    t.uuid "submitted_by_user_id"
+    t.text "datapass_error"
+    t.jsonb "signatory_contact_metier", default: {}, null: false
     t.index ["authorization_request_id"], name: "index_editor_delegation_requests_on_authorization_request_id", unique: true
     t.index ["contact_email"], name: "index_editor_delegation_requests_on_contact_email"
     t.index ["editor_delegation_campaign_id", "siret"], name: "idx_on_editor_delegation_campaign_id_siret_6d9a74dd1c", unique: true
+    t.index ["submitted_by_user_id"], name: "index_editor_delegation_requests_on_submitted_by_user_id"
   end
 
   create_table "editor_delegations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -500,6 +505,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   add_foreign_key "editor_delegation_campaigns", "editors"
   add_foreign_key "editor_delegation_requests", "authorization_requests"
   add_foreign_key "editor_delegation_requests", "editor_delegation_campaigns"
+  add_foreign_key "editor_delegation_requests", "users", column: "submitted_by_user_id"
   add_foreign_key "editor_delegations", "authorization_requests"
   add_foreign_key "editor_delegations", "editors"
   add_foreign_key "editor_use_cases", "editors"

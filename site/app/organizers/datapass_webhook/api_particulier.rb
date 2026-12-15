@@ -13,6 +13,7 @@ module DatapassWebhook
       ::DatapassWebhook::CreateEditorDelegation,
       ::DatapassWebhook::CreateTokenOnValidation,
       ::DatapassWebhook::ArchiveCurrentAuthorizationRequest,
+      ::DatapassWebhook::ArchiveRefusedEditorDelegationRequest,
       ::DatapassWebhook::RevokeCurrentToken,
       ::DatapassWebhook::ScheduleBrevoContactsUpdate,
       ::DatapassWebhook::ScheduleCreateFormulaireQFResourcesJob,

@@ -201,7 +201,20 @@ class Seeds
       ]
     )
 
-    create_delegation_campaign('Aiga', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+    creches = create_delegation_campaign('Aiga', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+    EditorDelegationImport::Run.call(editor_delegation_campaign: creches, admin: User.find_by!(email: 'api-particulier@yopmail.com'), rows: creches_rows)
+    creches.editor_delegation_requests.each { |request| attach_cadre_juridique_document(request) }
+  end
+
+  def creches_rows
+    %w[81234567600017 81234567600025 82345678500018 83456789300013].map do |siret|
+      dpo = siret.start_with?('834567893') ? {} : { 'delegue_protection_donnees_email' => 'dpo@groupe-creches.yopmail.com' }
+      { 'siret' => siret, 'contact_email' => 'creches@yopmail.com', 'contact_metier_email' => "direction-#{siret}@yopmail.com", **dpo }
+    end
+  end
+
+  def attach_cadre_juridique_document(request)
+    request.cadre_juridique_documents.attach(io: Rails.root.join('db/seeds/convention.pdf').open, filename: "#{request.siret}.pdf", content_type: 'application/pdf')
   end
 
   def create_delegation_campaign(editor_name, datapass_form_uid, cadre_juridique_url, **settings)
