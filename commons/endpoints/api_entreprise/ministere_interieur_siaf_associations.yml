@@ -54,10 +54,10 @@ fiche:
 
         Cette API délivre les données de référence d'une association inscrite au **répertoire national des associations (RNA)** :
 
-        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
+        - **son identité** : identifiant RNA, SIREN et SIRET du siège, nom, état et liquidateur le cas échéant, dates de création, de dissolution et de terme, clôture de l'exercice, adresse du siège, courriel et téléphone ;
         - **son service instructeur** : le département de la préfecture ou sous-préfecture qui suit son dossier ;
         - **ses activités et agréments** : objet, objet social selon la nomenclature Waldec, domaines d'intérêt général, activité internationale, reconnaissance d'utilité publique, grande capacité juridique ;
-        - **sa filiation**, son **union ou fédération** et son **liquidateur** ;
+        - **sa filiation** et son **union ou fédération** ;
         - **ses dirigeants en fonction** : nom, prénom, fonction et qualité ;
         - **ses établissements** et sa **conformité comptable** ;
         - **les années pendant lesquelles elle a déclaré avoir reçu des subventions publiques ou des libéralités** ;

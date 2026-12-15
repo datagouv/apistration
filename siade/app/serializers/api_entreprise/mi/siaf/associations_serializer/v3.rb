@@ -17,7 +17,6 @@ class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::S
     :grande_capacite_juridique,
     :filiation,
     :union,
-    :liquidateur,
     :dirigeants
 
   attribute :beneficiaires_effectifs, if: -> { scope?(:associations_mi_siaf_beneficiaires_effectifs) }

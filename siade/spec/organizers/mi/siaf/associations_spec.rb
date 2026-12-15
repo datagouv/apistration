@@ -28,7 +28,6 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
         utilite_publique: [],
         grande_capacite_juridique: [],
         union: { type: nil, date_entree: nil, associations_membres: [] },
-        liquidateur: { nom: nil, prenom: nil },
         dirigeants: [],
         beneficiaires_effectifs: [],
         personnes_morales_liees: { fondees: [], siegeant: [] },
@@ -66,7 +65,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves no dissolution date for an active association' do
-      expect(association.identite).to include(etat: { statut: 'Active', date_effet: Date.new(1981, 1, 16) }, date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
+      expect(association.identite).to include(etat: { statut: 'Active', date_effet: Date.new(1981, 1, 16), liquidateur: { nom: nil, prenom: nil } }, date_creation: Date.new(1981, 1, 16), date_dissolution: nil)
     end
 
     it 'serves the Waldec social object without its double spaces' do
@@ -84,7 +83,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
     end
 
     it 'serves the date it was dissolved' do
-      expect(association.identite).to include(etat: { statut: 'Dissoute', date_effet: Date.new(2024, 11, 8) }, date_dissolution: Date.new(2024, 11, 8))
+      expect(association.identite).to include(etat: { statut: 'Dissoute', date_effet: Date.new(2024, 11, 8), liquidateur: { nom: nil, prenom: nil } }, date_dissolution: Date.new(2024, 11, 8))
     end
   end
 

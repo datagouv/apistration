@@ -32,7 +32,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -90,10 +94,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -329,7 +329,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -387,10 +391,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -626,7 +626,11 @@
         "nom": "COMITE DEPARTEMENTAL DE LA RANDONNEE PEDESTRE DE LOIRE ATLANTIQUE",
         "etat": {
           "statut": "Active",
-          "date_effet": "1981-01-16"
+          "date_effet": "1981-01-16",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "1981-01-16",
         "date_dissolution": null,
@@ -684,10 +688,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {
@@ -923,7 +923,11 @@
         "nom": "ASSOCIATION BOURGUIGNONNE POUR LE PATRIMOINE",
         "etat": {
           "statut": "Dissoute",
-          "date_effet": "2024-11-08"
+          "date_effet": "2024-11-08",
+          "liquidateur": {
+            "nom": "DURAND",
+            "prenom": "Jean"
+          }
         },
         "date_creation": "1998-02-11",
         "date_dissolution": "2024-11-08",
@@ -981,10 +985,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": "DURAND",
-        "prenom": "Jean"
       },
       "dirigeants": [
         {
@@ -1220,7 +1220,11 @@
         "nom": "DEPRESSIFS ANONYMES FRANCE",
         "etat": {
           "statut": "Active",
-          "date_effet": "2008-04-10"
+          "date_effet": "2008-04-10",
+          "liquidateur": {
+            "nom": null,
+            "prenom": null
+          }
         },
         "date_creation": "2008-04-10",
         "date_dissolution": null,
@@ -1278,10 +1282,6 @@
           "W442001748",
           "W442001749"
         ]
-      },
-      "liquidateur": {
-        "nom": null,
-        "prenom": null
       },
       "dirigeants": [
         {

@@ -35819,9 +35819,31 @@ paths:
                                 format: date
                                 nullable: true
                                 example: '1928-08-12'
+                              liquidateur:
+                                title: Liquidateur
+                                description: 'Personne chargée de la liquidation de
+                                  l''association dissoute. Valeurs nulles lorsque
+                                  l''association n''est pas en liquidation. Pas encore
+                                  alimenté, sujet à changement : valeurs nulles.'
+                                type: object
+                                properties:
+                                  nom:
+                                    title: Nom
+                                    type: string
+                                    nullable: true
+                                    example: DUPONT
+                                  prenom:
+                                    title: Prénom
+                                    type: string
+                                    nullable: true
+                                    example: Jean
+                                required:
+                                - nom
+                                - prenom
                             required:
                             - statut
                             - date_effet
+                            - liquidateur
                           date_creation:
                             title: Date de création de l'association
                             type: string
@@ -36167,27 +36189,6 @@ paths:
                         - type
                         - date_entree
                         - associations_membres
-                      liquidateur:
-                        title: Liquidateur
-                        description: 'Personne chargée de la liquidation de l''association
-                          dissoute. Valeurs nulles lorsque l''association n''est pas
-                          en liquidation. Pas encore alimenté, sujet à changement
-                          : valeurs nulles.'
-                        type: object
-                        properties:
-                          nom:
-                            title: Nom
-                            type: string
-                            nullable: true
-                            example: DUPONT
-                          prenom:
-                            title: Prénom
-                            type: string
-                            nullable: true
-                            example: Jean
-                        required:
-                        - nom
-                        - prenom
                       dirigeants:
                         title: Dirigeants en fonction
                         description: 'Personnes siégeant dans les organes de gouvernance
@@ -36825,7 +36826,6 @@ paths:
                     - grande_capacite_juridique
                     - filiation
                     - union
-                    - liquidateur
                     - dirigeants
                     - beneficiaires_effectifs
                     - personnes_morales_liees

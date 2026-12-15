@@ -40,7 +40,6 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       grande_capacite_juridique: [],
       filiation:,
       union: { type: nil, date_entree: nil, associations_membres: [] },
-      liquidateur: { nom: nil, prenom: nil },
       dirigeants:,
       beneficiaires_effectifs:,
       personnes_morales_liees:,
@@ -83,6 +82,10 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       courriel: association['email'].presence,
       telephone: association['phone'].presence
     }
+  end
+
+  def etat
+    super.merge(liquidateur: { nom: nil, prenom: nil })
   end
 
   def cloture_exercice

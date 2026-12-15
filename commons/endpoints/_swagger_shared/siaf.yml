@@ -414,7 +414,23 @@ siaf:
           etat:
             title: "État de l'association"
             type: "object"
-            properties: *siaf_etat_properties
+            properties:
+              <<: *siaf_etat_properties
+              liquidateur:
+                title: "Liquidateur"
+                description: "Personne chargée de la liquidation de l'association dissoute. Valeurs nulles lorsque l'association n'est pas en liquidation. Pas encore alimenté, sujet à changement : valeurs nulles."
+                type: "object"
+                properties:
+                  nom:
+                    title: "Nom"
+                    type: "string"
+                    nullable: true
+                    example: "DUPONT"
+                  prenom:
+                    title: "Prénom"
+                    type: "string"
+                    nullable: true
+                    example: "Jean"
           date_creation: &siaf_association_date_creation
             title: "Date de création de l'association"
             type: "string"
@@ -640,21 +656,6 @@ siaf:
             items:
               type: "string"
             example: ["W987654321"]
-      liquidateur:
-        title: "Liquidateur"
-        description: "Personne chargée de la liquidation de l'association dissoute. Valeurs nulles lorsque l'association n'est pas en liquidation. Pas encore alimenté, sujet à changement : valeurs nulles."
-        type: "object"
-        properties:
-          nom:
-            title: "Nom"
-            type: "string"
-            nullable: true
-            example: "DUPONT"
-          prenom:
-            title: "Prénom"
-            type: "string"
-            nullable: true
-            example: "Jean"
       dirigeants:
         title: "Dirigeants en fonction"
         description: "Personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, encore en fonction. Non alimenté à ce jour pour les associations : liste vide."
