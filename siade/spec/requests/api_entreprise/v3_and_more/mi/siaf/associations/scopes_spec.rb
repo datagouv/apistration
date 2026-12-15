@@ -76,8 +76,8 @@ RSpec.describe 'MI - SIAF : Associations, data served per scope', api: :entrepri
     it 'serves the patrimony, public generosity, foreign financing, the minutes and the directors, establishments and buildings lists' do
       call_endpoint
 
-      expect(association[:patrimoine]).to eq(liberalites: [], biens_immobiliers: [])
-      expect(association[:situation_financiere]).to include(annees_appel_generosite_publique: [2024], annees_financements_etrangers: [2023])
+      expect(association[:patrimoine]).to eq(biens_immobiliers: [])
+      expect(association[:situation_financiere]).to include(liberalites: [], annees_appel_generosite_publique: [2024], annees_financements_etrangers: [2023])
       expect(served_names).to eq(files.map(&:last))
     end
   end

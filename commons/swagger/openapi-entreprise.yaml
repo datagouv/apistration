@@ -36431,6 +36431,30 @@ paths:
                             items:
                               type: integer
                             example: []
+                          liberalites:
+                            title: Libéralités reçues, par année
+                            description: 'Legs et donations reçus. Pas encore alimenté,
+                              sujet à changement : liste vide.'
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                annee:
+                                  title: Année
+                                  type: integer
+                                  example: 2024
+                                type:
+                                  title: Type de libéralité
+                                  description: Legs ou donation.
+                                  type: string
+                                  nullable: true
+                                  example: Legs
+                                valeur:
+                                  title: Valeur, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 103890
+                            x-scope: associations_mi_siaf_controle
                           periodes_autorisation_appel_generosite_publique:
                             title: Périodes d'autorisation de faire appel à la générosité
                               du public
@@ -36452,81 +36476,6 @@ paths:
                                   format: date
                                   nullable: true
                                   example: '2023-12-01'
-                            x-scope: associations_mi_siaf_comptes
-                          comptes_annuels:
-                            title: Comptes annuels, par exercice
-                            description: 'Renseignés pour une association reconnue
-                              d''utilité publique. Pas encore alimenté, sujet à changement
-                              : liste vide.'
-                            type: array
-                            items:
-                              type: object
-                              properties:
-                                annee:
-                                  title: Exercice
-                                  type: integer
-                                  example: 2024
-                                total_actif_immobilise:
-                                  title: Montant total des actifs immobilisés, en
-                                    euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                fonds_propres:
-                                  title: Montant total des fonds propres, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_bilan:
-                                  title: Montant total du bilan, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                concours_publics_subventions_exploitation:
-                                  title: Montant total des concours publics et subventions
-                                    d'exploitation, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                subventions_publiques:
-                                  title: Montant total des subventions publiques,
-                                    en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_produits:
-                                  title: Montant total des produits, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                total_charges:
-                                  title: Montant total des charges, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 100000
-                                resultat:
-                                  title: Résultat, en euros
-                                  type: number
-                                  nullable: true
-                                  example: 0
-                                observation_commissaire_aux_comptes:
-                                  title: Présence d'une observation du commissaire
-                                    aux comptes
-                                  type: boolean
-                                  nullable: true
-                                  example: false
-                                nature_information_commissaire_aux_comptes:
-                                  title: Nature de l'information du commissaire aux
-                                    comptes
-                                  description: Observation, réserve ou refus de certification.
-                                  type: string
-                                  nullable: true
-                                  example:
-                                detention_parts_societes:
-                                  title: Détention de parts de sociétés ou d'actions
-                                  type: boolean
-                                  nullable: true
-                                  example: false
                             x-scope: associations_mi_siaf_comptes
                           annees_appel_generosite_publique:
                             title: Années pendant lesquelles l'association a fait
@@ -36654,43 +36603,122 @@ paths:
                                   example:
                                   - Sénégal
                             x-scope: associations_mi_siaf_controle
-                        required:
-                        - annees_subventions_publiques
-                        - annees_liberalites
-                        - periodes_autorisation_appel_generosite_publique
-                        - comptes_annuels
-                        - annees_appel_generosite_publique
-                        - appels_generosite_publique
-                        - annees_financements_etrangers
-                        - financements_etrangers
-                        - activites_internationales
-                      patrimoine:
-                        title: Patrimoine de l'association
-                        description: 'Libéralités reçues et biens immobiliers détenus.
-                          Pas encore alimenté, sujet à changement : liste vide.'
-                        type: object
-                        properties:
-                          liberalites:
-                            title: Libéralités reçues
+                          comptes_annuels:
+                            title: Comptes annuels, par exercice
+                            description: 'Renseignés pour une association reconnue
+                              d''utilité publique. Pas encore alimenté, sujet à changement
+                              : liste vide.'
                             type: array
                             items:
                               type: object
                               properties:
                                 annee:
-                                  title: Année
+                                  title: Exercice
                                   type: integer
                                   example: 2024
-                                type:
-                                  title: Type de libéralité
-                                  description: Legs ou donation.
-                                  type: string
-                                  nullable: true
-                                  example: Legs
-                                valeur:
-                                  title: Valeur, en euros
+                                total_actif_immobilise:
+                                  title: Montant total des actifs immobilisés, en
+                                    euros
                                   type: number
                                   nullable: true
-                                  example: 103890
+                                  example: 100000
+                                fonds_propres:
+                                  title: Montant total des fonds propres, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_bilan:
+                                  title: Montant total du bilan, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                concours_publics_subventions_exploitation:
+                                  title: Montant total des concours publics et subventions
+                                    d'exploitation, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                subventions_publiques:
+                                  title: Montant total des subventions publiques,
+                                    en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_produits:
+                                  title: Montant total des produits, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                total_charges:
+                                  title: Montant total des charges, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 100000
+                                resultat:
+                                  title: Résultat, en euros
+                                  type: number
+                                  nullable: true
+                                  example: 0
+                                observation_commissaire_aux_comptes:
+                                  title: Présence d'une observation du commissaire
+                                    aux comptes
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                                nature_information_commissaire_aux_comptes:
+                                  title: Nature de l'information du commissaire aux
+                                    comptes
+                                  description: Observation, réserve ou refus de certification.
+                                  type: string
+                                  nullable: true
+                                  example:
+                                detention_parts_societes:
+                                  title: Détention de parts de sociétés ou d'actions
+                                  type: boolean
+                                  nullable: true
+                                  example: false
+                            x-scope: associations_mi_siaf_comptes
+                        required:
+                        - annees_subventions_publiques
+                        - annees_liberalites
+                        - liberalites
+                        - periodes_autorisation_appel_generosite_publique
+                        - annees_appel_generosite_publique
+                        - appels_generosite_publique
+                        - annees_financements_etrangers
+                        - financements_etrangers
+                        - activites_internationales
+                        - comptes_annuels
+                      conformite_comptable:
+                        title: Conformité comptable
+                        description: 'État de transmission des comptes et exercices
+                          transmis, pour une association reconnue d''utilité publique
+                          : valeur nulle et liste vide pour les autres. Pas encore
+                          alimenté, sujet à changement : valeur nulle et liste vide.'
+                        type: object
+                        properties:
+                          en_regle:
+                            title: Comptes transmis dans les délais
+                            type: boolean
+                            nullable: true
+                            example: true
+                          exercices_transmis:
+                            title: Exercices comptables transmis
+                            type: array
+                            items:
+                              type: integer
+                            example:
+                            - 2023
+                            - 2024
+                        required:
+                        - en_regle
+                        - exercices_transmis
+                      patrimoine:
+                        title: Patrimoine de l'association
+                        description: 'Biens immobiliers détenus par l''association.
+                          Pas encore alimenté, sujet à changement : liste vide.'
+                        type: object
+                        properties:
                           biens_immobiliers:
                             title: Biens immobiliers
                             type: array
@@ -36726,32 +36754,7 @@ paths:
                                   example: Objet social
                         x-scope: associations_mi_siaf_controle
                         required:
-                        - liberalites
                         - biens_immobiliers
-                      conformite_comptable:
-                        title: Conformité comptable
-                        description: 'État de transmission des comptes et exercices
-                          transmis, pour une association reconnue d''utilité publique
-                          : valeur nulle et liste vide pour les autres. Pas encore
-                          alimenté, sujet à changement : valeur nulle et liste vide.'
-                        type: object
-                        properties:
-                          en_regle:
-                            title: Comptes transmis dans les délais
-                            type: boolean
-                            nullable: true
-                            example: true
-                          exercices_transmis:
-                            title: Exercices comptables transmis
-                            type: array
-                            items:
-                              type: integer
-                            example:
-                            - 2023
-                            - 2024
-                        required:
-                        - en_regle
-                        - exercices_transmis
                       documents:
                         title: Pièces jointes déposées par l'association
                         description: |
@@ -36830,8 +36833,8 @@ paths:
                     - personnes_morales_liees
                     - etablissements
                     - situation_financiere
-                    - patrimoine
                     - conformite_comptable
+                    - patrimoine
                     - documents
                     additionalProperties: false
                   links:

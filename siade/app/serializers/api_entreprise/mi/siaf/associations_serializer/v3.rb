@@ -1,12 +1,13 @@
 class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::SIAF::BaseSerializer
   SCOPE_PAR_CLE_DE_SITUATION_FINANCIERE = {
+    liberalites: :associations_mi_siaf_controle,
     periodes_autorisation_appel_generosite_publique: :associations_mi_siaf_comptes,
-    comptes_annuels: :associations_mi_siaf_comptes,
     annees_appel_generosite_publique: :associations_mi_siaf_controle,
     appels_generosite_publique: :associations_mi_siaf_controle,
     annees_financements_etrangers: :associations_mi_siaf_controle,
     financements_etrangers: :associations_mi_siaf_controle,
-    activites_internationales: :associations_mi_siaf_controle
+    activites_internationales: :associations_mi_siaf_controle,
+    comptes_annuels: :associations_mi_siaf_comptes
   }.freeze
 
   attributes :identifiants,
@@ -32,9 +33,9 @@ class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::S
     end
   end
 
-  attribute :patrimoine, if: -> { scope?(:associations_mi_siaf_controle) }
-
   attributes :conformite_comptable
+
+  attribute :patrimoine, if: -> { scope?(:associations_mi_siaf_controle) }
 
   attribute :documents do
     documents_served_to_scopes

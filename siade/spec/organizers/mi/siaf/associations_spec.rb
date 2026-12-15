@@ -32,7 +32,7 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
         beneficiaires_effectifs: [],
         personnes_morales_liees: { fondees: [], siegeant: [] },
         etablissements: [],
-        patrimoine: { liberalites: [], biens_immobiliers: [] },
+        patrimoine: { biens_immobiliers: [] },
         conformite_comptable: { en_regle: nil, exercices_transmis: [] }
       )
       expect(association.identite).to include(association_etrangere: nil, adresse_siege_etranger: nil, cloture_exercice: { jour: nil, mois: nil })
