@@ -13,7 +13,8 @@ class Errors::HTTPStatusForKind
     conflict: :conflict,
     internal_error: :internal_error,
     too_many_requests: :too_many_requests,
-    maintenance: :service_unavailable
+    maintenance: :service_unavailable,
+    service_unavailable: :service_unavailable
   }.freeze
 
   def self.call(kind)
