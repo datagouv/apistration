@@ -11,7 +11,7 @@ class DatapassReferential
 
   Form = Data.define(:uid, :name, :scopes, :data) do
     def prefilled_data
-      { 'intitule' => title }.merge(data, 'intitule' => title, 'scopes' => DatapassScopes.normalize(scopes))
+      { 'intitule' => title }.merge(data, 'intitule' => title)
     end
 
     def title

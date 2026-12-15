@@ -21,6 +21,8 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     fill_in 'URL du cadre juridique', with: 'https://www.legifrance.gouv.fr/eaje'
     find('label', text: '« Cadre juridique document » requis pour chaque établissement').click
     find('label', text: 'Contact technique pris sur l’éditeur').click
+    expect(page).to have_css('pre', text: 'cadre_juridique_url: https://www.legifrance.gouv.fr/eaje')
+    expect(page).to have_css('pre', text: 'contact_technique_email: tech@creches.fr')
     click_on 'Créer la campagne'
 
     expect(page).to have_css('h1', text: 'Campagne Tarification d’accueil du jeune enfant')

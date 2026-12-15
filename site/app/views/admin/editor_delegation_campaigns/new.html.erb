@@ -7,31 +7,23 @@
 </p>
 <p>Chaque établissement importé dans la campagne reçoit une demande en brouillon pour ce formulaire DataPass, déléguée à l'éditeur : son jeton éditeur fonctionne pour cet établissement dès l'import, avant la signature.</p>
 
-<%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor)) do |f| %>
+<%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor), data: { controller: 'campaign-preview', campaign_preview_url_value: preview_admin_editor_delegation_campaigns_path(@editor), action: 'change->campaign-preview#refresh input->campaign-preview#refresh' }) do |f| %>
   <%= editor_profile_row do %>
     <%= editor_profile_select(f, :api, 'API', editor_delegation_campaign_api_options(@editor)) %>
   <% end %>
-  <% forms = editor_delegation_campaign_forms(@editor) %>
   <%= editor_profile_row do %>
-    <div data-controller="datapass-form-preview" data-action="change->datapass-form-preview#show">
-      <%= render 'shared/dsfr_searchable_select',
-          name: 'editor_delegation_campaign[datapass_form_uid]',
-          id: 'editor_delegation_campaign_datapass_form_uid',
-          label: 'Formulaire DataPass',
-          hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande',
-          errors: @campaign.errors[:datapass_form_uid],
-          grouped_options: editor_delegation_campaign_form_options(forms),
-          selected: @campaign.datapass_form_uid,
-          placeholder: 'Sélectionner un formulaire',
-          select_options: {} %>
+    <%= render 'shared/dsfr_searchable_select',
+        name: 'editor_delegation_campaign[datapass_form_uid]',
+        id: 'editor_delegation_campaign_datapass_form_uid',
+        label: 'Formulaire DataPass',
+        hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande',
+        errors: @campaign.errors[:datapass_form_uid],
+        grouped_options: editor_delegation_campaign_form_options(editor_delegation_campaign_forms(@editor)),
+        selected: @campaign.datapass_form_uid,
+        placeholder: 'Sélectionner un formulaire',
+        select_options: {} %>
 
-      <% forms.values.flatten.each do |form| %>
-        <%= tag.div class: 'fr-mt-2w', hidden: form.uid != @campaign.datapass_form_uid, data: { datapass_form_preview_target: 'form', uid: form.uid } do %>
-          <p class="fr-text--sm fr-text--bold fr-mb-1v" id="datapass-form-data-<%= form.uid %>">Données pré-remplies dans chaque demande par le formulaire <%= form.uid %></p>
-          <pre class="fr-p-2w fr-mb-0 fr-background-alt--blue-france" style="max-height: 50vh; overflow: auto; white-space: pre;" tabindex="0" role="region" aria-labelledby="datapass-form-data-<%= form.uid %>"><code><%= editor_delegation_campaign_form_yaml(form) %></code></pre>
-        <% end %>
-      <% end %>
-    </div>
+    <%= render 'preview', campaign: @campaign %>
   <% end %>
   <%= editor_profile_row do %>
     <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass', placeholder: 'https://') %>

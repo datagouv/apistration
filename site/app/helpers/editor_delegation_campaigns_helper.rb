@@ -21,8 +21,8 @@ module EditorDelegationCampaignsHelper
     end
   end
 
-  def editor_delegation_campaign_form_yaml(form)
-    form.prefilled_data.to_yaml.delete_prefix("---\n")
+  def editor_delegation_campaign_prefilled_yaml(campaign)
+    campaign.datapass_data.to_yaml.delete_prefix("---\n")
   end
 
   def editor_delegation_campaign_api_options(editor)

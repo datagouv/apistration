@@ -39,7 +39,7 @@ class EditorDelegationImport::CreateRequest < ApplicationInteractor
       status: 'draft',
       intitule: datapass_data['intitule'],
       description: datapass_data['description'],
-      scopes: datapass_data['scopes']
+      scopes: DatapassScopes.normalize(Array(datapass_data['scopes']))
     }
   end
 

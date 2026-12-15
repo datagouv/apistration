@@ -15,6 +15,12 @@ class Admin::EditorDelegationCampaignsController < AdminController
     @campaign = @editor.delegation_campaigns.build(api: @editor.serves_api?(namespace) ? namespace : @editor.apis.first)
   end
 
+  def preview
+    @campaign = EditorDelegationCampaign.build_for(@editor, campaign_params)
+
+    render partial: 'preview', locals: { campaign: @campaign }
+  end
+
   def create
     result = Admin::EditorDelegationCampaigns::Create.call(editor: @editor, campaign_params:, admin: true_user, namespace:)
     @campaign = result.editor_delegation_campaign
