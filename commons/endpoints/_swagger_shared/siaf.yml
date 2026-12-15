@@ -176,7 +176,6 @@ siaf:
             type: "array"
             items:
               type: "string"
-              example: "Scientifique"
             example: ["Social", "Scientifique", "Humanitaire"]
           activite_internationale_prevue_par_statuts:
             title: "Activité internationale prévue par les statuts"
@@ -567,8 +566,7 @@ siaf:
             type: "array"
             items:
               type: "string"
-              example: "Social"
-            example: []
+            example: ["Social", "Culturel"]
           activite_internationale_prevue_par_statuts:
             title: "Activité internationale prévue par les statuts"
             description: "Renseignée pour une association reconnue d'utilité publique ou d'intérêt général. Servie à false par le référentiel pour toutes les associations à ce jour, sans distinguer « non » de « non renseigné »."
@@ -641,7 +639,7 @@ siaf:
             type: "array"
             items:
               type: "string"
-              example: "W987654321"
+            example: ["W987654321"]
       liquidateur:
         title: "Liquidateur"
         description: "Personne chargée de la liquidation de l'association dissoute. Valeurs nulles lorsque l'association n'est pas en liquidation. Pas encore alimenté, sujet à changement : valeurs nulles."
@@ -893,13 +891,13 @@ siaf:
                   type: "array"
                   items:
                     type: "string"
-                    example: "Humanitaire"
+                  example: ["Humanitaire"]
                 modalites:
                   title: "Modalités de collecte"
                   type: "array"
                   items:
                     type: "string"
-                    example: "Internet"
+                  example: ["Internet"]
                 objectifs:
                   title: "Objectifs poursuivis"
                   type: "string"
@@ -972,7 +970,7 @@ siaf:
                   type: "array"
                   items:
                     type: "string"
-                    example: "Sénégal"
+                  example: ["Sénégal"]
       patrimoine:
         title: "Patrimoine de l'association"
         scope: associations_mi_siaf_controle

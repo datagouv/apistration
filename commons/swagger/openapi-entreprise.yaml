@@ -36051,8 +36051,9 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: Social
-                            example: []
+                            example:
+                            - Social
+                            - Culturel
                           activite_internationale_prevue_par_statuts:
                             title: Activité internationale prévue par les statuts
                             description: Renseignée pour une association reconnue
@@ -36160,7 +36161,8 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: W987654321
+                            example:
+                            - W987654321
                         required:
                         - type
                         - date_entree
@@ -36563,13 +36565,15 @@ paths:
                                   type: array
                                   items:
                                     type: string
-                                    example: Humanitaire
+                                  example:
+                                  - Humanitaire
                                 modalites:
                                   title: Modalités de collecte
                                   type: array
                                   items:
                                     type: string
-                                    example: Internet
+                                  example:
+                                  - Internet
                                 objectifs:
                                   title: Objectifs poursuivis
                                   type: string
@@ -36647,7 +36651,8 @@ paths:
                                   type: array
                                   items:
                                     type: string
-                                    example: Sénégal
+                                  example:
+                                  - Sénégal
                             x-scope: associations_mi_siaf_controle
                         required:
                         - annees_subventions_publiques
@@ -37865,7 +37870,6 @@ paths:
                             type: array
                             items:
                               type: string
-                              example: Scientifique
                             example:
                             - Social
                             - Scientifique
