@@ -148,3 +148,12 @@ fr:
         external_link: 'https://travail-emploi.gouv.fr/'
         scopes:
           - dgefp_diplomes_certifications
+
+      - uid: 'gipmds'
+        name: 'GIP-MDS'
+        routes_or_uid_to_match:
+          - 'gip_mds'
+        external_link: 'https://www.gip-mds.fr/'
+        scopes:
+          - gip_mds_service_civique_organisme_accueil
+          - gip_mds_service_civique_dates

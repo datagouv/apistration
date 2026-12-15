@@ -223,7 +223,7 @@ gip_mds:
     tags:
       - "Statut service civique"
       - "Prochainement"
-    description: "Informations sur la mission de service civique d'un particulier, en cours ou terminée lors des cinq dernières années, issues des déclarations sociales nominatives (DSN) transmises au GIP-MDS : structure d'accueil et dates du contrat."
+    description: "Mission de service civique d'un particulier, en cours ou terminée lors des cinq dernières années, issue des déclarations sociales nominatives (DSN) transmises au GIP-MDS."
     attributes:
       organisme_accueil:
         title: "Structure d'accueil"
