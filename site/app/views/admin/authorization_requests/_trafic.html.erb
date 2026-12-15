@@ -3,6 +3,7 @@
   <div class="fr-container">
     <div class="fr-notice__body">
       <p class="fr-notice__title">Les requêtes refusées avant d'atteindre l'API (IP hors liste autorisée, jeton banni, limite de débit dépassée) ne figurent pas ici.</p>
+      <p>Les appels d'un éditeur délégué sont rattachés à l'habilitation par le paramètre <code>delegation_id</code>, sinon par le SIRET du destinataire, comme le fait l'API. Si l'éditeur a plusieurs délégations sur le même SIRET ou SIREN, un appel sans <code>delegation_id</code> peut être compté ici alors que l'API l'a refusé.</p>
     </div>
   </div>
 </div>
