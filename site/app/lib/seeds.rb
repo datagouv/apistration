@@ -1,5 +1,11 @@
 class Seeds
   KEPT_TABLES = /\Agood_job/
+  CRECHES = {
+    '81234567600017' => 'Crèche Les Lucioles',
+    '81234567600025' => 'Crèche Les Petits Pas',
+    '82345678500018' => 'Crèche La Ribambelle',
+    '83456789300013' => 'Crèche Les Coccinelles'
+  }.freeze
 
   def perform
     @user = create_main_user
@@ -204,17 +210,20 @@ class Seeds
 
     close_organization_at_insee('21350238800027')
 
-    create_delegation_campaign('Aiga', 'Crèches de Paris', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+    CRECHES.each { |siret, name| create_organization_open_at_insee(siret, name, 'Groupe Petite Enfance') }
+    creches = create_delegation_campaign('Aiga', 'Crèches de Paris', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+    EditorDelegationImport::Run.call(editor_delegation_campaign: creches, admin: User.find_by!(email: 'api-particulier@yopmail.com'), rows: creches_rows)
+    creches.editor_delegation_requests.each { |request| attach_cadre_juridique_document(request) }
   end
 
-  def create_organization_open_at_insee(siret, name)
+  def create_organization_open_at_insee(siret, name, legal_name = name)
     Organization.create!(
       siret:,
       last_insee_payload_updated_at: Time.current,
       insee_payload: {
         'etablissement' => {
           'siret' => siret,
-          'uniteLegale' => { 'denominationUniteLegale' => name.upcase },
+          'uniteLegale' => { 'denominationUniteLegale' => legal_name.upcase },
           'adresseEtablissement' => { 'numeroVoieEtablissement' => '1', 'typeVoieEtablissement' => 'PL', 'libelleVoieEtablissement' => 'DE LA MAIRIE', 'codePostalEtablissement' => '35000', 'libelleCommuneEtablissement' => 'RENNES' },
           'periodesEtablissement' => [{ 'dateFin' => nil, 'dateDebut' => '2008-01-01', 'etatAdministratifEtablissement' => 'A', 'enseigne1Etablissement' => name.upcase }]
         }
@@ -226,6 +235,17 @@ class Seeds
     organization = Organization.find_by!(siret:)
     organization.insee_payload['etablissement']['periodesEtablissement'][0].merge!('etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31')
     organization.save!
+  end
+
+  def creches_rows
+    CRECHES.keys.map do |siret|
+      dpo = siret.start_with?('834567893') ? {} : { 'delegue_protection_donnees_email' => 'dpo@groupe-creches.yopmail.com' }
+      { 'siret' => siret, 'contact_email' => 'creches@yopmail.com', 'contact_metier_email' => "direction-#{siret}@yopmail.com", **dpo }
+    end
+  end
+
+  def attach_cadre_juridique_document(request)
+    request.cadre_juridique_documents.attach(io: Rails.root.join('db/seeds/convention.pdf').open, filename: "#{request.siret}.pdf", content_type: 'application/pdf')
   end
 
   def create_delegation_campaign(editor_name, name, datapass_form_uid, cadre_juridique_url, **settings)
