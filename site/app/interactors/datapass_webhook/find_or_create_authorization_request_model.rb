@@ -3,7 +3,16 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   include DatapassWebhook::PassScopes
 
   def call
-    context.authorization_request = AuthorizationRequest.find_or_initialize_by(external_id: context.data['pass']['id'])
+    AuthorizationRequest.transaction { find_and_update_authorization_request }
+  rescue StandardError
+    context.role_changes = []
+    raise
+  end
+
+  private
+
+  def find_and_update_authorization_request
+    context.authorization_request = find_or_initialize_authorization_request
     context.role_changes = []
 
     set_reopening_event_flag
@@ -15,7 +24,28 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     fail!('Authorization request not valid', 'error', context.authorization_request.errors.to_hash)
   end
 
-  private
+  def find_or_initialize_authorization_request
+    AuthorizationRequest.lock.find_by(external_id: datapass_id) ||
+      editor_delegation_request_authorization_request_without_datapass_id ||
+      AuthorizationRequest.new(external_id: datapass_id)
+  end
+
+  def editor_delegation_request_authorization_request_without_datapass_id
+    editor_delegation_request_id = context.data['pass'].dig('metadata', 'editor_delegation_request_id')
+    return if editor_delegation_request_id.blank?
+
+    authorization_request = AuthorizationRequest
+      .lock
+      .joins(:editor_delegation_request)
+      .find_by(external_id: nil, editor_delegation_requests: { id: editor_delegation_request_id })
+
+    authorization_request&.external_id = datapass_id
+    authorization_request
+  end
+
+  def datapass_id
+    context.data['pass']['id']
+  end
 
   def set_reopening_event_flag
     context.reopening = reopening_event?

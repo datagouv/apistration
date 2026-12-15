@@ -95,13 +95,14 @@ RSpec.describe DatapassWebhook::FindOrCreateAuthorizationRequest, type: :interac
           }.to change { authorization_request.reload.demandeur }
         end
 
-        it 'still emits the demandeur role change when a later contact makes the step crash' do
+        it 'keeps the previous demandeur, and emits no role change, when a later contact makes the step crash' do
           contact_metier['email'] = ['metier@example.com']
+          previous_demandeur = authorization_request.demandeur
 
           events = SecurityEventRecorder.new.record { expect { subject }.to raise_error(NoMethodError) }
 
-          expect(events.select { |event| event.dig(:details, :role) == 'demandeur' }.pluck(:event))
-            .to contain_exactly('access.role.granted', 'access.role.revoked')
+          expect(authorization_request.reload.demandeur).to eq(previous_demandeur)
+          expect(events.select { |event| event.dig(:details, :role) == 'demandeur' }).to be_empty
         end
 
         it 'emits the demandeur role granted to the new user and revoked from the previous one' do
@@ -291,6 +292,56 @@ RSpec.describe DatapassWebhook::FindOrCreateAuthorizationRequest, type: :interac
         expect {
           subject
         }.not_to change { authorization_request.reload.scopes }
+      end
+    end
+  end
+
+  describe 'when DataPass fires the webhook of a delegation request before its id is stored' do
+    let(:datapass_webhook_params) do
+      build(:datapass_webhook, fired_at:, event: 'create', demarche: 'api-entreprise-marches-publics', authorization_request_attributes: {
+        id: authorization_id,
+        siret: '21340172201787',
+        status: 'draft',
+        team_members: team_members_payload
+      }).tap { |params| params['data']['pass']['metadata'] = metadata }
+    end
+
+    let(:editor_delegation_request) do
+      create(:editor_delegation_request, siret: '21340172201787', editor_delegation_campaign: create(:editor_delegation_campaign, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics'))
+    end
+    let!(:authorization_request) { editor_delegation_request.authorization_request }
+    let(:metadata) { { 'editor_delegation_request_id' => editor_delegation_request.id } }
+
+    it 'attaches the webhook to the local authorization request of the delegation request' do
+      expect { subject }.not_to change(AuthorizationRequest, :count)
+
+      expect(subject.authorization_request).to eq(authorization_request)
+      expect(authorization_request.reload.external_id).to eq(authorization_id)
+    end
+
+    context 'when the local authorization request already has another DataPass id' do
+      before { authorization_request.update!(external_id: generate(:authorization_request, :external_id)) }
+
+      it 'creates another authorization request' do
+        expect { subject }.to change(AuthorizationRequest, :count).by(1)
+      end
+    end
+
+    context 'when an agent of the establishment creates a classic demande on the same formulaire' do
+      let(:metadata) { {} }
+
+      it 'creates another authorization request, leaving the delegation request alone' do
+        expect { subject }.to change(AuthorizationRequest, :count).by(1)
+
+        expect(authorization_request.reload.external_id).to be_nil
+      end
+    end
+
+    context 'when the demande names another delegation request' do
+      let(:metadata) { { 'editor_delegation_request_id' => SecureRandom.uuid } }
+
+      it 'creates another authorization request' do
+        expect { subject }.to change(AuthorizationRequest, :count).by(1)
       end
     end
   end
