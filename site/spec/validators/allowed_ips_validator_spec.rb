@@ -63,6 +63,24 @@ RSpec.describe AllowedIpsValidator do
     it { is_expected.not_to be_valid }
   end
 
+  context 'with an IPv6 range wider than /48' do
+    let(:allowed_ips) { ['2000::/3'] }
+
+    it { is_expected.not_to be_valid }
+  end
+
+  context 'with an IPv4 range wider than /24 written as IPv4-mapped IPv6' do
+    let(:allowed_ips) { ['::ffff:203.0.0.0/112'] }
+
+    it { is_expected.not_to be_valid }
+  end
+
+  context 'with an IPv6 range of /48' do
+    let(:allowed_ips) { ['2001:db8:1234::/48'] }
+
+    it { is_expected.to be_valid }
+  end
+
   context 'with ::/0' do
     let(:allowed_ips) { ['::/0'] }
 

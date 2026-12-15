@@ -1,6 +1,7 @@
 class AllowedIpsValidator < ActiveModel::EachValidator
   MAX_ENTRIES = 10
   MIN_IPV4_PREFIX = 24
+  MIN_IPV6_PREFIX = 48
 
   def self.parse(entry)
     entry.is_a?(IPAddr) ? entry : IPAddr.new(entry.to_s)
@@ -26,7 +27,7 @@ class AllowedIpsValidator < ActiveModel::EachValidator
   end
 
   def validate_entry(record, attribute, entry)
-    ip = self.class.parse(entry)
+    ip = self.class.parse(entry)&.native
 
     return record.errors.add(attribute, :invalid_ip, entry:) if ip.nil?
     return record.errors.add(attribute, :ip_range_too_wide, entry:) if too_wide?(ip)
@@ -35,7 +36,7 @@ class AllowedIpsValidator < ActiveModel::EachValidator
   end
 
   def too_wide?(addr)
-    addr.prefix.zero? || (addr.ipv4? && addr.prefix < MIN_IPV4_PREFIX)
+    addr.prefix < (addr.ipv4? ? MIN_IPV4_PREFIX : MIN_IPV6_PREFIX)
   end
 
   def forbidden?(addr)
