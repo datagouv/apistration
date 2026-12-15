@@ -115,6 +115,10 @@ RSpec.configure do |config|
     Rails.cache.clear
   end
 
+  config.before(type: :request) do
+    Rack::Attack.reset!
+  end
+
   config.before do
     ActiveSupport::CurrentAttributes.clear_all
   end

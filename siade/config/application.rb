@@ -61,6 +61,9 @@ module Siade
       namespace: "siade_cache_#{Rails.env}_#{Time.now.to_i}",
       expires_in: (7 * 24 * 60 * 60),
     )
+    config.rack_attack_cache_store = :redis_cache_store, config_for(:cache_redis).merge(
+      namespace: "siade_rack_attack_#{Rails.env}"
+    )
 
     config.active_record.schema_format = :sql
   end
