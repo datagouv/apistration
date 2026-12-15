@@ -1,6 +1,6 @@
 class JwtUser
   attr_reader :id, :jti, :scopes, :iat, :siret, :exp, :mcp,
-    :rate_limit_per_minute, :allowed_ips, :editor_token_allowed_ips, :editor_allowed_ips, :editor_id,
+    :rate_limit_per_minute, :allowed_ips, :token_allowed_ips, :editor_token_allowed_ips, :editor_allowed_ips, :editor_id,
     :editor_name, :editor_siret,
     :authorization_request_id, :datapass_id, :throttle_overrides
 
@@ -13,7 +13,7 @@ class JwtUser
   end
 
   def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted: false, siret: nil, mcp: false,
-                 rate_limit_per_minute: nil, allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
+                 rate_limit_per_minute: nil, allowed_ips: nil, token_allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
                  editor_id: nil, editor_name: nil, editor_siret: nil,
                  authorization_request_id: nil, datapass_id: nil, throttle_overrides: nil)
     @id = uid
@@ -29,7 +29,7 @@ class JwtUser
     assign_editor(editor_id:, editor_name:, editor_siret:)
     @authorization_request_id = authorization_request_id
     @datapass_id = datapass_id
-    assign_ip_allowlists(allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
+    assign_ip_allowlists(allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
   end
 
   def editor?
@@ -147,6 +147,7 @@ class JwtUser
       blacklisted: blacklisted?,
       siret:,
       mcp: mcp?,
+      token_allowed_ips:,
       editor_id:,
       editor_name:,
       editor_siret:,
@@ -161,14 +162,15 @@ class JwtUser
     @editor_siret = editor_siret
   end
 
-  def assign_ip_allowlists(allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
+  def assign_ip_allowlists(allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
     @allowed_ips = allowed_ips
+    @token_allowed_ips = token_allowed_ips
     @editor_token_allowed_ips = editor_token_allowed_ips
     @editor_allowed_ips = editor_allowed_ips
   end
 
   def ip_allowlists
-    [allowed_ips, editor_token_allowed_ips, editor_allowed_ips]
+    [allowed_ips, token_allowed_ips, editor_token_allowed_ips, editor_allowed_ips]
   end
 
   def uuid_regex

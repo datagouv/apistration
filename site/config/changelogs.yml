@@ -1,3 +1,9 @@
+- date: 2026-12-15
+  scope: both
+  title: "IP autorisées obligatoires à la création d'un jeton"
+  description: |
+    Un jeton créé depuis l'espace de l'habilitation, ou par notre équipe, liste désormais les adresses IP ou plages CIDR depuis lesquelles il peut appeler l'API, au moins une : un appel venu d'une autre adresse est refusé avec une erreur `403`. Si l'habilitation est elle-même limitée à des plages d'IP, affichées dans son en-tête, les IP du jeton doivent y être incluses. Les plages sont limitées à un préfixe /24 en IPv4 et /48 en IPv6, y compris pour les jetons éditeurs. Les jetons existants, ceux issus de DataPass et ceux des éditeurs ne sont pas concernés par l'obligation.
+
 - date: 2026-12-14
   scope: api_particulier
   title: "Prochainement : diplômes et certifications (DGEFP)"

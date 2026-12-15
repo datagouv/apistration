@@ -7,6 +7,12 @@ class Token < ApplicationRecord
     authorization_request.try(:siret)
   end
 
+  def allowed_ips_as_strings
+    return [] unless has_attribute?(:allowed_ips)
+
+    allowed_ips.map(&:cidr)
+  end
+
   def blacklisted?
     blacklisted_at.present? &&
       blacklisted_at < Time.zone.now

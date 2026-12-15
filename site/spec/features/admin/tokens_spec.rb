@@ -88,7 +88,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
     it 'records the token creation as done by the admin' do
       authorization_request.update!(validated_at: Time.zone.now)
 
-      page.driver.post(admin_user_tokens_path(user), authorization_request_id: authorization_request.id)
+      page.driver.post(admin_user_tokens_path(user), authorization_request_id: authorization_request.id, allowed_ips_text: '203.0.113.10')
 
       expect(AdminActivity.where(name: 'token_created').sole.admin).to eq(admin)
     end
@@ -103,7 +103,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
       authorization_request.update!(validated_at: Time.zone.now)
 
       expect {
-        page.driver.post(admin_user_tokens_path(user), authorization_request_id: authorization_request.id)
+        page.driver.post(admin_user_tokens_path(user), authorization_request_id: authorization_request.id, allowed_ips_text: '203.0.113.10')
       }.to emit_security_event('token.api_token.created').with(actor: { email: admin.email, role: 'admin' })
     end
 
@@ -163,6 +163,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
 
       within('#main-modal-content') do
         select "#{authorization_request.intitule} (DataPass ##{authorization_request.external_id})", from: 'authorization_request_id'
+        fill_in 'allowed_ips_text', with: '203.0.113.10'
         click_button 'Créer le jeton'
       end
 
@@ -179,6 +180,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
         click_on 'create-token'
 
         within('#main-modal-content') do
+          fill_in 'allowed_ips_text', with: '203.0.113.10'
           click_button 'Créer le jeton'
         end
 
@@ -198,6 +200,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
 
         within('#main-modal-content') do
           fill_in 'exp', with: custom_date.strftime('%Y-%m-%d')
+          fill_in 'allowed_ips_text', with: '203.0.113.10'
           click_button 'Créer le jeton'
         end
 
@@ -206,6 +209,19 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
 
       new_token = user.tokens.order(:created_at).last
       expect(Time.zone.at(new_token.exp).to_date).to eq(custom_date)
+    end
+
+    it 'refuses a token without IPs' do
+      visit admin_user_tokens_path(user)
+      click_on 'create-token'
+
+      within('#main-modal-content') do
+        find_by_id('allowed_ips_text').execute_script("this.removeAttribute('required')")
+        click_button 'Créer le jeton'
+      end
+
+      expect(page).to have_css('.fr-alert.fr-alert--error', text: 'IP autorisées doit être rempli(e)')
+      expect(user.tokens.count).to eq(1)
     end
 
     it 'shows the create token button' do
@@ -233,6 +249,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
 
       within('#main-modal-content') do
         find_by_id('exp').execute_script("this.removeAttribute('min'); this.value = '#{past_date}'")
+        fill_in 'allowed_ips_text', with: '203.0.113.10'
         click_button 'Créer le jeton'
       end
 
@@ -245,6 +262,7 @@ RSpec.describe 'Admin: tokens', app: :api_entreprise do
       click_on 'create-token'
 
       within('#main-modal-content') do
+        fill_in 'allowed_ips_text', with: '203.0.113.10'
         click_button 'Créer le jeton'
       end
 
