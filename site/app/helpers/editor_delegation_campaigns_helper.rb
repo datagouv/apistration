@@ -11,9 +11,14 @@ module EditorDelegationCampaignsHelper
 
   def editor_delegation_campaign_form_options(editor)
     editor.apis.to_h do |api|
-      forms = DatapassReferential.new(api).forms.select { |form| form.scopes.any? }
-      ["API #{api.capitalize}", forms.sort_by(&:uid).map { |form| ["#{form.name || form.uid} (#{form.uid})", form.uid] }]
+      forms = DatapassReferential.new(api).forms.select { |form| form.scopes.any? }.sort_by(&:uid)
+
+      ["API #{api.capitalize}", forms.map { |form| ["#{form.name || form.uid} (#{form.uid})", form.uid] }]
     end
+  end
+
+  def editor_delegation_campaign_prefilled_yaml(campaign)
+    campaign.datapass_data.to_yaml.delete_prefix("---\n")
   end
 
   def editor_delegation_campaign_api_options(editor)

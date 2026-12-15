@@ -7,14 +7,23 @@
 </p>
 <p>Chaque établissement importé dans la campagne reçoit une demande en brouillon pour ce formulaire DataPass, déléguée à l'éditeur : son jeton éditeur fonctionne pour cet établissement dès l'import, avant la signature.</p>
 
-<%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor)) do |f| %>
+<%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor), data: { controller: 'campaign-preview', campaign_preview_url_value: preview_admin_editor_delegation_campaigns_path(@editor), action: 'change->campaign-preview#refresh input->campaign-preview#refresh' }) do |f| %>
   <%= editor_profile_row do %>
     <%= editor_profile_select(f, :api, 'API', editor_delegation_campaign_api_options(@editor)) %>
   <% end %>
   <%= editor_profile_row do %>
-    <%= editor_profile_input_group(f, :datapass_form_uid, 'Formulaire DataPass', hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande') do %>
-      <%= f.select :datapass_form_uid, grouped_options_for_select(editor_delegation_campaign_form_options(@editor), @campaign.datapass_form_uid), { include_blank: true }, class: 'fr-select' %>
-    <% end %>
+    <%= render 'shared/dsfr_searchable_select',
+        name: 'editor_delegation_campaign[datapass_form_uid]',
+        id: 'editor_delegation_campaign_datapass_form_uid',
+        label: 'Formulaire DataPass',
+        hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande',
+        errors: @campaign.errors[:datapass_form_uid],
+        grouped_options: editor_delegation_campaign_form_options(@editor),
+        selected: @campaign.datapass_form_uid,
+        placeholder: 'Sélectionner un formulaire',
+        select_options: {} %>
+
+    <%= render 'preview', campaign: @campaign %>
   <% end %>
   <%= editor_profile_row do %>
     <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass', placeholder: 'https://') %>

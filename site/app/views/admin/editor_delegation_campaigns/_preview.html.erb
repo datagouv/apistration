@@ -1,0 +1,9 @@
+<%= turbo_frame_tag 'campaign-preview', data: { campaign_preview_target: 'frame' } do %>
+  <% if campaign.datapass_form %>
+    <div class="fr-mt-2w">
+      <p class="fr-text--sm fr-text--bold fr-mb-1v" id="campaign-preview-label">Données pré-remplies dans chaque demande</p>
+      <pre class="fr-p-2w fr-mb-1v fr-background-alt--blue-france" style="max-height: 50vh; overflow: auto; white-space: pre;" tabindex="0" role="region" aria-labelledby="campaign-preview-label"><code><%= editor_delegation_campaign_prefilled_yaml(campaign) %></code></pre>
+      <p class="fr-text--xs fr-mb-0">S’y ajoutent, par établissement, les champs du fichier importé : contacts, DPO.</p>
+    </div>
+  <% end %>
+<% end %>

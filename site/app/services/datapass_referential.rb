@@ -10,6 +10,14 @@ class DatapassReferential
   end
 
   Form = Data.define(:uid, :name, :scopes, :data) do
+    def prefilled_data
+      { 'intitule' => title }.merge(data, 'intitule' => title)
+    end
+
+    def title
+      data['intitule'] || name || uid
+    end
+
     def editor_specific?
       data.key?('description')
     end
