@@ -14,6 +14,7 @@ module DatapassWebhook
       ::DatapassWebhook::CreateTokenOnValidation,
       ::DatapassWebhook::ArchivePreviousAuthorizationRequest,
       ::DatapassWebhook::ArchiveCurrentAuthorizationRequest,
+      ::DatapassWebhook::ArchiveRefusedEditorDelegationRequest,
       ::DatapassWebhook::RevokeCurrentToken,
       ::DatapassWebhook::ScheduleBrevoContactsUpdate,
       ::DatapassWebhook::ScheduleAuthorizationRequestEmails
