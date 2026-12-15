@@ -46,9 +46,9 @@ fiche:
     data:
       description: |+
         <div class="fr-alert fr-alert--warning fr-mb-3w">
-          <h3 class="fr-alert__title">Des clés peuvent encore changer d'ici février-mars 2027</h3>
+          <h3 class="fr-alert__title">Certaines données ne seront alimentées qu'à partir de février-mars 2027, leurs clés peuvent évoluer d'ici là</h3>
           <p>
-            La plupart des données de cette API ne sont pas encore alimentées par le référentiel, dont les démarches en ligne ouvrent en février-mars 2027 : elles sont servies vides (<code>null</code> ou liste vide) d'ici là. Leur nom ou leur forme peut encore changer lorsqu'elles seront alimentées : chacune est signalée « Pas encore alimenté, sujet à changement » dans la description des données. Les données déjà alimentées ne changeront pas.
+            La plupart des données de cette API ne sont pas encore alimentées par le référentiel. La démarche en ligne permettant aux associations de déposer leurs déclarations ouvre en février-mars 2027. D'ici là, les informations qui ne sont pas alimentées sont servies vides (<code>null</code> ou liste vide) et leurs clés sont susceptibles de changer. Chacune est déjà signalée « Pas encore alimenté, sujet à changement » dans la description des données. Les données déjà alimentées ne changeront pas.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ fiche:
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
         - **les données de contrôle** (lutte contre la fraude) : patrimoine, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
 
-        Les démarches déposées par l'association (création, modifications, dissolution) et leurs publications au JOAFE sont servies par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
+        Cette API sert l'état courant de l'association, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail de chaque démarche déposée (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers) : son statut d'instruction, ses dates de dépôt et de décision, et sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE) avec sa date, son numéro de parution et son numéro d'annonce.
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
