@@ -25,8 +25,8 @@ RSpec.describe MI::SIAF::Associations, type: :retriever_organizer do
 
     it 'serves the blocks the referential does not feed yet empty, so that the signature stays when they are fed' do
       expect(association.to_h).to include(
-        utilite_publique: [],
-        grande_capacite_juridique: [],
+        periodes_utilite_publique: [],
+        periodes_grande_capacite_juridique: [],
         union: { type: nil, date_entree: nil, associations_membres: [] },
         dirigeants: [],
         beneficiaires_effectifs: [],

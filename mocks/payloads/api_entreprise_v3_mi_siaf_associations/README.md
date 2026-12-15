@@ -79,13 +79,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -376,13 +376,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -673,13 +673,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -970,13 +970,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",
@@ -1267,13 +1267,13 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "utilite_publique": [
+      "periodes_utilite_publique": [
         {
           "date_reconnaissance": "2018-04-10",
           "date_fin": null
         }
       ],
-      "grande_capacite_juridique": [],
+      "periodes_grande_capacite_juridique": [],
       "filiation": [],
       "union": {
         "type": "Fédération",

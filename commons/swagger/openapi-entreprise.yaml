@@ -36090,12 +36090,11 @@ paths:
                         - objet_social1
                         - domaines_interet_general
                         - activite_internationale_prevue_par_statuts
-                      utilite_publique:
-                        title: Reconnaissance d'utilité publique
-                        description: 'Périodes de reconnaissance d''utilité publique.
-                          Liste vide lorsque l''association n''est pas reconnue d''utilité
-                          publique. Pas encore alimenté, sujet à changement : liste
-                          vide.'
+                      periodes_utilite_publique:
+                        title: Périodes de reconnaissance d'utilité publique
+                        description: 'Liste vide lorsque l''association n''est pas
+                          reconnue d''utilité publique. Pas encore alimenté, sujet
+                          à changement : liste vide.'
                         type: array
                         items:
                           type: object
@@ -36113,8 +36112,8 @@ paths:
                               nullable: true
                               example:
                         example: []
-                      grande_capacite_juridique:
-                        title: Grande capacité juridique
+                      periodes_grande_capacite_juridique:
+                        title: Périodes de grande capacité juridique
                         description: 'Périodes pendant lesquelles l''association bénéficie
                           de la grande capacité juridique. Pas encore alimenté, sujet
                           à changement : liste vide.'
@@ -36822,8 +36821,8 @@ paths:
                     - identite
                     - service_instructeur
                     - activites
-                    - utilite_publique
-                    - grande_capacite_juridique
+                    - periodes_utilite_publique
+                    - periodes_grande_capacite_juridique
                     - filiation
                     - union
                     - dirigeants

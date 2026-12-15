@@ -13,8 +13,8 @@ class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::S
     :identite,
     :service_instructeur,
     :activites,
-    :utilite_publique,
-    :grande_capacite_juridique,
+    :periodes_utilite_publique,
+    :periodes_grande_capacite_juridique,
     :filiation,
     :union,
     :dirigeants
