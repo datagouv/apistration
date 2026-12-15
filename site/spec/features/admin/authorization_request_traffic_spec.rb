@@ -1,4 +1,6 @@
 RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:admin) { create(:user, :admin) }
   let(:authorization_request) { create(:authorization_request, :with_demandeur, external_id: '46238') }
   let(:token) { create(:token, authorization_request:, intitule: authorization_request.intitule) }
@@ -8,6 +10,10 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
 
   def traffic(section, fenetre: '7j')
     visit admin_authorization_request_traffic_path(authorization_request, section:, fenetre:)
+  end
+
+  def busy_volume_rows
+    page.all('tbody tr').map { |row| row.all('td').map(&:text).drop(1) }.reject { |cells| cells.first == '0' }
   end
 
   def log_call(address:, status: '200', logged_at: 1.hour.ago, logged_token: token, **attributes)
@@ -64,7 +70,7 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
 
     traffic('volumes')
 
-    expect(page.all('tbody tr td').map(&:text).drop(1)).to eq(%w[8 0 1 2 4 0 1])
+    expect(busy_volume_rows).to eq([%w[8 0 1 2 4 0 1]])
   end
 
   describe 'calls of an editor through a delegation' do
@@ -87,7 +93,7 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
       editor_call('198.51.100.6', delegation_id: delegation.id, recipient: '13002526500021')
 
       traffic('volumes')
-      expect(page.all('tbody tr td').map(&:text).drop(1).first(2)).to eq(%w[3 2])
+      expect(busy_volume_rows.map { |cells| cells.first(2) }).to eq([%w[3 2]])
 
       traffic('ips')
       expect(page).to have_text('198.51.100.1')
@@ -111,6 +117,19 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
       traffic('ips')
       expect(page).to have_text('198.51.100.1')
       expect(page).to have_no_text('198.51.100.2')
+    end
+  end
+
+  it 'charts every hour of the last 24 hours, quiet ones at zero' do
+    travel_to(Time.zone.local(2026, 6, 15, 12, 30)) do
+      log_call(address: '203.0.113.10', logged_at: moment)
+      log_call(address: '203.0.113.10', status: '500', logged_at: moment)
+
+      traffic('volumes', fenetre: '24h')
+
+      expect(JSON.parse(find('bar-chart')['y']).map(&:sum)).to eq([1, 0, 0, 1, 0])
+      expect(page.all('tbody tr').size).to eq(25)
+      expect(busy_volume_rows.size).to eq(1)
     end
   end
 

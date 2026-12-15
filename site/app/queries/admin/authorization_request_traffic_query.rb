@@ -8,6 +8,7 @@ class Admin::AuthorizationRequestTrafficQuery
   }.freeze
   SECTIONS = SECTION_LABELS.keys.freeze
   PARAM_KEYS = %w[recipient context object].freeze
+  VOLUME_COLUMNS = %w[total delegated success denied client_errors server_errors other].freeze
   IPS_LIMIT = 100
   ENDPOINTS_LIMIT = 50
   STATEMENT_TIMEOUT = '15s'.freeze
@@ -29,17 +30,17 @@ class Admin::AuthorizationRequestTrafficQuery
   end
 
   def volumes
-    rows(<<~SQL.squish, bucket: @window.bucket)
-      SELECT to_char(date_trunc(:bucket, #{LOCAL_TIME}), #{MINUTE_FORMAT}) AS bucket,
-             count(*) AS total,
-             count(*) FILTER (WHERE status LIKE '2%') AS success,
-             count(*) FILTER (WHERE status IN ('401', '403')) AS denied,
-             count(*) FILTER (WHERE status LIKE '4%' AND status NOT IN ('401', '403')) AS client_errors,
-             count(*) FILTER (WHERE status LIKE '5%') AS server_errors,
-             count(*) FILTER (WHERE status IS NULL OR NOT (status LIKE '2%' OR status LIKE '4%' OR status LIKE '5%')) AS other,
-             count(*) FILTER (WHERE NOT COALESCE(#{own_tokens_condition}, false)) AS delegated
-      FROM access_logs WHERE #{scope_condition}
-      GROUP BY date_trunc(:bucket, #{LOCAL_TIME}) ORDER BY date_trunc(:bucket, #{LOCAL_TIME})
+    rows(<<~SQL.squish, bucket: @window.bucket, since: since.utc.iso8601, until: Time.current.utc.iso8601)
+      WITH counts AS (#{volume_counts})
+      SELECT to_char(slots.slot, #{MINUTE_FORMAT}) AS bucket,
+             #{VOLUME_COLUMNS.map { |column| "COALESCE(counts.#{column}, 0) AS #{column}" }.join(', ')}
+      FROM generate_series(
+        date_trunc(:bucket, CAST(:since AS timestamptz) AT TIME ZONE 'Europe/Paris'),
+        date_trunc(:bucket, CAST(:until AS timestamptz) AT TIME ZONE 'Europe/Paris'),
+        CAST('1 ' || :bucket AS interval)
+      ) AS slots(slot)
+      LEFT JOIN counts ON counts.slot = slots.slot
+      ORDER BY slots.slot
     SQL
   end
 
@@ -83,6 +84,21 @@ class Admin::AuthorizationRequestTrafficQuery
   end
 
   private
+
+  def volume_counts
+    <<~SQL.squish
+      SELECT date_trunc(:bucket, #{LOCAL_TIME}) AS slot,
+             count(*) AS total,
+             count(*) FILTER (WHERE status LIKE '2%') AS success,
+             count(*) FILTER (WHERE status IN ('401', '403')) AS denied,
+             count(*) FILTER (WHERE status LIKE '4%' AND status NOT IN ('401', '403')) AS client_errors,
+             count(*) FILTER (WHERE status LIKE '5%') AS server_errors,
+             count(*) FILTER (WHERE status IS NULL OR NOT (status LIKE '2%' OR status LIKE '4%' OR status LIKE '5%')) AS other,
+             count(*) FILTER (WHERE NOT COALESCE(#{own_tokens_condition}, false)) AS delegated
+      FROM access_logs WHERE #{scope_condition}
+      GROUP BY 1
+    SQL
+  end
 
   def peak(unit)
     rows(<<~SQL.squish, unit:).first
