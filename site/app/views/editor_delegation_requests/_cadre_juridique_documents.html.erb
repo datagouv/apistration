@@ -1,0 +1,5 @@
+<%# locals: (request:) -%>
+<% documents = request.cadre_juridique_documents.sort_by(&:created_at) %>
+<% documents.each.with_index(1) do |document, position| %>
+  <div><%= external_link_to documents.many? ? "Voir le document #{position}" : 'Voir', editor_delegation_request_cadre_juridique_document_path(document_id: document.id), title: "#{document.filename} (SIRET #{request.siret})" %></div>
+<% end %>

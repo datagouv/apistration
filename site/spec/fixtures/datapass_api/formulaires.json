@@ -14,9 +14,22 @@
     "use_case": "Marchés publics",
     "prefilled?": true,
     "data": {
+      "intitule": "Dématérialisation des marchés publics",
+      "description": "Récupération des pièces justificatives des candidats",
       "cadre_juridique_nature": "Marchés publics",
       "cadre_juridique_url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037703425/",
       "scopes": ["entreprises", "etablissements"]
+    }
+  },
+  {
+    "uid": "api-particulier-tarification-eaje",
+    "name": "API Particulier - Tarification des EAJE",
+    "description": "Formulaire spécialisé pour la tarification des crèches",
+    "use_case": "tarification_eaje",
+    "prefilled?": true,
+    "data": {
+      "cadre_juridique_nature": "Convention d’objectifs et de gestion CNAF",
+      "scopes": ["cnav_participation_familiale_eaje_allocataires", "cnav_participation_familiale_eaje_enfants"]
     }
   }
 ]
