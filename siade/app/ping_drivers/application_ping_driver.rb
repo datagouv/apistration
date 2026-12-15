@@ -20,12 +20,7 @@ class ApplicationPingDriver
     Timeout.timeout(PROVIDER_TIMEOUT, &)
   end
 
-  def within_statement_timeout
-    ApplicationRecord.with_connection do |connection|
-      connection.transaction do
-        connection.execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
-        yield
-      end
-    end
+  def within_statement_timeout(&)
+    ApplicationRecord.within_statement_timeout(STATEMENT_TIMEOUT, &)
   end
 end

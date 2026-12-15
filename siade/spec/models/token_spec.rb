@@ -26,7 +26,7 @@ RSpec.describe Token do
         iat: 1.hour.ago.to_i,
         exp: 5.hours.from_now.to_i,
         siret:,
-        blacklisted: false
+        blacklisted_at: nil
       }
     end
 

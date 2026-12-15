@@ -104,7 +104,7 @@ RSpec.describe JwtTokenService do
             let(:cached_user) { JwtUser.new(uid: cached_uid, jti: cached_uid, scopes: ['from_cache'], iat: 1.day.ago.to_i) }
 
             before do
-              EncryptedCache.write(jwt, cached_user)
+              EncryptedCache.write(jwt, CachedJwtUser.new(cached_user))
             end
 
             it 'returns user from cache, not from database' do

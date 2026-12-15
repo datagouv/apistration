@@ -26,7 +26,7 @@ class Token < ApplicationRecord
       iat:,
       exp:,
       siret:,
-      blacklisted: blacklisted?
+      blacklisted_at:
     }
   end
 end
