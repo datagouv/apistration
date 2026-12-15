@@ -2,6 +2,8 @@
   <h2 class="fr-h4"><%= campaign.imported? ? 'Réimporter le fichier des établissements' : 'Importer le fichier des établissements' %></h2>
   <p class="fr-text--sm">
     CSV normalisé, une ligne par établissement : colonnes <code>siret</code> et <code>contact_email</code> (le signataire, qui regroupe les établissements en lots), et au choix <code>delegue_protection_donnees_*</code>, <code>contact_metier_*</code>, <code>contact_technique_*</code> (<code>family_name</code>, <code>given_name</code>, <code>email</code>, <code>phone_number</code>, <code>job_title</code>).
+    Un DPO absent du fichier est cherché, après l'import, dans la <%= external_link_to 'liste des organismes ayant désigné un DPO auprès de la CNIL', DataProtectionOfficerDirectory::DATASET_URL %>.
+    Sans <code>contact_metier_*</code> dans le fichier ni dans le formulaire DataPass, le contact métier sera demandé au signataire : mieux vaut l'obtenir de l'éditeur.
     <% if campaign.imported? %>
       Un réimport met à jour les contacts des demandes pas encore soumises ; un SIRET absent du nouveau fichier est signalé, jamais supprimé.
     <% end %>

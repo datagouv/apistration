@@ -49,11 +49,23 @@ class EditorDelegationImport::Analysis
     campaign.editor_delegation_requests.where.not(siret: rows.map(&:siret)).order(:siret)
   end
 
+  def without_data_protection_officer_count
+    importable_rows.count { |row| campaign_data.merge(row.data).slice(*EditorDelegationRequest::DATA_PROTECTION_OFFICER_ATTRIBUTES).compact_blank.empty? }
+  end
+
+  def without_contact_metier_count
+    importable_rows.count { |row| campaign_data.merge(row.data)['contact_metier_email'].blank? }
+  end
+
   def batch_sizes
     importable_rows.group_by(&:contact_email).values.map(&:size).tally.sort.to_h
   end
 
   private
+
+  def campaign_data
+    @campaign_data ||= campaign.datapass_data
+  end
 
   def columns
     @columns ||= @csv_rows.flat_map { |row| row.compact_blank.keys }.uniq

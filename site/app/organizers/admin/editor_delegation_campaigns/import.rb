@@ -5,6 +5,7 @@ class Admin::EditorDelegationCampaigns::Import < ApplicationOrganizer
   end
 
   organize EditorDelegationImport::Run,
+    EditorDelegationImport::PrefillDataProtectionOfficers,
     EditorDelegationImport::CaptureReport,
     Admin::TrackActivity
 end

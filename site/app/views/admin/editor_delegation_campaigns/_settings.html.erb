@@ -18,6 +18,8 @@
       Pris sur l'éditeur : <%= technical_contact.datapass_data['contact_technique_email'] %><%= ' (faux numéro de téléphone)' if technical_contact.fake_phone_number? %>
     <% end %>
   </dd>
-  <dt class="fr-text--bold">DPO et contact métier</dt>
-  <dd>Pris dans le fichier quand il les donne</dd>
+  <dt class="fr-text--bold">DPO</dt>
+  <dd>Pris dans le fichier, sinon cherché à la CNIL après l'import</dd>
+  <dt class="fr-text--bold">Contact métier</dt>
+  <dd>Pris dans le fichier, sinon demandé au signataire</dd>
 </dl>

@@ -69,6 +69,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     end
 
     it 'previews the file without creating anything, then creates the drafts and delegations once confirmed', :js do
+      stub_cnil_data_protection_officers([{ 'Moyen contact DPO email' => 'dpo@etat.fr', 'Moyen contact DPO téléphone' => '144556677' }])
       upload(csv)
 
       expect(page).to have_css('#import-summary', text: 'À créer : 2')
@@ -76,6 +77,8 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#import-summary', text: 'Doublon : 1')
       expect(page).to have_css('#import-batches', text: '1 lot de 2 établissements')
       expect(page).to have_text('SIRET invalide')
+      expect(page).to have_css('#import-without-data-protection-officer', text: '1 ligne importée sans DPO : il sera cherché à la CNIL')
+      expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier : il sera demandé au signataire')
       expect(EditorDelegationRequest.count).to eq(0)
 
       click_on 'Confirmer l’import'
@@ -83,6 +86,15 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_text('Import terminé : 2 créées')
       expect(editor.editor_delegations.active.count).to eq(2)
       expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
+
+      perform_enqueued_jobs(only: PrefillDataProtectionOfficersJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#establishments-summary', text: 'DPO pris à la CNIL : 1')
+      within("##{ActionView::RecordIdentifier.dom_id(campaign.editor_delegation_requests.find_by!(siret: '13002526500013'))}") do
+        expect(page).to have_css('.fr-badge', text: /DPO pris à la CNIL/i)
+      end
+      expect(campaign.editor_delegation_requests.find_by!(siret: '21750001600019').delegue_protection_donnees_email).to eq('dpo@creche.fr')
     end
 
     it 'refuses a file with an unknown column at the preview' do
@@ -111,7 +123,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
   describe 'campaign page' do
     let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
-    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr' }) }
+    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_email' => 'metier@creche.fr' }) }
     let!(:without_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013', contact_email: 'directrice@creche.fr', imported_at: 1.day.ago) }
 
     before { with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: '21750001600019.pdf', content_type: 'application/pdf') }
@@ -120,15 +132,19 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       visit admin_editor_delegation_campaign_path(editor, campaign)
 
       expect(page).to have_css('#establishments-summary', text: 'Sans Cadre juridique document : 1')
+      expect(page).to have_css('#establishments-summary', text: 'Contact métier à saisir par le signataire : 1')
+      expect(page).to have_no_css('#establishments-summary', text: 'Sans contact métier')
       expect(page).to have_css('#establishments-no-token', text: 'aucun jeton actif')
       within("##{ActionView::RecordIdentifier.dom_id(without_document)}") do
         expect(page).to have_text('Cadre juridique document')
         expect(page).to have_text('DPO')
+        expect(page).to have_text('contact métier à saisir par le signataire')
         expect(page).to have_text('Absent du dernier fichier')
       end
       within("##{ActionView::RecordIdentifier.dom_id(with_document)}") do
         expect(page).to have_link('21750001600019.pdf')
         expect(page).to have_no_text('DPO')
+        expect(page).to have_no_text('contact métier')
       end
     end
 
@@ -154,7 +170,9 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         'statut' => 'brouillon',
         'absent_du_dernier_import' => 'oui',
         'documents' => '0',
-        'manquant' => 'contact métier, contact technique, DPO, Cadre juridique document'
+        'dpo_pris_a_la_cnil' => 'non',
+        'contact_metier_demande_au_signataire' => 'oui',
+        'manquant' => 'contact technique, DPO, Cadre juridique document'
       )
     end
 

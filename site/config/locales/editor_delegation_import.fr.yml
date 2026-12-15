@@ -35,7 +35,6 @@ fr:
       submitted: "Soumise"
       superseded: "Remplacée par une habilitation DataPass"
     missing:
-      contact_metier: "contact métier"
       contact_technique: "contact technique"
       data_protection_officer: "DPO"
       cadre_juridique_document: "Cadre juridique document"

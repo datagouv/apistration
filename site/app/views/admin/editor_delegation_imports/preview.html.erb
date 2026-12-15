@@ -15,6 +15,22 @@
     <% end %>
     <li>SIRET de la campagne absents du fichier, conservés : <strong><%= @analysis.absent_requests.size %></strong></li>
   </ul>
+  <% if @analysis.without_data_protection_officer_count.positive? %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-without-data-protection-officer">
+      <p>
+        <%= pluralize(@analysis.without_data_protection_officer_count, 'ligne importée', plural: 'lignes importées') %> sans DPO :
+        il sera cherché à la CNIL après l'import, par SIREN.
+      </p>
+    </div>
+  <% end %>
+  <% if @analysis.without_contact_metier_count.positive? %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-without-contact-metier">
+      <p>
+        <%= pluralize(@analysis.without_contact_metier_count, 'ligne importée', plural: 'lignes importées') %> sans contact métier :
+        il sera demandé au signataire. Mieux vaut l'obtenir de l'éditeur et réimporter.
+      </p>
+    </div>
+  <% end %>
 
   <h2 class="fr-h5">Lots par email du demandeur</h2>
   <p id="import-batches">
