@@ -176,6 +176,14 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       )
     end
 
+    it 'exports the invitation link of each establishment, to hand over to the editor' do
+      visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
+
+      lines = CSV.parse(page.body.delete_prefix(CsvFormatter::BOM), col_sep: ';', headers: true)
+      request = campaign.editor_delegation_requests.find_by!(siret: '13002526500013')
+      expect(lines.find { |line| line['siret'] == '13002526500013' }['lien_invitation']).to eq(request.invitation_url)
+    end
+
     it 'serves an attached document to the admin' do
       visit admin_editor_delegation_campaign_path(editor, campaign)
       click_on '21750001600019.pdf'
