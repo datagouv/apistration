@@ -156,6 +156,17 @@ fiche:
           subventions publiques, mais pas à la lutte contre la fraude. Elles seront
           ajoutées avec un scope dédié lorsque le référentiel les alimentera.
     historique: |+
+      **Payload réorganisé suite à la seconde relecture métier :**
+      `liquidateur` passe sous l'état : `identite.etat.liquidateur` ;
+      `utilite_publique` et `grande_capacite_juridique` deviennent
+      `periodes_utilite_publique` et `periodes_grande_capacite_juridique` ;
+      `patrimoine.liberalites` devient `situation_financiere.liberalites`,
+      toujours réservé à la lutte contre la fraude ; les clés de
+      `situation_financiere` sont regroupées par sujet et
+      `conformite_comptable` la suit ; la clôture de l'exercice sert le jour
+      avant le mois, seul l'ordre des clés changeant. Les clés renommées ou
+      déplacées n'étaient pas encore alimentées.
+
       **Payload réorganisé suite à la relecture métier :** l'état et la durée
       deviennent des objets : `identite.etat` devient `identite.etat.statut`,
       complété de sa date d'effet `identite.etat.date_effet` ;
