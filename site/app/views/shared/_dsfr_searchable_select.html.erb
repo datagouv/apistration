@@ -1,10 +1,16 @@
 <% selected_label = grouped_options.values.flatten(1).to_h.invert[selected] %>
-<div class="fr-select-group dsfrx-select" data-controller="dsfr-searchable-select">
-  <%= label_tag id, label, class: "fr-label", id: "#{id}-label", data: { action: "click->dsfr-searchable-select#focusTrigger" } %>
+<% hint = local_assigns[:hint] %>
+<% errors = local_assigns.fetch(:errors, []) %>
+<% error_aria = errors.any? ? { invalid: true, describedby: "#{id}-errors" } : {} %>
+<div class="<%= class_names('fr-select-group dsfrx-select', 'fr-select-group--error': errors.any?) %>" data-controller="dsfr-searchable-select">
+  <%= label_tag id, class: "fr-label", id: "#{id}-label", data: { action: "click->dsfr-searchable-select#focusTrigger" } do %>
+    <%= label %>
+    <% if hint %><span class="fr-hint-text"><%= hint %></span><% end %>
+  <% end %>
 
   <%= select_tag name,
       grouped_options_for_select(grouped_options, selected),
-      { include_blank: placeholder, class: "fr-select", id: id, data: { dsfr_searchable_select_target: "nativeSelect" } }.merge(select_options) %>
+      { include_blank: placeholder, class: "fr-select", id: id, aria: error_aria, data: { dsfr_searchable_select_target: "nativeSelect" } }.merge(select_options) %>
 
   <div class="dsfrx-searchable-select dsfrx-searchable-select--js-only" data-dsfr-searchable-select-target="container">
     <div class="fr-select"
@@ -14,6 +20,7 @@
          aria-expanded="false"
          aria-controls="<%= id %>-listbox"
          aria-labelledby="<%= id %>-label <%= id %>-value"
+         <%= tag.attributes(aria: error_aria) %>
          data-dsfr-searchable-select-target="trigger"
          data-action="click->dsfr-searchable-select#toggle keydown->dsfr-searchable-select#handleTriggerKeydown">
       <span id="<%= id %>-value" class="dsfrx-searchable-select__label <%= 'dsfrx-searchable-select--placeholder' if selected_label.nil? %>" data-dsfr-searchable-select-target="label"><%= selected_label || placeholder %></span>
@@ -64,4 +71,12 @@
 
     <p class="fr-sr-only" role="status" aria-live="polite" data-dsfr-searchable-select-target="srAnnouncement"></p>
   </div>
+
+  <% if errors.any? %>
+    <div id="<%= id %>-errors">
+      <% errors.each do |message| %>
+        <p class="fr-error-text"><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
 </div>
