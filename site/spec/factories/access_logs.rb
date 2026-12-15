@@ -5,5 +5,6 @@ FactoryBot.define do
     path { "/v3/entreprises/#{rand(100_000_000..999_999_999)}" }
 
     token
+    authorization_request_id { token&.authorization_request_model_id }
   end
 end

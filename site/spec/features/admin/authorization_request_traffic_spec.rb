@@ -74,49 +74,24 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
   end
 
   describe 'calls of an editor through a delegation' do
-    let(:editor) { create(:editor) }
-    let(:editor_token) { create(:editor_token, editor:) }
-    let!(:delegation) { create(:editor_delegation, editor:, authorization_request:, created_at: 2.days.ago) }
-    let(:other_delegation) { create(:editor_delegation, editor:) }
+    let(:editor_token) { create(:editor_token) }
 
-    def editor_call(address, logged_at: 1.hour.ago, **params)
-      create(:access_log, token: nil, token_id: editor_token.id, ip: address, status: '200', timestamp: logged_at, params:)
+    def editor_call(address, attributed_to:)
+      create(:access_log, token: nil, token_id: editor_token.id, authorization_request_id: attributed_to&.id, ip: address, status: '200', timestamp: 1.hour.ago)
     end
 
-    it 'counts the calls for the SIRET of the habilitation naming its delegation or none, apart from those of the habilitation tokens' do
+    it 'counts the calls the API attributed to the habilitation, apart from those of the habilitation tokens' do
       log_call(address: '203.0.113.10')
-      editor_call('198.51.100.1', delegation_id: delegation.id, recipient: authorization_request.siret)
-      editor_call('198.51.100.2', delegation_id: ' ', recipient: authorization_request.siret)
-      editor_call('198.51.100.3', recipient: '13002526500021')
-      editor_call('198.51.100.4', delegation_id: other_delegation.id, recipient: authorization_request.siret)
-      editor_call('198.51.100.5', logged_at: 3.days.ago, recipient: authorization_request.siret)
-      editor_call('198.51.100.6', delegation_id: delegation.id, recipient: '13002526500021')
+      2.times { editor_call('198.51.100.1', attributed_to: authorization_request) }
+      editor_call('198.51.100.2', attributed_to: nil)
+      editor_call('198.51.100.3', attributed_to: create(:authorization_request))
 
       traffic('volumes')
       expect(busy_volume_rows.map { |cells| cells.first(2) }).to eq([%w[3 2]])
 
       traffic('ips')
       expect(page).to have_text('198.51.100.1')
-      expect(page).to have_text('198.51.100.2')
-      expect(page).to have_no_text(/198\.51\.100\.[3-6]/)
-    end
-
-    it 'counts a recipient of the same SIREN only when the habilitation accepts them' do
-      editor_call('198.51.100.3', recipient: '13002526500021')
-      authorization_request.security_settings.update!(accept_same_siren_recipients: true)
-
-      traffic('ips')
-      expect(page).to have_text('198.51.100.3')
-    end
-
-    it 'stops counting the calls made after the delegation was revoked' do
-      editor_call('198.51.100.1', logged_at: 3.hours.ago, recipient: authorization_request.siret)
-      delegation.update!(revoked_at: 2.hours.ago)
-      editor_call('198.51.100.2', recipient: authorization_request.siret)
-
-      traffic('ips')
-      expect(page).to have_text('198.51.100.1')
-      expect(page).to have_no_text('198.51.100.2')
+      expect(page).to have_no_text(/198\.51\.100\.[23]/)
     end
   end
 

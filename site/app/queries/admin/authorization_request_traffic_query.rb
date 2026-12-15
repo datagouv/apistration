@@ -110,39 +110,12 @@ class Admin::AuthorizationRequestTrafficQuery
 
   def scope_condition
     @scope_condition ||= ActiveRecord::Base.sanitize_sql_array(
-      ["(#{[own_tokens_condition, *delegation_conditions].join(' OR ')}) AND timestamp >= ?", since]
+      ['authorization_request_id = ? AND timestamp >= ?', @authorization_request.id, since]
     )
   end
 
   def own_tokens_condition
     ActiveRecord::Base.sanitize_sql_array(['token_id IN (?)', token_ids])
-  end
-
-  def delegation_conditions
-    delegations.map do |delegation|
-      ActiveRecord::Base.sanitize_sql_array([<<~SQL.squish, delegation_binds(delegation)])
-        (token_id IN (:editor_token_ids) AND timestamp >= :created_at AND timestamp < :revoked_at
-         AND (params ->> 'delegation_id' = :id OR btrim(COALESCE(params ->> 'delegation_id', '')) = '')
-         AND (params ->> 'recipient' = :siret
-              OR (:same_siren AND params ->> 'recipient' ~ '^[0-9]{14}$' AND left(params ->> 'recipient', 9) = :siren)))
-      SQL
-    end
-  end
-
-  def delegation_binds(delegation)
-    {
-      editor_token_ids: delegation.editor.tokens.ids.presence || [nil],
-      created_at: delegation.created_at,
-      revoked_at: delegation.revoked_at || 'infinity',
-      id: delegation.id,
-      siret: @authorization_request.siret,
-      siren: @authorization_request.siret.to_s.first(9),
-      same_siren: @authorization_request.security_settings&.accept_same_siren_recipients || false
-    }
-  end
-
-  def delegations
-    @authorization_request.editor_delegations.includes(:editor).where('revoked_at IS NULL OR revoked_at >= ?', since)
   end
 
   def since
