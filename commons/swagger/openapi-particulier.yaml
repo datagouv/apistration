@@ -20044,6 +20044,7 @@ paths:
       summary: "[Identité] Statut service civique"
       tags:
       - Statut service civique
+      - Prochainement
       parameters:
       - name: recipient
         in: query
@@ -20389,31 +20390,6 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Non trouvée
-        '422':
-          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
-            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_gip_mds_service_civique_with_civility).'
-          content:
-            application/json:
-              examples:
-                identite_ambigue_pour_le_fournisseur_de_donnees_31563:
-                  value:
-                    errors:
-                    - code: '31563'
-                      title: Identité ambiguë pour le fournisseur de données
-                      detail: Les paramètres d'identité correspondent à plusieurs
-                        personnes. Nous ne pouvons pas fournir les informations de
-                        service civique pour cet individu.
-                      source:
-                      meta:
-                        provider: GIP-MDS
-                  summary: Identité ambiguë pour le fournisseur de données
-                  description: Les paramètres d'identité correspondent à plusieurs
-                    personnes. Nous ne pouvons pas fournir les informations de service
-                    civique pour cet individu.
-              schema:
-                "$ref": "#/components/schemas/Error"
-          x-summary: Entité non traitable
         '502':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
@@ -20486,6 +20462,27 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Conflit
+        '422':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_gip_mds_service_civique_with_civility).'
+          content:
+            application/json:
+              examples:
+                missing_mandatory_param_error:
+                  value:
+                    errors:
+                    - code: '00203'
+                      title: Entité non traitable
+                      detail: Le paramètre recipient est obligatoire
+                      source:
+                        parameter: recipient
+                      meta: {}
+                  summary: Entité non traitable
+                  description: Le paramètre recipient est obligatoire
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Paramètre(s) invalide(s)
         '503':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
@@ -20532,6 +20529,7 @@ paths:
       summary: "[FranceConnect] Statut service civique"
       tags:
       - Statut service civique
+      - Prochainement
       parameters:
       - name: recipient
         in: query

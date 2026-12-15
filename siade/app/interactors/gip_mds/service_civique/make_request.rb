@@ -1,4 +1,4 @@
-class GIPMDS::ServiceCivique::MakeRequest < MakeRequest::Get
+class GIPMDS::ServiceCivique::MakeRequest < MockedInteractor
   SERVICE_CIVIQUE_CODE = '89'.freeze
 
   protected

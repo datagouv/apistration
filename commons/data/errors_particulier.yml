@@ -5031,12 +5031,6 @@ endpoints:
       - code: '00425'
         title: Entité non traitable
         detail: La date de naissance n'est pas valide
-      - code: '31563'
-        title: Identité ambiguë pour le fournisseur de données
-        detail: Les paramètres d'identité fournis correspondent à plusieurs personnes
-          chez le fournisseur de données.
-        meta:
-          provider: GIP-MDS
       '404':
       - code: '31003'
         title: Entité non trouvée
@@ -5123,12 +5117,6 @@ endpoints:
       - code: '00425'
         title: Entité non traitable
         detail: La date de naissance n'est pas valide
-      - code: '31563'
-        title: Identité ambiguë pour le fournisseur de données
-        detail: Les paramètres d'identité fournis correspondent à plusieurs personnes
-          chez le fournisseur de données.
-        meta:
-          provider: GIP-MDS
       - code: '51564'
         title: Identité inexploitable renvoyée par le fournisseur de données
         detail: L'identité renvoyée par le fournisseur de données est incomplète ou
