@@ -1,4 +1,6 @@
 class AccessLogsWriterMiddleware
+  UNLOGGED_CONTROLLERS = %w[ping].freeze
+
   attr_reader :app
 
   def initialize(app)
@@ -10,10 +12,17 @@ class AccessLogsWriterMiddleware
 
     AccessLogRecorder.open
     response = app.call(env)
-    write(AccessLogRecorder.close, env, response)
+    capture = AccessLogRecorder.close
+    return response if unlogged_controller?(env)
+
+    write(capture, env, response)
   end
 
   private
+
+  def unlogged_controller?(env)
+    UNLOGGED_CONTROLLERS.include?(env['action_controller.instance']&.controller_path)
+  end
 
   def write(capture, env, response)
     WritableAccessLog.insert_capture(capture)

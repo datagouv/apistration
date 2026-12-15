@@ -113,6 +113,17 @@ RSpec.describe 'Access logs written by siade', api: :entreprise do
     end
   end
 
+  context 'when Kubernetes probes the general ping' do
+    before { allow(WritableAccessLog).to receive(:insert_all!) }
+
+    it 'answers without writing a row, so that probes neither fill access_logs nor fail with it' do
+      get '/v3/ping'
+
+      expect(response).to have_http_status(:ok)
+      expect(WritableAccessLog).not_to have_received(:insert_all!)
+    end
+  end
+
   context 'when the writer is not configured, as on the VMs where Fluentd writes' do
     before do
       allow(AccessLogWriterRecord).to receive(:enabled?).and_return(false)
