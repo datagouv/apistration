@@ -23,10 +23,6 @@ payload: |-
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "10 Rue de Penthièvre 75008 Paris",
           "numero_voie": "10",
@@ -37,8 +33,13 @@ payload: |-
           "pays": "France"
         },
         "courriel": "contact@fonds-exemple.fr",
-        "telephone": "+33198765432"
+        "telephone": "+33198765432",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -52,7 +53,6 @@ payload: |-
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [],
       "beneficiaires_effectifs": [],
       "situation_financiere": {

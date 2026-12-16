@@ -81,21 +81,6 @@ siaf:
                 format: "date"
                 nullable: true
                 example: null
-          cloture_exercice:
-            title: "Clôture de l'exercice comptable"
-            description: "Jour et mois de clôture de l'exercice comptable, sans année. Jour et mois à null lorsque le référentiel ne renseigne pas la date de clôture."
-            type: "object"
-            properties:
-              jour:
-                title: "Jour de clôture"
-                type: "integer"
-                nullable: true
-                example: 31
-              mois:
-                title: "Mois de clôture"
-                type: "integer"
-                nullable: true
-                example: 12
           adresse_siege:
             title: "Adresse du siège de la fondation"
             description: "Le référentiel ne sert ni type de voie, ni complément d'adresse, ni mention de distribution : le type de voie est inclus dans libelle_voie. Seule adresse_complete est servie pour les quelques adresses que le référentiel n'a pas pu géolocaliser."
@@ -146,6 +131,38 @@ siaf:
             type: "string"
             nullable: true
             example: "+33123456789"
+          cloture_exercice:
+            title: "Clôture de l'exercice comptable"
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Jour et mois à null lorsque le référentiel ne renseigne pas la date de clôture."
+            type: "object"
+            properties:
+              jour:
+                title: "Jour de clôture"
+                type: "integer"
+                nullable: true
+                example: 31
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                nullable: true
+                example: 12
+      filiation:
+        title: "Filiation de la fondation"
+        description: "Organismes dont la fondation est issue, avec le type de l'opération qui l'a créée. La liste est vide lorsque la fondation n'est issue d'aucune opération. Seule la transformation (d'une association ou d'un fonds de dotation en fondation) est servie à ce jour ; le vocabulaire n'est donc pas figé en enum."
+        type: "array"
+        items: &siaf_filiation_item
+          type: "object"
+          properties:
+            type_operation:
+              title: "Type d'opération"
+              type: "string"
+              example: "Transformation"
+            identifiant:
+              title: "Identifiant de l'organisme dont la fondation est issue"
+              description: "Identifiant RNA pour une association, RNF pour une fondation. Null lorsque le référentiel ne connaît pas l'organisme d'origine."
+              type: "string"
+              nullable: true
+              example: "W751000001"
       service_instructeur:
         title: "Service instructeur"
         description: "Département du service de l'État qui suit le dossier de l'organisme : préfecture ou sous-préfecture ayant instruit sa déclaration."
@@ -182,23 +199,6 @@ siaf:
             type: "boolean"
             nullable: true
             example: false
-      filiation:
-        title: "Filiation de la fondation"
-        description: "Organismes dont la fondation est issue, avec le type de l'opération qui l'a créée. La liste est vide lorsque la fondation n'est issue d'aucune opération. Seule la transformation (d'une association ou d'un fonds de dotation en fondation) est servie à ce jour ; le vocabulaire n'est donc pas figé en enum."
-        type: "array"
-        items: &siaf_filiation_item
-          type: "object"
-          properties:
-            type_operation:
-              title: "Type d'opération"
-              type: "string"
-              example: "Transformation"
-            identifiant:
-              title: "Identifiant de l'organisme dont la fondation est issue"
-              description: "Identifiant RNA pour une association, RNF pour une fondation. Null lorsque le référentiel ne connaît pas l'organisme d'origine."
-              type: "string"
-              nullable: true
-              example: "W751000001"
       dirigeants:
         title: "Dirigeants en fonction"
         description: "Personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, encore en fonction."
@@ -445,21 +445,6 @@ siaf:
             nullable: true
             example: null
           duree: *siaf_duree
-          cloture_exercice:
-            title: "Clôture de l'exercice comptable"
-            description: "Jour et mois de clôture de l'exercice comptable, sans année. Valeurs nulles lorsque le référentiel ne la sert pas."
-            type: "object"
-            properties:
-              jour:
-                title: "Jour de clôture"
-                type: "integer"
-                nullable: true
-                example: 31
-              mois:
-                title: "Mois de clôture"
-                type: "integer"
-                nullable: true
-                example: 12
           adresse_siege: &siaf_association_adresse_siege
             title: "Adresse du siège de l'association"
             type: "object"
@@ -536,6 +521,26 @@ siaf:
             type: "string"
             nullable: true
             example: "+33102030405"
+          cloture_exercice:
+            title: "Clôture de l'exercice comptable"
+            description: "Jour et mois de clôture de l'exercice comptable, sans année. Valeurs nulles lorsque le référentiel ne la sert pas."
+            type: "object"
+            properties:
+              jour:
+                title: "Jour de clôture"
+                type: "integer"
+                nullable: true
+                example: 31
+              mois:
+                title: "Mois de clôture"
+                type: "integer"
+                nullable: true
+                example: 12
+      filiation:
+        title: "Filiation de l'association"
+        description: "Organismes dont l'association est issue, avec le type de l'opération (transformation, fusion, scission). La liste est vide lorsque l'association n'est issue d'aucune opération."
+        type: "array"
+        items: *siaf_filiation_item
       service_instructeur:
         title: "Service instructeur"
         description: "Département du service de l'État qui suit le dossier de l'organisme : préfecture ou sous-préfecture ayant instruit sa déclaration. Valeurs nulles lorsque le référentiel ne le sert pas."
@@ -551,6 +556,34 @@ siaf:
             type: "string"
             nullable: true
             example: "Côte-d'Or"
+      etablissements:
+        title: "Établissements de l'association"
+        description: "Établissements ouverts par l'association, hors siège. Pas encore alimenté, sujet à changement : liste vide."
+        type: "array"
+        items:
+          type: "object"
+          properties:
+            nom:
+              title: "Nom de l'établissement"
+              type: "string"
+              nullable: true
+              example: "Centre d'action sociale"
+            date_ouverture:
+              title: "Date d'ouverture"
+              type: "string"
+              format: "date"
+              nullable: true
+              example: "2000-01-01"
+            adresse_complete:
+              title: "Adresse sur une ligne"
+              type: "string"
+              nullable: true
+              example: "118 avenue du Général 75000 Paris"
+            siret:
+              title: "SIRET de l'établissement"
+              type: "string"
+              nullable: true
+              example: "44261581100019"
       activites:
         title: "Activités de l'association"
         type: "object"
@@ -629,33 +662,6 @@ siaf:
               nullable: true
               example: null
         example: []
-      filiation:
-        title: "Filiation de l'association"
-        description: "Organismes dont l'association est issue, avec le type de l'opération (transformation, fusion, scission). La liste est vide lorsque l'association n'est issue d'aucune opération."
-        type: "array"
-        items: *siaf_filiation_item
-      union:
-        title: "Union ou fédération"
-        description: "Union ou fédération d'associations dont l'association est membre. Valeurs nulles et liste vide lorsqu'elle n'est membre d'aucune union. Pas encore alimenté, sujet à changement : valeurs nulles."
-        type: "object"
-        properties:
-          type:
-            title: "Type de groupement"
-            type: "string"
-            nullable: true
-            example: "Union"
-          date_entree:
-            title: "Date d'entrée de l'association dans l'union ou la fédération"
-            type: "string"
-            format: "date"
-            nullable: true
-            example: "2015-01-01"
-          associations_membres:
-            title: "Identifiants RNA des associations membres de l'union"
-            type: "array"
-            items:
-              type: "string"
-            example: ["W987654321"]
       dirigeants:
         title: "Dirigeants en fonction"
         description: "Personnes siégeant dans les organes de gouvernance ou exerçant des fonctions de direction, encore en fonction. Non alimenté à ce jour pour les associations : liste vide."
@@ -724,34 +730,28 @@ siaf:
                   type: "string"
                   nullable: true
                   example: "1 Place Exemple 69001 Lyon"
-      etablissements:
-        title: "Établissements de l'association"
-        description: "Établissements ouverts par l'association, hors siège. Pas encore alimenté, sujet à changement : liste vide."
-        type: "array"
-        items:
-          type: "object"
-          properties:
-            nom:
-              title: "Nom de l'établissement"
+      union:
+        title: "Union ou fédération"
+        description: "Union ou fédération d'associations dont l'association est membre. Valeurs nulles et liste vide lorsqu'elle n'est membre d'aucune union. Pas encore alimenté, sujet à changement : valeurs nulles."
+        type: "object"
+        properties:
+          type:
+            title: "Type de groupement"
+            type: "string"
+            nullable: true
+            example: "Union"
+          date_entree:
+            title: "Date d'entrée de l'association dans l'union ou la fédération"
+            type: "string"
+            format: "date"
+            nullable: true
+            example: "2015-01-01"
+          associations_membres:
+            title: "Identifiants RNA des associations membres de l'union"
+            type: "array"
+            items:
               type: "string"
-              nullable: true
-              example: "Centre d'action sociale"
-            date_ouverture:
-              title: "Date d'ouverture"
-              type: "string"
-              format: "date"
-              nullable: true
-              example: "2000-01-01"
-            adresse_complete:
-              title: "Adresse sur une ligne"
-              type: "string"
-              nullable: true
-              example: "118 avenue du Général 75000 Paris"
-            siret:
-              title: "SIRET de l'établissement"
-              type: "string"
-              nullable: true
-              example: "44261581100019"
+            example: ["W987654321"]
       situation_financiere:
         title: "Situation financière déclarative"
         description: "Données déclarées par l'association via des démarches dédiées, servies selon les droits de l'habilitation : elles ne sont renseignées que lorsque l'association a effectué la démarche correspondante."

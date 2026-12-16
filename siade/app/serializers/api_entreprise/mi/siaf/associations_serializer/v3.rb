@@ -12,18 +12,18 @@ class APIEntreprise::MI::SIAF::AssociationsSerializer::V3 < APIEntreprise::MI::S
 
   attributes :identifiants,
     :identite,
+    :filiation,
     :service_instructeur,
+    :etablissements,
     :activites,
     :periodes_utilite_publique,
     :periodes_grande_capacite_juridique,
-    :filiation,
-    :union,
     :dirigeants
 
   attribute :beneficiaires_effectifs, if: -> { scope?(:associations_mi_siaf_beneficiaires_effectifs) }
   attribute :personnes_morales_liees, if: -> { scope?(:associations_mi_siaf_comptes) }
 
-  attributes :etablissements
+  attributes :union
 
   attribute :situation_financiere do
     data.situation_financiere.select do |cle, _|

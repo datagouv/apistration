@@ -34,16 +34,16 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
     {
       identifiants:,
       identite:,
+      filiation:,
       service_instructeur:,
+      etablissements: [],
       activites:,
       periodes_utilite_publique: [],
       periodes_grande_capacite_juridique: [],
-      filiation:,
-      union: { type: nil, date_entree: nil, associations_membres: [] },
       dirigeants:,
       beneficiaires_effectifs:,
       personnes_morales_liees:,
-      etablissements: [],
+      union: { type: nil, date_entree: nil, associations_membres: [] },
       situation_financiere:,
       conformite_comptable: { en_regle: nil, exercices_transmis: [] },
       patrimoine:,
@@ -75,12 +75,12 @@ class MI::SIAF::Associations::BuildResource < MI::SIAF::BuildResource
       date_creation: date(association['creationAt']),
       date_dissolution:,
       duree:,
-      cloture_exercice:,
       adresse_siege:,
       association_etrangere: nil,
       adresse_siege_etranger: nil,
       courriel: association['email'].presence,
-      telephone: association['phone'].presence
+      telephone: association['phone'].presence,
+      cloture_exercice:
     }
   end
 

@@ -23,10 +23,6 @@ payload: |-
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 30,
-          "mois": 6
-        },
         "adresse_siege": {
           "adresse_complete": "12 Boulevard Exemple 75011 Paris",
           "numero_voie": "12",
@@ -37,8 +33,18 @@ payload: |-
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 30,
+          "mois": 6
+        }
       },
+      "filiation": [
+        {
+          "type_operation": "Transformation",
+          "identifiant": "W751000001"
+        }
+      ],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -51,12 +57,6 @@ payload: |-
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [
-        {
-          "type_operation": "Transformation",
-          "identifiant": "W751000001"
-        }
-      ],
       "dirigeants": [
         {
           "nom": "LEROY",
