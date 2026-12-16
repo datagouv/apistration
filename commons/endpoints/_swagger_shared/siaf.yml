@@ -7,6 +7,7 @@ siaf:
     attributes:
       identifiants:
         title: "Identifiants de la fondation"
+        description: "Identifiants de la fondation : RNF, et SIREN et SIRET lorsqu'elle est immatriculée au répertoire Sirene."
         type: "object"
         properties:
           rnf:
@@ -22,11 +23,13 @@ siaf:
             example: "784308934"
           siret_siege:
             title: "SIRET du siège de la fondation"
+            description: "SIRET de l'établissement siège, tel que renseigné dans le référentiel. Null lorsque la fondation n'en a pas."
             type: "string"
             nullable: true
             example: "78430893400016"
       identite:
         title: "Identité de la fondation"
+        description: "Identité de la fondation : type, nom, état, dates, durée, adresse du siège, contacts et clôture de l'exercice."
         type: "object"
         properties:
           type_fondation:
@@ -40,10 +43,12 @@ siaf:
             example: "FRUP"
           nom:
             title: "Nom de la fondation"
+            description: "Nom de la fondation, tel qu'inscrit au répertoire."
             type: "string"
             example: "MAISON DE LA CHIMIE"
           etat:
             title: "État de la fondation"
+            description: "Statut de la fondation au répertoire, et date à laquelle il a pris effet."
             type: "object"
             properties: &siaf_etat_properties
               statut:
@@ -53,12 +58,14 @@ siaf:
                 example: "Active"
               date_effet:
                 title: "Date d'effet du statut"
+                description: "Date à laquelle le statut actuel a pris effet, par exemple la date de dissolution d'un organisme dissous."
                 type: "string"
                 format: "date"
                 nullable: true
                 example: "1928-08-12"
           date_creation:
             title: "Date de création de la fondation"
+            description: "Date de création de la fondation, telle qu'enregistrée au répertoire."
             type: "string"
             format: "date"
             nullable: true
@@ -88,46 +95,55 @@ siaf:
             properties:
               adresse_complete:
                 title: "Adresse complète sur une ligne"
+                description: "Adresse du siège sur une seule ligne."
                 type: "string"
                 nullable: true
                 example: "28 Rue Saint-Dominique 75007 Paris"
               numero_voie:
                 title: "Numéro de voie"
+                description: "Numéro dans la voie."
                 type: "string"
                 nullable: true
                 example: "28"
               libelle_voie:
                 title: "Libellé de la voie, type de voie inclus"
+                description: "Nom de la voie, précédé de son type (rue, avenue…)."
                 type: "string"
                 nullable: true
                 example: "Rue Saint-Dominique"
               code_insee:
                 title: "Code INSEE de la commune"
+                description: "Code officiel géographique de la commune, attribué par l'INSEE ; distinct du code postal."
                 type: "string"
                 nullable: true
                 example: "75107"
               code_postal:
                 title: "Code postal"
+                description: "Code postal de la commune."
                 type: "string"
                 nullable: true
                 example: "75007"
               commune:
                 title: "Commune"
+                description: "Nom de la commune."
                 type: "string"
                 nullable: true
                 example: "Paris 7e Arrondissement"
               pays:
                 title: "Pays"
+                description: "Pays du siège."
                 type: "string"
                 nullable: true
                 example: "France"
           courriel:
             title: "Courriel de la fondation"
+            description: "Adresse électronique de contact déclarée par la fondation."
             type: "string"
             nullable: true
             example: "contact@fondation-exemple.fr"
           telephone:
             title: "Numéro de téléphone de la fondation"
+            description: "Numéro de téléphone de contact déclaré par la fondation."
             type: "string"
             nullable: true
             example: "+33123456789"
@@ -138,11 +154,13 @@ siaf:
             properties:
               jour:
                 title: "Jour de clôture"
+                description: "Jour du mois de la clôture, de 1 à 31."
                 type: "integer"
                 nullable: true
                 example: 31
               mois:
                 title: "Mois de clôture"
+                description: "Mois de la clôture, de 1 à 12."
                 type: "integer"
                 nullable: true
                 example: 12
@@ -155,6 +173,7 @@ siaf:
           properties:
             type_operation:
               title: "Type d'opération"
+              description: "Opération dont l'organisme est issu, par exemple Transformation."
               type: "string"
               example: "Transformation"
             identifiant:
@@ -165,21 +184,24 @@ siaf:
               example: "W751000001"
       service_instructeur:
         title: "Service instructeur"
-        description: "Département du service de l'État qui suit le dossier de l'organisme : préfecture ou sous-préfecture ayant instruit sa déclaration."
+        description: "Département où le dossier de la fondation est tenu au répertoire."
         type: "object"
         properties:
           code:
             title: "Code du département"
+            description: "Code du département, par exemple 21, 2A ou 974."
             type: "string"
             nullable: true
             example: "21"
           libelle:
             title: "Libellé du département"
+            description: "Nom du département."
             type: "string"
             nullable: true
             example: "Côte-d'Or"
       activites:
         title: "Activités de la fondation"
+        description: "Objet statutaire, domaines d'intérêt général et activité internationale de la fondation."
         type: "object"
         properties:
           objet:
@@ -196,6 +218,7 @@ siaf:
             example: ["Social", "Scientifique", "Humanitaire"]
           activite_internationale_prevue_par_statuts:
             title: "Activité internationale prévue par les statuts"
+            description: "Vrai lorsque les statuts de la fondation prévoient une activité à l'étranger."
             type: "boolean"
             nullable: true
             example: false
@@ -208,11 +231,13 @@ siaf:
           properties: &siaf_fondation_dirigeant_properties
             nom:
               title: "Nom"
+              description: "Nom de famille de la personne."
               type: "string"
               nullable: true
               example: "DUPONT"
             prenom:
               title: "Prénom"
+              description: "Prénom de la personne."
               type: "string"
               nullable: true
               example: "Marie"
@@ -239,27 +264,32 @@ siaf:
             <<: *siaf_fondation_dirigeant_properties
             date_naissance:
               title: "Date de naissance"
+              description: "Date de naissance de la personne."
               type: "string"
               format: "date"
               nullable: true
               example: "1975-04-12"
             nationalite:
               title: "Nationalité"
+              description: "Nationalité déclarée de la personne."
               type: "string"
               nullable: true
               example: "France"
             pays_residence:
               title: "Pays de résidence"
+              description: "Pays de résidence de la personne."
               type: "string"
               nullable: true
               example: "France"
             profession:
               title: "Profession"
+              description: "Profession déclarée de la personne."
               type: "string"
               nullable: true
               example: "Juriste"
             date_entree_fonction:
               title: "Date d'entrée dans les fonctions"
+              description: "Date à laquelle la personne a pris ses fonctions dans l'organisme."
               type: "string"
               format: "date"
               nullable: true
@@ -273,20 +303,24 @@ siaf:
               example: null
             fondateur:
               title: "Statut de fondateur"
+              description: "Vrai lorsque la personne fait partie des fondateurs de l'organisme."
               type: "boolean"
               nullable: true
               example: false
             adresse_domiciliation:
               title: "Adresse de domiciliation"
+              description: "Adresse personnelle de la personne."
               type: "object"
               properties:
                 adresse_complete:
                   title: "Adresse complète sur une ligne"
+                  description: "Adresse sur une seule ligne."
                   type: "string"
                   nullable: true
                   example: "20 Rue Exemple 75001 Paris"
                 pays:
                   title: "Pays"
+                  description: "Pays de l'adresse."
                   type: "string"
                   nullable: true
                   example: "France"
@@ -297,12 +331,14 @@ siaf:
         properties:
           annees_subventions_publiques:
             title: "Années pendant lesquelles la fondation a reçu des subventions publiques"
+            description: "Années pour lesquelles la fondation déclare avoir reçu des subventions publiques."
             type: "array"
             items:
               type: "integer"
             example: [2024, 2025]
           annees_appel_generosite_publique:
             title: "Années pendant lesquelles la fondation a fait appel à la générosité publique"
+            description: "Années pour lesquelles la fondation déclare avoir fait appel à la générosité du public."
             scope: fondations_mi_siaf_controle
             type: "array"
             items:
@@ -310,6 +346,7 @@ siaf:
             example: [2024]
           annees_financements_etrangers:
             title: "Années pendant lesquelles la fondation a reçu un financement étranger"
+            description: "Années pour lesquelles la fondation déclare avoir reçu des financements de l'étranger."
             scope: fondations_mi_siaf_controle
             type: "array"
             items:
@@ -329,6 +366,7 @@ siaf:
           properties: &siaf_document_properties
             id:
               title: "Identifiant de la pièce"
+              description: "Identifiant de la pièce dans le référentiel."
               type: "string"
               example: "7e7867b6-8fe0-11f1-a424-f28dce965a41"
             type:
@@ -337,7 +375,8 @@ siaf:
               type: "string"
               example: "Statuts"
             nom_original:
-              title: "Nom du fichier déposé par la fondation"
+              title: "Nom du fichier déposé par l'organisme"
+              description: "Nom du fichier tel que déposé, extension comprise."
               type: "string"
               nullable: true
               example: "Statuts 2024.pdf"
@@ -349,17 +388,20 @@ siaf:
               example: "application/pdf"
             taille:
               title: "Taille du fichier, en octets"
+              description: "Taille du fichier, en octets."
               type: "integer"
               nullable: true
               example: 120000
             date_effet:
               title: "Date d'effet de la pièce"
+              description: "Date à laquelle la pièce prend effet, déclarée au dépôt ; elle peut différer de la date de dépôt."
               type: "string"
               format: "date"
               nullable: true
               example: "2024-03-12"
             date_depot:
               title: "Date de dépôt de la pièce"
+              description: "Date à laquelle la pièce a été déposée."
               type: "string"
               format: "date"
               nullable: true
@@ -378,6 +420,7 @@ siaf:
     meta: &siaf_association_meta
       date_derniere_mise_a_jour:
         title: "Date de dernière mise à jour de l'association"
+        description: "Date de la dernière modification de la fiche de l'association dans le référentiel."
         type: "string"
         format: "date"
         nullable: true
@@ -385,6 +428,7 @@ siaf:
     attributes:
       identifiants: &siaf_association_identifiants
         title: "Identifiants de l'association"
+        description: "Identifiants de l'association : RNA, et SIREN et SIRET lorsqu'elle est immatriculée au répertoire Sirene."
         type: "object"
         properties:
           rna:
@@ -400,19 +444,23 @@ siaf:
             example: "123456789"
           siret_siege:
             title: "SIRET du siège de l'association"
+            description: "SIRET de l'établissement siège, tel que renseigné dans le référentiel. Null lorsque l'association n'est pas immatriculée."
             type: "string"
             nullable: true
             example: "12345678900012"
       identite:
         title: "Identité de l'association"
+        description: "Identité de l'association : nom, état, dates, durée, adresse du siège, contacts et clôture de l'exercice."
         type: "object"
         properties:
           nom: &siaf_association_nom
             title: "Nom de l'association"
+            description: "Nom de l'association, tel que déclaré au RNA."
             type: "string"
             example: "ASSOCIATION EXEMPLE"
           etat:
             title: "État de l'association"
+            description: "Statut de l'association au répertoire, date à laquelle il a pris effet et, pour une association dissoute, son liquidateur."
             type: "object"
             properties:
               <<: *siaf_etat_properties
@@ -423,16 +471,19 @@ siaf:
                 properties:
                   nom:
                     title: "Nom"
+                    description: "Nom de famille du liquidateur."
                     type: "string"
                     nullable: true
                     example: "DUPONT"
                   prenom:
                     title: "Prénom"
+                    description: "Prénom du liquidateur."
                     type: "string"
                     nullable: true
                     example: "Jean"
           date_creation: &siaf_association_date_creation
             title: "Date de création de l'association"
+            description: "Date de création de l'association, telle qu'enregistrée au RNA."
             type: "string"
             format: "date"
             nullable: true
@@ -447,15 +498,18 @@ siaf:
           duree: *siaf_duree
           adresse_siege: &siaf_association_adresse_siege
             title: "Adresse du siège de l'association"
+            description: "Adresse du siège telle que saisie au RNA, découpée en rubriques."
             type: "object"
             properties:
               adresse_complete:
                 title: "Adresse complète sur une ligne"
+                description: "Adresse du siège sur une seule ligne."
                 type: "string"
                 nullable: true
                 example: "10 RUE DE LA REPUBLIQUE 21000 DIJON"
               complement:
                 title: "Complément d'adresse"
+                description: "Complément d'adresse : bâtiment, résidence, étage…"
                 type: "string"
                 nullable: true
                 example: null
@@ -473,6 +527,7 @@ siaf:
                 example: "RUE"
               libelle_voie:
                 title: "Libellé de la voie"
+                description: "Nom de la voie, sans son type."
                 type: "string"
                 nullable: true
                 example: "DE LA REPUBLIQUE"
@@ -484,16 +539,19 @@ siaf:
                 example: null
               code_insee:
                 title: "Code INSEE de la commune"
+                description: "Code officiel géographique de la commune, attribué par l'INSEE ; distinct du code postal."
                 type: "string"
                 nullable: true
                 example: "21231"
               code_postal:
                 title: "Code postal"
+                description: "Code postal de la commune."
                 type: "string"
                 nullable: true
                 example: "21000"
               commune:
                 title: "Commune"
+                description: "Nom de la commune."
                 type: "string"
                 nullable: true
                 example: "DIJON"
@@ -528,11 +586,13 @@ siaf:
             properties:
               jour:
                 title: "Jour de clôture"
+                description: "Jour du mois de la clôture, de 1 à 31."
                 type: "integer"
                 nullable: true
                 example: 31
               mois:
                 title: "Mois de clôture"
+                description: "Mois de la clôture, de 1 à 12."
                 type: "integer"
                 nullable: true
                 example: 12
@@ -543,16 +603,18 @@ siaf:
         items: *siaf_filiation_item
       service_instructeur:
         title: "Service instructeur"
-        description: "Département du service de l'État qui suit le dossier de l'organisme : préfecture ou sous-préfecture ayant instruit sa déclaration. Valeurs nulles lorsque le référentiel ne le sert pas."
+        description: "Département où le dossier de l'association est tenu au répertoire. Valeurs nulles lorsque le référentiel ne le sert pas."
         type: "object"
         properties:
           code:
             title: "Code du département"
+            description: "Code du département, par exemple 21, 2A ou 974."
             type: "string"
             nullable: true
             example: "21"
           libelle:
             title: "Libellé du département"
+            description: "Nom du département."
             type: "string"
             nullable: true
             example: "Côte-d'Or"
@@ -565,27 +627,32 @@ siaf:
           properties:
             nom:
               title: "Nom de l'établissement"
+              description: "Nom de l'établissement."
               type: "string"
               nullable: true
               example: "Centre d'action sociale"
             date_ouverture:
               title: "Date d'ouverture"
+              description: "Date d'ouverture de l'établissement."
               type: "string"
               format: "date"
               nullable: true
               example: "2000-01-01"
             adresse_complete:
               title: "Adresse sur une ligne"
+              description: "Adresse de l'établissement sur une seule ligne."
               type: "string"
               nullable: true
               example: "118 avenue du Général 75000 Paris"
             siret:
               title: "SIRET de l'établissement"
+              description: "SIRET de l'établissement, lorsqu'il est immatriculé au répertoire Sirene."
               type: "string"
               nullable: true
               example: "44261581100019"
       activites:
         title: "Activités de l'association"
+        description: "Objet statutaire, objet social selon la nomenclature Waldec, domaines d'intérêt général et activité internationale de l'association."
         type: "object"
         properties:
           objet: &siaf_association_objet
@@ -601,11 +668,13 @@ siaf:
             properties:
               code:
                 title: "Code de l'objet social"
+                description: "Code de l'objet social dans la nomenclature Waldec."
                 type: "string"
                 nullable: true
                 example: "006000"
               libelle:
                 title: "Libellé de l'objet social"
+                description: "Libellé de l'objet social dans la nomenclature Waldec."
                 type: "string"
                 nullable: true
                 example: "Culture et pratiques artistiques"
@@ -631,12 +700,14 @@ siaf:
           properties:
             date_reconnaissance:
               title: "Date de reconnaissance"
+              description: "Date à laquelle l'association a été reconnue d'utilité publique."
               type: "string"
               format: "date"
               nullable: true
               example: "2018-04-10"
             date_fin:
               title: "Date de fin"
+              description: "Date à laquelle la reconnaissance a pris fin. Null tant qu'elle est en cours."
               type: "string"
               format: "date"
               nullable: true
@@ -651,12 +722,14 @@ siaf:
           properties:
             date_reconnaissance:
               title: "Date de reconnaissance"
+              description: "Date à partir de laquelle l'association bénéficie de la grande capacité juridique."
               type: "string"
               format: "date"
               nullable: true
               example: "2018-04-10"
             date_fin:
               title: "Date de fin"
+              description: "Date à laquelle l'association a cessé d'en bénéficier. Null tant qu'elle en bénéficie."
               type: "string"
               format: "date"
               nullable: true
@@ -683,12 +756,14 @@ siaf:
         properties:
           fondees:
             title: "Personnes morales fondées par l'association"
+            description: "Personnes morales créées par l'association."
             type: "array"
             items:
               type: "object"
               properties:
                 type:
                   title: "Type de personne morale"
+                  description: "Nature de la personne morale, par exemple Association ou Entreprise."
                   type: "string"
                   nullable: true
                   example: "Association"
@@ -700,17 +775,20 @@ siaf:
                   example: "W987654321"
                 nom:
                   title: "Nom de la personne morale"
+                  description: "Nom de la personne morale."
                   type: "string"
                   nullable: true
                   example: "ASSOCIATION FILLE"
           siegeant:
             title: "Personnes morales siégeant dans les organes de gouvernance"
+            description: "Personnes morales membres du conseil d'administration ou d'un autre organe de gouvernance de l'association."
             type: "array"
             items:
               type: "object"
               properties:
                 type:
                   title: "Type de personne morale"
+                  description: "Nature de la personne morale, par exemple Association ou Entreprise."
                   type: "string"
                   nullable: true
                   example: "Entreprise"
@@ -722,11 +800,13 @@ siaf:
                   example: "98765432100012"
                 nom:
                   title: "Nom de la personne morale"
+                  description: "Nom de la personne morale."
                   type: "string"
                   nullable: true
                   example: "ENTREPRISE EXEMPLE"
                 adresse_complete:
                   title: "Adresse sur une ligne"
+                  description: "Adresse de la personne morale sur une seule ligne."
                   type: "string"
                   nullable: true
                   example: "1 Place Exemple 69001 Lyon"
@@ -737,17 +817,20 @@ siaf:
         properties:
           type:
             title: "Type de groupement"
+            description: "Forme du groupement : union ou fédération."
             type: "string"
             nullable: true
             example: "Union"
           date_entree:
             title: "Date d'entrée de l'association dans l'union ou la fédération"
+            description: "Date à laquelle l'association a rejoint l'union ou la fédération."
             type: "string"
             format: "date"
             nullable: true
             example: "2015-01-01"
           associations_membres:
             title: "Identifiants RNA des associations membres de l'union"
+            description: "Identifiants RNA des associations membres de cette union ou fédération."
             type: "array"
             items:
               type: "string"
@@ -759,6 +842,7 @@ siaf:
         properties:
           annees_subventions_publiques:
             title: "Années pendant lesquelles l'association a reçu des subventions publiques"
+            description: "Années pour lesquelles l'association déclare avoir reçu des subventions publiques."
             type: "array"
             items:
               type: "integer"
@@ -780,6 +864,7 @@ siaf:
               properties:
                 annee:
                   title: "Année"
+                  description: "Année de réception de la libéralité."
                   type: "integer"
                   example: 2024
                 type:
@@ -790,6 +875,7 @@ siaf:
                   example: "Legs"
                 valeur:
                   title: "Valeur, en euros"
+                  description: "Valeur de la libéralité, en euros."
                   type: "number"
                   nullable: true
                   example: 103890
@@ -803,18 +889,21 @@ siaf:
               properties:
                 date_debut:
                   title: "Début de la période"
+                  description: "Date de début de la période d'autorisation."
                   type: "string"
                   format: "date"
                   nullable: true
                   example: "2023-01-01"
                 date_fin:
                   title: "Fin de la période"
+                  description: "Date de fin de la période d'autorisation."
                   type: "string"
                   format: "date"
                   nullable: true
                   example: "2023-12-01"
           annees_appel_generosite_publique:
             title: "Années pendant lesquelles l'association a fait appel à la générosité du public"
+            description: "Années pour lesquelles l'association déclare avoir fait appel à la générosité du public."
             scope: associations_mi_siaf_controle
             type: "array"
             items:
@@ -830,47 +919,56 @@ siaf:
               properties:
                 annee:
                   title: "Année"
+                  description: "Année de l'appel à la générosité du public."
                   type: "integer"
                   example: 2024
                 montant_ressources:
                   title: "Montant des ressources liées à la générosité du public, en euros"
+                  description: "Montant déclaré par l'association pour l'année au titre des ressources liées à la générosité du public, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 montant_ressources_appel:
                   title: "Montant des ressources issues de l'appel à la générosité du public, en euros"
+                  description: "Montant déclaré par l'association pour l'année au titre des ressources issues de l'appel à la générosité du public, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 causes:
                   title: "Causes poursuivies"
+                  description: "Causes que l'appel finance, telles que déclarées."
                   type: "array"
                   items:
                     type: "string"
                   example: ["Humanitaire"]
                 modalites:
                   title: "Modalités de collecte"
+                  description: "Moyens de collecte utilisés, par exemple Internet."
                   type: "array"
                   items:
                     type: "string"
                   example: ["Internet"]
                 objectifs:
                   title: "Objectifs poursuivis"
+                  description: "Objectifs de l'appel, tels que déclarés."
                   type: "string"
                   nullable: true
                   example: null
                 motif_declaration:
                   title: "Motif de la déclaration"
+                  description: "Raison pour laquelle l'association a déclaré l'appel, par exemple le dépassement du seuil de dons sur l'un des deux exercices précédents."
                   type: "string"
                   nullable: true
                   example: "Dépassement du seuil sur l'un des deux exercices précédents"
                 collecte_pour_autres_organismes:
                   title: "Collecte pour le compte d'autres organismes"
+                  description: "Vrai lorsque l'association collecte aussi pour le compte d'autres organismes."
                   type: "boolean"
                   nullable: true
                   example: false
           annees_financements_etrangers:
             title: "Années pendant lesquelles l'association a reçu un financement étranger"
+            description: "Années pour lesquelles l'association déclare avoir reçu des financements de l'étranger."
             scope: associations_mi_siaf_controle
             type: "array"
             items:
@@ -886,21 +984,25 @@ siaf:
               properties:
                 annee:
                   title: "Année"
+                  description: "Année de réception des financements."
                   type: "integer"
                   example: 2024
                 pays:
                   title: "Montants par pays d'origine"
+                  description: "Montant reçu de chaque pays d'origine."
                   type: "array"
                   items:
                     type: "object"
                     properties:
                       pays:
                         title: "Pays"
+                        description: "Pays d'origine du financement."
                         type: "string"
                         nullable: true
                         example: "Allemagne"
                       montant:
                         title: "Montant, en euros"
+                        description: "Montant reçu de ce pays dans l'année, en euros."
                         type: "number"
                         nullable: true
                         example: 10000
@@ -914,15 +1016,18 @@ siaf:
               properties:
                 annee:
                   title: "Exercice"
+                  description: "Exercice comptable concerné."
                   type: "integer"
                   example: 2024
                 montant:
                   title: "Montant des financements vers l'étranger, en euros"
+                  description: "Montant des financements versés à l'étranger sur l'exercice, en euros."
                   type: "number"
                   nullable: true
                   example: 10000
                 pays:
                   title: "Pays de réalisation ou de financement"
+                  description: "Pays où l'activité est réalisée ou financée."
                   type: "array"
                   items:
                     type: "string"
@@ -937,50 +1042,60 @@ siaf:
               properties:
                 annee:
                   title: "Exercice"
+                  description: "Exercice comptable des comptes."
                   type: "integer"
                   example: 2024
                 total_actif_immobilise:
                   title: "Montant total des actifs immobilisés, en euros"
+                  description: "Immobilisations inscrites à l'actif du bilan, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 fonds_propres:
                   title: "Montant total des fonds propres, en euros"
+                  description: "Fonds propres inscrits au passif du bilan, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 total_bilan:
                   title: "Montant total du bilan, en euros"
+                  description: "Total du bilan de l'exercice, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 concours_publics_subventions_exploitation:
                   title: "Montant total des concours publics et subventions d'exploitation, en euros"
+                  description: "Concours publics et subventions d'exploitation inscrits au compte de résultat, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 subventions_publiques:
                   title: "Montant total des subventions publiques, en euros"
+                  description: "Total des subventions publiques de l'exercice, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 total_produits:
                   title: "Montant total des produits, en euros"
+                  description: "Total des produits du compte de résultat, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 total_charges:
                   title: "Montant total des charges, en euros"
+                  description: "Total des charges du compte de résultat, en euros."
                   type: "number"
                   nullable: true
                   example: 100000
                 resultat:
                   title: "Résultat, en euros"
+                  description: "Produits moins charges de l'exercice, en euros ; négatif en cas de déficit."
                   type: "number"
                   nullable: true
                   example: 0
                 observation_commissaire_aux_comptes:
                   title: "Présence d'une observation du commissaire aux comptes"
+                  description: "Vrai lorsque le commissaire aux comptes a formulé une observation sur les comptes de l'exercice."
                   type: "boolean"
                   nullable: true
                   example: false
@@ -992,6 +1107,7 @@ siaf:
                   example: null
                 detention_parts_societes:
                   title: "Détention de parts de sociétés ou d'actions"
+                  description: "Vrai lorsque l'association détient des parts de sociétés ou des actions."
                   type: "boolean"
                   nullable: true
                   example: false
@@ -1002,11 +1118,13 @@ siaf:
         properties:
           en_regle:
             title: "Comptes transmis dans les délais"
+            description: "Vrai lorsque l'association a transmis ses comptes dans les délais."
             type: "boolean"
             nullable: true
             example: true
           exercices_transmis:
             title: "Exercices comptables transmis"
+            description: "Exercices dont l'association a transmis les comptes."
             type: "array"
             items:
               type: "integer"
@@ -1019,22 +1137,26 @@ siaf:
         properties:
           biens_immobiliers:
             title: "Biens immobiliers"
+            description: "Biens immobiliers détenus par l'association."
             type: "array"
             items:
               type: "object"
               properties:
                 description:
                   title: "Description du bien"
+                  description: "Nature du bien, par exemple Immeuble."
                   type: "string"
                   nullable: true
                   example: "Immeuble"
                 adresse_complete:
                   title: "Adresse sur une ligne"
+                  description: "Adresse du bien sur une seule ligne."
                   type: "string"
                   nullable: true
                   example: "18 rue Exemple 54000 Nancy"
                 valeur:
                   title: "Valeur, en euros"
+                  description: "Valeur déclarée du bien, en euros."
                   type: "number"
                   nullable: true
                   example: 1000000
