@@ -69,7 +69,7 @@ fiche:
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
         - **les données de contrôle** (lutte contre la fraude) : détail des libéralités reçues, biens immobiliers, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
 
-        Cette API sert l'état courant de l'association, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail de chaque démarche déposée (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers) : son statut d'instruction, ses dates de dépôt et de décision, et sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE) avec sa date, son numéro de parution et son numéro d'annonce.
+        **Cette API sert l'état courant de l'association**, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail et l'historique de chaque démarche déposée par l'association (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
