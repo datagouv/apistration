@@ -1071,57 +1071,62 @@ siaf:
 
   associations_dossiers:
     title: "Journal des démarches d'une association"
-    description: "Journal des démarches déposées par une association au répertoire national des associations (RNA), opéré par le ministère de l'Intérieur via le SIAF."
+    description: "Journal des dossiers déposés par une association au répertoire national des associations (RNA), opéré par le ministère de l'Intérieur via le SIAF."
     tags:
       - "Informations générales"
     attributes:
       rna:
         title: "Identifiant RNA de l'association"
+        description: "Identifiant de l'association au répertoire national des associations (RNA)."
         type: "string"
         example: "W442001747"
       dossiers:
-        title: "Démarches déposées"
+        title: "Dossiers déposés"
+        description: "Dossiers déposés par l'association : création, modifications statutaires, dissolution."
         type: "array"
         items:
           type: "object"
           properties:
             type:
               title: "Type de dossier"
-              description: "Valeurs servies à ce jour : Création, Modification, Dissolution."
+              description: "Nature du dossier dans la vie de l'association. Valeurs servies à ce jour : Création, Modification, Dissolution."
               type: "string"
               nullable: true
               example: "Modification"
             demarche:
               title: "Démarche"
-              description: "Intitulé de la démarche, qui précise le type de modification statutaire."
+              description: "Intitulé de la démarche au titre de laquelle le dossier a été déposé, qui précise le type de modification statutaire."
               type: "string"
               nullable: true
               example: "Modification d'une association loi 1901 (numérique)"
             statut:
               title: "Statut d'instruction du dossier"
+              description: "Avancement de l'instruction du dossier par la préfecture, par exemple en instruction ou accepté."
               type: "string"
               nullable: true
               example: "accepté"
             date_depot:
               title: "Date de dépôt du dossier"
+              description: "Date à laquelle l'association a déposé le dossier."
               type: "string"
               format: "date"
               nullable: true
               example: "2023-01-19"
             date_decision:
               title: "Date de décision sur le dossier"
-              description: "Date d'effet de la modification ou de la dissolution. Null tant que le dossier n'est pas instruit."
+              description: "Date à laquelle la préfecture a statué sur le dossier. Null tant que le dossier n'est pas instruit."
               type: "string"
               format: "date"
               nullable: true
               example: "2023-01-30"
             publication_joafe:
               title: "Publication au JOAFE"
-              description: "Publication de la démarche au Journal officiel des associations et fondations d'entreprise ([JOAFE](https://www.journal-officiel.gouv.fr/pages/associations/)). Valeurs nulles lorsque le dossier n'a pas été publié."
+              description: "Publication du dossier au Journal officiel des associations et fondations d'entreprise ([JOAFE](https://www.journal-officiel.gouv.fr/pages/associations/)). Valeurs nulles lorsque le dossier n'a pas été publié."
               type: "object"
               properties:
                 date:
                   title: "Date de publication"
+                  description: "Date de parution de l'annonce au JOAFE."
                   type: "string"
                   format: "date"
                   nullable: true
@@ -1140,13 +1145,13 @@ siaf:
                   example: "2"
             type_dissolution:
               title: "Type de dissolution"
-              description: "Arrivée du terme, volontaire, judiciaire ou administrative. Pas encore alimenté, sujet à changement : servi null."
+              description: "Cause de la dissolution, pour un dossier de type Dissolution : arrivée du terme, volontaire, judiciaire ou administrative. Pas encore alimenté, sujet à changement : servi null."
               type: "string"
               nullable: true
               example: null
             date_decision_administrative:
               title: "Date de décision administrative"
-              description: "Pas encore alimenté, sujet à changement : servi null."
+              description: "Définition à préciser par le ministère lorsqu'elle sera alimentée. Pas encore alimenté, sujet à changement : servi null."
               type: "string"
               format: "date"
               nullable: true
@@ -1154,7 +1159,7 @@ siaf:
             date_decision_repressive:
               title: "Date de décision répressive"
               scope: associations_mi_siaf_comptes
-              description: "Date du courrier adressé par l'administration. Pas encore alimenté, sujet à changement : servi null."
+              description: "Date du courrier adressé par l'administration. Définition à préciser par le ministère lorsqu'elle sera alimentée. Pas encore alimenté, sujet à changement : servi null."
               type: "string"
               format: "date"
               nullable: true
