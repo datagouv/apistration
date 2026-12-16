@@ -1117,7 +1117,7 @@ siaf:
               example: "2023-01-30"
             publication_joafe:
               title: "Publication au JOAFE"
-              description: "Valeurs nulles lorsque le dossier n'a pas été publié."
+              description: "Publication de la démarche au Journal officiel des associations et fondations d'entreprise ([JOAFE](https://www.journal-officiel.gouv.fr/pages/associations/)). Valeurs nulles lorsque le dossier n'a pas été publié."
               type: "object"
               properties:
                 date:
@@ -1128,11 +1128,13 @@ siaf:
                   example: "2023-02-07"
                 numero_parution:
                   title: "Numéro de parution"
+                  description: "Numéro du Journal qui contient toutes les annonces publiées le même jour."
                   type: "string"
                   nullable: true
                   example: "20230006"
                 numero_annonce:
-                  title: "Numéro d'annonce dans la parution"
+                  title: "Numéro d'annonce"
+                  description: "Numéro de l'annonce à l'intérieur de la parution."
                   type: "string"
                   nullable: true
                   example: "2"
