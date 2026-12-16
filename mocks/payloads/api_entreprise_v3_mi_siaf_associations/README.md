@@ -44,10 +44,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -62,12 +58,25 @@
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "44",
         "libelle": "Loire-Atlantique"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
         "objet_social1": {
@@ -86,15 +95,6 @@
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -156,14 +156,14 @@
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,
@@ -341,10 +341,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -359,12 +355,25 @@
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "44",
         "libelle": "Loire-Atlantique"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
         "objet_social1": {
@@ -383,15 +392,6 @@
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -453,14 +453,14 @@
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,
@@ -638,10 +638,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -656,12 +652,25 @@
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "44",
         "libelle": "Loire-Atlantique"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
         "objet_social1": {
@@ -680,15 +689,6 @@
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -750,14 +750,14 @@
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,
@@ -935,10 +935,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "12 PLACE DE LA MAIRIE 21000 DIJON",
           "complement": null,
@@ -953,12 +949,25 @@
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": null,
-        "telephone": null
+        "telephone": null,
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "21",
         "libelle": "Côte-d'Or"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "Etudier, faire connaitre et mettre en valeur le patrimoine bati et naturel de la region bourguignonne.",
         "objet_social1": {
@@ -977,15 +986,6 @@
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -1047,14 +1047,14 @@
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,
@@ -1232,10 +1232,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "1 RUE DE LA REPUBLIQUE 22950 TREGUEUX",
           "complement": "MAIRIE",
@@ -1250,12 +1246,25 @@
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": null,
-        "telephone": null
+        "telephone": null,
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "22",
         "libelle": "Côtes-d'Armor"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "1) d'assurer la representation et de gerer les services d'interet commun de l'ensemble des groupes locaux, qui appliquent, en France, les principes de l'association : depressifs anonymes. 2) de permettre a ses membres de sortir de la depression et d'aider d'autres depressifs a en sortir",
         "objet_social1": {
@@ -1274,15 +1283,6 @@
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -1344,14 +1344,14 @@
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,

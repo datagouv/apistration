@@ -27,6 +27,7 @@
       "dossiers": [
         {
           "type": "Création",
+          "type_dissolution": null,
           "demarche": "Création d'une association loi 1901 (numérique)",
           "statut": "accepté",
           "date_depot": "2023-01-19",
@@ -36,12 +37,12 @@
             "numero_parution": "20230006",
             "numero_annonce": "2"
           },
-          "type_dissolution": null,
           "date_decision_administrative": null,
           "date_decision_repressive": null
         },
         {
           "type": "Modification",
+          "type_dissolution": null,
           "demarche": "Modification d'une association loi 1901 (numérique)",
           "statut": "en instruction",
           "date_depot": "2025-07-15",
@@ -51,7 +52,6 @@
             "numero_parution": null,
             "numero_annonce": null
           },
-          "type_dissolution": null,
           "date_decision_administrative": null,
           "date_decision_repressive": null
         }

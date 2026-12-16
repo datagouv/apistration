@@ -40,10 +40,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "10 Rue de Penthièvre 75008 Paris",
           "numero_voie": "10",
@@ -54,8 +50,13 @@
           "pays": "France"
         },
         "courriel": "contact@fonds-exemple.fr",
-        "telephone": "+33198765432"
+        "telephone": "+33198765432",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -69,7 +70,6 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [],
       "beneficiaires_effectifs": [],
       "situation_financiere": {
@@ -185,10 +185,6 @@
           "determinee": true,
           "date_terme": "2029-05-14"
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "25 Avenue Exemple 75008 Paris",
           "numero_voie": "25",
@@ -199,8 +195,13 @@
           "pays": "France"
         },
         "courriel": "fondation@entreprise-exemple.fr",
-        "telephone": "+33144556677"
+        "telephone": "+33144556677",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -213,7 +214,6 @@
         ],
         "activite_internationale_prevue_par_statuts": true
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "PETIT",
@@ -362,10 +362,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
           "numero_voie": "28",
@@ -376,8 +372,13 @@
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33123456789"
+        "telephone": "+33123456789",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -389,7 +390,6 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -580,10 +580,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
           "numero_voie": "28",
@@ -594,8 +590,13 @@
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33123456789"
+        "telephone": "+33123456789",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -607,7 +608,6 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -798,10 +798,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
           "numero_voie": "28",
@@ -812,8 +808,13 @@
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33123456789"
+        "telephone": "+33123456789",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -825,7 +826,6 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -1016,10 +1016,6 @@
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 30,
-          "mois": 6
-        },
         "adresse_siege": {
           "adresse_complete": "12 Boulevard Exemple 75011 Paris",
           "numero_voie": "12",
@@ -1030,8 +1026,18 @@
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 30,
+          "mois": 6
+        }
       },
+      "filiation": [
+        {
+          "type_operation": "Transformation",
+          "identifiant": "W751000001"
+        }
+      ],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -1044,12 +1050,6 @@
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [
-        {
-          "type_operation": "Transformation",
-          "identifiant": "W751000001"
-        }
-      ],
       "dirigeants": [
         {
           "nom": "LEROY",
