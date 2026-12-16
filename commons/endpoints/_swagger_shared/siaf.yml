@@ -1093,6 +1093,12 @@ siaf:
               type: "string"
               nullable: true
               example: "Modification"
+            type_dissolution:
+              title: "Type de dissolution"
+              description: "Cause de la dissolution, pour un dossier de type Dissolution : arrivée du terme, volontaire, judiciaire ou administrative. Pas encore alimenté, sujet à changement : servi null."
+              type: "string"
+              nullable: true
+              example: null
             demarche:
               title: "Démarche"
               description: "Intitulé de la démarche au titre de laquelle le dossier a été déposé, qui précise le type de modification statutaire."
@@ -1143,12 +1149,6 @@ siaf:
                   type: "string"
                   nullable: true
                   example: "2"
-            type_dissolution:
-              title: "Type de dissolution"
-              description: "Cause de la dissolution, pour un dossier de type Dissolution : arrivée du terme, volontaire, judiciaire ou administrative. Pas encore alimenté, sujet à changement : servi null."
-              type: "string"
-              nullable: true
-              example: null
             date_decision_administrative:
               title: "Date de décision administrative"
               description: "Définition à préciser par le ministère lorsqu'elle sera alimentée. Pas encore alimenté, sujet à changement : servi null."
