@@ -1,4 +1,6 @@
 class Admin::EditorDelegationImportsController < AdminController
+  include EditorDelegationCampaignStorage
+
   MAX_FILE_SIZE = 5.megabytes
 
   before_action :set_campaign
@@ -15,7 +17,7 @@ class Admin::EditorDelegationImportsController < AdminController
 
   def create
     blob = ActiveStorage::Blob.find_signed!(params.expect(:signed_file_id))
-    result = Admin::EditorDelegationCampaigns::Import.call(editor_delegation_campaign: @campaign, rows: EditorDelegationImport::CsvFile.parse(blob.download), admin: true_user, namespace:)
+    result = Admin::EditorDelegationCampaigns::Import.call(editor_delegation_campaign: @campaign, rows: stored_rows(blob), admin: true_user, namespace:)
     blob.purge_later
 
     result.success? ? success_message(title: import_report(result)) : error_message(title: result.message)
@@ -25,8 +27,12 @@ class Admin::EditorDelegationImportsController < AdminController
   private
 
   def store(file)
-    ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv')
+    StorageUnavailable.guard { ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv') }
       .signed_id(expires_in: PurgeUnattachedBlobsJob::RETENTION)
+  end
+
+  def stored_rows(blob)
+    EditorDelegationImport::CsvFile.parse(StorageUnavailable.guard { blob.download })
   end
 
   def set_campaign

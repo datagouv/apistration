@@ -1,3 +1,5 @@
+require 'aws-sdk-s3'
+
 RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
   let(:admin) { create(:user, :admin) }
   let(:editor) { create(:editor, name: 'Crèches & Co', apis: %w[particulier]) }
@@ -106,6 +108,32 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#import-error', text: 'contact_metier_mail')
       expect(page).to have_no_button('Confirmer l’import')
       expect(ActiveStorage::Blob.count).to eq(0)
+    end
+
+    it 'stays on the campaign page with an error and reports it when no storage service is configured at the preview' do
+      allow(Sentry).to receive(:capture_exception)
+      allow(ActiveStorage::Blob).to receive(:service).and_return(nil)
+
+      upload(csv)
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(page).to have_no_button('Confirmer l’import')
+      expect(Sentry).to have_received(:capture_exception).with(an_instance_of(StorageUnavailable).and(having_attributes(cause: an_instance_of(ActiveRecord::RecordInvalid))))
+    end
+
+    it 'stays on the campaign page with an error, without importing, when the storage fails to read the file back at the confirmation' do
+      allow(Sentry).to receive(:capture_exception)
+      stub_cnil_data_protection_officers([])
+      upload(csv)
+      allow(ActiveStorage::Blob.service).to receive(:download).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNREFUSED.new))
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(EditorDelegationRequest.count).to eq(0)
+      expect(Sentry).to have_received(:capture_exception).with(having_attributes(cause: an_instance_of(Seahorse::Client::NetworkingError)))
     end
   end
 
