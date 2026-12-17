@@ -21,6 +21,7 @@ fr:
         error:
           closed: Cette habilitation n'est pas ou plus validée, elle ne peut pas être déléguée.
           editor_not_found: Choisissez un éditeur dans la liste.
+          already_delegated: Cet éditeur a déjà une délégation active sur cette habilitation.
       destroy:
         success:
           title: Délégation révoquée

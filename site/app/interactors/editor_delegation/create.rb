@@ -6,7 +6,9 @@ class EditorDelegation::Create < ApplicationInteractor
     context.delegation = create_delegation
   rescue ActiveRecord::RecordNotFound
     fail!(I18n.t('concerns.delegations_management.create.error.editor_not_found'), :warning, editor_id: context.editor_id)
-  rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique => e
+  rescue ActiveRecord::RecordNotUnique
+    fail!(I18n.t('concerns.delegations_management.create.error.already_delegated'), :warning)
+  rescue ActiveRecord::RecordInvalid => e
     fail!(e.message, :warning)
   end
 

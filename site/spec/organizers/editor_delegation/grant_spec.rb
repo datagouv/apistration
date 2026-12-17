@@ -23,6 +23,15 @@ RSpec.describe EditorDelegation::Grant, type: :organizer do
     end
   end
 
+  context 'when the editor already holds an active delegation on the habilitation' do
+    before { create(:editor_delegation, editor:, authorization_request:) }
+
+    it 'refuses with a readable message instead of the database error' do
+      expect(grant).to be_failure
+      expect(grant.message).to eq('Cet éditeur a déjà une délégation active sur cette habilitation.')
+    end
+  end
+
   context 'when the editor holds an imported draft for the same SIRET and API' do
     let(:campaign) { create(:editor_delegation_campaign, editor:, api: 'entreprise', datapass_form_uid: 'api-entreprise-marches-publics') }
     let!(:import) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: authorization_request.siret) }
