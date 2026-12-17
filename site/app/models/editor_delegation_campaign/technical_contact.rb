@@ -27,14 +27,23 @@ class EditorDelegationCampaign::TechnicalContact
   private
 
   def name_parts
-    @name_parts ||= @editor_contact.full_name.to_s.split(' ', 2)
+    @name_parts ||= @editor_contact.split_name? ? split_name_parts : full_name_parts
+  end
+
+  def split_name_parts
+    [@editor_contact.first_name, @editor_contact.last_name].map { |part| part.presence || NAME_PLACEHOLDER }
+  end
+
+  def full_name_parts
+    parts = @editor_contact.full_name.to_s.split(' ', 2)
+    [parts.size > 1 ? parts.first : NAME_PLACEHOLDER, parts.last || NAME_PLACEHOLDER]
   end
 
   def given_name
-    name_parts.size > 1 ? name_parts.first : NAME_PLACEHOLDER
+    name_parts.first
   end
 
   def family_name
-    name_parts.last || NAME_PLACEHOLDER
+    name_parts.last
   end
 end

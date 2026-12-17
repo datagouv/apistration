@@ -79,6 +79,15 @@ RSpec.describe EditorDelegationCampaign do
       )
     end
 
+    it 'sends the first and last name of the technical contact as they were entered' do
+      create(:editor_contact, editor:, role: 'technical', full_name: 'Ancien Nom', first_name: 'Marie Anne', last_name: 'Dupont')
+
+      expect(campaign.datapass_data).to include(
+        'contact_technique_given_name' => 'Marie Anne',
+        'contact_technique_family_name' => 'Dupont'
+      )
+    end
+
     it 'gives a fake phone number when the technical contact of the editor has none' do
       create(:editor_contact, editor:, role: 'technical', email: 'tech@editor.com', phone: nil)
 
