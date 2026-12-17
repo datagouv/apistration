@@ -25,6 +25,7 @@ class AdminActivity < ApplicationRecord
     editor_delegation_request_deleted
     authorization_request_security_settings_updated
     editor_delegation_granted
+    editor_delegation_revoked
   ].freeze
 
   belongs_to :admin, class_name: 'User'

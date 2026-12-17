@@ -96,6 +96,9 @@
           · révoquée le <%= l(delegation.revoked_at.to_date) %>
         <% else %>
           · active depuis le <%= l(delegation.created_at.to_date) %>
+          <%= button_to admin_authorization_request_editor_delegation_path(authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-mt-1w', data: { turbo_confirm: "Révoquer la délégation à #{delegation.editor.name_with_siret} ? Ses jetons éditeur perdront l'accès à cette habilitation." } do %>
+            <%= editor_profile_action_label('Révoquer', "la délégation à #{delegation.editor.name_with_siret}") %>
+          <% end %>
         <% end %>
       </li>
     <% end %>
