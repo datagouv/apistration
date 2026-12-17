@@ -1,10 +1,12 @@
 class EditorContact < ApplicationRecord
   ROLES = %w[technical business dpo security].freeze
-  EDITABLE_ATTRIBUTES = %i[role full_name email phone].freeze
+  EDITABLE_ATTRIBUTES = %i[role first_name last_name email phone].freeze
 
   belongs_to :editor
 
   normalizes :full_name, with: ->(name) { anonymized_in_staging(:last_name, name) }
+  normalizes :first_name, with: ->(name) { anonymized_in_staging(:first_name, name) }
+  normalizes :last_name, with: ->(name) { anonymized_in_staging(:last_name, name) }
   normalizes :email, with: ->(email) { anonymized_in_staging(:email, email) }
   normalizes :phone, with: ->(phone) { anonymized_in_staging(:phone, phone) }
 
@@ -21,6 +23,14 @@ class EditorContact < ApplicationRecord
 
   def self.role_options
     ROLES.map { |role| [I18n.t(role, scope: 'editor_contacts.roles'), role] }
+  end
+
+  def name
+    [first_name, last_name].compact_blank.join(' ').presence || full_name
+  end
+
+  def split_name?
+    first_name.present? || last_name.present?
   end
 
   def role_label

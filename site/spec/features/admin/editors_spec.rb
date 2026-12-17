@@ -282,12 +282,14 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
     it 'adds a contact and records it in the activity log' do
       within('#editor-profile-contacts-panel') do
         select 'Sécurité (RSSI)', from: 'Rôle'
+        fill_in 'Prénom', with: 'Marie Anne'
+        fill_in 'Nom', with: 'Dupont'
         fill_in 'Email', with: 'rssi@editor.com'
       end
 
       expect { click_on 'Ajouter le contact' }.to change(AdminActivity, :count).by(1)
 
-      expect(editor.contacts.pluck(:role, :email)).to eq([%w[security rssi@editor.com]])
+      expect(editor.contacts.pluck(:role, :first_name, :last_name, :email)).to eq([['security', 'Marie Anne', 'Dupont', 'rssi@editor.com']])
       expect(AdminActivity.last).to have_attributes(name: 'editor_contact_added', entity: editor, before_attributes: {})
       expect(AdminActivity.last.after_attributes).to include('role' => 'security', 'email' => 'rssi@editor.com')
     end

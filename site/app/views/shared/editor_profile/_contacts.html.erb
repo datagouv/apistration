@@ -22,11 +22,11 @@
               <% contacts.each do |contact| %>
                 <tr id="<%= dom_id(contact) %>">
                   <td><%= contact.role_label %></td>
-                  <td><%= contact.full_name.presence || editor_profile_blank %></td>
+                  <td><%= contact.name.presence || editor_profile_blank %></td>
                   <td><%= contact.email ? mail_to(contact.email, class: 'fr-link') : editor_profile_blank %></td>
                   <td><%= contact.phone.presence || editor_profile_blank %></td>
                   <td>
-                    <% subject = "le contact #{contact.role_label} #{contact.full_name || contact.email || contact.phone}" %>
+                    <% subject = "le contact #{contact.role_label} #{contact.name || contact.email || contact.phone}" %>
                     <div class="fr-btns-group fr-btns-group--inline fr-btns-group--sm">
                       <%= editor_profile_edit_link(editor_profile_edit_contact_path(editor, contact, admin:), subject) %>
                       <%= editor_profile_remove_button(editor_profile_contact_path(editor, contact, admin:), subject, 'Retirer ce contact ?') %>

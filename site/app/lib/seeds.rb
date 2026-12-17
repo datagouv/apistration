@@ -135,8 +135,8 @@ class Seeds
       description: 'Éditeur de logiciels pour la petite enfance et les services périscolaires'
     )
 
-    @editor.contacts.create!(role: 'technical', full_name: 'Paul Martin', email: 'contact-mgdis@yopmail.com', phone: '0299000000')
-    @editor.contacts.create!(role: 'dpo', full_name: 'Claire Petit', email: 'dpo-mgdis@yopmail.com')
+    @editor.contacts.create!(role: 'technical', first_name: 'Paul', last_name: 'Martin', email: 'contact-mgdis@yopmail.com', phone: '0299000000')
+    @editor.contacts.create!(role: 'dpo', first_name: 'Claire', last_name: 'Petit', email: 'dpo-mgdis@yopmail.com')
     atexo.contacts.create!(role: 'technical', email: 'contact-atexo@yopmail.com')
 
     create_editor_use_cases(@editor, 'api-entreprise-mgdis', setup_instructions: "1. Se connecter au portail MGDIS\n2. Administration > Connecteurs API\n3. Renseigner le jeton API Entreprise")
