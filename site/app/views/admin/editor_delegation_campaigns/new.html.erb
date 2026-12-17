@@ -29,7 +29,7 @@
     <%= render 'preview', campaign: @campaign %>
   <% end %>
   <%= editor_profile_row do %>
-    <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass', placeholder: 'https://') %>
+    <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass ; facultative quand un « Cadre juridique document » est requis pour chaque établissement', placeholder: 'https://') %>
   <% end %>
 
   <fieldset class="fr-fieldset">
