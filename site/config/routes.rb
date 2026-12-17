@@ -31,6 +31,7 @@ Rails.application.routes.draw do
           post :preview
         end
         resources :documents, only: %i[create show], controller: 'editor_delegation_documents'
+        resources :requests, only: %i[show], controller: 'editor_delegation_requests'
       end
     end
     resources :authorization_requests, only: %i[index show], path: 'habilitations' do

@@ -34,7 +34,7 @@
         <p>L'éditeur n'a aucun jeton actif : il ne peut pas encore appeler l'API pour ces établissements.</p>
       </div>
     <% end %>
-    <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['SIRET', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature'] } do %>
+    <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['SIRET', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature', 'Contenu'] } do %>
       <% rows.each do |row| %>
         <% request = row.request %>
         <tr id="<%= dom_id(request) %>">
@@ -66,6 +66,11 @@
                   <li><p class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon">contact métier à saisir par le signataire</p></li>
                 <% end %>
               </ul>
+            <% end %>
+          </td>
+          <td>
+            <%= link_to admin_editor_delegation_campaign_request_path(editor, campaign, request), id: dom_id(request, :preview), class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-icon-eye-line fr-btn--icon-left', data: { turbo_frame: 'main-modal-content', turbo_prefetch: false, fr_opened: false }, aria: { controls: 'main-modal' } do %>
+              Aperçu<span class="fr-sr-only"> de la demande du SIRET <%= request.siret %></span>
             <% end %>
           </td>
         </tr>
