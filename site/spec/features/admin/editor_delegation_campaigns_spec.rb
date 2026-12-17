@@ -232,6 +232,18 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page.body).to eq('%PDF-1.4')
     end
+
+    it 'stays on the campaign page with an error when the storage fails to serve an attached document' do
+      allow(Sentry).to receive(:capture_exception)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      allow(ActiveStorage::Blob.service).to receive(:download).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNREFUSED.new))
+
+      click_on '21750001600019.pdf'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(Sentry).to have_received(:capture_exception)
+    end
   end
 
   describe 'deletion' do

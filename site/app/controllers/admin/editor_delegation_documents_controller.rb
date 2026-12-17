@@ -1,10 +1,12 @@
 class Admin::EditorDelegationDocumentsController < AdminController
+  include EditorDelegationCampaignStorage
+
   before_action :set_campaign
 
   def show
     attachment = ActiveStorage::Attachment.find_by!(id: params.expect(:id), name: 'cadre_juridique_documents', record_type: 'EditorDelegationRequest', record_id: @campaign.editor_delegation_requests.select(:id))
 
-    send_data attachment.download, filename: attachment.filename.to_s, type: 'application/pdf', disposition: 'inline'
+    send_data StorageUnavailable.guard { attachment.download }, filename: attachment.filename.to_s, type: 'application/pdf', disposition: 'inline'
   end
 
   def create
