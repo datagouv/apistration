@@ -1,0 +1,5 @@
+<ul class="fr-mb-0">
+  <% request.cadre_juridique_documents.each do |document| %>
+    <li><%= external_link_to document.filename.to_s, admin_editor_delegation_campaign_document_path(editor, campaign, document) %></li>
+  <% end %>
+</ul>

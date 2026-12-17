@@ -1,9 +1,10 @@
 RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
   let(:admin) { create(:user, :admin) }
   let(:editor) { create(:editor, name: 'Crèches & Co', apis: %w[particulier]) }
+  let(:particulier_forms) { datapass_fixture('formulaires_api_particulier') }
 
   before do
-    stub_datapass_referential
+    stub_datapass_referential(particulier_forms:)
     login_as(admin)
   end
 
@@ -178,6 +179,65 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         'contact_metier_demande_au_signataire' => 'oui',
         'manquant' => 'contact technique, DPO, Cadre juridique document'
       )
+    end
+
+    context 'with a DataPass formulaire prefilling more than the title and the scopes' do
+      let(:particulier_forms) do
+        [
+          {
+            'uid' => 'api-particulier-tarification-eaje',
+            'name' => 'Tarification EAJE',
+            'data' => {
+              'intitule' => 'Tarification EAJE',
+              'description' => 'Calcul de la participation familiale de <nom de la commune>',
+              'scopes' => %w[cnav_participation_familiale_eaje_allocataires],
+              'duree_conservation_donnees_caractere_personnel' => '36',
+              'cas_usage_libre' => 'Crèche municipale',
+              'accord_conditions' => false
+            }
+          }
+        ]
+      end
+
+      it 'previews in a modal every field the request of an establishment will send to DataPass, flagging what the signature lacks', :js do
+        visit admin_editor_delegation_campaign_path(editor, campaign)
+        click_on ActionView::RecordIdentifier.dom_id(without_document, :preview)
+
+        within('#main-modal-content') do
+          expect(page).to have_css('h1', text: 'Demande du SIRET 13002526500013')
+          expect(page).to have_css('#request-preview-missing', text: 'contact technique, DPO et Cadre juridique document')
+          expect(page).to have_css('tr', text: /Intitulé\s+Tarification EAJE\s+Formulaire DataPass/)
+          expect(page).to have_css('tr', text: /Description\s+Calcul de la participation familiale de <nom de la commune>/)
+          expect(page).to have_css('tr', text: 'Allocataires EAJE cnav_participation_familiale_eaje_allocataires')
+          expect(page).to have_css('tr', text: /Durée de conservation \(mois\)\s+36/)
+          expect(page).to have_css('tr', text: %r{URL du cadre juridique\s+https://www.legifrance.gouv.fr/loi/1})
+          expect(page).to have_css('tr', text: /cas_usage_libre\s+Crèche municipale\s+Formulaire DataPass/)
+          expect(page).to have_css('tr', text: /accord_conditions\s+false\s+Formulaire DataPass/)
+          expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_delegue_protection_donnees_email)}", text: /Non renseigné\s+Manquant à la signature/i)
+          expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_technique_email)}", text: /Manquant à la signature/i)
+          expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_metier_email)}", text: /À saisir par le signataire/i)
+          expect(page).to have_text(/Aucun document\s+Manquant à la signature/i)
+        end
+        within('#main-modal') { click_on 'Fermer' }
+
+        click_on ActionView::RecordIdentifier.dom_id(with_document, :preview)
+
+        within('#main-modal-content') do
+          expect(page).to have_css('h1', text: 'Demande du SIRET 21750001600019')
+          expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(with_document, :preview_field_delegue_protection_donnees_email)}", text: /dpo@creche.fr\s+Fichier importé/)
+          expect(page).to have_link('21750001600019.pdf')
+        end
+      end
+    end
+
+    it 'tells apart, in the preview, the technical contact values the editor gave from the defaults filling the gaps' do
+      create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr', phone: nil)
+      campaign.update!(technical_contact_from_editor: true)
+
+      visit admin_editor_delegation_campaign_request_path(editor, campaign, without_document)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_technique_email)}", text: /tech@creches.fr\s+Éditeur/)
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_technique_phone_number)}", text: /0100000000\s+Valeur par défaut, absente de l’éditeur/)
     end
 
     it 'serves an attached document to the admin' do

@@ -122,6 +122,7 @@ ignore_unused:
   - 'editor_delegation_import.{statuses,reasons}.*'
   - 'editor_delegation_documents.outcomes.*'
   - 'editor_delegation_campaigns.{missing,request_status}.*'
+  - 'editor_delegation_requests.{sections,sources,fields}.*'
   - 'editor_contacts.roles.*'
   - 'editor_profile.sections.*'
   - 'datapass_use_cases.*'

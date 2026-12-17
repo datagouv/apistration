@@ -1,0 +1,54 @@
+<% request = @preview.request %>
+<turbo-frame id="main-modal-content">
+  <div class="fr-modal__content">
+    <%= render 'shared/modal_title', id: dom_id(request, :preview_title), title: "Demande du SIRET #{request.siret}", icon: 'fr-icon-file-text-line' %>
+    <p class="fr-mb-2w">
+      <span class="fr-badge fr-badge--sm fr-badge--no-icon"><%= t(request.status, scope: 'editor_delegation_campaigns.request_status') %></span>
+      <% if @preview.ready_for_signature? %>
+        <span class="fr-badge fr-badge--sm fr-badge--success">Prête pour la signature</span>
+      <% end %>
+      Email du demandeur : <%= request.contact_email %>
+    </p>
+    <p class="fr-text--sm">Données de la demande pour DataPass, calculées à l’instant : celles du formulaire DataPass et de la campagne, complétées par le fichier importé.</p>
+
+    <% if @preview.missing.any? %>
+      <div class="fr-alert fr-alert--error fr-alert--sm fr-mb-3w" id="request-preview-missing">
+        <p>Manquant à la signature : <%= @preview.missing.map { |requirement| t(requirement, scope: 'editor_delegation_campaigns.missing') }.to_sentence %>.</p>
+      </div>
+    <% end %>
+
+    <% @preview.sections.each do |section| %>
+      <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm fr-table--multiline', caption: t(section.key, scope: 'editor_delegation_requests.sections'), headers: %w[Champ Valeur Provenance] } do %>
+        <% section.fields.each do |field| %>
+          <tr id="<%= dom_id(request, "preview_field_#{field.key}") %>">
+            <th scope="row" class="fr-cell--top"><%= editor_delegation_request_field_label(field) %></th>
+            <td class="fr-cell--top">
+              <% if field.given? %>
+                <%= editor_delegation_request_field_value(@preview, field) %>
+              <% else %>
+                <span class="fr-text-mention--grey">Non renseigné</span>
+              <% end %>
+              <% if field.missing %>
+                <p class="fr-badge fr-badge--sm fr-badge--error fr-mt-1v">Manquant à la signature</p>
+              <% elsif field.asked %>
+                <p class="fr-badge fr-badge--sm fr-badge--info fr-mt-1v">À saisir par le signataire</p>
+              <% end %>
+            </td>
+            <td class="fr-cell--top"><%= field.source ? t(field.source, scope: 'editor_delegation_requests.sources') : '–' %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    <% end %>
+
+    <h2 class="fr-h4">« Cadre juridique document »</h2>
+    <% if request.cadre_juridique_documents.any? %>
+      <%= render 'admin/editor_delegation_campaigns/request_documents', editor: @editor, campaign: @campaign, request: request %>
+    <% elsif @preview.missing.include?('cadre_juridique_document') %>
+      <p><span class="fr-text-mention--grey">Aucun document</span> <span class="fr-badge fr-badge--sm fr-badge--error">Manquant à la signature</span></p>
+    <% elsif @campaign.cadre_juridique_document_required %>
+      <p class="fr-text-mention--grey">Aucun document.</p>
+    <% else %>
+      <p class="fr-text-mention--grey">Aucun document, non requis par la campagne.</p>
+    <% end %>
+  </div>
+</turbo-frame>
