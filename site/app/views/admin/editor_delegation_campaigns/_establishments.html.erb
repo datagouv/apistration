@@ -15,7 +15,10 @@
     <p class="fr-mt-2w">Aucun établissement importé.</p>
   <% else %>
     <p class="fr-mt-2w" id="establishments-summary">
-      Prêts pour la signature : <strong><%= overview.complete_count %></strong>.
+      Prêts à soumettre : <strong><%= overview.ready_count %></strong>.
+      <% if overview.submitted_count.positive? %>
+        Soumis : <strong><%= overview.submitted_count %></strong>.
+      <% end %>
       <% overview.missing_counts.each do |requirement, count| %>
         Sans <%= t(requirement, scope: 'editor_delegation_campaigns.missing') %> : <strong><%= count %></strong>.
       <% end %>
