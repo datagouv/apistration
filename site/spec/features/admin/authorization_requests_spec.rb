@@ -78,7 +78,7 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
         entity: authorization_request,
         after_attributes: { 'editor_id' => editor.id, 'editor_name' => 'Logiciel Mairie' }
       )
-      expect(page).to have_css('.fr-alert--success', text: 'Habilitation déléguée à Logiciel Mairie')
+      expect(page).to have_css('.fr-alert--success', text: 'Habilitation déléguée à Logiciel Mairie (SIRET 13002526500013)')
       expect(page).to have_link('Logiciel Mairie', href: admin_editor_path(editor))
     end
 
@@ -98,6 +98,45 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
       visit admin_authorization_request_path(authorization_request)
 
       expect(page).to have_select('Déléguer à un éditeur', options: ['Sélectionner un éditeur', 'Logiciel Mairie (SIRET 13002526500013)'])
+    end
+
+    context 'when the editor already holds an active delegation' do
+      let!(:delegation) { create(:editor_delegation, authorization_request:, editor:) }
+
+      def revoke
+        within("##{dom_id(delegation)}") { click_on 'Révoquer' }
+      end
+
+      before { visit admin_authorization_request_path(authorization_request) }
+
+      it 'revokes the delegation, traced in the admin journal' do
+        expect { revoke }.to change(AdminActivity, :count).by(1)
+
+        expect(delegation.reload.revoked_at).to be_present
+        expect(AdminActivity.last).to have_attributes(
+          name: 'editor_delegation_revoked',
+          admin:,
+          entity: authorization_request,
+          after_attributes: { 'editor_id' => editor.id, 'editor_name' => 'Logiciel Mairie' }
+        )
+        expect(page).to have_css('.fr-alert--success', text: 'Délégation révoquée pour Logiciel Mairie (SIRET 13002526500013)')
+        expect(page).to have_css("##{dom_id(delegation)}", text: 'révoquée le')
+      end
+
+      it 'tells the CISRT that an admin revoked the delegation' do
+        expect { revoke }.to emit_security_event('delegation.editor.revoked').with(
+          actor: { email: admin.email, role: 'admin' },
+          details: { source: 'admin', editor_id: editor.id, datapass_id: '46238' }
+        )
+      end
+
+      it 'refuses a delegation already revoked meanwhile, without journaling it' do
+        delegation.update!(revoked_at: Time.zone.now)
+
+        expect { revoke }.not_to change(AdminActivity, :count)
+
+        expect(page).to have_css('.fr-alert--error')
+      end
     end
 
     it 'offers no delegation on a habilitation not validated yet' do
