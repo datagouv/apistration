@@ -23,7 +23,25 @@ RSpec.describe Token::ExtendByContact do
         details: {
           source: 'contact',
           datapass_id: authorization_request.external_id,
-          expires_at: be_within(1.minute).of(6.months.from_now)
+          expires_at: be_within(1.minute).of(6.months.from_now),
+          previous_expires_at: Time.zone.at(token.exp)
+        }
+      )
+    end
+  end
+
+  context 'when the token expired and the demande has no other token' do
+    let(:lifetime_in_months) { 12 }
+    let(:token) { create(:token, authorization_request:, exp: 148.days.ago.to_i) }
+
+    it 'emits the prolongation with the expiration it had, in the past' do
+      expect { extend_token }.to emit_security_event('token.api_token.prolonged').with(
+        target: { type: 'token', id: token.id, datapass_id: authorization_request.external_id },
+        details: {
+          source: 'contact',
+          datapass_id: authorization_request.external_id,
+          expires_at: be_within(1.minute).of(12.months.from_now),
+          previous_expires_at: Time.zone.at(token.exp)
         }
       )
     end
