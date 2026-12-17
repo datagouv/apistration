@@ -6,6 +6,6 @@ class Admin::EditorDelegations::Create < ApplicationOrganizer
   end
 
   organize EditorDelegation::Grant,
-    Admin::EditorDelegations::CaptureGrantAttributes,
+    Admin::EditorDelegations::CaptureDelegationAttributes,
     Admin::TrackActivity
 end
