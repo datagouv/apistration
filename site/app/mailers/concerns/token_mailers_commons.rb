@@ -1,7 +1,10 @@
 module TokenMailersCommons
   extend ActiveSupport::Concern
 
-  included { before_action :attach_logos }
+  included do
+    before_action :attach_logos
+    helper_method :token_extendable?
+  end
 
   include FriendlyDateHelper
   include Rails.application.routes.url_helpers
@@ -50,6 +53,12 @@ module TokenMailersCommons
   end
 
   private
+
+  def token_extendable?
+    @token.extendable? &&
+      @authorization_request.eligible_for_token_creation? &&
+      AuthorizationRequest.viewable_by_users.exists?(@authorization_request.id)
+  end
 
   def assign_expiring_token(token)
     @token = token
