@@ -27,5 +27,14 @@ fr:
       not_implemented: *generic_error
       unauthorized:
         title: "Vous n'avez pas le droit d'accéder à cette page"
-      unprocessable_entity:
+      unprocessable_content:
         title: "Impossible de mettre à jour cette ressource"
+        sentence: "Réessayez ; si le problème persiste, contactez l'équipe technique."
+      conflict:
+        title: "Cette ressource a été modifiée entre-temps"
+        sentence: "Rechargez la page puis réessayez."
+      too_many_requests:
+        title: "Trop de requêtes"
+        sentence: "Patientez quelques minutes puis réessayez."
+      default:
+        title: "Une erreur est survenue"
