@@ -358,11 +358,13 @@ fr:
       form:
         title: "Prolonger le jeton « %{name} »"
         description: "Ce jeton expire le %{date}. Le jeton déjà installé dans votre logiciel reste valable : vous n'avez rien à y changer."
+        expired_description: "Ce jeton a expiré le %{date}. Une fois étendu, il fonctionnera de nouveau là où il est installé : vous n'avez rien à y changer."
         check_authorization_request: "Avant de prolonger, vérifiez que votre habilitation est toujours à jour (cadre d'utilisation, contacts, données) :"
         datapass_link: "voir l'habilitation n°%{external_id} sur DataPass"
         lifetime:
           label: "Nouvelle durée de validité, à partir d'aujourd'hui"
           hint: "Le jeton expirera au bout de cette durée comptée depuis aujourd'hui, et non depuis sa date d'expiration actuelle (%{date}). Une durée qui raccourcirait sa validité est refusée."
+          expired_hint: "Le jeton expirera au bout de cette durée comptée depuis aujourd'hui."
         submit: "Prolonger le jeton"
         cancel: "Annuler"
       create:
@@ -488,6 +490,9 @@ fr:
         expert_hint: "Révoquer, créer un autre jeton, consulter les statistiques ou déléguer à un éditeur : activez la vue experte, en haut de la page."
         none: "Aucun jeton actif : créez-en un pour que votre logiciel puisse appeler l'API."
         create: Créer mon jeton
+        expired:
+          create_instead: "Vous préférez repartir d'un nouveau jeton ?"
+          create: Créer un jeton
       simple_token_choice:
         label: "Vous avez %{count} jetons actifs : lequel voulez-vous utiliser ?"
         hint: "Les actions ci-dessous portent sur le jeton choisi."
@@ -500,6 +505,10 @@ fr:
         restricted_html: "<strong>IP autorisées :</strong> %{ranges}"
         unusable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. Écrivez à %{support_link}."
         support_subject: "Plages d'adresses IP de l'habilitation DataPass %{external_id}"
+      expired_token_alert:
+        title: Votre jeton est périmé
+        description: "Le jeton « %{name} » a expiré le %{date} : un logiciel qui l'utilise ne peut plus appeler l'API. Étendez-le : là où il est installé, il fonctionnera de nouveau, sans rien y changer."
+        extend: Étendre mon jeton
       token_manager:
         title: "Jetons"
         count:
@@ -534,6 +543,7 @@ fr:
         stats: "Statistiques"
         revoke: "Révoquer"
         extend: "Prolonger"
+        extend_expired: "Étendre mon jeton"
         end_date:
           active: "Expire le %{date}"
           expiring_soon: "Expire le %{date}"

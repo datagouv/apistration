@@ -527,6 +527,61 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       perform_enqueued_jobs { page.driver.post token_extend_path(id: token.id), token: { lifetime_in_months: 12 } }
     end
 
+    it 'warns that the token is expired and offers to extend it, in both views' do
+      visit authorization_request_path(authorization_request)
+
+      within('#simple_view') do
+        expect(page).to have_css('.fr-alert--warning', text: 'Votre jeton est périmé')
+        expect(page).to have_link('Étendre mon jeton', href: token_extension_path(id: token.id))
+        expect(page).to have_link('Créer un jeton')
+      end
+      within('#authorization_request_tokens') do
+        expect(page).to have_css('.fr-alert--warning', text: 'Votre jeton est périmé')
+        expect(page).to have_css("##{dom_id(token)}", text: 'Production')
+        expect(page).to have_link('Étendre mon jeton', href: token_extension_path(id: token.id))
+        expect(page).to have_no_css('#habilitation_no_token')
+        expect(page).to have_no_css('#inactive_tokens')
+      end
+    end
+
+    it 'extends it from the simple view, tells the other contacts and traces the prolongation' do
+      visit authorization_request_path(authorization_request)
+      find("##{dom_id(token, :simple_extend)}").click
+
+      expect(page).to have_text('Ce jeton a expiré le')
+      select '12 mois', from: "Nouvelle durée de validité, à partir d'aujourd'hui"
+
+      expect { perform_enqueued_jobs { click_on 'Prolonger le jeton' } }.to emit_security_event('token.api_token.prolonged')
+
+      expect(token.reload).to be_active
+      expect(Time.zone.at(token.exp)).to be_within(1.minute).of(12.months.from_now)
+      expect(page).to have_css('.fr-alert--success', text: 'Le jeton « Production » est prolongé')
+      expect(page).to have_no_text('Votre jeton est périmé')
+      mail = ActionMailer::Base.deliveries.last
+      expect(mail.to).to contain_exactly('demandeur@example.org', 'technique@example.org')
+      expect(mail.text_part.decoded).to include("#{contact_metier.full_name} a prolongé le jeton « Production »")
+    end
+
+    it 'offers nothing for a revoked token, keeping it with the inactive ones' do
+      token.update!(blacklisted_at: 100.days.ago)
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css("#inactive_tokens ##{dom_id(token)}")
+      expect(page).to have_no_text('Votre jeton est périmé')
+      expect(page).to have_no_link('Étendre mon jeton')
+    end
+
+    it 'offers nothing on a demande closed to token creation' do
+      authorization_request.update!(status: 'archived')
+
+      visit authorization_request_path(authorization_request)
+
+      expect(page).to have_css('#authorization_request_tokens .fr-alert--info')
+      expect(page).to have_no_text('Votre jeton est périmé')
+      expect(page).to have_no_link('Étendre mon jeton')
+    end
+
     it 'makes the token active again for the chosen lifetime, counted from today, with the current scopes of the demande' do
       token.update!(scopes: %w[entreprises])
 
@@ -702,6 +757,17 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       click_on 'Révoquer le jeton'
 
       expect(token.reload).to be_blacklisted
+    end
+
+    it 'lets a contact extend the expired token of a demande left without active token' do
+      token = create(:token, authorization_request:, name: 'Production', exp: 148.days.ago.to_i)
+
+      visit api_particulier_authorization_request_path(id: authorization_request.id)
+      expect(page).to have_css('#simple_view .fr-alert--warning', text: 'Votre jeton est périmé')
+      find("##{dom_id(token, :simple_extend)}").click
+      perform_enqueued_jobs { click_on 'Prolonger le jeton' }
+
+      expect(token.reload).to be_active
     end
   end
 end

@@ -8,7 +8,8 @@
     </div>
   <% end %>
 
-  <p><%= t('.description', date: friendly_format_from_timestamp(token.exp)) %></p>
+  <% current_expiration = friendly_format_from_timestamp(token.exp) %>
+  <p><%= token.expired? ? t('.expired_description', date: current_expiration) : t('.description', date: current_expiration) %></p>
 
   <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
     <p>
@@ -17,7 +18,7 @@
     </p>
   </div>
 
-  <%= render 'shared/token_lifetime_field', form:, label: t('.lifetime.label'), hint: t('.lifetime.hint', date: friendly_format_from_timestamp(token.exp)) %>
+  <%= render 'shared/token_lifetime_field', form:, label: t('.lifetime.label'), hint: token.expired? ? t('.lifetime.expired_hint') : t('.lifetime.hint', date: current_expiration) %>
 
   <%= render('shared/panel_form_actions', form:, submit: t('.submit'), cancel: t('.cancel'), cancel_path: authorization_request_path(id: authorization_request.id), modal:) %>
 <% end %>

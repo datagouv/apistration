@@ -1,0 +1,14 @@
+<div class="fr-alert fr-alert--warning fr-mb-3w" id="<%= id %>">
+  <h3 class="fr-alert__title"><%= t('.title') %></h3>
+  <p><%= t('.description', name: token.name, date: friendly_date_from_timestamp(token.exp)) %></p>
+  <% if extend_link_id %>
+    <p class="fr-mt-2w">
+      <%= link_to safe_join([t('.extend'), tag.span(" « #{token.name} »", class: 'fr-sr-only')]),
+        token_extension_path(id: token.id),
+        id: extend_link_id,
+        class: 'fr-btn fr-btn--lg fr-btn--icon-left fr-icon-time-line',
+        aria: { controls: 'main-modal' },
+        data: { fr_opened: false, turbo_frame: 'main-modal-content', turbo_prefetch: false } %>
+    </p>
+  <% end %>
+</div>

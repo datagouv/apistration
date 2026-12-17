@@ -1,4 +1,4 @@
-<% label_key, classes = { extension: ['extend', 'fr-btn--tertiary fr-icon-time-line'], revocation: ['revoke', 'fr-btn--tertiary fr-icon-close-circle-line'] }.fetch(action) %>
+<% label_key, classes = { extension: ['extend', 'fr-btn--tertiary fr-icon-time-line'], expired_extension: ['extend_expired', 'fr-icon-time-line'], revocation: ['revoke', 'fr-btn--tertiary fr-icon-close-circle-line'] }.fetch(local_assigns.fetch(:style, action)) %>
 <li>
   <%= link_to safe_join([t("shared.authorization_requests.token_card.#{label_key}"), tag.span(" « #{token.name} »", class: 'fr-sr-only')]),
     public_send("token_#{action}_path", id: token.id),
