@@ -7,14 +7,16 @@ API Entreprise :
 - Banque de France ;
 - GIP-MDS ;
 - EORI ;
-- MSA
+- MSA ;
+- DGFiP (APIM, Adélie)
 
 API Particulier :
 
 - FranceConnect ;
 - GIP-MDS ;
 - Quotient Familial v2 ;
-- Complémentaire Santé Solidaire
+- Complémentaire Santé Solidaire ;
+- SIV2, ministère de l'Intérieur (immatriculation des véhicules) : IPv4 et plages IPv6 /64
 
 On a de l'échange de certificats RGS (mTLS) avec :
 
