@@ -16,15 +16,19 @@ class Admin::EditorDelegationImportsController < AdminController
   end
 
   def create
-    blob = ActiveStorage::Blob.find_signed!(params.expect(:signed_file_id))
+    blob = ActiveStorage::Blob.find_signed(params.expect(:signed_file_id))
+    blob ? import(blob) : redirect_with_error(t('editor_delegation_import.errors.expired_preview'))
+  end
+
+  private
+
+  def import(blob)
     result = Admin::EditorDelegationCampaigns::Import.call(editor_delegation_campaign: @campaign, rows: stored_rows(blob), admin: true_user, namespace:)
     blob.purge_later
 
     result.success? ? success_message(title: import_report(result)) : error_message(title: result.message)
     redirect_to admin_editor_delegation_campaign_path(@editor, @campaign)
   end
-
-  private
 
   def store(file)
     StorageUnavailable.guard { ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv') }
