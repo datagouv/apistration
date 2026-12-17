@@ -10,8 +10,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
   it 'creates a campaign from the campaigns tab of the editor page, taking the technical contact of the editor', :js do
     create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr', phone: nil)
 
-    visit admin_editor_path(editor)
-    click_on 'Campagnes de délégations'
+    visit admin_editor_path(editor, onglet: EditorDelegationCampaignsHelper::DELEGATION_CAMPAIGNS_TAB)
     click_on 'Créer une campagne'
     expect(page).to have_css('h1', text: 'Nouvelle campagne de délégations')
     expect(page).to have_no_css('pre')
