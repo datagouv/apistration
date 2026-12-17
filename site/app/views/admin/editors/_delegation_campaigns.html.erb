@@ -13,8 +13,8 @@
     <ul>
       <% campaigns.each do |campaign| %>
         <li>
-          <%= link_to "#{campaign.datapass_form_name} (API #{campaign.api.capitalize})", admin_editor_delegation_campaign_path(editor, campaign) %>
-          – <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>
+          <%= link_to campaign.name, admin_editor_delegation_campaign_path(editor, campaign) %>
+          – <%= campaign.datapass_form_name %> (API <%= campaign.api.capitalize %>), <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>
         </li>
       <% end %>
     </ul>

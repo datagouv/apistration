@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -152,7 +152,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.datetime "last_imported_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name", null: false
     t.index ["editor_id", "datapass_form_uid"], name: "idx_on_editor_id_datapass_form_uid_52da00b36b", unique: true
+    t.index ["editor_id", "name"], name: "index_editor_delegation_campaigns_on_editor_id_and_name", unique: true
   end
 
   create_table "editor_delegation_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

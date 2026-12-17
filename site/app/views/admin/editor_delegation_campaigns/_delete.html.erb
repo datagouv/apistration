@@ -5,7 +5,7 @@
     <%= form_with(url: admin_editor_delegation_campaign_path(editor, campaign), method: :delete) do |f| %>
       <div class="fr-input-group">
         <%= f.label :confirmation, class: 'fr-label' do %>
-          Saisissez <code><%= campaign.datapass_form_uid %></code> pour confirmer
+          Saisissez <code><%= campaign.name %></code> pour confirmer
         <% end %>
         <%= f.text_field :confirmation, class: 'fr-input', required: true, autocomplete: 'off', spellcheck: false %>
       </div>

@@ -190,7 +190,7 @@ class Seeds
   end
 
   def create_editor_delegation_campaigns
-    marches_publics = create_delegation_campaign('Atexo', 'api-entreprise-marches-publics', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000037701019/LEGISCTA000037703587/', technical_contact_from_editor: true)
+    marches_publics = create_delegation_campaign('Atexo', 'Collectivités du Sud', 'api-entreprise-marches-publics', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000037701019/LEGISCTA000037703587/', technical_contact_from_editor: true)
     EditorDelegationImport::Run.call(
       editor_delegation_campaign: marches_publics,
       admin: User.find_by!(email: 'api-entreprise@yopmail.com'),
@@ -201,12 +201,12 @@ class Seeds
       ]
     )
 
-    create_delegation_campaign('Aiga', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+    create_delegation_campaign('Aiga', 'Crèches de Paris', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
   end
 
-  def create_delegation_campaign(editor_name, datapass_form_uid, cadre_juridique_url, **settings)
+  def create_delegation_campaign(editor_name, name, datapass_form_uid, cadre_juridique_url, **settings)
     editor = Editor.find_by!(name: editor_name)
-    editor.delegation_campaigns.create!(api: editor.apis.first, datapass_form_uid:, cadre_juridique_url:, **settings)
+    editor.delegation_campaigns.create!(name:, api: editor.apis.first, datapass_form_uid:, cadre_juridique_url:, **settings)
   end
 
   def create_editor_token

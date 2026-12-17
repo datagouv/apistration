@@ -9,6 +9,9 @@
 
 <%= form_with(model: @campaign, url: admin_editor_delegation_campaigns_path(@editor), data: { controller: 'campaign-preview', campaign_preview_url_value: preview_admin_editor_delegation_campaigns_path(@editor), action: 'change->campaign-preview#refresh input->campaign-preview#refresh' }) do |f| %>
   <%= editor_profile_row do %>
+    <%= editor_profile_field(f, :text_field, :name, 'Nom de la campagne', hint: 'Distingue les campagnes de l’éditeur, par exemple le client dont le fichier est importé', required: true) %>
+  <% end %>
+  <%= editor_profile_row do %>
     <%= editor_profile_select(f, :api, 'API', editor_delegation_campaign_api_options(@editor)) %>
   <% end %>
   <%= editor_profile_row do %>
