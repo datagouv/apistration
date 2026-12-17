@@ -1,5 +1,12 @@
 <%= render 'admin/editor_delegation_campaigns/page_header', editor: @editor, campaign: @campaign, title: 'Rapport du dépôt' %>
 
+<% if @outcomes.key?('storage_failed') %>
+  <div class="fr-alert fr-alert--error fr-mb-4w" id="documents-storage-unavailable" role="alert">
+    <h2 class="fr-alert__title"><%= t('editor_delegation_campaigns.storage_unavailable.title') %></h2>
+    <p><%= t('editor_delegation_campaigns.storage_unavailable.deposit_description') %></p>
+  </div>
+<% end %>
+
 <% EditorDelegationDocuments::Deposit::OUTCOMES.each do |status| %>
   <% outcomes = @outcomes.fetch(status, []) %>
   <section class="fr-mb-4w" id="documents-<%= status.dasherize %>">
