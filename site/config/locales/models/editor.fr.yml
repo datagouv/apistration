@@ -19,9 +19,15 @@ fr:
       client_manages_token: "Client gère le jeton"
       both: "Les deux"
     two_factor_statuses:
-      "yes": "Oui"
-      in_progress: "En cours"
-      "no": "Non"
+      required: "Obligatoire"
+      client_enforceable: "La collectivité peut l'imposer"
+      optional: "Facultative"
+      in_progress: "En cours de mise en place"
+      not_offered: "Non proposée"
+    two_factor_status_hints:
+      required: "Pour tous vos usagers, ou au moins ceux qui accèdent aux données issues de nos API"
+      client_enforceable: "L'administrateur de la collectivité peut l'imposer à ses agents"
+      optional: "Chaque usager choisit de l'activer"
     two_factor_methods:
       totp: "Application TOTP"
       sms: "SMS"

@@ -65,6 +65,14 @@ class EditorProfileBackfillService
     execute("DELETE FROM editor_contacts WHERE role = 'technical'")
   end
 
+  def requalify_two_factor_statuses
+    execute(<<~SQL.squish)
+      UPDATE editors
+      SET two_factor_status = CASE two_factor_status WHEN 'no' THEN 'not_offered' END
+      WHERE two_factor_status IN ('yes', 'no')
+    SQL
+  end
+
   private
 
   attr_reader :executor, :use_cases_file
