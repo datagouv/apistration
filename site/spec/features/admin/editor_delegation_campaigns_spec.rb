@@ -124,6 +124,35 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     end
   end
 
+  describe 'campaigns list' do
+    let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, name: 'LMB', cadre_juridique_document_required: true, technical_contact_from_editor: true) }
+    let(:complete_data) { { 'delegue_protection_donnees_email' => 'dpo@creche.fr' } }
+
+    before do
+      create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr')
+      with_document = create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data)
+      with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: 'convention.pdf', content_type: 'application/pdf')
+      create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data)
+      submitted = create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data, submitted_at: Time.zone.now)
+      submitted.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: 'convention.pdf', content_type: 'application/pdf')
+    end
+
+    it 'counts as ready to submit only the drafts that lack nothing for the signature, apart from those already submitted' do
+      visit admin_editor_path(editor)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(campaign)}", text: '3 établissements, prêts à soumettre : 1, soumis : 1')
+    end
+
+    it 'still lists a campaign whose DataPass form cannot be found, without counting the ready ones' do
+      campaign.update_columns(datapass_form_uid: 'formulaire-retire')
+
+      visit admin_editor_path(editor)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(campaign)}", text: 'formulaire-retire (API Particulier), 3 établissements')
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(campaign)}", text: 'prêts à soumettre')
+    end
+  end
+
   describe 'campaign page' do
     let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
     let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_email' => 'metier@creche.fr' }) }
