@@ -18,6 +18,7 @@ class AdminActivity < ApplicationRecord
     editor_use_case_removed
     audit_notification_created
     editor_delegation_campaign_created
+    editor_delegation_campaign_updated
     editor_delegation_campaign_imported
     editor_delegation_campaign_documents_attached
     editor_delegation_campaign_deleted

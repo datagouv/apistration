@@ -15,12 +15,21 @@ class EditorDelegationCampaign < ApplicationRecord
   validates :datapass_form_uid, presence: true
   validates :cadre_juridique_url, presence: { unless: :cadre_juridique_document_required }, web_address: true
   validate :editor_serves_api
-  validate :datapass_form_with_scopes, if: -> { datapass_form_uid_changed? || api_changed? }
+  validate :datapass_form_with_scopes, if: :datapass_form_changed?
+  validate :datapass_form_kept_once_imported
 
   def self.build_for(editor, attributes)
-    campaign = editor.delegation_campaigns.build(attributes)
-    campaign.cadre_juridique_url ||= campaign.datapass_form&.data&.dig(CADRE_JURIDIQUE_URL_KEY)
-    campaign
+    editor.delegation_campaigns.build.tap { |campaign| campaign.assign_settings(attributes) }
+  end
+
+  def assign_settings(attributes)
+    assign_attributes(attributes)
+    keep_locked_datapass_form
+    self.cadre_juridique_url ||= datapass_form&.data&.dig(CADRE_JURIDIQUE_URL_KEY)
+  end
+
+  def datapass_form_locked?
+    persisted? && editor_delegation_requests.exists?
   end
 
   def datapass_form
@@ -57,6 +66,19 @@ class EditorDelegationCampaign < ApplicationRecord
   end
 
   private
+
+  def datapass_form_changed?
+    datapass_form_uid_changed? || api_changed?
+  end
+
+  def keep_locked_datapass_form
+    @datapass_form_change_refused = datapass_form_changed? && datapass_form_locked?
+    restore_attributes(%w[api datapass_form_uid]) if @datapass_form_change_refused
+  end
+
+  def datapass_form_kept_once_imported
+    errors.add(:base, :datapass_form_locked) if @datapass_form_change_refused || (datapass_form_changed? && datapass_form_locked?)
+  end
 
   def editor_serves_api
     errors.add(:api, :not_served) if editor && !editor.serves_api?(api)

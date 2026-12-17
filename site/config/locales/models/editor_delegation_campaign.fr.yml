@@ -14,6 +14,7 @@ fr:
     errors:
       models:
         editor_delegation_campaign:
+          datapass_form_locked: "L'API et le formulaire DataPass ne changent plus une fois des établissements importés : leurs demandes en brouillon et délégations portent déjà ce formulaire"
           attributes:
             name:
               taken: "est déjà pris par une autre campagne de cet éditeur"
