@@ -1,0 +1,41 @@
+<%= form_with(model: campaign, url:, data: { controller: 'campaign-preview', campaign_preview_url_value: preview_admin_editor_delegation_campaigns_path(editor), action: 'change->campaign-preview#refresh input->campaign-preview#refresh' }) do |f| %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_field(f, :text_field, :name, 'Nom de la campagne', hint: 'Distingue les campagnes de l’éditeur, par exemple le client dont le fichier est importé', required: true) %>
+  <% end %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_select(f, :api, 'API', editor_delegation_campaign_api_options(editor)) %>
+  <% end %>
+  <%= editor_profile_row do %>
+    <%= render 'shared/dsfr_searchable_select',
+        name: 'editor_delegation_campaign[datapass_form_uid]',
+        id: 'editor_delegation_campaign_datapass_form_uid',
+        label: 'Formulaire DataPass',
+        hint: 'Le formulaire générique de la démarche, dont les données cochées sont reprises dans chaque demande',
+        errors: campaign.errors[:datapass_form_uid],
+        grouped_options: editor_delegation_campaign_form_options(editor),
+        selected: campaign.datapass_form_uid,
+        placeholder: 'Sélectionner un formulaire',
+        select_options: {} %>
+
+    <%= render 'preview', campaign: campaign %>
+  <% end %>
+  <%= editor_profile_row do %>
+    <%= editor_profile_field(f, :url_field, :cadre_juridique_url, 'URL du cadre juridique', hint: 'Laissez vide pour reprendre celle du formulaire DataPass ; facultative quand un « Cadre juridique document » est requis pour chaque établissement', placeholder: 'https://') %>
+  <% end %>
+
+  <fieldset class="fr-fieldset">
+    <legend class="fr-fieldset__legend fr-fieldset__legend--regular">Réglages</legend>
+    <div class="fr-fieldset__element">
+      <%= editor_profile_checkbox(f, :cadre_juridique_document_required, '« Cadre juridique document » requis pour chaque établissement (par exemple la convention d’une crèche) ; inutile quand le cadre est un texte de loi') %>
+    </div>
+    <div class="fr-fieldset__element">
+      <%= editor_profile_checkbox(f, :technical_contact_from_editor, 'Contact technique pris sur l’éditeur, sauf quand le fichier en donne un pour l’établissement') %>
+    </div>
+  </fieldset>
+  <p class="fr-text--sm">Le DPO est repris du fichier importé, sinon cherché à la CNIL. Le contact métier est repris du fichier, sinon demandé au signataire.</p>
+
+  <ul class="fr-btns-group fr-btns-group--inline-md">
+    <li><%= f.submit submit_label, class: 'fr-btn' %></li>
+    <li><%= link_to 'Annuler', cancel_path, class: 'fr-btn fr-btn--secondary' %></li>
+  </ul>
+<% end %>
