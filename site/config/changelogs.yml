@@ -1,3 +1,9 @@
+- date: 2026-12-17
+  scope: both
+  title: "Espace éditeur : la double authentification de vos usagers précisée"
+  description: |
+    Dans l'onglet sécurité de [vos informations éditeur](<%= editor_settings_path %>), la question devient « La double authentification est-elle exigée pour vos usagers ? », avec cinq réponses : obligatoire, la collectivité peut l'imposer, facultative, en cours de mise en place ou non proposée. Vous pouvez aussi indiquer qu'elle est portée par le fournisseur d'identité de la collectivité (SSO / ProConnect). La réponse « Oui », qui ne disait pas si elle était exigée, est à donner de nouveau ; « En cours » et « Non » sont conservées.
+
 - date: 2026-12-15
   scope: api_entreprise
   title: "Données associations : liquidateur, périodes et situation financière réorganisés"
