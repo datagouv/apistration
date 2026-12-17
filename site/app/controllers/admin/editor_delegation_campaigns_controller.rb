@@ -7,7 +7,7 @@ class Admin::EditorDelegationCampaignsController < AdminController
 
     respond_to do |format|
       format.html
-      format.csv { send_data EditorDelegationCampaignCsvFormatter.new(@overview.rows).to_csv, filename: "campagne-#{@editor.name.parameterize}-#{@campaign.datapass_form_uid}-#{Date.current}.csv", type: 'text/csv' }
+      format.csv { send_data EditorDelegationCampaignCsvFormatter.new(@overview.rows).to_csv, filename: "campagne-#{@editor.name.parameterize}-#{@campaign.name.parameterize}-#{Date.current}.csv", type: 'text/csv' }
     end
   end
 

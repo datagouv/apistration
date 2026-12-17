@@ -162,6 +162,28 @@ RSpec.describe Admin::EditorDelegationCampaigns::Import, type: :organizer do
     end
   end
 
+  context 'when another campaign of the editor runs on the same formulaire, for another client' do
+    let(:other_campaign) { create(:editor_delegation_campaign, editor:, name: 'VYV') }
+
+    before { described_class.call(editor_delegation_campaign: other_campaign, rows: [{ 'siret' => other_siret, 'contact_email' => 'vyv@creche.fr' }], admin:, namespace: 'particulier') }
+
+    it 'reports a SIRET already imported there as an existing habilitation and grants no second delegation' do
+      rows << { 'siret' => other_siret, 'contact_email' => 'directrice@creche.fr' }
+
+      expect(result.analysis.rows.map { |row| [row.siret, row.status, row.reason] }).to eq([[siret, 'create', nil], [other_siret, 'existing_authorization', 'active_delegation']])
+      expect(EditorDelegationRequest.where(siret: other_siret).sole.editor_delegation_campaign).to eq(other_campaign)
+      expect(EditorDelegation.where(editor:).count).to eq(2)
+    end
+
+    it 'reimports its own file without flagging the establishments of the other campaign as absent' do
+      result
+      reimport = Timecop.travel(1.minute.from_now) { described_class.call(editor_delegation_campaign: campaign, rows:, admin:, namespace: 'particulier') }
+
+      expect(reimport.analysis.absent_requests).to be_empty
+      expect(other_campaign.reload.editor_delegation_requests.sole).not_to be_absent_from_last_import
+    end
+  end
+
   context 'when reimporting a new version of the file' do
     let!(:pending) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret:, contact_email: 'old@creche.fr', imported_at: 1.day.ago) }
     let!(:submitted) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: other_siret, contact_email: 'kept@creche.fr', submitted_at: 1.hour.ago, imported_at: 1.day.ago) }

@@ -10,7 +10,7 @@ class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
 
   def check_deletable
     context.fail!(message: 'Une demande de la campagne a déjà été envoyée à DataPass') unless campaign.deletable?
-    context.fail!(message: "Saisissez « #{campaign.datapass_form_uid} » pour confirmer la suppression") unless confirmed?
+    context.fail!(message: "Saisissez « #{campaign.name} » pour confirmer la suppression") unless confirmed?
   end
 
   def destroy_campaign
@@ -28,7 +28,7 @@ class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
   end
 
   def confirmed?
-    context.confirmation.to_s.strip == campaign.datapass_form_uid
+    context.confirmation.to_s.squish == campaign.name
   end
 
   def requests

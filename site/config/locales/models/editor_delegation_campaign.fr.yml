@@ -2,6 +2,7 @@ fr:
   activerecord:
     attributes:
       editor_delegation_campaign:
+        name: "Nom"
         api: "API"
         datapass_form_uid: "Formulaire DataPass"
         cadre_juridique_url: "URL du cadre juridique"
@@ -14,10 +15,11 @@ fr:
       models:
         editor_delegation_campaign:
           attributes:
+            name:
+              taken: "est déjà pris par une autre campagne de cet éditeur"
             api:
               not_served: "n'est pas proposée par cet éditeur"
             datapass_form_uid:
               unknown: "introuvable sur DataPass ou sans données cochées"
-              taken: "a déjà une campagne pour cet éditeur"
             cadre_juridique_url:
               invalid: "doit être une adresse web commençant par https://"
