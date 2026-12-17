@@ -12,7 +12,7 @@ class EditorDelegationCampaign < ApplicationRecord
 
   validates :name, presence: true, uniqueness: { scope: :editor_id }
   validates :api, inclusion: { in: Editor::APIS }
-  validates :datapass_form_uid, presence: true, uniqueness: { scope: :editor_id }
+  validates :datapass_form_uid, presence: true
   validates :cadre_juridique_url, presence: true, web_address: true
   validate :editor_serves_api
   validate :datapass_form_with_scopes, if: -> { datapass_form_uid_changed? || api_changed? }

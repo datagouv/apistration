@@ -34,6 +34,15 @@ RSpec.describe EditorDelegationCampaign do
       expect(build(:editor_delegation_campaign, datapass_form_uid: 'unknown')).not_to be_valid
     end
 
+    it 'accepts several campaigns of an editor on the same formulaire, one per client, told apart by their name' do
+      editor = create(:editor)
+      create(:editor_delegation_campaign, editor:, name: 'La Maison Bleue')
+
+      expect(create(:editor_delegation_campaign, editor:, name: 'VYV')).to be_persisted
+      expect(build(:editor_delegation_campaign, editor:, name: ' La  Maison Bleue ')).not_to be_valid
+      expect(build(:editor_delegation_campaign, name: 'La Maison Bleue')).to be_valid
+    end
+
     it 'refuses an API the editor does not serve, where its delegations could not be created' do
       editor = create(:editor, apis: %w[entreprise])
 
