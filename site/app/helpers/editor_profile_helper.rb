@@ -10,11 +10,15 @@ module EditorProfileHelper
 
     content_tag(:div, class: ['fr-input-group', ('fr-input-group--error' if errors.any?)]) do
       safe_join([
-        form.label(attribute, class: 'fr-label') { safe_join([label, (content_tag(:span, hint, class: 'fr-hint-text') if hint)].compact) },
+        form.label(attribute, class: 'fr-label') { editor_profile_label_text(label, hint) },
         capture(&),
         *errors.map { |message| content_tag(:p, message, class: 'fr-error-text') }
       ])
     end
+  end
+
+  def editor_profile_label_text(label, hint)
+    safe_join([label, (content_tag(:span, hint, class: 'fr-hint-text') if hint)].compact)
   end
 
   def editor_profile_select(form, attribute, label, options)
@@ -37,9 +41,15 @@ module EditorProfileHelper
       safe_join([
         content_tag(:legend, legend, class: 'fr-fieldset__legend fr-fieldset__legend--regular'),
         (hidden_field_tag("#{form.object_name}[#{attribute}][]", '', id: nil) if choice_options[:multiple]),
-        *options.map { |choice| editor_profile_choice(form, attribute, choice, **choice_options) },
+        *editor_profile_choice_elements(form, attribute, options, **choice_options),
         *editor_profile_errors(errors)
       ].compact)
+    end
+  end
+
+  def editor_profile_choice_elements(form, attribute, options, inline: true, **choice_options)
+    options.map do |choice|
+      content_tag(:div, editor_profile_choice(form, attribute, choice, **choice_options), class: ['fr-fieldset__element', ('fr-fieldset__element--inline' if inline)])
     end
   end
 
@@ -65,7 +75,7 @@ module EditorProfileHelper
     safe_join([action, content_tag(:span, " #{subject}", class: 'fr-sr-only')])
   end
 
-  def editor_profile_choice(form, attribute, (label, value), multiple: false, input_data: {})
+  def editor_profile_choice(form, attribute, (label, value, hint), multiple: false, input_data: {})
     input_id = "#{form.object_name}_#{attribute}_#{value}"
     input = if multiple
               check_box_tag("#{form.object_name}[#{attribute}][]", value, form.object.public_send(attribute).include?(value), id: input_id, data: input_data)
@@ -73,10 +83,8 @@ module EditorProfileHelper
               form.radio_button(attribute, value, id: input_id, data: input_data)
             end
 
-    content_tag(:div, class: 'fr-fieldset__element fr-fieldset__element--inline') do
-      content_tag(:div, class: multiple ? 'fr-checkbox-group' : 'fr-radio-group') do
-        input + label_tag(input_id, label, class: 'fr-label')
-      end
+    content_tag(:div, class: multiple ? 'fr-checkbox-group' : 'fr-radio-group') do
+      input + label_tag(input_id, editor_profile_label_text(label, hint), class: 'fr-label')
     end
   end
 
