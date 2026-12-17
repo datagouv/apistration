@@ -150,6 +150,24 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
       expect(page).to have_css('#documents-unknown-siret', text: '13002526500013.pdf')
     end
+
+    it 'stops at the first file the storage fails to save, keeps the convention it was to replace and reports the files left unsaved' do
+      replaced = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013')
+      replaced.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4 previous'), filename: '13002526500013.pdf', content_type: 'application/pdf')
+      allow(Sentry).to receive(:capture_exception)
+      allow(ActiveStorage::Blob.service).to receive(:upload).and_raise(Aws::S3::Errors::ServiceUnavailable.new(nil, 'Service Unavailable'))
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', [Rails.root.join('spec/fixtures/files/13002526500013.pdf'), Rails.root.join('spec/fixtures/files/21750001600019.pdf')]
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents-storage-unavailable', text: 'Le stockage des fichiers est indisponible')
+      expect(page).to have_css('#documents-storage-failed', text: 'Fichiers non enregistrés, stockage indisponible : 2')
+      expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 0')
+      expect(replaced.reload.cadre_juridique_documents.sole.download).to eq('%PDF-1.4 previous')
+      expect(Sentry).to have_received(:capture_exception).once.with(having_attributes(cause: an_instance_of(Aws::S3::Errors::ServiceUnavailable)))
+      expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_documents_attached')
+    end
   end
 
   describe 'campaign page' do

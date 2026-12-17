@@ -1,7 +1,7 @@
 class EditorDelegationDocuments::Deposit
   NAME_FORMAT = /\A(?<siret>\d{14})(?:-(?<rank>\d+))?\.pdf\z/i
   PDF_SIGNATURE = '%PDF'.b.freeze
-  OUTCOMES = %w[attached unrecognized unknown_siret too_large over_limit].freeze
+  OUTCOMES = %w[attached storage_failed unrecognized unknown_siret too_large over_limit].freeze
 
   Outcome = Data.define(:name, :siret, :status)
 
@@ -36,10 +36,25 @@ class EditorDelegationDocuments::Deposit
     replaced = names.include?(document.name)
     return 'over_limit' if !replaced && names.size >= EditorDelegationRequest::MAX_DOCUMENTS
 
-    purge_named(request, document.name) if replaced
-    request.cadre_juridique_documents.attach(io: StringIO.new(document.read), filename: document.name, content_type: 'application/pdf')
+    return 'storage_failed' unless store(request, document, replaced)
+
     names << document.name
     'attached'
+  end
+
+  def store(request, document, replaced)
+    return false if @storage_failure
+
+    StorageUnavailable.guard do
+      blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new(document.read), filename: document.name, content_type: 'application/pdf')
+      purge_named(request, document.name) if replaced
+      request.cadre_juridique_documents.attach(blob)
+    end
+    true
+  rescue StorageUnavailable => e
+    Sentry.capture_exception(e)
+    @storage_failure = e
+    false
   end
 
   def purge_named(request, name)
