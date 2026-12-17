@@ -46,4 +46,15 @@ RSpec.describe Token::ExtendByContact do
       expect { extend_token }.not_to emit_security_event('token.api_token.prolonged')
     end
   end
+
+  context 'when the user is not a contact of the demande' do
+    subject(:extend_token) { described_class.call(token:, user: create(:user), lifetime_in_months: 12) }
+
+    let(:token) { create(:token, authorization_request:, exp: 148.days.ago.to_i) }
+
+    it 'refuses to extend the expired token' do
+      expect(extend_token).to be_a_failure
+      expect(token.reload).to be_expired
+    end
+  end
 end

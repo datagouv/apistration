@@ -500,8 +500,9 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       expect(token.reload.exp).to be < 30.days.from_now.to_i
     end
 
-    it 'is refused for an expired token' do
+    it 'is refused for an expired token while another token of the demande is active, even one whose revocation is scheduled' do
       token.update!(exp: 1.day.ago.to_i)
+      create(:token, authorization_request:, name: 'Recette', exp: 18.months.from_now.to_i, blacklisted_at: 10.days.from_now)
 
       page.driver.post token_extend_path(id: token.id), token: { lifetime_in_months: 18 }
 
@@ -514,6 +515,78 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       page.driver.post token_extend_path(id: token.id), token: { lifetime_in_months: 18 }
 
       expect(token.reload.exp).to be < 30.days.from_now.to_i
+    end
+  end
+
+  describe 'extension of an expired token, the demande having no active token' do
+    let!(:token) { create(:token, authorization_request:, name: 'Production', exp: 148.days.ago.to_i) }
+
+    before { login_as(contact_metier) }
+
+    def post_extension(token)
+      perform_enqueued_jobs { page.driver.post token_extend_path(id: token.id), token: { lifetime_in_months: 12 } }
+    end
+
+    it 'makes the token active again for the chosen lifetime, counted from today, with the current scopes of the demande' do
+      token.update!(scopes: %w[entreprises])
+
+      post_extension(token)
+
+      expect(token.reload).to be_active
+      expect(Time.zone.at(token.exp)).to be_within(1.minute).of(12.months.from_now)
+      expect(token.scopes).to match_array(%w[entreprises etablissements])
+    end
+
+    it 'only extends the token that expired last when several have expired' do
+      older = create(:token, authorization_request:, name: 'Ancien', exp: 400.days.ago.to_i)
+
+      post_extension(older)
+      expect(older.reload).to be_expired
+
+      post_extension(token)
+      expect(token.reload).to be_active
+    end
+
+    it 'is refused for a revoked token, even when it was revoked after its expiry' do
+      token.update!(blacklisted_at: 100.days.ago)
+
+      post_extension(token)
+
+      expect(token.reload).to be_expired
+    end
+
+    it 'skips a revoked token to extend the last one expired without revocation' do
+      create(:token, authorization_request:, name: 'Révoqué', exp: 10.days.ago.to_i, blacklisted_at: 20.days.ago)
+
+      post_extension(token)
+
+      expect(token.reload).to be_active
+    end
+
+    %w[revoked archived].each do |closed_status|
+      it "is refused once the demande is #{closed_status}" do
+        authorization_request.update!(status: closed_status)
+
+        post_extension(token)
+
+        expect(token.reload).to be_expired
+      end
+    end
+
+    it 'is refused on a demande never validated, though visible to its contacts' do
+      authorization_request.update!(validated_at: nil)
+
+      post_extension(token)
+
+      expect(token.reload).to be_expired
+    end
+
+    it 'is refused to a user who is not a contact of the demande' do
+      login_as(create(:user))
+
+      post_extension(token)
+
+      expect(token.reload).to be_expired
     end
   end
 

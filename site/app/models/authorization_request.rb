@@ -129,6 +129,12 @@ class AuthorizationRequest < ApplicationRecord
     allowed_ip_ranges.filter_map { |entry| AllowedIpsValidator.parse(entry) }
   end
 
+  def expired_token_to_extend
+    return if tokens.active.exists?
+
+    tokens.where(blacklisted_at: nil).order(exp: :desc, created_at: :desc, id: :desc).first
+  end
+
   def active_tokens_limit_reached?
     tokens.active.count >= MAX_ACTIVE_TOKENS
   end
