@@ -5,7 +5,13 @@
   <dt class="fr-text--bold">Formulaire DataPass</dt>
   <dd><%= campaign.datapass_form_name %> (<code><%= campaign.datapass_form_uid %></code>)</dd>
   <dt class="fr-text--bold">Cadre juridique</dt>
-  <dd><%= external_link_to campaign.cadre_juridique_url, campaign.cadre_juridique_url %></dd>
+  <dd>
+    <% if campaign.cadre_juridique_url %>
+      <%= external_link_to campaign.cadre_juridique_url, campaign.cadre_juridique_url %>
+    <% else %>
+      Aucune URL : le « Cadre juridique document » de chaque établissement en tient lieu
+    <% end %>
+  </dd>
   <dt class="fr-text--bold">« Cadre juridique document »</dt>
   <dd><%= campaign.cadre_juridique_document_required ? 'Requis pour chaque établissement' : 'Non requis' %></dd>
   <dt class="fr-text--bold">Contact technique</dt>

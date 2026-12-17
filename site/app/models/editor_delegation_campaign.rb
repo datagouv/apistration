@@ -13,7 +13,7 @@ class EditorDelegationCampaign < ApplicationRecord
   validates :name, presence: true, uniqueness: { scope: :editor_id }
   validates :api, inclusion: { in: Editor::APIS }
   validates :datapass_form_uid, presence: true
-  validates :cadre_juridique_url, presence: true, web_address: true
+  validates :cadre_juridique_url, presence: { unless: :cadre_juridique_document_required }, web_address: true
   validate :editor_serves_api
   validate :datapass_form_with_scopes, if: -> { datapass_form_uid_changed? || api_changed? }
 
@@ -32,7 +32,7 @@ class EditorDelegationCampaign < ApplicationRecord
   end
 
   def datapass_data
-    datapass_form.prefilled_data.merge(CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url).merge(editor_technical_contact.datapass_data)
+    datapass_form.prefilled_data.except(CADRE_JURIDIQUE_URL_KEY).merge({ CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url }.compact).merge(editor_technical_contact.datapass_data)
   end
 
   def editor_technical_contact

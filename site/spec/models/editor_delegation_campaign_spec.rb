@@ -48,6 +48,17 @@ RSpec.describe EditorDelegationCampaign do
 
       expect(build(:editor_delegation_campaign, editor:, api: 'particulier')).not_to be_valid
     end
+
+    it 'accepts a campaign without legal frame URL when each establishment gives its legal frame document, such as the agreement of a nursery' do
+      campaign = described_class.build_for(create(:editor), name: 'La Maison Bleue', api: 'particulier', datapass_form_uid: 'api-particulier-tarification-eaje', cadre_juridique_document_required: true)
+
+      expect(campaign.save).to be(true)
+      expect(campaign.cadre_juridique_url).to be_nil
+    end
+
+    it 'refuses a campaign without legal frame URL nor legal frame document, which DataPass would refuse' do
+      expect(build(:editor_delegation_campaign, cadre_juridique_url: nil, cadre_juridique_document_required: false)).not_to be_valid
+    end
   end
 
   describe '#datapass_data' do
@@ -80,6 +91,16 @@ RSpec.describe EditorDelegationCampaign do
       campaign.update!(technical_contact_from_editor: false)
 
       expect(campaign.datapass_data).not_to have_key('contact_technique_email')
+    end
+
+    it 'sends no legal frame URL to DataPass when the campaign has none, even one the formulaire holds' do
+      formulaires = datapass_fixture('formulaires_api_particulier').map do |formulaire|
+        formulaire['uid'] == 'api-particulier-tarification-eaje' ? formulaire.deep_merge('data' => { 'cadre_juridique_url' => '' }) : formulaire
+      end
+      stub_datapass_referential(particulier_forms: formulaires)
+      campaign.update!(cadre_juridique_url: nil, cadre_juridique_document_required: true)
+
+      expect(campaign.datapass_data).not_to have_key('cadre_juridique_url')
     end
   end
 end
