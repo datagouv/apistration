@@ -43,7 +43,7 @@ class EditorDelegationCampaign < ApplicationRecord
     DatapassUseCase.for_form(datapass_form_uid)&.form_uids || [datapass_form_uid]
   end
 
-  def deletable?
+  def modifiable?
     campaign_requests = editor_delegation_requests.joins(:authorization_request)
 
     campaign_requests.where.not(submitted_at: nil)

@@ -9,7 +9,7 @@ class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
   private
 
   def check_deletable
-    context.fail!(message: 'Une demande de la campagne a déjà été envoyée à DataPass') unless campaign.deletable?
+    context.fail!(message: 'Une demande de la campagne a déjà été envoyée à DataPass') unless campaign.modifiable?
     context.fail!(message: "Saisissez « #{campaign.name} » pour confirmer la suppression") unless confirmed?
   end
 
