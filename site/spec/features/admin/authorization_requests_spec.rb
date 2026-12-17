@@ -135,7 +135,7 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
         expect { revoke }.not_to change(AdminActivity, :count)
 
-        expect(page).to have_css('.fr-alert--error')
+        expect(page).to have_css('.fr-alert--error', text: "Cette délégation n'existe pas ou a déjà été révoquée.")
       end
     end
 

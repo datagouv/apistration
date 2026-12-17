@@ -3,7 +3,7 @@ class EditorDelegation::Revoke < ApplicationInteractor
     context.delegation = find_delegation
     context.delegation.update!(revoked_at: Time.zone.now)
   rescue ActiveRecord::RecordNotFound
-    fail!('Delegation not found', :warning, delegation_id: context.delegation_id)
+    fail!(I18n.t('concerns.delegations_management.destroy.error.not_found'), :warning, delegation_id: context.delegation_id)
   end
 
   private
