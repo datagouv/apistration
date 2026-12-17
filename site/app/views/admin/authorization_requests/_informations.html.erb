@@ -103,3 +103,17 @@
 <% else %>
   <p class="fr-mb-4w">Aucune délégation.</p>
 <% end %>
+<% delegable_editors = authorization_request.available_editors_for_delegation.order(:name) %>
+<% if !authorization_request.eligible_for_token_creation? %>
+  <p class="fr-text--sm fr-mb-4w">Habilitation non éligible à la délégation : elle doit être validée, ni archivée ni révoquée.</p>
+<% elsif delegable_editors.empty? %>
+  <p class="fr-text--sm fr-mb-4w">Aucun autre éditeur ne sert cette API.</p>
+<% else %>
+  <%= form_with url: admin_authorization_request_editor_delegations_path(authorization_request), method: :post, id: 'admin-editor-delegation-form', class: 'fr-mb-4w' do |form| %>
+    <div class="fr-select-group">
+      <%= form.label :editor_id, 'Déléguer à un éditeur', class: 'fr-label' %>
+      <%= form.collection_select :editor_id, delegable_editors, :id, :name_with_siret, { prompt: 'Sélectionner un éditeur' }, required: true, class: 'fr-select' %>
+    </div>
+    <%= form.submit 'Déléguer', class: 'fr-btn fr-btn--secondary' %>
+  <% end %>
+<% end %>

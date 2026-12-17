@@ -57,6 +57,59 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
     end
   end
 
+  describe 'delegation to an editor' do
+    let(:authorization_request) { create(:authorization_request, :with_demandeur, status: 'validated', external_id: '46238') }
+    let!(:editor) { create(:editor, name: 'Logiciel Mairie', siret: '13002526500013', apis: %w[entreprise]) }
+
+    def delegate_to(editor_name)
+      select editor_name, from: 'Déléguer à un éditeur'
+      click_on 'Déléguer'
+    end
+
+    it 'delegates the habilitation to the chosen editor, traced in the admin journal' do
+      visit admin_authorization_request_path(authorization_request)
+
+      expect { delegate_to('Logiciel Mairie (SIRET 13002526500013)') }.to change(AdminActivity, :count).by(1)
+
+      expect(authorization_request.editor_delegations.active.sole).to have_attributes(editor:, created_via: 'manual')
+      expect(AdminActivity.last).to have_attributes(
+        name: 'editor_delegation_granted',
+        admin:,
+        entity: authorization_request,
+        after_attributes: { 'editor_id' => editor.id, 'editor_name' => 'Logiciel Mairie' }
+      )
+      expect(page).to have_css('.fr-alert--success', text: 'Habilitation déléguée à Logiciel Mairie')
+      expect(page).to have_link('Logiciel Mairie', href: admin_editor_path(editor))
+    end
+
+    it 'tells the CISRT that an admin delegated the habilitation' do
+      visit admin_authorization_request_path(authorization_request)
+
+      expect { delegate_to('Logiciel Mairie (SIRET 13002526500013)') }.to emit_security_event('delegation.editor.granted').with(
+        actor: { email: admin.email, role: 'admin' },
+        details: { source: 'admin', editor_id: editor.id, datapass_id: '46238' }
+      )
+    end
+
+    it 'offers only the editors serving the API of the habilitation and not yet delegated' do
+      create(:editor, name: 'Logiciel Particulier', apis: %w[particulier])
+      create(:editor_delegation, authorization_request:, editor: create(:editor, name: 'Déjà délégué', apis: %w[entreprise]))
+
+      visit admin_authorization_request_path(authorization_request)
+
+      expect(page).to have_select('Déléguer à un éditeur', options: ['Sélectionner un éditeur', 'Logiciel Mairie (SIRET 13002526500013)'])
+    end
+
+    it 'offers no delegation on a habilitation not validated yet' do
+      authorization_request.update!(status: 'submitted', validated_at: nil)
+
+      visit admin_authorization_request_path(authorization_request)
+
+      expect(page).to have_text('Habilitation non éligible à la délégation')
+      expect(page).to have_no_select('Déléguer à un éditeur')
+    end
+  end
+
   it 'refuses a habilitation of the other API' do
     authorization_request = create(:authorization_request, api: 'particulier')
 
