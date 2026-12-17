@@ -107,6 +107,13 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_no_button('Confirmer l’import')
       expect(ActiveStorage::Blob.count).to eq(0)
     end
+
+    it 'sends back to the campaign with an error when the file is too large', :js do
+      upload("siret,contact_email\n#{"21750001600019,a@creche.fr\n" * 200_000}")
+
+      expect(page).to have_css('.fr-alert--error', text: 'Fichier trop volumineux')
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+    end
   end
 
   describe 'documents' do
@@ -121,6 +128,28 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
       expect(page).to have_css('#documents-unknown-siret', text: '13002526500013.pdf')
+
+      page.go_back
+
+      expect(page).to have_button('Déposer', disabled: false)
+    end
+
+    it 'tells the admin that the server refused a file too large for it, and lets them deposit again', :js do
+      browser = page.driver.browser
+      browser.network.intercept
+      browser.on(:request) do |request|
+        request.match?(/documents\z/) ? request.respond(responseCode: 413, body: '<html><body>413 Request Entity Too Large</body></html>') : request.continue
+      end
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', Rails.root.join('spec/fixtures/files/21750001600019.pdf')
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents [role=alert]', text: 'Fichiers trop volumineux')
+      expect(page).to have_no_css('[role=progressbar]')
+      expect(page).to have_button('Déposer', disabled: false)
+      expect(page).to have_css('#documents input[type=submit]:focus')
+      expect(campaign.editor_delegation_requests.first.cadre_juridique_documents).not_to be_attached
     end
   end
 

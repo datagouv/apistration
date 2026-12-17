@@ -1,0 +1,42 @@
+.upload-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: 0.25rem;
+  background-color: var(--background-contrast-grey);
+}
+
+.upload-progress__indicator {
+  width: 0;
+  height: 100%;
+  background-color: var(--background-action-high-blue-france);
+  transition: width 0.2s linear;
+}
+
+.upload-progress--processing .upload-progress__indicator {
+  width: 30%;
+  animation: upload-progress-processing 1.2s ease-in-out infinite;
+}
+
+@keyframes upload-progress-processing {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-progress__indicator {
+    transition: none;
+  }
+
+  .upload-progress--processing .upload-progress__indicator {
+    width: 100%;
+    animation: none;
+  }
+}
