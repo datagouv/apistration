@@ -47,8 +47,8 @@ class EditorDelegationDocuments::Deposit
 
     StorageUnavailable.guard do
       blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new(document.read), filename: document.name, content_type: 'application/pdf')
-      purge_named(request, document.name) if replaced
       request.cadre_juridique_documents.attach(blob)
+      purge_replaced(request, blob) if replaced
     end
     true
   rescue StorageUnavailable => e
@@ -57,8 +57,8 @@ class EditorDelegationDocuments::Deposit
     false
   end
 
-  def purge_named(request, name)
-    request.cadre_juridique_documents_attachments.joins(:blob).where(blob: { filename: name }).find_each(&:purge)
+  def purge_replaced(request, blob)
+    request.cadre_juridique_documents_attachments.joins(:blob).where(blob: { filename: blob.filename.to_s }).where.not(blob_id: blob.id).find_each(&:purge_later)
   end
 
   def attached_names(request)

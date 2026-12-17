@@ -240,6 +240,18 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(campaign.editor_delegation_requests.first.cadre_juridique_documents).not_to be_attached
     end
 
+    it 'replaces a convention deposited again under the same name' do
+      replaced = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013')
+      replaced.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4 previous'), filename: '13002526500013.pdf', content_type: 'application/pdf')
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', Rails.root.join('spec/fixtures/files/13002526500013.pdf')
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
+      expect(replaced.reload.cadre_juridique_documents.sole.download).to eq(Rails.root.join('spec/fixtures/files/13002526500013.pdf').binread)
+    end
+
     it 'stops at the first file the storage fails to save, keeps the convention it was to replace and reports the files left unsaved' do
       replaced = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013')
       replaced.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4 previous'), filename: '13002526500013.pdf', content_type: 'application/pdf')
