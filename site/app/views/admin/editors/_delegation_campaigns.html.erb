@@ -12,9 +12,9 @@
   <% if campaigns.any? %>
     <ul>
       <% campaigns.each do |campaign| %>
-        <li>
+        <li id="<%= dom_id(campaign) %>">
           <%= link_to campaign.name, admin_editor_delegation_campaign_path(editor, campaign) %>
-          – <%= campaign.datapass_form_name %> (API <%= campaign.api.capitalize %>), <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>
+          – <%= campaign.datapass_form_name %> (API <%= campaign.api.capitalize %>), <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %><% if campaign.datapass_form %><% overview = EditorDelegationCampaign::Overview.new(campaign) %>, prêts à soumettre : <strong><%= overview.ready_count %></strong><% if overview.submitted_count.positive? %>, soumis : <strong><%= overview.submitted_count %></strong><% end %><% end %>
         </li>
       <% end %>
     </ul>

@@ -28,8 +28,12 @@ class EditorDelegationCampaign::Overview
     rows.count { |row| row.request.data_protection_officer_from_cnil }
   end
 
-  def complete_count
-    rows.count { |row| !row.request.superseded? && row.missing.empty? }
+  def ready_count
+    rows.count { |row| row.request.status == 'draft' && row.missing.empty? }
+  end
+
+  def submitted_count
+    rows.count { |row| row.request.submitted? }
   end
 
   private
