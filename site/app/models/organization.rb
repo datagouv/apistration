@@ -1,4 +1,6 @@
 class Organization < ApplicationRecord
+  INSEE_PAYLOAD_FRESHNESS = 24.hours
+
   has_many :authorization_requests,
     foreign_key: :siret,
     inverse_of: :organization,
@@ -8,6 +10,18 @@ class Organization < ApplicationRecord
     presence: true,
     uniqueness: true,
     format: { with: /\A\d{14}\z/ }
+
+  def refresh_insee_payload!
+    return if insee_payload_fresh?
+
+    update!(insee_payload: INSEESireneAPIClient.new.etablissement(siret:), insee_not_found: false, last_insee_payload_updated_at: Time.current)
+  rescue INSEESireneAPIClient::EntityNotFoundError
+    update!(insee_not_found: true, last_insee_payload_updated_at: Time.current)
+  end
+
+  def insee_payload_fresh?
+    last_insee_payload_updated_at.present? && last_insee_payload_updated_at > INSEE_PAYLOAD_FRESHNESS.ago
+  end
 
   def denomination
     insee_payload_value('etablissement', 'uniteLegale', 'denominationUniteLegale')
