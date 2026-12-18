@@ -5,6 +5,7 @@ class Token < ApplicationRecord
   LIFETIMES_IN_MONTHS = [3, 6, 12, 18].freeze
   NAME_MAX_LENGTH = 50
   EXTENSION_WINDOW = 90.days
+  EXPIRED_EXTENSION_LIMIT = 183.days
   EXPIRATION_NOTICE_GRACE = 7.days
 
   self.ignored_columns += %w[authorization_request_id]

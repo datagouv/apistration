@@ -132,7 +132,10 @@ class AuthorizationRequest < ApplicationRecord
   def expired_token_to_extend
     return if tokens.active.exists?
 
-    tokens.where(blacklisted_at: nil).order(exp: :desc, created_at: :desc, id: :desc).first
+    tokens
+      .where(blacklisted_at: nil, exp: Token::EXPIRED_EXTENSION_LIMIT.ago.to_i..)
+      .order(exp: :desc, created_at: :desc, id: :desc)
+      .first
   end
 
   def active_tokens_limit_reached?

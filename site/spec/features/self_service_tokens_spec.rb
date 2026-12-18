@@ -593,13 +593,24 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
     end
 
     it 'only extends the token that expired last when several have expired' do
-      older = create(:token, authorization_request:, name: 'Ancien', exp: 400.days.ago.to_i)
+      older = create(:token, authorization_request:, name: 'Ancien', exp: 160.days.ago.to_i)
 
       post_extension(older)
       expect(older.reload).to be_expired
 
       post_extension(token)
       expect(token.reload).to be_active
+    end
+
+    it 'is neither offered nor accepted once the token expired more than 6 months ago' do
+      token.update!(exp: (Token::EXPIRED_EXTENSION_LIMIT + 1.day).ago.to_i)
+
+      visit authorization_request_path(authorization_request)
+      expect(page).to have_css('#habilitation_no_token')
+      expect(page).to have_no_link('Étendre mon jeton')
+
+      post_extension(token)
+      expect(token.reload).to be_expired
     end
 
     it 'is refused for a revoked token, even when it was revoked after its expiry' do

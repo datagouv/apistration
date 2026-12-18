@@ -106,7 +106,7 @@ events:
   token.api_token.prolonged:
     criticality: notable
     services: [site]
-    description: Prolongation d'un token existant, sans nouveau secret. source contact quand un contact de la demande prolonge depuis son espace un token qui expire dans moins de 90 jours, ou le dernier token périmé, jamais révoqué, d'une demande qui n'a plus de token actif ; ce token périmé redevient alors utilisable avec son secret d'origine. expires_at est la nouvelle expiration, previous_expires_at l'expiration d'avant la prolongation (dans le passé pour un token périmé), datapass_id l'id de la demande DataPass
+    description: Prolongation d'un token existant, sans nouveau secret. source contact quand un contact de la demande prolonge depuis son espace un token qui expire dans moins de 90 jours, ou le dernier token périmé depuis moins de 6 mois, jamais révoqué, d'une demande qui n'a plus de token actif ; ce token périmé redevient alors utilisable avec son secret d'origine. expires_at est la nouvelle expiration, previous_expires_at l'expiration d'avant la prolongation (dans le passé pour un token périmé), datapass_id l'id de la demande DataPass
     actor_types: [user, editor, admin]
     target_type: token
     details: [source, datapass_id, expires_at, previous_expires_at]
