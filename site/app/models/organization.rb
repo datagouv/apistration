@@ -1,5 +1,7 @@
 class Organization < ApplicationRecord
   INSEE_PAYLOAD_FRESHNESS = 24.hours
+  INSEE_STATES = { 'A' => 'open', 'F' => 'closed' }.freeze
+  INACTIVE_INSEE_STATES = %w[closed not_found].freeze
 
   has_many :authorization_requests,
     foreign_key: :siret,
@@ -21,6 +23,30 @@ class Organization < ApplicationRecord
 
   def insee_payload_fresh?
     last_insee_payload_updated_at.present? && last_insee_payload_updated_at > INSEE_PAYLOAD_FRESHNESS.ago
+  end
+
+  def insee_state
+    return 'not_found' if insee_not_found
+    return 'unknown' unless insee_payload_value('etablissement', 'siret') == siret
+
+    INSEE_STATES.fetch(current_insee_period.to_h['etatAdministratifEtablissement'], 'unknown')
+  end
+
+  def inactive_at_insee?
+    INACTIVE_INSEE_STATES.include?(insee_state)
+  end
+
+  def insee_closed_on
+    return unless insee_state == 'closed'
+
+    closing_period = insee_periods.take_while { |period| period['etatAdministratifEtablissement'] == 'F' }.last
+    Date.iso8601(closing_period['dateDebut'].to_s)
+  rescue Date::Error
+    nil
+  end
+
+  def display_name
+    [*current_insee_period.to_h.values_at('enseigne1Etablissement', 'denominationUsuelleEtablissement'), denomination].compact_blank.first
   end
 
   def denomination
@@ -49,6 +75,14 @@ class Organization < ApplicationRecord
   end
 
   private
+
+  def current_insee_period
+    Hash.try_convert(Array(insee_payload_value('etablissement', 'periodesEtablissement')).first)
+  end
+
+  def insee_periods
+    Array(insee_payload_value('etablissement', 'periodesEtablissement')).filter_map { |period| Hash.try_convert(period) }
+  end
 
   def insee_payload_value(*keys)
     keys.reduce(insee_payload) do |node, key|

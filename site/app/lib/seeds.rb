@@ -191,6 +191,7 @@ class Seeds
 
   def create_editor_delegation_campaigns
     marches_publics = create_delegation_campaign('Atexo', 'Collectivités du Sud', 'api-entreprise-marches-publics', 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000037701019/LEGISCTA000037703587/', technical_contact_from_editor: true)
+    { '21350238800019' => 'Mairie annexe Nord', '21350238800027' => 'Mairie annexe Sud', '20004182300010' => 'Agglomération du Sud' }.each { |siret, name| create_organization_open_at_insee(siret, name) }
     EditorDelegationImport::Run.call(
       editor_delegation_campaign: marches_publics,
       admin: User.find_by!(email: 'api-entreprise@yopmail.com'),
@@ -202,6 +203,21 @@ class Seeds
     )
 
     create_delegation_campaign('Aiga', 'Crèches de Paris', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
+  end
+
+  def create_organization_open_at_insee(siret, name)
+    Organization.create!(
+      siret:,
+      last_insee_payload_updated_at: Time.current,
+      insee_payload: {
+        'etablissement' => {
+          'siret' => siret,
+          'uniteLegale' => { 'denominationUniteLegale' => name.upcase },
+          'adresseEtablissement' => { 'numeroVoieEtablissement' => '1', 'typeVoieEtablissement' => 'PL', 'libelleVoieEtablissement' => 'DE LA MAIRIE', 'codePostalEtablissement' => '35000', 'libelleCommuneEtablissement' => 'RENNES' },
+          'periodesEtablissement' => [{ 'dateFin' => nil, 'dateDebut' => '2008-01-01', 'etatAdministratifEtablissement' => 'A', 'enseigne1Etablissement' => name.upcase }]
+        }
+      }
+    )
   end
 
   def create_delegation_campaign(editor_name, name, datapass_form_uid, cadre_juridique_url, **settings)

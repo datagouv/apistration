@@ -9,4 +9,14 @@
   <div class="fr-alert fr-alert--success fr-alert--sm fr-mb-4w" id="import-report">
     <p>Dernier import, terminé le <%= l(Time.zone.parse(report['finished_at']), format: '%d/%m/%Y à %H:%M') %> : <%= editor_delegation_import_report_summary(report) %>.</p>
   </div>
+  <% if report['closed'].present? %>
+    <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-4w" id="import-report-closed">
+      <h2 class="fr-alert__title">Fermés ou introuvables à l'INSEE (<%= report['closed'].size %>) : aucune demande créée</h2>
+      <ul>
+        <% report['closed'].each do |establishment| %>
+          <li><code><%= establishment['siret'] %></code> <%= editor_delegation_closed_establishment_label(establishment) %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 <% end %>

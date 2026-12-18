@@ -13,6 +13,7 @@ fr:
       update: "Contacts mis à jour"
       submitted: "Déjà soumise, inchangée"
       existing_authorization: "Habilitation existante"
+      closed: "Fermé ou introuvable à l'INSEE"
       duplicate: "Doublon"
       rejected: "Rejetée"
     reasons:
@@ -22,6 +23,9 @@ fr:
       active_delegation: "L'éditeur a déjà une délégation active sur ce SIRET"
       authorization_for_use_case: "Le client a déjà une habilitation pour ce cas d'usage"
       superseded: "Remplacé dans cette campagne par une habilitation DataPass du client"
+      closed_establishment: "Établissement fermé à l'INSEE"
+      unknown_to_insee: "SIRET introuvable à l'INSEE"
+      insee_unverified: "État INSEE non vérifiable, réponse INSEE inattendue"
   editor_delegation_documents:
     outcomes:
       attached: "Fichiers rattachés"

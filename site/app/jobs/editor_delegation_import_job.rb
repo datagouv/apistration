@@ -1,5 +1,12 @@
 class EditorDelegationImportJob < ApplicationJob
   discard_on StandardError
+  retry_on Faraday::ServerError,
+    Faraday::ConnectionFailed,
+    Faraday::TooManyRequestsError,
+    INSEEAPIAuthentication::TemporaryError,
+    INSEESireneAPIClient::InvalidPayloadError,
+    wait: :polynomially_longer,
+    attempts: 10
 
   after_discard do |job, error|
     Sentry.capture_exception(error)

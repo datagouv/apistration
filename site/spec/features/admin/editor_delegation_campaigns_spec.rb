@@ -61,6 +61,8 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       CSV
     end
 
+    before { stub_insee_sirene_open_etablissements }
+
     def upload(content)
       file = Tempfile.new(%w[etablissements .csv])
       file.write(content)
@@ -90,7 +92,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       perform_enqueued_jobs(only: EditorDelegationImportJob)
       visit admin_editor_delegation_campaign_path(editor, campaign)
 
-      expect(page).to have_css('#import-report', text: '2 créées, 0 mises à jour, 0 habilitations existantes, 2 lignes écartées')
+      expect(page).to have_css('#import-report', text: "2 créées, 0 mises à jour, 0 habilitations existantes, 0 fermés ou introuvables à l'INSEE, 2 lignes écartées")
       expect(editor.editor_delegations.active.count).to eq(2)
       expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
 
@@ -126,6 +128,23 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page).to have_text('Un import est déjà en cours pour cette campagne')
       expect(enqueued_jobs.count { |job| job['job_class'] == 'EditorDelegationImportJob' }).to eq(0)
+    end
+
+    it 'skips an establishment closed at INSEE: flagged at the preview when already known, named in the report, never created' do
+      create(:organization, siret: '13002526500013', insee_payload: insee_sirene_fixture_payload('13002526500013').deep_merge('etablissement' => { 'periodesEtablissement' => [{ 'etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31' }] }))
+      stub_insee_sirene_closed_etablissement('13002526500013', closed_on: '2025-03-31')
+      upload(csv)
+
+      expect(page).to have_css('#import-summary', text: "Fermé ou introuvable à l'INSEE : 1")
+      expect(page).to have_css('#import-insee-check', text: "Fermés ou introuvables selon les dernières données INSEE connues, revérifiés à l'import : 13002526500013")
+
+      click_on 'Confirmer l’import'
+      perform_enqueued_jobs(only: EditorDelegationImportJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-report', text: "1 créée, 0 mises à jour, 0 habilitations existantes, 1 fermé ou introuvable à l'INSEE")
+      expect(page).to have_css('#import-report-closed', text: '13002526500013 DIRECTION INTERMINISTERIELLE DU NUMERIQUE, fermé le 31/03/2025')
+      expect(campaign.editor_delegation_requests.pluck(:siret)).to eq(['21750001600019'])
     end
 
     it 'refuses a file with an unknown column at the preview' do

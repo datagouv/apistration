@@ -6,7 +6,10 @@ RSpec.describe EditorDelegationImportJob do
   let(:blob) { ActiveStorage::Blob.create_and_upload!(io: StringIO.new(csv), filename: 'etablissements.csv', content_type: 'text/csv') }
   let(:csv) { "siret;contact_email\n21750001600019;directrice@creche.fr\n21750001600018;autre@creche.fr\n" }
 
-  before { stub_datapass_referential }
+  before do
+    stub_datapass_referential
+    stub_insee_sirene_open_etablissements
+  end
 
   it 'imports the file, keeps the report on the campaign and frees it for the next import' do
     perform
@@ -28,6 +31,17 @@ RSpec.describe EditorDelegationImportJob do
     it 'neither imports its file nor frees the running import' do
       expect { perform }.not_to(change { campaign.reload.import_started_at })
 
+      expect(EditorDelegationRequest.count).to eq(0)
+    end
+  end
+
+  context 'when INSEE throttles the calls' do
+    before { stub_insee_sirene_etablissement('21750001600019', status: 429, payload: {}) }
+
+    it 'keeps the campaign claimed and retries later, without creating anything unverified' do
+      expect { perform }.to have_enqueued_job(described_class)
+
+      expect(campaign.reload.import_started_at).to be_present
       expect(EditorDelegationRequest.count).to eq(0)
     end
   end

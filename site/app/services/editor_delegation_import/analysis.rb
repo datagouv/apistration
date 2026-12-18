@@ -1,7 +1,8 @@
 class EditorDelegationImport::Analysis
   REQUIRED_COLUMNS = %w[siret contact_email].freeze
   KNOWN_COLUMNS = (REQUIRED_COLUMNS + EditorDelegationRequest::IMPORTED_DATA_ATTRIBUTES).freeze
-  STATUSES = %w[create update submitted existing_authorization duplicate rejected].freeze
+  STATUSES = %w[create update submitted existing_authorization closed duplicate rejected].freeze
+  UNCREATABLE_INSEE_STATES = { 'closed' => 'closed_establishment', 'not_found' => 'unknown_to_insee' }.freeze
   ENDED_STATUSES = %w[archived revoked].freeze
   FIRST_LINE = 2
 
@@ -13,9 +14,10 @@ class EditorDelegationImport::Analysis
 
   attr_reader :campaign
 
-  def initialize(campaign, csv_rows)
+  def initialize(campaign, csv_rows, verified: false)
     @campaign = campaign
     @csv_rows = csv_rows
+    @verified = verified
   end
 
   def error
@@ -39,6 +41,14 @@ class EditorDelegationImport::Analysis
 
   def importable_rows
     rows.select(&:importable?)
+  end
+
+  def inactive_at_insee_rows
+    rows.select { |row| row.status == 'closed' || (row.status != 'duplicate' && row.request && organizations[row.siret]&.inactive_at_insee?) }
+  end
+
+  def organization(siret)
+    organizations[siret]
   end
 
   def present_requests
@@ -114,7 +124,19 @@ class EditorDelegationImport::Analysis
     return { status: request.submitted? ? 'submitted' : 'update', reason: nil, request: } if request
     return { status: 'existing_authorization', reason: existing_authorizations[siret], request: nil } if existing_authorizations.key?(siret)
 
+    insee_classification(siret)
+  end
+
+  def insee_classification(siret)
+    state = organizations[siret]&.insee_state || 'unknown'
+    return { status: 'closed', reason: UNCREATABLE_INSEE_STATES[state], request: nil } if UNCREATABLE_INSEE_STATES.key?(state)
+    return { status: 'closed', reason: 'insee_unverified', request: nil } if @verified && state == 'unknown'
+
     { status: 'create', reason: nil, request: nil }
+  end
+
+  def organizations
+    @organizations ||= Organization.where(siret: file_sirets).index_by(&:siret)
   end
 
   def campaign_requests

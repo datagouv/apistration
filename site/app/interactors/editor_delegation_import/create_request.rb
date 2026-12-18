@@ -1,8 +1,6 @@
 class EditorDelegationImport::CreateRequest < ApplicationInteractor
   def call
     ActiveRecord::Base.transaction { create_records }
-
-    UpdateOrganizationINSEEPayloadJob.perform_later(context.organization.id) if context.organization.previously_new_record?
   rescue ActiveRecord::RecordInvalid, ActiveRecord::RecordNotUnique => e
     context.fail!(message: e.message)
   end
@@ -10,10 +8,15 @@ class EditorDelegationImport::CreateRequest < ApplicationInteractor
   private
 
   def create_records
-    context.organization = Organization.find_or_create_by!(siret: row.siret)
+    refuse_unless_open_at_insee
     context.authorization_request = AuthorizationRequest.create!(authorization_request_attributes)
     context.delegation = create_delegation
     context.editor_delegation_request = EditorDelegationRequest.create!(editor_delegation_request_attributes)
+  end
+
+  def refuse_unless_open_at_insee
+    context.organization = Organization.find_or_create_by!(siret: row.siret)
+    context.fail!(message: "INSEE state #{context.organization.insee_state}") unless context.organization.insee_state == 'open'
   end
 
   def create_delegation

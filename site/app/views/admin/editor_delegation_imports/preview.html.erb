@@ -15,6 +15,14 @@
     <% end %>
     <li>SIRET de la campagne absents du fichier, conservés : <strong><%= @analysis.absent_requests.size %></strong></li>
   </ul>
+  <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-insee-check">
+    <p>
+      Chaque SIRET est vérifié à l'INSEE pendant l'import : un établissement fermé ou introuvable n'est pas créé.
+      <% if @analysis.inactive_at_insee_rows.any? %>
+        Fermés ou introuvables selon les dernières données INSEE connues, revérifiés à l'import : <%= safe_join(@analysis.inactive_at_insee_rows.map { |row| tag.code(row.siret) }, ', ') %>.
+      <% end %>
+    </p>
+  </div>
   <% if @analysis.without_data_protection_officer_count.positive? %>
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-without-data-protection-officer">
       <p>
