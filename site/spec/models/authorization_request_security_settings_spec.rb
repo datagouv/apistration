@@ -50,19 +50,16 @@ RSpec.describe AuthorizationRequestSecuritySettings do
         expect(settings).to be_valid
       end
 
-      it 'allows valid IPv6 addresses' do
-        settings = build(:authorization_request_security_settings, allowed_ips: ['2001:db8::1', '::1'])
-        expect(settings).to be_valid
+      it 'rejects IPv6 entries, the API being reachable over IPv4 only' do
+        settings = build(:authorization_request_security_settings, allowed_ips: ['203.0.113.10', '2001:41d0:a:1dba::/64'])
+        expect(settings).not_to be_valid
+        expect(settings.errors.details[:allowed_ips]).to contain_exactly(error: :ipv6_not_supported, count: 1, entries: '2001:41d0:a:1dba::/64')
       end
 
-      it 'allows valid IPv6 CIDR notation' do
-        settings = build(:authorization_request_security_settings, allowed_ips: ['2001:db8::/32'])
-        expect(settings).to be_valid
-      end
-
-      it 'allows mixed IPv4 and IPv6' do
-        settings = build(:authorization_request_security_settings, allowed_ips: ['192.168.1.1', '2001:db8::1'])
-        expect(settings).to be_valid
+      it 'keeps legacy IPv6 entries as long as allowed_ips is not edited' do
+        settings = build(:authorization_request_security_settings, allowed_ips: ['2001:db8::1'])
+        settings.save!(validate: false)
+        expect(settings.reload.update(rate_limit_per_minute: 100)).to be(true)
       end
 
       it 'stores an IPv4-mapped IPv6 entry as its IPv4, the only form the API matches' do
