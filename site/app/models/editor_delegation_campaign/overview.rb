@@ -1,6 +1,8 @@
 class EditorDelegationCampaign::Overview
   Row = Data.define(:request, :missing, :contact_metier_asked, :absent_from_last_import)
 
+  PER_PAGE = 50
+
   def initialize(campaign)
     @campaign = campaign
   end
@@ -14,6 +16,10 @@ class EditorDelegationCampaign::Overview
         absent_from_last_import: request.absent_from_last_import?
       )
     end
+  end
+
+  def page(number)
+    Kaminari.paginate_array(rows).page(number).per(PER_PAGE)
   end
 
   def missing_counts

@@ -38,7 +38,7 @@
       </div>
     <% end %>
     <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['SIRET', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature', 'Contenu'] } do %>
-      <% rows.each do |row| %>
+      <% establishments.each do |row| %>
         <% request = row.request %>
         <tr id="<%= dom_id(request) %>">
           <td><code><%= request.siret %></code></td>
@@ -79,5 +79,6 @@
         </tr>
       <% end %>
     <% end %>
+    <%= paginate establishments, params: { anchor: 'establishments' } %>
   <% end %>
 </section>

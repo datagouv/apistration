@@ -192,6 +192,23 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#establishments-summary', text: 'Sans DPO : 1')
     end
 
+    it 'pages the establishments of a large campaign, still counting them all' do
+      (EditorDelegationCampaign::Overview::PER_PAGE - 1).times { |index| create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: format('1500000000%04d', index)) }
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('h2', text: "Établissements (#{EditorDelegationCampaign::Overview::PER_PAGE + 1})")
+      expect(page).to have_css('#establishments-summary', text: "Sans Cadre juridique document : #{EditorDelegationCampaign::Overview::PER_PAGE}")
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+
+      within('.fr-pagination') { click_on '2' }
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_css('#establishments-summary', text: "Sans Cadre juridique document : #{EditorDelegationCampaign::Overview::PER_PAGE}")
+    end
+
     it 'exports the establishments to follow up with the editor' do
       visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
 
