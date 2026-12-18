@@ -28,6 +28,23 @@ RSpec.describe EditorDelegationCampaign do
     end
   end
 
+  describe '#assign_settings' do
+    it 'keeps the formulaire of a campaign with imported establishments, and takes no legal frame URL from the refused one' do
+      formulaires = datapass_fixture('formulaires_api_particulier').map do |formulaire|
+        formulaire['uid'] == 'api-particulier-tarification-municipale-enfance' ? formulaire.deep_merge('data' => { 'cadre_juridique_url' => 'https://www.legifrance.gouv.fr/municipale' }) : formulaire
+      end
+      stub_datapass_referential(particulier_forms: formulaires)
+      campaign = create(:editor_delegation_campaign)
+      create(:editor_delegation_request, editor_delegation_campaign: campaign)
+
+      campaign.assign_settings(datapass_form_uid: 'api-particulier-tarification-municipale-enfance', cadre_juridique_url: '')
+
+      expect(campaign).not_to be_valid
+      expect(campaign.errors[:base]).to be_present
+      expect(campaign).to have_attributes(datapass_form_uid: 'api-particulier-tarification-eaje', cadre_juridique_url: nil)
+    end
+  end
+
   describe 'validations' do
     it 'refuses a DataPass formulaire unknown or without scopes, since its drafts would grant nothing' do
       expect(build(:editor_delegation_campaign, datapass_form_uid: 'api-particulier')).not_to be_valid

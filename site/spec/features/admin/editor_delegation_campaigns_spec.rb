@@ -276,6 +276,81 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
     end
   end
 
+  describe 'modification' do
+    let(:campaign) { create(:editor_delegation_campaign, editor:, name: 'VYV', cadre_juridique_url: 'https://www.legifrance.gouv.fr/provisoire') }
+
+    it 'corrects the name and settings of a campaign none of whose requests went to DataPass, and applies them to the establishments already imported' do
+      create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr')
+      imported = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019')
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      click_on 'Modifier la campagne'
+      fill_in 'Nom de la campagne', with: 'VYV Île-de-France'
+      fill_in 'URL du cadre juridique', with: 'https://www.legifrance.gouv.fr/definitive'
+      check '« Cadre juridique document » requis pour chaque établissement', allow_label_click: true
+      check 'Contact technique pris sur l’éditeur', allow_label_click: true
+      click_on 'Enregistrer'
+
+      expect(page).to have_text('Campagne modifiée')
+      expect(page).to have_css('h1', text: 'Campagne VYV Île-de-France')
+      expect(campaign.reload).to have_attributes(cadre_juridique_url: 'https://www.legifrance.gouv.fr/definitive', cadre_juridique_document_required: true, technical_contact_from_editor: true)
+      expect(imported.reload.datapass_data).to include('cadre_juridique_url' => 'https://www.legifrance.gouv.fr/definitive', 'contact_technique_email' => 'tech@creches.fr')
+      expect(imported.missing_for_signature).to include('cadre_juridique_document')
+      expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_updated', admin:, entity: campaign)
+      expect(AdminActivity.last.before_attributes).to include('name' => 'VYV', 'cadre_juridique_url' => 'https://www.legifrance.gouv.fr/provisoire')
+      expect(AdminActivity.last.after_attributes).to include('name' => 'VYV Île-de-France', 'cadre_juridique_url' => 'https://www.legifrance.gouv.fr/definitive')
+    end
+
+    it 'keeps the API and the formulaire once establishments are imported, since their drafts and delegations already carry them' do
+      create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019')
+
+      visit edit_admin_editor_delegation_campaign_path(editor, campaign)
+      expect(page).to have_text('L’API et le formulaire ne changent plus')
+      expect(page).to have_no_select('API')
+
+      page.driver.submit :patch, admin_editor_delegation_campaign_path(editor, campaign), { editor_delegation_campaign: { name: 'VYV', datapass_form_uid: 'api-particulier-tarification-municipale-enfance' } }
+
+      expect(page).to have_text('L\'API et le formulaire DataPass ne changent plus une fois des établissements importés')
+      expect(campaign.reload.datapass_form_uid).to eq('api-particulier-tarification-eaje')
+    end
+
+    it 'refuses the name of another campaign of the editor' do
+      create(:editor_delegation_campaign, editor:, name: 'La Maison Bleue')
+
+      visit edit_admin_editor_delegation_campaign_path(editor, campaign)
+      fill_in 'Nom de la campagne', with: 'La Maison Bleue'
+      click_on 'Enregistrer'
+
+      expect(page).to have_text('Erreur lors de la modification de la campagne')
+      expect(page).to have_text('est déjà pris par une autre campagne de cet éditeur')
+      expect(page).to have_css('h1', text: 'Modifier la campagne')
+      expect(campaign.reload.name).to eq('VYV')
+
+      click_on 'Annuler'
+      expect(page).to have_css('h1', text: 'Campagne VYV')
+      expect(page).to have_no_text('Erreur lors de la modification de la campagne')
+    end
+
+    it 'refuses to modify a campaign one of whose requests already went to DataPass' do
+      imported = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019')
+      imported.authorization_request.update!(external_id: '4242', status: 'submitted')
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      expect(page).to have_text('Réglages figés : une demande de la campagne a déjà été envoyée à DataPass')
+      expect(page).to have_no_link('Modifier la campagne')
+
+      visit edit_admin_editor_delegation_campaign_path(editor, campaign)
+      expect(page).to have_text('Campagne non modifiable')
+
+      page.driver.submit :patch, admin_editor_delegation_campaign_path(editor, campaign), { editor_delegation_campaign: { name: 'Autre nom' } }
+
+      expect(page).to have_text('Campagne non modifiée')
+      expect(page).to have_text('Une demande de la campagne a déjà été envoyée à DataPass')
+      expect(campaign.reload.name).to eq('VYV')
+      expect(AdminActivity.where(name: 'editor_delegation_campaign_updated')).to be_empty
+    end
+  end
+
   describe 'deletion' do
     let(:campaign) { create(:editor_delegation_campaign, :imported, editor:) }
     let!(:imported) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019') }

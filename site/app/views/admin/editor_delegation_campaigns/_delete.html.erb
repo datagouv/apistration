@@ -1,6 +1,6 @@
 <section class="fr-mt-6w" id="delete-campaign">
   <h2 class="fr-h4">Supprimer la campagne</h2>
-  <% if campaign.deletable? %>
+  <% if campaign.modifiable? %>
     <p class="fr-text--sm">Supprime la campagne et, pour chacun de ses <%= pluralize(campaign.editor_delegation_requests.size, 'établissement', plural: 'établissements') %>, la demande en brouillon, ses documents et la délégation à l'éditeur, qui ne la voit plus dans l'API. Irréversible.</p>
     <%= form_with(url: admin_editor_delegation_campaign_path(editor, campaign), method: :delete) do |f| %>
       <div class="fr-input-group">

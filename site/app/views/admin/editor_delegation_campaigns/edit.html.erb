@@ -1,0 +1,4 @@
+<%= render 'page_header', editor: @editor, campaign: @campaign, title: 'Modifier la campagne' %>
+<p>Modifiable tant qu’aucune demande de la campagne n’est envoyée. Les réglages s’appliquent aux établissements déjà importés : l’URL du cadre juridique et le contact technique sont repris à la signature de chaque demande.</p>
+
+<%= render 'form', campaign: @campaign, editor: @editor, url: admin_editor_delegation_campaign_path(@editor, @campaign), submit_label: 'Enregistrer', cancel_path: admin_editor_delegation_campaign_path(@editor, @campaign) %>
