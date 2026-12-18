@@ -1,10 +1,11 @@
 ---
 fiche:
   - uid: 'gip_mds/service_civique'
-    sync_with_datagouv: false
     opening: protected
+    beta: true
     path: '/v3/gip_mds/service_civique/identite'
     controller: 'api_particulier/v3_and_more/gip_mds/service_civique_with_civility'
+    ping_url: 'https://particulier.api.gouv.fr/api/gip_mds_service_civique/ping'
     position: 602
     perimeter:
       entity_type_description: |+
@@ -40,11 +41,6 @@ fiche:
         - **les dates du contrat** : la date de début du contrat, la date de fin réelle, renseignée seulement quand le contrat a été clôturé, et l'indication que le contrat est en cours.
 
         Quand l'API ne trouve aucune mission en cours ou terminée lors des cinq dernières années, elle renvoie une erreur 404.
-
-        {:.fr-highlight}
-        > Cette API est en préparation avec le GIP-MDS. Deux points restent à préciser avant son ouverture, et le format de réponse présenté ici peut encore évoluer :
-        > - la structure d'accueil peut ne pas être connue, quand seule l'Agence de services et de paiement (ASP), qui verse l'indemnité du volontaire, le déclare ;
-        > - la restitution des volontaires ayant effectué plusieurs missions successives.
     parameters_details:
       description: |+
         Cette API propose deux modalités d'appel&nbsp;:

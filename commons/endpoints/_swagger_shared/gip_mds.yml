@@ -222,7 +222,6 @@ gip_mds:
     title: "Statut service civique"
     tags:
       - "Statut service civique"
-      - "Prochainement"
     description: "Mission de service civique d'un particulier, en cours ou terminée lors des cinq dernières années, issue des déclarations sociales nominatives (DSN) transmises au GIP-MDS."
     attributes:
       organisme_accueil:
