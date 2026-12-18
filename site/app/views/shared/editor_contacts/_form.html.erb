@@ -5,12 +5,22 @@
     </div>
   <% end %>
 
+  <% if contact.full_name.present? && !contact.split_name? %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
+      <p>Nom saisi précédemment : <%= contact.full_name %>. Répartissez-le entre prénom et nom.</p>
+    </div>
+  <% end %>
+
   <div class="fr-grid-row fr-grid-row--gutters">
     <div class="fr-col-12 fr-col-md-6">
       <%= editor_profile_select(f, :role, 'Rôle', EditorContact.role_options) %>
     </div>
+    <div class="fr-col-12 fr-col-md-6"></div>
     <div class="fr-col-12 fr-col-md-6">
-      <%= editor_profile_field(f, :text_field, :full_name, 'Nom', hint: 'Prénom et nom, ou nom du service') %>
+      <%= editor_profile_field(f, :text_field, :first_name, 'Prénom', hint: 'Vide pour un service') %>
+    </div>
+    <div class="fr-col-12 fr-col-md-6">
+      <%= editor_profile_field(f, :text_field, :last_name, 'Nom', hint: 'Ou nom du service') %>
     </div>
     <div class="fr-col-12 fr-col-md-6">
       <%= editor_profile_field(f, :email_field, :email, 'Email', hint: 'Email ou téléphone, au moins l’un des deux') %>

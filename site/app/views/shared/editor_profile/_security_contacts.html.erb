@@ -4,7 +4,7 @@
   <% if security_contacts.any? %>
     <p class="fr-mb-0">
       <span class="fr-badge fr-badge--success fr-badge--sm fr-mr-1w">Oui</span>
-      <%= safe_join(security_contacts.map { |contact| contact.full_name.presence || contact.email || contact.phone }, ', ') %>
+      <%= safe_join(security_contacts.map { |contact| contact.name.presence || contact.email || contact.phone }, ', ') %>
     </p>
   <% else %>
     <p class="fr-mb-0">
