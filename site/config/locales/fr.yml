@@ -386,7 +386,7 @@ fr:
             other: "%{count} mois"
         allowed_ips:
           label: "IP autorisées"
-          hint: "Une IP ou plage CIDR par ligne, au moins une, fixées à la création du jeton : seuls les appels venant de ces adresses sont acceptés."
+          hint: "Une IPv4 ou plage CIDR IPv4 par ligne, au moins une, fixées à la création du jeton : seuls les appels venant de ces adresses sont acceptés."
           envelope: "Elles doivent être incluses dans les plages autorisées de l'habilitation : %{ranges}."
         notice: "Le jeton porte tous les droits de l'habilitation. Les autres contacts de l'habilitation sont prévenus par mail."
         submit: "Créer le jeton"
@@ -712,7 +712,7 @@ fr:
       edit:
         title: Modifier les IPs autorisées
         label: IPs autorisées
-        hint: "Une IP ou plage CIDR par ligne (10 maximum, préfixe minimum : /24 en IPv4, /48 en IPv6). Liste vide : le jeton n'ajoute aucune restriction à la plage IP de votre organisation."
+        hint: "Une IPv4 ou plage CIDR IPv4 par ligne (10 maximum, préfixe minimum : /24), l'API n'étant joignable qu'en IPv4. Liste vide : le jeton n'ajoute aucune restriction à la plage IP de votre organisation."
         submit: Enregistrer
       errors:
         invalid_allowed_ips: "Impossible de générer le jeton : ses IPs autorisées sont invalides."

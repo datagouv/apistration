@@ -1,7 +1,6 @@
 class AllowedIpsValidator < ActiveModel::EachValidator
   MAX_ENTRIES = 10
   MIN_IPV4_PREFIX = 24
-  MIN_IPV6_PREFIX = 48
 
   def self.parse(entry)
     entry.is_a?(IPAddr) ? entry : IPAddr.new(entry.to_s)
@@ -22,7 +21,10 @@ class AllowedIpsValidator < ActiveModel::EachValidator
 
     record.errors.add(attribute, :too_many_ips, count: MAX_ENTRIES) if value.size > MAX_ENTRIES
 
-    entries(record, attribute, value).each { |entry| validate_entry(record, attribute, entry) }
+    ipv6_entries, ipv4_entries = addresses_by_family(record, attribute, value)
+
+    refuse_ipv6(record, attribute, ipv6_entries.map(&:first))
+    ipv4_entries.each { |entry, address| validate_entry(record, attribute, entry, address) }
   end
 
   private
@@ -34,17 +36,32 @@ class AllowedIpsValidator < ActiveModel::EachValidator
     raw.is_a?(Array) ? raw : value
   end
 
-  def validate_entry(record, attribute, entry)
-    ip = self.class.parse(entry)&.native
+  def addresses_by_family(record, attribute, value)
+    entries(record, attribute, value)
+      .map { |entry| [entry, address_of(entry)] }
+      .partition { |_entry, address| address&.ipv6? }
+  end
 
-    return record.errors.add(attribute, :invalid_ip, entry:) if ip.nil?
-    return record.errors.add(attribute, :ip_range_too_wide, entry:) if too_wide?(ip)
+  def address_of(entry)
+    ip = self.class.parse(entry)
+    ip&.ipv4_mapped? ? ip.native : ip
+  end
 
-    record.errors.add(attribute, :forbidden_ip, entry:) if forbidden?(ip)
+  def refuse_ipv6(record, attribute, ipv6_entries)
+    return if ipv6_entries.empty?
+
+    record.errors.add(attribute, :ipv6_not_supported, count: ipv6_entries.size, entries: ipv6_entries.join(', '))
+  end
+
+  def validate_entry(record, attribute, entry, address)
+    return record.errors.add(attribute, :invalid_ip, entry:) if address.nil?
+    return record.errors.add(attribute, :ip_range_too_wide, entry:) if too_wide?(address)
+
+    record.errors.add(attribute, :forbidden_ip, entry:) if forbidden?(address)
   end
 
   def too_wide?(addr)
-    addr.prefix < (addr.ipv4? ? MIN_IPV4_PREFIX : MIN_IPV6_PREFIX)
+    addr.prefix < MIN_IPV4_PREFIX
   end
 
   def forbidden?(addr)

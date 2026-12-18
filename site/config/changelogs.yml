@@ -1,3 +1,9 @@
+- date: 2026-12-18
+  scope: both
+  title: "IP autorisées : adresses IPv6 refusées"
+  description: |
+    L'API n'est joignable qu'en IPv4 : vos appels partent donc toujours d'une adresse IPv4, et une adresse ou plage IPv6 dans les IP autorisées d'un jeton ne correspondait à aucun appel. Elle est désormais refusée à la saisie, avec un message qui demande l'adresse IPv4 publique de sortie de votre serveur. Les adresses IPv4 écrites sous forme IPv6 (`::ffff:203.0.113.10`) restent acceptées et sont enregistrées en IPv4. Les IP déjà enregistrées ne changent pas tant que vous ne les modifiez pas.
+
 - date: 2026-12-17
   scope: both
   title: "Espace éditeur : la double authentification de vos usagers précisée"

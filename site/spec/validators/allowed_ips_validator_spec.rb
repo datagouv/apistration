@@ -28,9 +28,55 @@ RSpec.describe AllowedIpsValidator do
   end
 
   context 'with valid exact IPs and CIDR ranges' do
-    let(:allowed_ips) { ['203.0.113.10', '203.0.113.0/24', '2001:db8::1'] }
+    let(:allowed_ips) { ['203.0.113.10', '203.0.113.0/24', '203.0.113.0/28'] }
 
     it { is_expected.to be_valid }
+  end
+
+  context 'with an IPv4-mapped IPv6 address' do
+    let(:allowed_ips) { ['::ffff:203.0.113.10'] }
+
+    it { is_expected.to be_valid }
+  end
+
+  context 'with an IPv6 range, while the API is reachable over IPv4 only' do
+    let(:allowed_ips) { ['203.0.113.10', '2001:41d0:a:1dba::/64'] }
+
+    it 'is refused with a message asking for the public IPv4 of the server' do
+      expect(model).not_to be_valid
+      expect(model.errors[:allowed_ips]).to contain_exactly(
+        "contient une adresse IPv6 (2001:41d0:a:1dba::/64), qui ne correspondra à aucun appel : l'API n'est joignable qu'en IPv4, indiquez l'adresse IPv4 publique de sortie de votre serveur"
+      )
+    end
+  end
+
+  context 'with a single IPv6 address' do
+    let(:allowed_ips) { ['2001:db8::1'] }
+
+    it 'is refused as IPv6' do
+      expect(model).not_to be_valid
+      expect(model.errors.details[:allowed_ips]).to contain_exactly(error: :ipv6_not_supported, count: 1, entries: '2001:db8::1')
+    end
+  end
+
+  context 'with an IPv4-compatible IPv6 address, which the API never matches either' do
+    let(:allowed_ips) { ['::203.0.113.10'] }
+
+    it 'is refused as IPv6' do
+      expect(model).not_to be_valid
+      expect(model.errors.details[:allowed_ips]).to contain_exactly(error: :ipv6_not_supported, count: 1, entries: '::203.0.113.10')
+    end
+  end
+
+  context 'with ten IPv6 addresses' do
+    let(:allowed_ips) { (0..9).map { |i| "2001:41d0:a:1dba::#{i}" } }
+
+    it 'explains the refusal once, listing every address, to keep the message short enough for a flash' do
+      expect(model).not_to be_valid
+      expect(model.errors[:allowed_ips]).to contain_exactly(
+        "contient des adresses IPv6 (#{allowed_ips.join(', ')}), qui ne correspondront à aucun appel : l'API n'est joignable qu'en IPv4, indiquez l'adresse IPv4 publique de sortie de votre serveur"
+      )
+    end
   end
 
   context 'with IPAddr instances' do
@@ -63,32 +109,14 @@ RSpec.describe AllowedIpsValidator do
     it { is_expected.not_to be_valid }
   end
 
-  context 'with an IPv6 range wider than /48' do
-    let(:allowed_ips) { ['2000::/3'] }
-
-    it { is_expected.not_to be_valid }
-  end
-
   context 'with an IPv4 range wider than /24 written as IPv4-mapped IPv6' do
     let(:allowed_ips) { ['::ffff:203.0.0.0/112'] }
 
     it { is_expected.not_to be_valid }
   end
 
-  context 'with an IPv6 range of /48' do
-    let(:allowed_ips) { ['2001:db8:1234::/48'] }
-
-    it { is_expected.to be_valid }
-  end
-
-  context 'with ::/0' do
-    let(:allowed_ips) { ['::/0'] }
-
-    it { is_expected.not_to be_valid }
-  end
-
   context 'with private or reserved ranges' do
-    %w[10.1.2.3 172.16.5.4 192.168.1.0/24 127.0.0.1 169.254.10.5 ::1 fc00::1].each do |entry|
+    %w[10.1.2.3 172.16.5.4 192.168.1.0/24 127.0.0.1 169.254.10.5].each do |entry|
       context "with #{entry}" do
         let(:allowed_ips) { [entry] }
 
