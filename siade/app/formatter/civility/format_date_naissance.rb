@@ -1,4 +1,12 @@
 class Civility::FormatDateNaissance < ApplicationFormatter
+  def self.from_params(params)
+    new(
+      params[:annee_date_naissance],
+      params[:mois_date_naissance],
+      params[:jour_date_naissance]
+    ).format
+  end
+
   def initialize(year, month, day)
     @year = year.to_i
     @month = month.to_i

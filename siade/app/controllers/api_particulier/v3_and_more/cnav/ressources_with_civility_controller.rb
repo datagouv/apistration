@@ -1,19 +1,13 @@
-class APIParticulier::V3AndMore::CNAV::RessourcesWithCivilityController < APIParticulier::V3AndMore::BaseController
-  include APIParticulier::CivilityParameters
-
+class APIParticulier::V3AndMore::CNAV::RessourcesWithCivilityController < APIParticulier::V3AndMore::CNAV::AbstractCivilityController
   nomenclature organizers: { 3 => ::CNAV::Ressources }
 
   private
 
-  def organizer_params
-    civility_parameters.merge({ request_id: request.request_id })
+  def organizer_class
+    CNAV::Ressources
   end
 
   def serializer_module
     ::APIParticulier::CNAV::RessourcesSerializer
-  end
-
-  def organizer
-    @organizer ||= retrieve_payload_data(::CNAV::Ressources)
   end
 end

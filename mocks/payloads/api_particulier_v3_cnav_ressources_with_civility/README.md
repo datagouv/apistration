@@ -38,14 +38,14 @@
           "net_social": {
             "revenus_activite": 1250.1,
             "revenus_remplacement": 480,
-            "prestations_sociales": 120,
-            "total": 1850.1
+            "prestations_sociales": 0,
+            "total": 1730.1
           },
           "net_fiscal": {
             "revenus_activite": 1320.55,
             "revenus_remplacement": 500,
-            "prestations_sociales": 0,
-            "total": 1820.55
+            "prestations_sociales": 120,
+            "total": 1940.55
           }
         },
         {
@@ -53,14 +53,14 @@
           "net_social": {
             "revenus_activite": 1250.1,
             "revenus_remplacement": 0,
-            "prestations_sociales": 120,
-            "total": 1370.1
+            "prestations_sociales": 0,
+            "total": 1250.1
           },
           "net_fiscal": {
             "revenus_activite": 1320.55,
             "revenus_remplacement": 0,
-            "prestations_sociales": 0,
-            "total": 1320.55
+            "prestations_sociales": 120,
+            "total": 1440.55
           }
         },
         {
@@ -68,14 +68,14 @@
           "net_social": {
             "revenus_activite": 1300,
             "revenus_remplacement": 0,
-            "prestations_sociales": 120,
-            "total": 1420
+            "prestations_sociales": 0,
+            "total": 1300
           },
           "net_fiscal": {
             "revenus_activite": 1374.2,
             "revenus_remplacement": 0,
-            "prestations_sociales": 0,
-            "total": 1374.2
+            "prestations_sociales": 120,
+            "total": 1494.2
           }
         }
       ],
@@ -128,18 +128,18 @@
           "montants_mensuels": [
             {
               "mois": "2025-01",
-              "net_social": 120,
-              "net_fiscal": 0
+              "net_social": null,
+              "net_fiscal": 120
             },
             {
               "mois": "2025-02",
-              "net_social": 120,
-              "net_fiscal": 0
+              "net_social": null,
+              "net_fiscal": 120
             },
             {
               "mois": "2025-03",
-              "net_social": 120,
-              "net_fiscal": 0
+              "net_social": null,
+              "net_fiscal": 120
             }
           ]
         }
@@ -209,8 +209,8 @@
     "links": {},
     "meta": {
       "periode": {
-        "date_debut": "2025-01-01",
-        "date_fin": "2025-03-31"
+        "date_debut": null,
+        "date_fin": null
       }
     }
   }
@@ -232,9 +232,9 @@
   </details>
 * [404.yaml](404.yaml)
 
-  Status `404`
+  Status `422`
 
-  Personne non trouvée
+  Personne non identifiée par la Sécurité sociale
 
   <details><summary>Paramètres</summary>
   <p>
@@ -263,9 +263,9 @@
   {
     "errors": [
       {
-        "code": "36003",
-        "title": "Personne non trouvée",
-        "detail": "Les paramètres fournis ne permettent pas de trouver la personne auprès de la Sécurité sociale.",
+        "code": "36560",
+        "title": "Identité non reconnue par le fournisseur de données",
+        "detail": "Les paramètres d'identité fournis ne correspondent à aucune personne connue du fournisseur de données.",
         "source": null,
         "meta": {
           "provider": "Sécurité sociale"

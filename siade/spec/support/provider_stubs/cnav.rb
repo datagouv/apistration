@@ -135,6 +135,36 @@ module ProviderStubs::CNAV
     )
   end
 
+  def stub_cnav_ressources(fixture: 'make_request_valid', siret: valid_siret)
+    stub_request(:post, cnav_url('ressources')).with(
+      query: hash_including(
+        nomNaissance: 'CHAMPION',
+        listePrenoms: 'JEAN-PASCAL',
+        dateNaissance: '1980-06-12',
+        genre: 'M',
+        codePaysNaissance: '99100',
+        codeLieuNaissance: '17300'
+      ),
+      body: '',
+      headers: cnav_gateway_headers(siret)
+    ).to_return(
+      status: 200,
+      body: read_payload_file("cnav/ressources/#{fixture}.json")
+    )
+  end
+
+  def cnav_gateway_headers(siret)
+    {
+      'Content-Type' => 'application/json',
+      'Authorization' => 'Bearer super_valid_token',
+      'X-APIPART-FSFINAL' => siret
+    }
+  end
+
+  def stub_cnav_ressources_error(status:, body:)
+    stub_request(:post, cnav_url('ressources')).with(query: hash_including({})).to_return(status:, body:)
+  end
+
   def cnav_client_id(api)
     Siade.credentials[:"cnav_#{api}_client_id"]
   end

@@ -121,11 +121,7 @@ class MEN::Scolarites::MakeRequest < MakeRequest
   end
 
   def date_naissance
-    Civility::FormatDateNaissance.new(
-      params[:annee_date_naissance],
-      params[:mois_date_naissance],
-      params[:jour_date_naissance]
-    ).format
+    Civility::FormatDateNaissance.from_params(params)
   end
 
   def provider_api_version

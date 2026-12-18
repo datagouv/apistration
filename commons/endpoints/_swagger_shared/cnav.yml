@@ -777,13 +777,15 @@ cnav:
             title: "Date de début"
             type: string
             format: date
-            description: "Premier jour de la période, au format AAAA-MM-JJ."
+            nullable: true
+            description: "Premier jour de la période, au format AAAA-MM-JJ. null quand la personne n'a aucune ressource : le fournisseur ne donne alors pas de période."
             example: "2025-01-01"
           date_fin:
             title: "Date de fin"
             type: string
             format: date
-            description: "Dernier jour de la période, au format AAAA-MM-JJ."
+            nullable: true
+            description: "Dernier jour de la période, au format AAAA-MM-JJ. null quand la personne n'a aucune ressource."
             example: "2025-03-31"
     champs:
       mois: &cnav_ressources_mois
@@ -794,11 +796,13 @@ cnav:
       net_social: &cnav_ressources_net_social
         title: "Montant net social"
         type: number
-        description: "Montant net social versé dans le mois, en euros."
+        nullable: true
+        description: "Montant net social versé dans le mois, en euros. null quand le payeur ne le déclare pas (cas des prestations sociales)."
       net_fiscal: &cnav_ressources_net_fiscal
         title: "Montant net fiscal"
         type: number
-        description: "Montant net fiscal versé dans le mois, en euros."
+        nullable: true
+        description: "Montant net fiscal versé dans le mois, en euros. null quand le payeur ne le déclare pas."
       total_revenus_activite: &cnav_ressources_total_revenus_activite
         title: "Revenus d'activité"
         type: number

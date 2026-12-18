@@ -7,6 +7,8 @@ RSpec.describe 'API Particulier CNAV: Ressources with civility', api: :particuli
 
       common_action_attributes
 
+      cacheable_request
+
       parameters_identite_pivot(
         params: %w[
           nomNaissance
@@ -31,12 +33,13 @@ RSpec.describe 'API Particulier CNAV: Ressources with civility', api: :particuli
         api: 'cnav'
       )
 
-      let(:nomNaissance) { 'Dupont' }
-      let(:'prenoms[]') { %w[jean charlie] }
+      let(:nomNaissance) { 'CHAMPION' }
+      let(:'prenoms[]') { %w[JEAN-PASCAL] }
       let(:anneeDateNaissance) { 1980 }
-      let(:moisDateNaissance) { 1 }
-      let(:jourDateNaissance) { 1 }
+      let(:moisDateNaissance) { 6 }
+      let(:jourDateNaissance) { 12 }
       let(:codeCogInseePaysNaissance) { '99100' }
+      let(:codeCogInseeCommuneNaissance) { '17300' }
       let(:sexeEtatCivil) { 'M' }
 
       unauthorized_request
@@ -54,32 +57,37 @@ RSpec.describe 'API Particulier CNAV: Ressources with civility', api: :particuli
         ]
       end
 
+      before do
+        stub_cnav_authenticate('ressources')
+      end
+
       describe 'with valid token and mandatory params', :valid do
-        response '200', 'Ressources trouvées' do
-          description SwaggerData.get('cnav.ressources.description')
+        context 'when found' do
+          before { stub_cnav_ressources(siret: '13002526500013') }
 
-          rate_limit_headers
+          response '200', 'Ressources trouvées' do
+            description SwaggerData.get('cnav.ressources.description')
 
-          schema build_rswag_response(
-            attributes: SwaggerData.get('cnav.ressources.attributes'),
-            meta: SwaggerData.get('cnav.ressources.meta')
-          )
+            cacheable_response(extra_description: SwaggerData.get('cnav.commons.cache_duration'))
 
-          run_test! do |response|
-            body = JSON.parse(response.body)
+            rate_limit_headers
 
-            expect(body.dig('data', 'revenus_activite', 0, 'payeur', 'siret')).to eq('39929935300011')
-            expect(body.dig('meta', 'periode')).to eq('date_debut' => '2025-01-01', 'date_fin' => '2025-03-31')
+            schema build_rswag_response(
+              attributes: SwaggerData.get('cnav.ressources.attributes'),
+              meta: SwaggerData.get('cnav.ressources.meta')
+            )
+
+            run_test! do |response|
+              body = JSON.parse(response.body)
+
+              expect(body.dig('data', 'revenus_activite', 0, 'payeur', 'siret')).to eq('39929935300011')
+              expect(body.dig('meta', 'periode')).to eq('date_debut' => '2025-01-01', 'date_fin' => '2025-03-31')
+            end
           end
         end
 
-        describe 'when the person has no resources over the period' do
-          let(:nomNaissance) { 'Martin' }
-          let(:'prenoms[]') { %w[alice] }
-          let(:anneeDateNaissance) { 1985 }
-          let(:moisDateNaissance) { 6 }
-          let(:jourDateNaissance) { 15 }
-          let(:sexeEtatCivil) { 'F' }
+        context 'when the person has no resources over the period' do
+          before { stub_cnav_ressources(fixture: 'make_request_without_ressources', siret: '13002526500013') }
 
           response '200', 'Personne sans ressources sur la période' do
             run_test! do |response|
@@ -93,17 +101,32 @@ RSpec.describe 'API Particulier CNAV: Ressources with civility', api: :particuli
           end
         end
 
-        describe 'when not found' do
-          let(:nomNaissance) { 'Lefebvre' }
-          let(:'prenoms[]') { %w[claire] }
+        context 'with mocked data (staging)' do
+          before { allow(Rails.env).to receive(:staging?).and_return(true) }
 
-          response '404', 'Personne non trouvée' do
-            build_rswag_example(CNAV::Ressources::MakeRequest::PERSON_NOT_FOUND.build(provider_name: 'Sécurité sociale'))
+          let(:nomNaissance) { 'Dupont' }
+          let(:'prenoms[]') { %w[jean charlie] }
+          let(:moisDateNaissance) { 1 }
+          let(:jourDateNaissance) { 1 }
+          let(:codeCogInseeCommuneNaissance) { nil }
+
+          response '200', 'Ressources trouvées' do
+            run_test! do |response|
+              expect(JSON.parse(response.body).dig('data', 'revenus_activite', 0, 'payeur', 'nom')).to eq('Entreprise Exemple')
+            end
+          end
+        end
+
+        context 'when API Sécu cannot identify the person' do
+          before { stub_cnav_ressources_error(status: 404, body: read_payload_file('cnav/404-identity-not-found.json')) }
+
+          response '422', 'Personne non identifiée' do
+            build_rswag_example(ProviderUnprocessableEntityError.new('Sécurité sociale', :unidentified_person))
 
             schema '$ref' => '#/components/schemas/Error'
 
             run_test! do |response|
-              expect(JSON.parse(response.body).dig('errors', 0, 'title')).to eq('Personne non trouvée')
+              expect(JSON.parse(response.body).dig('errors', 0, 'code')).to eq('36560')
             end
           end
         end
