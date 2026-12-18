@@ -9,7 +9,7 @@
     <% end %>
     Un aperçu s'affiche avant toute création.
   </p>
-  <%= form_with(url: preview_admin_editor_delegation_campaign_import_path(editor, campaign), multipart: true, data: { turbo: false }) do |f| %>
+  <%= form_with(url: preview_admin_editor_delegation_campaign_import_path(editor, campaign), multipart: true, data: { turbo: false, controller: 'upload-progress', action: 'upload-progress#submit' }) do |f| %>
     <div class="fr-upload-group fr-mb-3w">
       <%= f.label :file, class: 'fr-label' do %>
         Fichier CSV
