@@ -86,7 +86,11 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       click_on 'Confirmer l’import'
 
-      expect(page).to have_text('Import terminé : 2 créées')
+      expect(page).to have_text('Import lancé')
+      perform_enqueued_jobs(only: EditorDelegationImportJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-report', text: '2 créées, 0 mises à jour, 0 habilitations existantes, 2 lignes écartées')
       expect(editor.editor_delegations.active.count).to eq(2)
       expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
 
@@ -98,6 +102,30 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         expect(page).to have_css('.fr-badge', text: /DPO pris à la CNIL/i)
       end
       expect(campaign.editor_delegation_requests.find_by!(siret: '21750001600019').delegue_protection_donnees_email).to eq('dpo@creche.fr')
+    end
+
+    it 'shows a running import, then its report once the job finished, without a reload by the admin', :js do
+      campaign.start_import!
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-running', text: 'Import en cours')
+      expect(page).to have_no_link('Modifier la campagne')
+      expect(page).to have_no_button('Voir l’aperçu')
+
+      campaign.finish_import!({ 'created' => 3, 'updated' => 0, 'existing_authorization' => 0, 'discarded' => 0, 'failed' => [] }, import_token: campaign.import_token)
+
+      expect(page).to have_css('#import-report', text: '3 créées', wait: 10)
+      expect(page).to have_no_css('#import-running')
+    end
+
+    it 'refuses a second import while one is running' do
+      upload(csv)
+      campaign.start_import!
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_text('Un import est déjà en cours pour cette campagne')
+      expect(enqueued_jobs.count { |job| job['job_class'] == 'EditorDelegationImportJob' }).to eq(0)
     end
 
     it 'refuses a file with an unknown column at the preview' do

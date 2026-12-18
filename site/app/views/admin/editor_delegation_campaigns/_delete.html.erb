@@ -12,6 +12,6 @@
       <%= f.button 'Supprimer la campagne', type: 'submit', class: 'fr-btn fr-btn--tertiary fr-icon-delete-line fr-btn--icon-left' %>
     <% end %>
   <% else %>
-    <p class="fr-text--sm">Impossible : une demande de la campagne a déjà été envoyée à DataPass.</p>
+    <p class="fr-text--sm">Impossible : <%= campaign.frozen_reason.downcase_first %>.</p>
   <% end %>
 </section>

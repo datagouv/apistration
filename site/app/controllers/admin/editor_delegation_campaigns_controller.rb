@@ -18,7 +18,7 @@ class Admin::EditorDelegationCampaignsController < AdminController
   def edit
     return if @campaign.modifiable?
 
-    error_message(title: 'Campagne non modifiable', description: 'Une demande de la campagne a déjà été envoyée à DataPass')
+    error_message(title: 'Campagne non modifiable', description: @campaign.frozen_reason)
     redirect_to admin_editor_delegation_campaign_path(@editor, @campaign)
   end
 

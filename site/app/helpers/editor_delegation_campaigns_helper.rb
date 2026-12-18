@@ -37,4 +37,9 @@ module EditorDelegationCampaignsHelper
   def editor_delegation_campaign_api_options(editor)
     editor.apis.map { |api| ["API #{api.capitalize}", api] }
   end
+
+  def editor_delegation_import_report_summary(report)
+    summary = "#{report['created']} créées, #{report['updated']} mises à jour, #{report['existing_authorization']} habilitations existantes, #{report['discarded']} lignes écartées"
+    report['failed'].any? ? "#{summary}, #{report['failed'].size} en échec (#{report['failed'].join(', ')})" : summary
+  end
 end

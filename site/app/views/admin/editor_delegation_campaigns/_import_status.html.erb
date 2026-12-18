@@ -1,0 +1,10 @@
+<%= turbo_frame_tag 'import-status' do %>
+  <% if campaign.importing? %>
+    <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="import-running">
+      <p>Import en cours depuis <%= l(campaign.import_started_at, format: '%H:%M') %> : la page se met à jour à la fin.</p>
+    </div>
+    <div data-controller="frame-reload"></div>
+  <% else %>
+    <turbo-stream action="refresh"></turbo-stream>
+  <% end %>
+<% end %>

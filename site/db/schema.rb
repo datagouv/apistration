@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_18_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_18_091000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -155,6 +155,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_090000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name", null: false
+    t.datetime "import_started_at"
+    t.jsonb "last_import_report"
     t.index ["editor_id", "name"], name: "index_editor_delegation_campaigns_on_editor_id_and_name", unique: true
   end
 

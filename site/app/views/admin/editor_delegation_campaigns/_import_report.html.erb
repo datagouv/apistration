@@ -1,0 +1,12 @@
+<% if report['error'] %>
+  <div class="fr-alert fr-alert--error fr-alert--sm fr-mb-4w" id="import-report">
+    <p>
+      Dernier import interrompu le <%= l(Time.zone.parse(report['finished_at']), format: '%d/%m/%Y à %H:%M') %> : <%= report['error'] %>.
+      Les demandes déjà créées sont conservées : réimporter le fichier reprend là où l'import s'est arrêté.
+    </p>
+  </div>
+<% else %>
+  <div class="fr-alert fr-alert--success fr-alert--sm fr-mb-4w" id="import-report">
+    <p>Dernier import, terminé le <%= l(Time.zone.parse(report['finished_at']), format: '%d/%m/%Y à %H:%M') %> : <%= editor_delegation_import_report_summary(report) %>.</p>
+  </div>
+<% end %>
