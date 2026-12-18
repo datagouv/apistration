@@ -27,6 +27,7 @@ class Editor < ApplicationRecord
     dependent: :restrict_with_exception
 
   normalizes :deployment_type, :two_factor_status, :hosting_provider, :hosting_country, with: ->(value) { value.strip.presence }
+  normalizes :allowed_ips, with: ->(entries) { entries.map { |entry| AllowedIpsValidator.unmapped(entry) } }
   normalizes :two_factor_methods, :certifications, with: ->(values) { values.compact_blank.uniq }
 
   validates :name, presence: true

@@ -3,7 +3,10 @@ fr:
     messages:
       too_many_ips: "ne peut pas contenir plus de %{count} entrées"
       invalid_ip: "contient une entrée invalide : %{entry}"
-      ip_range_too_wide: "contient une plage trop large (préfixe minimum : /24 en IPv4, /48 en IPv6) : %{entry}"
+      ip_range_too_wide: "contient une plage trop large (préfixe minimum : /24) : %{entry}"
+      ipv6_not_supported:
+        one: "contient une adresse IPv6 (%{entries}), qui ne correspondra à aucun appel : l'API n'est joignable qu'en IPv4, indiquez l'adresse IPv4 publique de sortie de votre serveur"
+        other: "contient des adresses IPv6 (%{entries}), qui ne correspondront à aucun appel : l'API n'est joignable qu'en IPv4, indiquez l'adresse IPv4 publique de sortie de votre serveur"
       forbidden_ip: "contient une plage privée ou réservée : %{entry}"
       outside_editor_range: "doit être incluse dans les adresses IP autorisées de l'éditeur : %{entry}"
       must_be_after_date_from: "doit être postérieure à la date de début"

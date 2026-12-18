@@ -2,6 +2,8 @@ module AllowedIpsField
   extend ActiveSupport::Concern
 
   included do
+    normalizes :allowed_ips, with: ->(ips) { ips.map { |ip| ip&.ipv4_mapped? ? ip.native : ip } }
+
     validates :allowed_ips, allowed_ips: true, if: :allowed_ips_changed?
     validate :allowed_ips_within_envelope, if: :allowed_ips_changed?
   end

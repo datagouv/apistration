@@ -29,6 +29,12 @@ RSpec.describe Editor do
       expect(build(:editor, allowed_ips: ['203.0.113.0/16'])).not_to be_valid
     end
 
+    it 'stores IPv4-mapped IPv6 entries as their IPv4, the only form the API matches' do
+      editor = create(:editor, allowed_ips: ['::ffff:203.0.113.10', '::ffff:198.51.100.0/120'])
+
+      expect(editor.reload.allowed_ips).to eq(['203.0.113.10', '198.51.100.0/24'])
+    end
+
     it 'rejects garbage entries' do
       expect(build(:editor, allowed_ips: ['not-an-ip'])).not_to be_valid
     end

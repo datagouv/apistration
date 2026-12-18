@@ -47,6 +47,12 @@ RSpec.describe EditorToken do
       expect(editor_token.reload.allowed_ips).to eq([IPAddr.new('203.0.113.10/32')])
     end
 
+    it 'stores an IPv4-mapped IPv6 entry as its IPv4, the only form the API matches' do
+      editor_token = create(:editor_token, allowed_ips: ['::ffff:203.0.113.10'])
+
+      expect(editor_token.reload.allowed_ips_as_strings).to eq(['203.0.113.10/32'])
+    end
+
     it 'accepts up to 10 CIDR ranges' do
       editor_token = build(:editor_token, allowed_ips: ['203.0.113.0/24', '198.51.100.42'])
 
