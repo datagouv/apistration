@@ -202,6 +202,8 @@ class Seeds
       ]
     )
 
+    close_organization_at_insee('21350238800027')
+
     create_delegation_campaign('Aiga', 'Crèches de Paris', 'api-particulier-tarification-eaje', 'https://www.caf.fr/partenaires/caf-de-paris/partenaires-locaux/petite-enfance', cadre_juridique_document_required: true)
   end
 
@@ -218,6 +220,12 @@ class Seeds
         }
       }
     )
+  end
+
+  def close_organization_at_insee(siret)
+    organization = Organization.find_by!(siret:)
+    organization.insee_payload['etablissement']['periodesEtablissement'][0].merge!('etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31')
+    organization.save!
   end
 
   def create_delegation_campaign(editor_name, name, datapass_form_uid, cadre_juridique_url, **settings)

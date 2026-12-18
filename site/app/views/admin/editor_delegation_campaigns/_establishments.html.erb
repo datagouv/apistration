@@ -32,6 +32,11 @@
         Le jeton éditeur fonctionne déjà pour chacun d'eux.
       <% end %>
     </p>
+    <% if overview.closed_at_insee_count.positive? %>
+      <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w" id="establishments-closed">
+        <p><%= pluralize(overview.closed_at_insee_count, 'établissement fermé ou introuvable', plural: 'établissements fermés ou introuvables') %> à l'INSEE : exclus des « prêts à soumettre ».</p>
+      </div>
+    <% end %>
     <% unless editor.tokens.active.exists? %>
       <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w" id="establishments-no-token">
         <p>L'éditeur n'a aucun jeton actif : il ne peut pas encore appeler l'API pour ces établissements.</p>
@@ -41,11 +46,11 @@
     <% if establishments.empty? %>
       <p id="establishments-no-match">Aucun établissement ne correspond.</p>
     <% end %>
-    <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['SIRET', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature', 'Actions'] } do %>
+    <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--sm', caption: 'Établissements de la campagne', caption_classes: 'fr-sr-only', headers: ['Établissement', 'Email du demandeur', 'Demande', 'Documents', 'Manquant à la signature', 'Actions'] } do %>
       <% establishments.each do |row| %>
         <% request = row.request %>
         <tr id="<%= dom_id(request) %>">
-          <td><code><%= request.siret %></code></td>
+          <td><%= render('admin/editor_delegation_campaigns/establishment', row:) %></td>
           <td><%= request.contact_email %></td>
           <td>
             <%= t(request.status, scope: 'editor_delegation_campaigns.request_status') %>

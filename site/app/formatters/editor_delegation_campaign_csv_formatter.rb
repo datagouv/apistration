@@ -1,5 +1,5 @@
 class EditorDelegationCampaignCsvFormatter < CsvFormatter
-  COLUMNS = %i[siret contact_email statut absent_du_dernier_import documents dpo_pris_a_la_cnil contact_metier_demande_au_signataire manquant].freeze
+  COLUMNS = %i[siret nom adresse etat_insee contact_email statut absent_du_dernier_import documents dpo_pris_a_la_cnil contact_metier_demande_au_signataire manquant].freeze
 
   private
 
@@ -9,6 +9,18 @@ class EditorDelegationCampaignCsvFormatter < CsvFormatter
 
   def siret(row)
     row.request.siret
+  end
+
+  def nom(row)
+    row.organization&.display_name
+  end
+
+  def adresse(row)
+    row.organization&.address
+  end
+
+  def etat_insee(row)
+    I18n.t(row.insee_state, scope: 'editor_delegation_campaigns.insee_state')
   end
 
   def contact_email(row)

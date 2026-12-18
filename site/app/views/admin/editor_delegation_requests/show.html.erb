@@ -7,6 +7,9 @@
       <% if @preview.ready_for_signature? %>
         <span class="fr-badge fr-badge--sm fr-badge--success">Prête pour la signature</span>
       <% end %>
+      <% if @preview.inactive_at_insee? %>
+        <span class="fr-badge fr-badge--sm fr-badge--error fr-badge--no-icon">Fermé ou introuvable à l'INSEE</span>
+      <% end %>
       Email du demandeur : <%= request.contact_email %>
     </p>
     <p class="fr-text--sm">Données de la demande pour DataPass, calculées à l’instant : celles du formulaire DataPass et de la campagne, complétées par le fichier importé.</p>

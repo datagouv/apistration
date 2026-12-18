@@ -34,6 +34,11 @@ fr:
       too_large: "Fichiers de plus de 10 Mo"
       over_limit: "Au-delà de 6 fichiers pour un SIRET"
   editor_delegation_campaigns:
+    insee_state:
+      open: "ouvert"
+      closed: "fermé"
+      not_found: "introuvable"
+      unknown: "inconnu"
     request_status:
       draft: "Brouillon"
       submitted: "Soumise"
