@@ -81,6 +81,10 @@ class Editor < ApplicationRecord
     Organization.find_by(siret:) if siret.present?
   end
 
+  def name_with_siret
+    siret.present? ? "#{name} (SIRET #{siret})" : name
+  end
+
   def serves_api?(api)
     apis.include?(api.to_s)
   end
