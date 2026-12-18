@@ -8,7 +8,61 @@ RSpec.describe Admin::EditorDelegationCampaigns::Import, type: :organizer do
   let(:other_siret) { '13002526500013' }
   let(:rows) { [{ 'siret' => siret, 'contact_email' => 'Directrice@Creche.fr', 'delegue_protection_donnees_email' => 'dpo@creche.fr' }] }
 
-  before { stub_datapass_referential }
+  before do
+    stub_datapass_referential
+    stub_insee_sirene_open_etablissements
+  end
+
+  context 'when INSEE says an establishment of the file is closed or does not know it' do
+    let(:unknown_siret) { '21310555400017' }
+    let(:rows) do
+      [
+        { 'siret' => siret, 'contact_email' => 'directrice@creche.fr' },
+        { 'siret' => other_siret, 'contact_email' => 'directrice@creche.fr' },
+        { 'siret' => unknown_siret, 'contact_email' => 'directrice@creche.fr' }
+      ]
+    end
+
+    before do
+      stub_insee_sirene_closed_etablissement(other_siret, closed_on: '2025-03-31')
+      stub_insee_sirene_etablissement(unknown_siret, status: 404, payload: insee_sirene_api_not_found_payload)
+    end
+
+    it 'creates no request for them, and names them in the report' do
+      expect(result).to be_success
+
+      expect(EditorDelegationRequest.pluck(:siret)).to eq([siret])
+      expect(result.analysis.rows.map { |row| [row.siret, row.status, row.reason] }).to include([other_siret, 'closed', 'closed_establishment'], [unknown_siret, 'closed', 'unknown_to_insee'])
+      expect(result.report['closed']).to contain_exactly(
+        { 'siret' => other_siret, 'name' => 'DIRECTION INTERMINISTERIELLE DU NUMERIQUE', 'closed_on' => '2025-03-31', 'reason' => 'closed_establishment', 'already_in_campaign' => false },
+        { 'siret' => unknown_siret, 'name' => nil, 'closed_on' => nil, 'reason' => 'unknown_to_insee', 'already_in_campaign' => false }
+      )
+    end
+  end
+
+  context 'when an establishment already in the campaign closed since its import' do
+    let!(:imported) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: other_siret, contact_email: 'directrice@creche.fr') }
+    let(:rows) { [{ 'siret' => other_siret, 'contact_email' => 'autre@creche.fr' }] }
+
+    before { stub_insee_sirene_closed_etablissement(other_siret, closed_on: '2025-03-31') }
+
+    it 'keeps its draft, and names it in the report among the closed ones' do
+      expect(result.report['closed']).to contain_exactly(hash_including('siret' => other_siret, 'reason' => 'closed_establishment', 'already_in_campaign' => true))
+      expect(imported.reload.contact_email).to eq('autre@creche.fr')
+    end
+  end
+
+  context 'when INSEE does not answer for an establishment of the file' do
+    let(:rows) { [{ 'siret' => siret, 'contact_email' => 'directrice@creche.fr' }, { 'siret' => other_siret, 'contact_email' => 'directrice@creche.fr' }] }
+
+    before { stub_insee_sirene_etablissement(other_siret, status: 503, payload: {}) }
+
+    it 'creates nothing, so that the job retries the whole import later' do
+      expect { result }.to raise_error(Faraday::ServerError)
+
+      expect(EditorDelegationRequest.count).to eq(0)
+    end
+  end
 
   context 'with a valid file' do
     let(:rows) do

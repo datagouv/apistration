@@ -122,6 +122,10 @@ class EditorDelegationRequest < ApplicationRecord
     active_delegations
   end
 
+  def inactive_at_insee?
+    Organization.find_by(siret:)&.inactive_at_insee? || false
+  end
+
   def absent_from_last_import?
     editor_delegation_campaign.imported? && imported_at < editor_delegation_campaign.last_imported_at
   end

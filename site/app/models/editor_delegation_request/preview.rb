@@ -36,15 +36,20 @@ class EditorDelegationRequest::Preview
   end
 
   def missing
-    @missing ||= request.missing_for_signature(campaign_data:)
+    @missing ||= inactive_at_insee? ? [] : request.missing_for_signature(campaign_data:)
   end
 
   def ready_for_signature?
-    request.status == 'draft' && missing.empty?
+    request.status == 'draft' && missing.empty? && !inactive_at_insee?
+  end
+
+  def inactive_at_insee?
+    @inactive_at_insee = request.inactive_at_insee? if @inactive_at_insee.nil?
+    @inactive_at_insee
   end
 
   def contact_metier_asked?
-    request.status == 'draft' && request.contact_metier_missing?(campaign_data:)
+    request.status == 'draft' && !inactive_at_insee? && request.contact_metier_missing?(campaign_data:)
   end
 
   def scope_label(value)

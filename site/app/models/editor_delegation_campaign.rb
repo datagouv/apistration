@@ -1,5 +1,6 @@
 class EditorDelegationCampaign < ApplicationRecord
   CADRE_JURIDIQUE_URL_KEY = 'cadre_juridique_url'.freeze
+  IMPORT_LOCK_EXPIRY = 6.hours
   SETTINGS = %w[name api datapass_form_uid cadre_juridique_url cadre_juridique_document_required technical_contact_from_editor].freeze
 
   belongs_to :editor
@@ -52,7 +53,15 @@ class EditorDelegationCampaign < ApplicationRecord
     DatapassUseCase.for_form(datapass_form_uid)&.form_uids || [datapass_form_uid]
   end
 
+  def frozen_reason
+    return 'Un import de la campagne est en cours' if importing?
+
+    'Une demande de la campagne a déjà été envoyée à DataPass' unless modifiable?
+  end
+
   def modifiable?
+    return false if importing?
+
     campaign_requests = editor_delegation_requests.joins(:authorization_request)
 
     campaign_requests.where.not(submitted_at: nil)
@@ -63,6 +72,32 @@ class EditorDelegationCampaign < ApplicationRecord
 
   def imported?
     last_imported_at.present?
+  end
+
+  def start_import!
+    with_lock do
+      next false if importing?
+
+      self.import_started_at = Time.current.floor(6)
+      save!(validate: false)
+    end
+  end
+
+  def import_token
+    import_started_at&.iso8601(6)
+  end
+
+  def importing?
+    import_started_at.present? && import_started_at > IMPORT_LOCK_EXPIRY.ago
+  end
+
+  def finish_import!(report, import_token:)
+    with_lock do
+      next unless self.import_token == import_token
+
+      assign_attributes(import_started_at: nil, last_import_report: report.merge('finished_at' => Time.current.iso8601))
+      save!(validate: false)
+    end
   end
 
   private

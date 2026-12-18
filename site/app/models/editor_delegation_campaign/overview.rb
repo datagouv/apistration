@@ -1,5 +1,13 @@
 class EditorDelegationCampaign::Overview
-  Row = Data.define(:request, :missing, :contact_metier_asked, :absent_from_last_import)
+  Row = Data.define(:request, :organization, :missing, :contact_metier_asked, :absent_from_last_import) do
+    def insee_state
+      organization&.insee_state || 'unknown'
+    end
+
+    def closed_at_insee?
+      organization&.inactive_at_insee? || false
+    end
+  end
 
   PER_PAGE = 50
 
@@ -9,12 +17,7 @@ class EditorDelegationCampaign::Overview
 
   def rows
     @rows ||= @campaign.editor_delegation_requests.includes(:authorization_request).with_attached_cadre_juridique_documents.order(:siret).map do |request|
-      Row.new(
-        request:,
-        missing: request.missing_for_signature(campaign_data:),
-        contact_metier_asked: request.status == 'draft' && request.contact_metier_missing?(campaign_data:),
-        absent_from_last_import: request.absent_from_last_import?
-      )
+      row(request, organizations[request.siret])
     end
   end
 
@@ -37,7 +40,11 @@ class EditorDelegationCampaign::Overview
   end
 
   def ready_count
-    rows.count { |row| row.request.status == 'draft' && row.missing.empty? }
+    rows.count { |row| row.request.status == 'draft' && row.missing.empty? && !row.closed_at_insee? }
+  end
+
+  def closed_at_insee_count
+    rows.count(&:closed_at_insee?)
   end
 
   def submitted_count
@@ -45,6 +52,22 @@ class EditorDelegationCampaign::Overview
   end
 
   private
+
+  def row(request, organization)
+    inactive_at_insee = organization&.inactive_at_insee? || false
+
+    Row.new(
+      request:,
+      organization:,
+      missing: inactive_at_insee ? [] : request.missing_for_signature(campaign_data:),
+      contact_metier_asked: !inactive_at_insee && request.status == 'draft' && request.contact_metier_missing?(campaign_data:),
+      absent_from_last_import: request.absent_from_last_import?
+    )
+  end
+
+  def organizations
+    @organizations ||= Organization.where(siret: @campaign.editor_delegation_requests.select(:siret)).index_by(&:siret)
+  end
 
   def campaign_data
     @campaign_data ||= @campaign.datapass_data

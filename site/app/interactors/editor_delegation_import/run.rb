@@ -10,7 +10,7 @@ class EditorDelegationImport::Run < ApplicationInteractor
   private
 
   def analyse
-    context.analysis = EditorDelegationImport::Analysis.new(campaign, context.rows)
+    context.analysis = EditorDelegationImport::Analysis.new(campaign, context.rows, verified: true)
     context.fail!(message: analysis.error) if analysis.error
   end
 

@@ -3,6 +3,9 @@ fr:
     editor_delegation_campaign_csv:
       headers:
         siret: siret
+        nom: nom
+        adresse: adresse
+        etat_insee: etat_insee
         contact_email: contact_email
         statut: statut
         absent_du_dernier_import: absent_du_dernier_import

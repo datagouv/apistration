@@ -61,6 +61,8 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       CSV
     end
 
+    before { stub_insee_sirene_open_etablissements }
+
     def upload(content)
       file = Tempfile.new(%w[etablissements .csv])
       file.write(content)
@@ -86,7 +88,11 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       click_on 'Confirmer l’import'
 
-      expect(page).to have_text('Import terminé : 2 créées')
+      expect(page).to have_text('Import lancé')
+      perform_enqueued_jobs(only: EditorDelegationImportJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-report', text: "2 créées, 0 mises à jour, 0 habilitations existantes, 0 fermés ou introuvables à l'INSEE, 2 lignes écartées")
       expect(editor.editor_delegations.active.count).to eq(2)
       expect(campaign.editor_delegation_requests.pluck(:siret)).to contain_exactly('21750001600019', '13002526500013')
 
@@ -98,6 +104,47 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         expect(page).to have_css('.fr-badge', text: /DPO pris à la CNIL/i)
       end
       expect(campaign.editor_delegation_requests.find_by!(siret: '21750001600019').delegue_protection_donnees_email).to eq('dpo@creche.fr')
+    end
+
+    it 'shows a running import, then its report once the job finished, without a reload by the admin', :js do
+      campaign.start_import!
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-running', text: 'Import en cours')
+      expect(page).to have_no_link('Modifier la campagne')
+      expect(page).to have_no_button('Voir l’aperçu')
+
+      campaign.finish_import!({ 'created' => 3, 'updated' => 0, 'existing_authorization' => 0, 'discarded' => 0, 'failed' => [] }, import_token: campaign.import_token)
+
+      expect(page).to have_css('#import-report', text: '3 créées', wait: 10)
+      expect(page).to have_no_css('#import-running')
+    end
+
+    it 'refuses a second import while one is running' do
+      upload(csv)
+      campaign.start_import!
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_text('Un import est déjà en cours pour cette campagne')
+      expect(enqueued_jobs.count { |job| job['job_class'] == 'EditorDelegationImportJob' }).to eq(0)
+    end
+
+    it 'skips an establishment closed at INSEE: flagged at the preview when already known, named in the report, never created' do
+      create(:organization, siret: '13002526500013', insee_payload: insee_sirene_fixture_payload('13002526500013').deep_merge('etablissement' => { 'periodesEtablissement' => [{ 'etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31' }] }))
+      stub_insee_sirene_closed_etablissement('13002526500013', closed_on: '2025-03-31')
+      upload(csv)
+
+      expect(page).to have_css('#import-summary', text: "Fermé ou introuvable à l'INSEE : 1")
+      expect(page).to have_css('#import-insee-check', text: "Fermés ou introuvables selon les dernières données INSEE connues, revérifiés à l'import : 13002526500013")
+
+      click_on 'Confirmer l’import'
+      perform_enqueued_jobs(only: EditorDelegationImportJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-report', text: "1 créée, 0 mises à jour, 0 habilitations existantes, 1 fermé ou introuvable à l'INSEE")
+      expect(page).to have_css('#import-report-closed li', exact_text: '13002526500013 DIRECTION INTERMINISTERIELLE DU NUMERIQUE, fermé le 31/03/2025')
+      expect(campaign.editor_delegation_requests.pluck(:siret)).to eq(['21750001600019'])
     end
 
     it 'refuses a file with an unknown column at the preview' do
@@ -159,7 +206,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
     before do
       create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr')
-      with_document = create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data)
+      with_document = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: complete_data)
       with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: 'convention.pdf', content_type: 'application/pdf')
       create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data)
       submitted = create(:editor_delegation_request, editor_delegation_campaign: campaign, imported_data: complete_data, submitted_at: Time.zone.now)
@@ -170,6 +217,20 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       visit admin_editor_path(editor)
 
       expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(campaign)}", text: '3 établissements, prêts à soumettre : 1, soumis : 1')
+    end
+
+    it 'leaves out of the ready ones a draft lacking nothing whose establishment INSEE says is closed' do
+      closed_payload = insee_sirene_fixture_payload('21750001600019').deep_merge('etablissement' => { 'periodesEtablissement' => [{ 'etatAdministratifEtablissement' => 'F' }] })
+      Organization.find_or_create_by!(siret: '21750001600019').update!(insee_payload: closed_payload)
+
+      visit admin_editor_path(editor)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(campaign)}", text: '3 établissements, prêts à soumettre : 0, soumis : 1')
+
+      visit admin_editor_delegation_campaign_request_path(editor, campaign, EditorDelegationRequest.find_by!(siret: '21750001600019'))
+
+      expect(page).to have_css('.fr-badge', text: "Fermé ou introuvable à l'INSEE")
+      expect(page).to have_no_text('Prête pour la signature')
     end
 
     it 'still lists a campaign whose DataPass form cannot be found, without counting the ready ones' do
@@ -207,6 +268,33 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
         expect(page).to have_no_text('DPO')
         expect(page).to have_no_text('contact métier')
       end
+    end
+
+    it 'names each establishment from INSEE, and flags a closed one' do
+      Organization.find_or_create_by!(siret: '21750001600019').update!(insee_payload: insee_sirene_fixture_payload('21750001600019'))
+      closed_payload = insee_sirene_fixture_payload('13002526500013').deep_merge('etablissement' => { 'periodesEtablissement' => [{ 'etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31' }] })
+      Organization.find_or_create_by!(siret: '13002526500013').update!(insee_payload: closed_payload)
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      within("##{ActionView::RecordIdentifier.dom_id(with_document)}") do
+        expect(page).to have_text('MAIRIE')
+        expect(page).to have_text('75004 PARIS')
+        expect(page).to have_no_css('.fr-badge', text: 'Fermé')
+      end
+      within("##{ActionView::RecordIdentifier.dom_id(without_document)}") do
+        expect(page).to have_text('DIRECTION INTERMINISTERIELLE DU NUMERIQUE')
+        expect(page).to have_css('.fr-badge', text: 'Fermé le 31/03/2025')
+      end
+      within("##{ActionView::RecordIdentifier.dom_id(without_document)}") do
+        expect(page).to have_no_text('Cadre juridique document')
+      end
+      expect(page).to have_css('#establishments-closed', text: '1 établissement fermé ou introuvable à l\'INSEE : exclus des « prêts à soumettre »')
+
+      visit admin_editor_delegation_campaign_request_path(editor, campaign, without_document)
+
+      expect(page).to have_css('.fr-badge', text: "Fermé ou introuvable à l'INSEE")
+      expect(page).to have_no_css('#request-preview-missing')
     end
 
     it 'shows an establishment whose own DataPass habilitation replaced the draft, without what the signature would lack' do
@@ -298,6 +386,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page.body).to start_with(CsvFormatter::BOM)
       lines = CSV.parse(page.body.delete_prefix(CsvFormatter::BOM), col_sep: ';', headers: true)
       expect(lines.find { |line| line['siret'] == '13002526500013' }.to_h).to include(
+        'etat_insee' => 'inconnu',
         'contact_email' => 'directrice@creche.fr',
         'statut' => 'brouillon',
         'absent_du_dernier_import' => 'oui',

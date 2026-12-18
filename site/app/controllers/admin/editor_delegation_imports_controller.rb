@@ -13,16 +13,27 @@ class Admin::EditorDelegationImportsController < AdminController
     redirect_with_error(t('editor_delegation_import.errors.unreadable', message: e.message))
   end
 
+  def show
+    render partial: 'admin/editor_delegation_campaigns/import_status', locals: { campaign: @campaign }
+  end
+
   def create
     blob = ActiveStorage::Blob.find_signed!(params.expect(:signed_file_id))
-    result = Admin::EditorDelegationCampaigns::Import.call(editor_delegation_campaign: @campaign, rows: EditorDelegationImport::CsvFile.parse(blob.download), admin: true_user, namespace:)
-    blob.purge_later
+    return redirect_with_error('Un import est déjà en cours pour cette campagne') unless start_import(blob)
 
-    result.success? ? success_message(title: import_report(result)) : error_message(title: result.message)
+    success_message(title: 'Import lancé', description: 'Le rapport s’affiche sur cette page à la fin de l’import.')
     redirect_to admin_editor_delegation_campaign_path(@editor, @campaign)
   end
 
   private
+
+  def start_import(blob)
+    EditorDelegationCampaign.transaction do
+      next false unless @campaign.start_import!
+
+      EditorDelegationImportJob.perform_later(@campaign.id, blob.id, true_user.id, namespace, @campaign.import_token) || raise(ActiveRecord::Rollback)
+    end
+  end
 
   def store(file)
     ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv')
@@ -37,11 +48,5 @@ class Admin::EditorDelegationImportsController < AdminController
   def redirect_with_error(message)
     error_message(title: message)
     redirect_to admin_editor_delegation_campaign_path(@editor, @campaign)
-  end
-
-  def import_report(result)
-    counts = result.analysis.counts
-    report = "Import terminé : #{result.created.size} créées, #{counts['update']} mises à jour, #{counts['existing_authorization']} habilitations existantes, #{counts['rejected'] + counts['duplicate']} lignes écartées"
-    result.failures.any? ? "#{report}, #{result.failures.size} en échec (#{result.failures.map(&:first).join(', ')})" : report
   end
 end

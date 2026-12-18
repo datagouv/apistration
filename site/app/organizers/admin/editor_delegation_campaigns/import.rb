@@ -4,7 +4,8 @@ class Admin::EditorDelegationCampaigns::Import < ApplicationOrganizer
     context.admin_entity_key = :editor_delegation_campaign
   end
 
-  organize EditorDelegationImport::Run,
+  organize EditorDelegationImport::VerifyEstablishments,
+    EditorDelegationImport::Run,
     EditorDelegationImport::PrefillDataProtectionOfficers,
     EditorDelegationImport::CaptureReport,
     Admin::TrackActivity

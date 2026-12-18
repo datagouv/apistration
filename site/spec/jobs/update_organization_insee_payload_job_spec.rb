@@ -99,4 +99,17 @@ RSpec.describe UpdateOrganizationINSEEPayloadJob do
       end
     end
   end
+
+  context 'when INSEE does not know the SIRET' do
+    let(:organization) { create(:organization, siret: '21750001600019', insee_payload: { 'etablissement' => { 'siret' => '21750001600019' } }, last_insee_payload_updated_at: 42.days.ago) }
+
+    before { stub_insee_sirene_etablissement(organization.siret, status: 404, payload: insee_sirene_api_not_found_payload) }
+
+    it 'remembers it, keeping the last payload other features read' do
+      described_class.perform_now(organization.id)
+
+      expect(organization.reload).to have_attributes(insee_not_found: true, insee_payload: { 'etablissement' => { 'siret' => '21750001600019' } })
+      expect(organization.last_insee_payload_updated_at).to be_within(1.second).of(Time.current)
+    end
+  end
 end

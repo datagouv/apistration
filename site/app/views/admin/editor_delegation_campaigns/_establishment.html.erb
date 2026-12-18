@@ -1,0 +1,16 @@
+<% organization = row.organization %>
+<% if organization&.display_name %>
+  <strong><%= organization.display_name %></strong><br>
+<% end %>
+<% if organization&.address %>
+  <span class="fr-text--xs fr-text-mention--grey"><%= organization.address %></span><br>
+<% end %>
+<code><%= row.request.siret %></code>
+<% case row.insee_state %>
+<% when 'closed' %>
+  <p class="fr-badge fr-badge--sm fr-badge--error fr-badge--no-icon fr-mt-1v"><%= ['Fermé', organization.insee_closed_on && "le #{l(organization.insee_closed_on, format: '%d/%m/%Y')}"].compact.join(' ') %></p>
+<% when 'not_found' %>
+  <p class="fr-badge fr-badge--sm fr-badge--error fr-badge--no-icon fr-mt-1v">Introuvable à l'INSEE</p>
+<% when 'unknown' %>
+  <p class="fr-badge fr-badge--sm fr-badge--no-icon fr-mt-1v">Données INSEE indisponibles</p>
+<% end %>
