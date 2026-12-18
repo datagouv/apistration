@@ -1,3 +1,5 @@
+require 'aws-sdk-s3'
+
 RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
   let(:admin) { create(:user, :admin) }
   let(:editor) { create(:editor, name: 'Crèches & Co', apis: %w[particulier]) }
@@ -107,6 +109,44 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_no_button('Confirmer l’import')
       expect(ActiveStorage::Blob.count).to eq(0)
     end
+
+    it 'stays on the campaign page with an error and reports it when no storage service is configured at the preview' do
+      allow(Sentry).to receive(:capture_exception)
+      allow(ActiveStorage::Blob).to receive(:service).and_return(nil)
+
+      upload(csv)
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(page).to have_no_button('Confirmer l’import')
+      expect(Sentry).to have_received(:capture_exception).with(an_instance_of(StorageUnavailable).and(having_attributes(cause: an_instance_of(ActiveRecord::RecordInvalid))))
+    end
+
+    it 'stays on the campaign page with an error, without importing, when the storage fails to read the file back at the confirmation' do
+      allow(Sentry).to receive(:capture_exception)
+      stub_cnil_data_protection_officers([])
+      upload(csv)
+      allow(ActiveStorage::Blob.service).to receive(:download).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNREFUSED.new))
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(EditorDelegationRequest.count).to eq(0)
+      expect(Sentry).to have_received(:capture_exception).with(having_attributes(cause: an_instance_of(Seahorse::Client::NetworkingError)))
+    end
+
+    it 'asks to preview the file again, without importing, when the preview was already purged at the confirmation' do
+      stub_cnil_data_protection_officers([])
+      upload(csv)
+      ActiveStorage::Blob.find_each(&:purge)
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'L\'aperçu a expiré')
+      expect(EditorDelegationRequest.count).to eq(0)
+    end
   end
 
   describe 'documents' do
@@ -121,6 +161,36 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
       expect(page).to have_css('#documents-unknown-siret', text: '13002526500013.pdf')
+    end
+
+    it 'replaces a convention deposited again under the same name' do
+      replaced = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013')
+      replaced.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4 previous'), filename: '13002526500013.pdf', content_type: 'application/pdf')
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', Rails.root.join('spec/fixtures/files/13002526500013.pdf')
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 1')
+      expect(replaced.reload.cadre_juridique_documents.sole.download).to eq(Rails.root.join('spec/fixtures/files/13002526500013.pdf').binread)
+    end
+
+    it 'stops at the first file the storage fails to save, keeps the convention it was to replace and reports the files left unsaved' do
+      replaced = create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013')
+      replaced.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4 previous'), filename: '13002526500013.pdf', content_type: 'application/pdf')
+      allow(Sentry).to receive(:capture_exception)
+      allow(ActiveStorage::Blob.service).to receive(:upload).and_raise(Aws::S3::Errors::ServiceUnavailable.new(nil, 'Service Unavailable'))
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      attach_file 'Fichiers PDF ou zip', [Rails.root.join('spec/fixtures/files/13002526500013.pdf'), Rails.root.join('spec/fixtures/files/21750001600019.pdf')]
+      click_on 'Déposer'
+
+      expect(page).to have_css('#documents-storage-unavailable', text: 'Le stockage des fichiers est indisponible')
+      expect(page).to have_css('#documents-storage-failed', text: 'Fichiers non enregistrés, stockage indisponible : 2')
+      expect(page).to have_css('#documents-attached', text: 'Fichiers rattachés : 0')
+      expect(replaced.reload.cadre_juridique_documents.sole.download).to eq('%PDF-1.4 previous')
+      expect(Sentry).to have_received(:capture_exception).once.with(having_attributes(cause: an_instance_of(Aws::S3::Errors::ServiceUnavailable)))
+      expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_documents_attached')
     end
   end
 
@@ -273,6 +343,18 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       click_on '21750001600019.pdf'
 
       expect(page.body).to eq('%PDF-1.4')
+    end
+
+    it 'stays on the campaign page with an error when the storage fails to serve an attached document' do
+      allow(Sentry).to receive(:capture_exception)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      allow(ActiveStorage::Blob.service).to receive(:download).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNREFUSED.new))
+
+      click_on '21750001600019.pdf'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(Sentry).to have_received(:capture_exception)
     end
   end
 
