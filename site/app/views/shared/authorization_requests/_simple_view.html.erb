@@ -27,6 +27,11 @@
       <div class="fr-alert fr-alert--info fr-alert--sm">
         <p><%= t("shared.authorization_requests.token_manager.creation_closed.#{authorization_request.status}", default: t('shared.authorization_requests.token_manager.creation_closed.default')) %></p>
       </div>
+    <% elsif expired_token %>
+      <%= render('shared/authorization_requests/expired_token_alert', token: expired_token, id: :simple_expired_token_alert, extend_link_id: dom_id(expired_token, :simple_extend)) %>
+      <% if policy(authorization_request).create_token? %>
+        <p class="fr-text--sm"><%= t('.expired.create_instead') %> <%= link_to t('.expired.create'), new_authorization_request_token_path(authorization_request_id: authorization_request.id), id: :simple_create, class: 'fr-link fr-link--sm', aria: { controls: 'main-modal' }, data: { fr_opened: false, turbo_frame: 'main-modal-content', turbo_prefetch: false } %></p>
+      <% end %>
     <% else %>
       <p><%= t('.none') %></p>
       <% if policy(authorization_request).create_token? %>

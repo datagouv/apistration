@@ -1,4 +1,5 @@
 <% active_tokens, inactive_tokens = tokens.partition(&:active?) %>
+<% inactive_tokens -= [expired_token] %>
 <section id="authorization_request_tokens" class="fr-mb-6w" aria-labelledby="authorization_request_tokens_title">
   <% can_create = authorization_request.eligible_for_token_creation? && !authorization_request.active_tokens_limit_reached? && policy(authorization_request).create_token? %>
   <div class="token-manager__header fr-mb-3w">
@@ -19,13 +20,16 @@
     <div id="active_tokens_limit_reached" class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
       <p><%= t('.limit_reached', max: AuthorizationRequest::MAX_ACTIVE_TOKENS) %></p>
     </div>
+  <% elsif expired_token %>
+    <%= render('shared/authorization_requests/expired_token_alert', token: expired_token, id: :expired_token_alert, extend_link_id: nil) %>
   <% elsif active_tokens.empty? %>
     <p id="habilitation_no_token"><%= t('.none') %></p>
   <% end %>
 
-  <% if active_tokens.any? %>
+  <% card_tokens = active_tokens + [expired_token].compact %>
+  <% if card_tokens.any? %>
     <div class="fr-grid-row fr-grid-row--gutters">
-      <% active_tokens.each do |token| %>
+      <% card_tokens.each do |token| %>
         <%= render 'shared/authorization_requests/token_card', token: %>
       <% end %>
     </div>

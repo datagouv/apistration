@@ -14,7 +14,8 @@ class Token::TrackProlongation < ApplicationOrganizer
     {
       source: context.token_prolongation_source,
       datapass_id: token.authorization_request.external_id,
-      expires_at: Time.zone.at(token.exp)
+      expires_at: Time.zone.at(token.exp),
+      previous_expires_at: context.previous_expires_at
     }
   end
 end

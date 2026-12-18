@@ -26,17 +26,21 @@
         </div>
       </div>
       <div class="fr-card__footer">
-        <%= render 'shared/tokens/reveal_token_button', token:, extra_classes: 'fr-btn--sm fr-mb-2w', name_for_screen_readers: true %>
+        <% if token.active? %>
+          <%= render 'shared/tokens/reveal_token_button', token:, extra_classes: 'fr-btn--sm fr-mb-2w', name_for_screen_readers: true %>
+        <% end %>
         <ul class="fr-btns-group fr-btns-group--sm fr-btns-group--inline fr-btns-group--icon-left">
-          <li>
-            <%= link_to safe_join([t('shared.authorization_requests.token_card.transfer'), tag.span(" « #{token.name} »", class: 'fr-sr-only')]),
-              token_transfer_path(id: token.id),
-              class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-icon-send-plane-line',
-              aria: { controls: 'main-modal' },
-              data: { fr_opened: false, turbo_frame: 'main-modal-content' } %>
-          </li>
+          <% if policy(token.object).transfer? %>
+            <li>
+              <%= link_to safe_join([t('shared.authorization_requests.token_card.transfer'), tag.span(" « #{token.name} »", class: 'fr-sr-only')]),
+                token_transfer_path(id: token.id),
+                class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-icon-send-plane-line',
+                aria: { controls: 'main-modal' },
+                data: { fr_opened: false, turbo_frame: 'main-modal-content' } %>
+            </li>
+          <% end %>
           <% if policy(token.object).extend? %>
-            <%= render 'shared/authorization_requests/token_modal_link', token:, action: :extension %>
+            <%= render('shared/authorization_requests/token_modal_link', token:, action: :extension, style: token.expired? ? :expired_extension : :extension) %>
           <% end %>
           <li>
             <%= link_to safe_join([t('shared.authorization_requests.token_card.stats'), tag.span(" « #{token.name} »", class: 'fr-sr-only')]),

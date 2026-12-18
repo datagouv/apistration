@@ -38,6 +38,36 @@ RSpec.shared_examples 'a token mailer' do |api_name, prolong_path_method|
     end
   end
 
+  describe '#expiration_notice once the token has expired' do
+    subject(:text) { described_class.with(token:, days: 0).expiration_notice.text_part.decoded }
+
+    before do
+      authorization_request.update!(status: 'validated', validated_at: 1.month.ago)
+      authorization_request.tokens.where.not(id: token.id).destroy_all
+    end
+
+    it 'offers to extend the token when it is the last one of the demande' do
+      token.update!(exp: 1.hour.ago.to_i)
+
+      expect(text).to include('Étendez-le depuis la page de l\'habilitation')
+    end
+
+    it 'only offers to create a token while another token of the demande is active, even one whose revocation is scheduled' do
+      token.update!(exp: 1.hour.ago.to_i)
+      create(:token, authorization_request:, blacklisted_at: 10.days.from_now)
+
+      expect(text).to include('Créez un nouveau jeton')
+      expect(text).not_to include('Étendez-le')
+    end
+
+    it 'does not offer to extend the token of a refused demande, hidden from its contacts' do
+      token.update!(exp: 1.hour.ago.to_i)
+      authorization_request.update!(status: 'refused')
+
+      expect(text).not_to include('Étendez-le')
+    end
+  end
+
   describe '#magic_link' do
     subject(:mailer) { described_class.magic_link(magic_link, host) }
 

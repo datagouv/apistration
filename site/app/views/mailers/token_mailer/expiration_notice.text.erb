@@ -1,7 +1,7 @@
 Bonjour,
 
 <% if @expired -%>
-Le jeton « <%= @token.name %> » de l'habilitation DataPass n°<%= @authorization_request.external_id %> (<%= @authorization_request.intitule %>) a expiré le <%= @expiration_date %> : les appels à l'<%= api_full_name %> avec ce jeton sont refusés. Créez un nouveau jeton depuis la page de l'habilitation.
+Le jeton « <%= @token.name %> » de l'habilitation DataPass n°<%= @authorization_request.external_id %> (<%= @authorization_request.intitule %>) a expiré le <%= @expiration_date %> : les appels à l'<%= api_full_name %> avec ce jeton sont refusés. <% if token_extendable? %>Étendez-le depuis la page de l'habilitation : il garde sa valeur et fonctionnera de nouveau là où il est installé, sans rien y changer. Vous pouvez aussi créer un nouveau jeton.<% else %>Créez un nouveau jeton depuis la page de l'habilitation.<% end %>
 <% else -%>
 Le jeton « <%= @token.name %> » de l'habilitation DataPass n°<%= @authorization_request.external_id %> (<%= @authorization_request.intitule %>) expire le <%= @expiration_date %>. Après cette date, les appels à l'<%= api_full_name %> avec ce jeton seront refusés.
 

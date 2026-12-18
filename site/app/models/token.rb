@@ -5,6 +5,7 @@ class Token < ApplicationRecord
   LIFETIMES_IN_MONTHS = [3, 6, 12, 18].freeze
   NAME_MAX_LENGTH = 50
   EXTENSION_WINDOW = 90.days
+  EXPIRED_EXTENSION_LIMIT = 183.days
   EXPIRATION_NOTICE_GRACE = 7.days
 
   self.ignored_columns += %w[authorization_request_id]
@@ -113,12 +114,15 @@ class Token < ApplicationRecord
   end
 
   def extendable?
+    return authorization_request.expired_token_to_extend == self if expired?
+
     active? && !blacklisted_later? && exp <= EXTENSION_WINDOW.from_now.to_i
   end
 
   def extend_by!(lifetime_in_months)
     self.lifetime_in_months = lifetime_in_months
     self.exp = lifetime_in_months.to_i.months.from_now.to_i
+    self.scopes = authorization_request.scopes
     skip_expiration_notices_due_at_issue
     save!(context: :extension)
   end

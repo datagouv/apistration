@@ -3,7 +3,9 @@ class Token::ExtendToken < ApplicationInteractor
     token.authorization_request.with_lock do
       token.lock!
       ensure_extendable!
+      previous_expires_at = Time.zone.at(token.exp)
       extend_token!
+      context.previous_expires_at = previous_expires_at
     end
   end
 
