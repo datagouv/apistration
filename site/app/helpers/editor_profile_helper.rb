@@ -61,9 +61,9 @@ module EditorProfileHelper
     errors.map { |message| content_tag(:p, message, class: 'fr-error-text fr-fieldset__element') }
   end
 
-  def editor_profile_remove_button(path, subject, confirmation)
-    button_to path, method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary', data: { turbo_confirm: confirmation } do
-      editor_profile_action_label('Retirer', subject)
+  def editor_profile_remove_button(path, subject, confirmation, action: 'Retirer', classes: 'fr-btn--tertiary')
+    button_to path, method: :delete, class: "fr-btn fr-btn--sm #{classes}", data: { turbo_confirm: confirmation } do
+      editor_profile_action_label(action, subject)
     end
   end
 

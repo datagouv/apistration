@@ -503,4 +503,70 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(imported_delegation.reload.revoked_at).to be_nil
     end
   end
+
+  describe 'establishment deletion' do
+    let(:campaign) { create(:editor_delegation_campaign, :imported, editor:) }
+    let!(:draft) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '84095275800000') }
+    let!(:draft_delegation) { create(:editor_delegation, editor:, authorization_request: draft.authorization_request, created_via: 'editor_delegation_import') }
+    let!(:submitted) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', submitted_at: Time.zone.now) }
+    let!(:sent) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013') }
+    let!(:refused_delegations) do
+      [submitted, sent].map { |request| create(:editor_delegation, editor:, authorization_request: request.authorization_request, created_via: 'editor_delegation_import') }
+    end
+
+    before do
+      sent.authorization_request.update!(external_id: '4242')
+    end
+
+    it 'deletes a draft establishment with its draft and its delegation once the admin confirms, even when other establishments of the campaign were submitted', :js do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      dismiss_confirm(text: "Supprimer l'établissement 84095275800000 ?") do
+        within("##{dom_id(draft)}") { click_on 'Supprimer' }
+      end
+      expect(page).to have_css("##{dom_id(draft)}")
+      expect(EditorDelegationRequest.exists?(draft.id)).to be(true)
+
+      accept_confirm(text: "Supprimer l'établissement 84095275800000 ?") do
+        within("##{dom_id(draft)}") { click_on 'Supprimer' }
+      end
+
+      expect(page).to have_text('Établissement supprimé')
+      expect(page).to have_no_css("##{dom_id(draft)}")
+      expect(EditorDelegationRequest.exists?(draft.id)).to be(false)
+      expect(AuthorizationRequest.exists?(draft.authorization_request_id)).to be(false)
+      expect(EditorDelegation.exists?(draft_delegation.id)).to be(false)
+      expect(campaign.editor_delegation_requests).to contain_exactly(submitted, sent)
+    end
+
+    it 'warns the CISRT of the revoked delegation and records the admin activity' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect { within("##{dom_id(draft)}") { click_on 'Supprimer' } }.to emit_security_event('delegation.editor.revoked').with(
+        actor: { email: admin.email, role: 'admin' },
+        target: hash_including(type: 'editor_delegation', id: draft_delegation.id),
+        details: { source: 'request_deleted', editor_id: editor.id }
+      )
+
+      expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_request_deleted', admin:, entity: editor, after_attributes: {})
+      expect(AdminActivity.last.before_attributes).to eq('campaign_name' => campaign.name, 'siret' => '84095275800000', 'status' => 'draft')
+    end
+
+    it 'offers no deletion and refuses it for an establishment whose request was submitted, or sent to DataPass while still a draft' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      within("##{dom_id(submitted)}") { expect(page).to have_no_button('Supprimer') }
+      within("##{dom_id(sent)}") { expect(page).to have_no_button('Supprimer') }
+
+      [submitted, sent].each do |request|
+        expect { page.driver.submit :delete, admin_editor_delegation_campaign_request_path(editor, campaign, request), {} }.not_to emit_security_event('delegation.editor.revoked')
+
+        expect(page).to have_text('Établissement non supprimé')
+        expect(page).to have_text('La demande de cet établissement a déjà été soumise ou envoyée à DataPass')
+        expect(EditorDelegationRequest.exists?(request.id)).to be(true)
+      end
+      expect(refused_delegations.map { |delegation| delegation.reload.revoked_at }).to all(be_nil)
+      expect(AdminActivity.where(name: 'editor_delegation_request_deleted')).to be_empty
+    end
+  end
 end

@@ -22,6 +22,7 @@ class AdminActivity < ApplicationRecord
     editor_delegation_campaign_imported
     editor_delegation_campaign_documents_attached
     editor_delegation_campaign_deleted
+    editor_delegation_request_deleted
     authorization_request_security_settings_updated
   ].freeze
 
