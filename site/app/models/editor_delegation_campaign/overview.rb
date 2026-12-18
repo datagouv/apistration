@@ -8,7 +8,7 @@ class EditorDelegationCampaign::Overview
   end
 
   def rows
-    @rows ||= @campaign.editor_delegation_requests.with_attached_cadre_juridique_documents.order(:siret).map do |request|
+    @rows ||= @campaign.editor_delegation_requests.includes(:authorization_request).with_attached_cadre_juridique_documents.order(:siret).map do |request|
       Row.new(
         request:,
         missing: request.missing_for_signature(campaign_data:),

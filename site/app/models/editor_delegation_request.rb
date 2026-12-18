@@ -111,6 +111,17 @@ class EditorDelegationRequest < ApplicationRecord
     editor_delegation_campaign.cadre_juridique_document_required && cadre_juridique_documents.none?
   end
 
+  def deletable?
+    !submitted? && authorization_request.external_id.nil? && authorization_request.status == 'draft'
+  end
+
+  def destroy_with_authorization_request!
+    active_delegations = authorization_request.editor_delegations.reject(&:revoked_at)
+    destroy!
+    authorization_request.reload.destroy!
+    active_delegations
+  end
+
   def absent_from_last_import?
     editor_delegation_campaign.imported? && imported_at < editor_delegation_campaign.last_imported_at
   end

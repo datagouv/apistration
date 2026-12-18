@@ -21,6 +21,19 @@ module EditorDelegationCampaignsHelper
     campaign.datapass_data.to_yaml.delete_prefix("---\n")
   end
 
+  def editor_delegation_request_delete_button(editor, campaign, row)
+    siret = row.request.siret
+    emphasis = row.absent_from_last_import ? 'fr-btn--secondary' : 'fr-btn--tertiary-no-outline'
+
+    editor_profile_remove_button(
+      admin_editor_delegation_campaign_request_path(editor, campaign, row.request),
+      "l'établissement #{siret}",
+      "Supprimer l'établissement #{siret} ? Sa demande en brouillon, ses documents et la délégation à l'éditeur disparaissent. Irréversible.",
+      action: 'Supprimer',
+      classes: "#{emphasis} fr-icon-delete-line fr-btn--icon-left fr-mt-1v"
+    )
+  end
+
   def editor_delegation_campaign_api_options(editor)
     editor.apis.map { |api| ["API #{api.capitalize}", api] }
   end
