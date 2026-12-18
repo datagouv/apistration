@@ -18,8 +18,10 @@ class EditorDelegationCampaign::Overview
     end
   end
 
-  def page(number)
-    Kaminari.paginate_array(rows).page(number).per(PER_PAGE)
+  def page(number, filter)
+    kept_rows = Kaminari.paginate_array(rows.select { |row| filter.keeps?(row) })
+    requested = kept_rows.page(number).per(PER_PAGE)
+    requested.out_of_range? ? kept_rows.page(requested.total_pages).per(PER_PAGE) : requested
   end
 
   def missing_counts
