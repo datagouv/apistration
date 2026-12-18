@@ -27,10 +27,6 @@ payload: |-
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "19 AV DU CLOS DU CENS 44300 NANTES",
           "complement": null,
@@ -45,12 +41,25 @@ payload: |-
         "association_etrangere": false,
         "adresse_siege_etranger": null,
         "courriel": "contact@association-exemple.fr",
-        "telephone": "+33102030405"
+        "telephone": "+33102030405",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "44",
         "libelle": "Loire-Atlantique"
       },
+      "etablissements": [
+        {
+          "nom": "Antenne de Saint-Nazaire",
+          "date_ouverture": "2012-09-01",
+          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
+          "siret": null
+        }
+      ],
       "activites": {
         "objet": "Regrouper toutes associations et personnes qui souhaitent developper la randonnee pedestre dans le departement.",
         "objet_social1": {
@@ -69,15 +78,6 @@ payload: |-
         }
       ],
       "periodes_grande_capacite_juridique": [],
-      "filiation": [],
-      "union": {
-        "type": "Fédération",
-        "date_entree": "2015-01-01",
-        "associations_membres": [
-          "W442001748",
-          "W442001749"
-        ]
-      },
       "dirigeants": [
         {
           "nom": "DUPONT",
@@ -139,14 +139,14 @@ payload: |-
           }
         ]
       },
-      "etablissements": [
-        {
-          "nom": "Antenne de Saint-Nazaire",
-          "date_ouverture": "2012-09-01",
-          "adresse_complete": "5 Rue Exemple 44600 Saint-Nazaire",
-          "siret": null
-        }
-      ],
+      "union": {
+        "type": "Fédération",
+        "date_entree": "2015-01-01",
+        "associations_membres": [
+          "W442001748",
+          "W442001749"
+        ]
+      },
       "situation_financiere": {
         "annees_subventions_publiques": [
           2023,

@@ -69,7 +69,7 @@ fiche:
         - **les comptes** (subventions publiques, marchés publics et lutte contre la fraude) : comptes annuels, périodes d'autorisation d'appel à la générosité du public, personnes morales liées, comptes à télécharger ;
         - **les données de contrôle** (lutte contre la fraude) : détail des libéralités reçues, biens immobiliers, appels à la générosité du public, financements étrangers, activités internationales, procès-verbaux et listes des dirigeants, des établissements et des biens immobiliers déposées avant les démarches en ligne.
 
-        Cette API sert l'état courant de l'association, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail de chaque démarche déposée (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers) : son statut d'instruction, ses dates de dépôt et de décision, et sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE) avec sa date, son numéro de parution et son numéro d'annonce.
+        **Cette API sert l'état courant de l'association**, tel qu'il résulte de ses démarches : par exemple sa date de création ou de dissolution. Le détail et l'historique de chaque démarche déposée par l'association (création, modification statutaire, dissolution) est servi par l'[API Journal des démarches des associations](/catalogue/siaf/associations_dossiers).
     opening: protected
     parameters: &siaf_associations_parameters
       - Numéro de SIREN ou de SIRET de l'association, ou son identifiant RNA
@@ -214,11 +214,15 @@ fiche:
           </p>
         </div>
 
-        Cette API délivre le **journal des démarches** déposées par une association au **répertoire national des associations (RNA)** :
+        Cette API délivre le **journal des démarches** d'une association inscrite au **répertoire national des associations (RNA)** : la liste des dossiers qu'elle a déposés.
 
-        - **le type et l'intitulé** de chaque démarche : création, modification statutaire, dissolution ;
+        Une **démarche** est une procédure administrative proposée aux associations, par exemple la « Modification d'une association loi 1901 ». Un **dossier** est le dépôt, par une association, d'une demande au titre de cette démarche : il a son propre statut d'instruction, ses dates et sa publication. Une association qui modifie deux fois ses statuts a deux dossiers pour la même démarche.
+
+        Pour chaque dossier, l'API délivre :
+
+        - **son type et sa démarche** : création, modification statutaire, dissolution, et l'intitulé de la démarche ;
         - **son instruction** : statut, dates de dépôt et de décision ;
-        - **sa publication au Journal officiel des associations et fondations d'entreprise (JOAFE)** : date, numéro de parution et numéro d'annonce.
+        - **sa publication au [Journal officiel des associations et fondations d'entreprise (JOAFE)](https://www.journal-officiel.gouv.fr/pages/associations/)** : date, numéro de parution et numéro d'annonce.
 
         Pour certains cadres juridiques spécifiques (selon les droits obtenus via l'habilitation DataPass), l'API délivre en plus la date de décision répressive (subventions publiques, marchés publics et lutte contre la fraude).
     opening: protected
@@ -228,10 +232,10 @@ fiche:
     faq:
       - q: "Où trouver la date de publication au Journal officiel de la création d'une association ?"
         a: |+
-          Dans la démarche de type `Création` du journal, sous
-          `publication_joafe.date`. Le référentiel rattache chaque publication à sa
-          démarche : la fiche de l'[API Données associations](/catalogue/siaf/associations)
-          ne la porte pas. Elle est vide pour une démarche non publiée, et peut l'être
+          Dans le dossier de type `Création` du journal, sous
+          `publication_joafe.date`. Le référentiel rattache chaque publication à son
+          dossier : la fiche de l'[API Données associations](/catalogue/siaf/associations)
+          ne la porte pas. Elle est vide pour un dossier non publié, et peut l'être
           pour les associations de Nouvelle-Calédonie, de Polynésie française et de
           Wallis-et-Futuna, publiées à leur journal officiel local.
       - q: "Pourquoi l'API n'accepte-t-elle pas de SIREN ou de SIRET ?"

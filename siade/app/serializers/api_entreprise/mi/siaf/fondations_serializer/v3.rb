@@ -1,9 +1,9 @@
 class APIEntreprise::MI::SIAF::FondationsSerializer::V3 < APIEntreprise::MI::SIAF::BaseSerializer
   attributes :identifiants,
     :identite,
+    :filiation,
     :service_instructeur,
     :activites,
-    :filiation,
     :dirigeants
 
   attribute :beneficiaires_effectifs, if: -> { scope?(:fondations_mi_siaf_beneficiaires_effectifs) }

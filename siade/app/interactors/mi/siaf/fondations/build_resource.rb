@@ -38,9 +38,9 @@ class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
     {
       identifiants:,
       identite:,
+      filiation:,
       service_instructeur:,
       activites:,
-      filiation:,
       dirigeants:,
       beneficiaires_effectifs:,
       situation_financiere:,
@@ -65,10 +65,10 @@ class MI::SIAF::Fondations::BuildResource < MI::SIAF::BuildResource
       etat:,
       date_creation: date(fondation['creationAt']),
       duree:,
-      cloture_exercice:,
       adresse_siege:,
       courriel: fondation['email'],
-      telephone: fondation['phone']
+      telephone: fondation['phone'],
+      cloture_exercice:
     }
   end
 

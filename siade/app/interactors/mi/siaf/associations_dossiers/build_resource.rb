@@ -17,12 +17,12 @@ class MI::SIAF::AssociationsDossiers::BuildResource < MI::SIAF::BuildResource
   def dossier(record)
     {
       type: record['action'],
+      type_dissolution: nil,
       demarche: record['demarcheTitle'],
       statut: record['status'],
       date_depot: date(record['depositedAt']),
       date_decision: date(record['decisionAt']),
       publication_joafe: publication_joafe(record),
-      type_dissolution: nil,
       date_decision_administrative: nil,
       date_decision_repressive: nil
     }

@@ -23,10 +23,6 @@ payload: |-
           "determinee": false,
           "date_terme": null
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "28 Rue Saint-Dominique 75007 Paris",
           "numero_voie": "28",
@@ -37,8 +33,13 @@ payload: |-
           "pays": "France"
         },
         "courriel": "contact@fondation-exemple.fr",
-        "telephone": "+33123456789"
+        "telephone": "+33123456789",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -50,7 +51,6 @@ payload: |-
         ],
         "activite_internationale_prevue_par_statuts": false
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "DUPONT",

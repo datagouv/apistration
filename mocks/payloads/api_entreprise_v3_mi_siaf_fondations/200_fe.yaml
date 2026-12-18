@@ -23,10 +23,6 @@ payload: |-
           "determinee": true,
           "date_terme": "2029-05-14"
         },
-        "cloture_exercice": {
-          "jour": 31,
-          "mois": 12
-        },
         "adresse_siege": {
           "adresse_complete": "25 Avenue Exemple 75008 Paris",
           "numero_voie": "25",
@@ -37,8 +33,13 @@ payload: |-
           "pays": "France"
         },
         "courriel": "fondation@entreprise-exemple.fr",
-        "telephone": "+33144556677"
+        "telephone": "+33144556677",
+        "cloture_exercice": {
+          "jour": 31,
+          "mois": 12
+        }
       },
+      "filiation": [],
       "service_instructeur": {
         "code": "75",
         "libelle": "Paris"
@@ -51,7 +52,6 @@ payload: |-
         ],
         "activite_internationale_prevue_par_statuts": true
       },
-      "filiation": [],
       "dirigeants": [
         {
           "nom": "PETIT",
