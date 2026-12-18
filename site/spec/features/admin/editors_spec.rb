@@ -33,7 +33,7 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
       editor.update!(two_factor_status: 'in_progress', two_factor_deadline: Date.new(2027, 3, 31))
       visit admin_editors_path
 
-      expect(page).to have_text('En cours (échéance 31/03/2027)')
+      expect(page).to have_text('En cours de mise en place (échéance 31/03/2027)')
     end
 
     it 'tells how complete the profile of each editor is and how many démarches it declares' do
@@ -48,7 +48,7 @@ RSpec.describe 'Admin: editors', app: :api_entreprise do
 
       create(:editor_contact, editor:, role: 'technical')
       create(:editor_contact, editor:, role: 'security')
-      editor.update!(two_factor_status: 'yes', credentials_management: 'Coffre-fort de secrets')
+      editor.update!(two_factor_status: 'required', credentials_management: 'Coffre-fort de secrets')
       visit admin_editors_path
 
       expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(editor)} .fr-badge--success", text: 'Complète')

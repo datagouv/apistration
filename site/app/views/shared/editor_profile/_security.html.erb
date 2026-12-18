@@ -1,10 +1,10 @@
 <% toggle = { action: 'change->conditional-fields#toggle' } %>
 <%= form_with(model: editor, url: editor_profile_path_for(editor, section.key, admin:), method: :patch) do |f| %>
   <h2 class="fr-h4">Double authentification de vos usagers</h2>
-  <p class="fr-text--sm">Vos usagers (agents des collectivités, CCAS…) se connectent-ils à votre logiciel avec un second facteur ?</p>
+  <p class="fr-text--sm">La double authentification est-elle exigée pour vos usagers ?</p>
 
   <%= editor_profile_conditional(f, :two_factor_status) do %>
-    <%= editor_profile_choices(f, :two_factor_status, 'Double authentification', Editor::TWO_FACTOR_STATUSES.map { |status| [t(status, scope: 'editors.two_factor_statuses'), status] }, input_data: toggle) %>
+    <%= editor_profile_choices(f, :two_factor_status, 'Double authentification', Editor.two_factor_status_options, inline: false, input_data: toggle) %>
 
     <%= editor_profile_shown_when('in_progress') do %>
       <%= editor_profile_row(width: 4) do %>
@@ -12,7 +12,7 @@
       <% end %>
     <% end %>
 
-    <%= editor_profile_shown_when('yes', 'in_progress') do %>
+    <%= editor_profile_shown_when(*Editor::TWO_FACTOR_STATUSES_WITH_METHODS) do %>
       <%= editor_profile_choices(f, :two_factor_methods, 'Méthodes proposées', Editor::TWO_FACTOR_METHODS.map { |method| [t(method, scope: 'editors.two_factor_methods'), method] }, multiple: true) %>
     <% end %>
   <% end %>

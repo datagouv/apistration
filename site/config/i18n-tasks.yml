@@ -117,7 +117,7 @@ ignore_unused:
   - 'api_{entreprise,particulier}.endpoints.show.error.record_not_found'
   - 'editors.roles.*'
   - 'editors.deployment_types.*'
-  - 'editors.two_factor_{statuses,methods}.*'
+  - 'editors.two_factor_{statuses,status_hints,methods}.*'
   - 'editors.certifications.*'
   - 'editor_delegation_import.{statuses,reasons}.*'
   - 'editor_delegation_documents.outcomes.*'

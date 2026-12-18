@@ -82,4 +82,33 @@ RSpec.describe EditorProfileBackfillService do
       expect(editor.contacts).to be_empty
     end
   end
+
+  describe '#requalify_two_factor_statuses' do
+    it 'asks again the editors who answered "yes", which did not tell whether two-factor authentication is required' do
+      editor = create(:editor, two_factor_methods: %w[totp])
+      set_legacy_columns(editor, "two_factor_status = 'yes'")
+
+      service.requalify_two_factor_statuses
+
+      expect(editor.reload).to have_attributes(two_factor_status: nil, two_factor_methods: %w[totp])
+      expect(EditorProfileGaps.new(editor).for_section('security').map(&:label)).to include('la double authentification de vos usagers')
+    end
+
+    it 'keeps an editor who answered "no" as not offering two-factor authentication' do
+      editor = create(:editor)
+      set_legacy_columns(editor, "two_factor_status = 'no'")
+
+      service.requalify_two_factor_statuses
+
+      expect(editor.reload.two_factor_status).to eq('not_offered')
+    end
+
+    it 'keeps a two-factor authentication in progress with its deadline' do
+      editor = create(:editor, two_factor_status: 'in_progress', two_factor_deadline: Date.new(2027, 3, 31))
+
+      service.requalify_two_factor_statuses
+
+      expect(editor.reload).to have_attributes(two_factor_status: 'in_progress', two_factor_deadline: Date.new(2027, 3, 31))
+    end
+  end
 end

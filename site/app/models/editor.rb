@@ -2,8 +2,9 @@ class Editor < ApplicationRecord
   APIS = %w[entreprise particulier].freeze
   ROLES = %w[manages_token client_manages_token both].freeze
   DEPLOYMENT_TYPES = %w[saas on_premise both other].freeze
-  TWO_FACTOR_STATUSES = %w[yes in_progress no].freeze
-  TWO_FACTOR_METHODS = %w[totp sms email_otp hardware_key other].freeze
+  TWO_FACTOR_STATUSES = %w[required client_enforceable optional in_progress not_offered].freeze
+  TWO_FACTOR_STATUSES_WITH_METHODS = (TWO_FACTOR_STATUSES - %w[not_offered]).freeze
+  TWO_FACTOR_METHODS = %w[totp sms email_otp hardware_key sso other].freeze
   CERTIFICATIONS = %w[iso_27001 hds secnumcloud iso_9001 other].freeze
 
   self.ignored_columns += %w[form_uids contact_email contact_phone setup_instructions]
@@ -58,6 +59,12 @@ class Editor < ApplicationRecord
   def self.deployment_type_options
     [[I18n.t('editors.deployment_types.blank'), '']] +
       DEPLOYMENT_TYPES.map { |type| [I18n.t(type, scope: 'editors.deployment_types'), type] }
+  end
+
+  def self.two_factor_status_options
+    TWO_FACTOR_STATUSES.map do |status|
+      [I18n.t(status, scope: 'editors.two_factor_statuses'), status, I18n.t(status, scope: 'editors.two_factor_status_hints', default: nil)]
+    end
   end
 
   def authorization_requests(api:)

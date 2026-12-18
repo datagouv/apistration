@@ -99,10 +99,11 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
 
     it 'declares a two-factor authentication in progress, its certifications and how it handles API tokens' do
       within_tab('security') do
-        choose 'En cours'
+        choose 'En cours de mise en place'
         fill_in 'Échéance de mise en place', with: '2027-03-31'
         check 'Application TOTP'
         check 'Clé matérielle'
+        check 'SSO / ProConnect'
         fill_in 'Hébergeur', with: 'OVHcloud'
         fill_in "Pays d'hébergement", with: 'France'
         check 'ISO 27001'
@@ -114,7 +115,7 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
       expect(editor.reload).to have_attributes(
         two_factor_status: 'in_progress',
         two_factor_deadline: Date.new(2027, 3, 31),
-        two_factor_methods: %w[totp hardware_key],
+        two_factor_methods: %w[totp hardware_key sso],
         hosting_provider: 'OVHcloud',
         hosting_country: 'France',
         certifications: %w[iso_27001 secnumcloud],
@@ -122,7 +123,17 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
       )
     end
 
-    it 'keeps the selected tab in the URL and asks the deadline only for a two-factor authentication in progress', :js do
+    it 'refuses a two-factor authentication in progress without its deadline' do
+      within_tab('security') do
+        choose 'En cours de mise en place'
+        click_button 'Enregistrer'
+      end
+
+      expect(page).to have_css('.fr-input-group--error', text: 'Échéance de mise en place')
+      expect(editor.reload.two_factor_status).to be_nil
+    end
+
+    it 'keeps the selected tab in the URL, asks the deadline only for a two-factor authentication in progress and the methods only when one is offered', :js do
       find_by_id('editor-profile-contacts').click
       expect(page).to have_current_path(editor_settings_path(onglet: 'contacts'))
       find_by_id('editor-profile-security').click
@@ -130,10 +141,13 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
 
       within_tab('security') do
         expect(page).to have_no_field('Échéance de mise en place')
-        choose 'En cours', allow_label_click: true
+        choose 'En cours de mise en place', allow_label_click: true
         expect(page).to have_field('Échéance de mise en place')
-        choose 'Non', allow_label_click: true
+        choose 'Facultative', allow_label_click: true
         expect(page).to have_no_field('Échéance de mise en place')
+        expect(page).to have_text('SSO / ProConnect')
+        choose 'Non proposée', allow_label_click: true
+        expect(page).to have_no_text('SSO / ProConnect')
       end
     end
   end
@@ -150,7 +164,7 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
 
       create(:editor_contact, editor:, role: 'technical')
       create(:editor_contact, editor:, role: 'security')
-      editor.update!(two_factor_status: 'yes', credentials_management: 'Coffre-fort de secrets')
+      editor.update!(two_factor_status: 'required', credentials_management: 'Coffre-fort de secrets')
       create(:editor_use_case, editor:)
       visit editor_settings_path
 
