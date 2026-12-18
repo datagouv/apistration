@@ -14,17 +14,9 @@ class Admin::EditorDelegationCampaigns::DestroyModel < ApplicationInteractor
   end
 
   def destroy_campaign
-    delegations = requests.flat_map { |request| destroy_request(request) }
+    delegations = requests.flat_map(&:destroy_with_authorization_request!)
     campaign.destroy!
     delegations
-  end
-
-  def destroy_request(request)
-    authorization_request = request.authorization_request
-    active_delegations = authorization_request.editor_delegations.reject(&:revoked_at)
-    request.destroy!
-    authorization_request.reload.destroy!
-    active_delegations
   end
 
   def confirmed?
