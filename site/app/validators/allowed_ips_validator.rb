@@ -9,6 +9,14 @@ class AllowedIpsValidator < ActiveModel::EachValidator
     nil
   end
 
+  def self.unmapped(entry)
+    ip = parse(entry)
+    return entry unless ip&.ipv4_mapped?
+
+    native = ip.native
+    native.prefix == 32 ? native.to_s : native.cidr
+  end
+
   def validate_each(record, attribute, value)
     return if value.blank?
 

@@ -65,6 +65,16 @@ RSpec.describe AuthorizationRequestSecuritySettings do
         expect(settings).to be_valid
       end
 
+      it 'stores an IPv4-mapped IPv6 entry as its IPv4, the only form the API matches' do
+        settings = create(:authorization_request_security_settings, allowed_ips: ['::ffff:203.0.113.10'])
+        expect(settings.reload.allowed_ips).to eq(['203.0.113.10'])
+      end
+
+      it 'stores an address once when it is also given in its IPv4-mapped form' do
+        settings = create(:authorization_request_security_settings, allowed_ips: ['203.0.113.10', '::ffff:203.0.113.10'])
+        expect(settings.reload.allowed_ips).to eq(['203.0.113.10'])
+      end
+
       it 'rejects invalid IP addresses' do
         settings = build(:authorization_request_security_settings, allowed_ips: ['invalid_ip'])
         expect(settings).not_to be_valid

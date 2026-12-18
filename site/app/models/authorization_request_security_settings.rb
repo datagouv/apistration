@@ -5,6 +5,8 @@ class AuthorizationRequestSecuritySettings < ApplicationRecord
 
   MAX_RATE_LIMIT_PER_MINUTE = 2_147_483_647
 
+  normalizes :allowed_ips, with: ->(entries) { entries.map { |entry| AllowedIpsValidator.unmapped(entry) }.uniq }
+
   validates :rate_limit_per_minute, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_RATE_LIMIT_PER_MINUTE }, allow_nil: true
   validate :validate_allowed_ips_format
   validate :validate_throttle_overrides_format, if: :throttle_overrides_changed?
