@@ -192,6 +192,76 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#establishments-summary', text: 'Sans DPO : 1')
     end
 
+    it 'pages the establishments of a large campaign, still counting them all' do
+      (EditorDelegationCampaign::Overview::PER_PAGE - 1).times { |index| create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: format('1500000000%04d', index)) }
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('h2', text: "Établissements (#{EditorDelegationCampaign::Overview::PER_PAGE + 1})")
+      expect(page).to have_css('#establishments-summary', text: "Sans Cadre juridique document : #{EditorDelegationCampaign::Overview::PER_PAGE}")
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+
+      within('.fr-pagination') { click_on '2' }
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_css('#establishments-summary', text: "Sans Cadre juridique document : #{EditorDelegationCampaign::Overview::PER_PAGE}")
+
+      visit admin_editor_delegation_campaign_path(editor, campaign, page: 9)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+    end
+
+    it 'finds an establishment by SIRET, SIREN or requester email, keeping the counters of the whole campaign' do
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      fill_in 'Rechercher par SIRET, SIREN ou email du demandeur', with: "2175\u00a00001\u202f6000 19"
+      click_on 'Rechercher'
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_css('#establishments-search-results', text: '1 établissement correspond sur 2')
+      expect(page).to have_css('h2', text: 'Établissements (2)')
+      expect(page).to have_css('#establishments-summary', text: 'Sans Cadre juridique document : 1')
+
+      fill_in 'Rechercher par SIRET, SIREN ou email du demandeur', with: 'DIRECTRICE@'
+      click_on 'Rechercher'
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+
+      fill_in 'Rechercher par SIRET, SIREN ou email du demandeur', with: '999999999'
+      click_on 'Rechercher'
+
+      expect(page).to have_css('#establishments-no-match')
+
+      expect(page).to have_link('Réinitialiser', href: admin_editor_delegation_campaign_path(editor, campaign, anchor: 'establishments'))
+    end
+
+    it 'lists only the establishments the signature still lacks something for' do
+      with_document.update!(imported_data: with_document.data.merge('contact_technique_email' => 'tech@creche.fr'))
+
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+      check 'À compléter seulement'
+      click_on 'Rechercher'
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document)}")
+      expect(page).to have_no_css("##{ActionView::RecordIdentifier.dom_id(with_document)}")
+      expect(page).to have_checked_field('À compléter seulement')
+    end
+
+    it 'keeps the search while moving between pages' do
+      (EditorDelegationCampaign::Overview::PER_PAGE + 1).times { |index| create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: format('1500000000%04d', index)) }
+
+      visit admin_editor_delegation_campaign_path(editor, campaign, recherche: '150000000')
+      within('.fr-pagination') { click_on '2' }
+
+      expect(page).to have_css('#establishments-search-results', text: "#{EditorDelegationCampaign::Overview::PER_PAGE + 1} établissements correspondent")
+      expect(page).to have_field('Rechercher par SIRET, SIREN ou email du demandeur', with: '150000000')
+      expect(page).to have_css('tbody tr', count: 1)
+    end
+
     it 'exports the establishments to follow up with the editor' do
       visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
 

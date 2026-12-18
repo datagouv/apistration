@@ -1,0 +1,23 @@
+<%= form_with url: admin_editor_delegation_campaign_path(editor, campaign, anchor: 'establishments'), method: :get, data: { turbo: false }, id: 'establishments-search', class: 'fr-mb-2w' do |f| %>
+  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
+    <div class="fr-col-12 fr-col-md-6">
+      <div class="fr-search-bar" role="search">
+        <%= f.label :recherche, 'Rechercher par SIRET, SIREN ou email du demandeur', class: 'fr-label' %>
+        <%= f.search_field :recherche, value: filter.search, class: 'fr-input', placeholder: 'SIRET, SIREN ou email' %>
+        <%= f.button 'Rechercher', type: 'submit', name: nil, class: 'fr-btn', title: 'Rechercher' %>
+      </div>
+    </div>
+    <div class="fr-col-12 fr-col-md-auto">
+      <div class="fr-checkbox-group">
+        <%= f.check_box :a_completer, { checked: filter.incomplete_only, class: 'fr-checkbox', onchange: 'this.form.requestSubmit()' }, '1', nil %>
+        <%= f.label :a_completer, 'À compléter seulement', class: 'fr-label' %>
+      </div>
+    </div>
+  </div>
+  <% if filter.active? %>
+    <p class="fr-mt-2w fr-mb-0" id="establishments-search-results">
+      <%= pluralize(establishments.total_count, 'établissement correspond', plural: 'établissements correspondent') %> sur <%= overview.rows.size %>.
+      <%= link_to 'Réinitialiser', admin_editor_delegation_campaign_path(editor, campaign, anchor: 'establishments'), class: 'fr-link fr-ml-1w' %>
+    </p>
+  <% end %>
+<% end %>

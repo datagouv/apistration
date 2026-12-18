@@ -6,7 +6,7 @@ class Admin::EditorDelegationCampaignsController < AdminController
     @overview = EditorDelegationCampaign::Overview.new(@campaign)
 
     respond_to do |format|
-      format.html
+      format.html { @establishments = filtered_establishments_page }
       format.csv { send_data EditorDelegationCampaignCsvFormatter.new(@overview.rows).to_csv, filename: "campagne-#{@editor.name.parameterize}-#{@campaign.name.parameterize}-#{Date.current}.csv", type: 'text/csv' }
     end
   end
@@ -64,6 +64,11 @@ class Admin::EditorDelegationCampaignsController < AdminController
   end
 
   private
+
+  def filtered_establishments_page
+    @filter = EditorDelegationCampaign::EstablishmentsFilter.from_params(params)
+    @overview.page(params[:page], @filter)
+  end
 
   def render_failed_update(message)
     if @campaign&.modifiable?
