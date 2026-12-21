@@ -21,9 +21,12 @@ fr:
         error:
           closed: Cette habilitation n'est pas ou plus validée, elle ne peut pas être déléguée.
           editor_not_found: Choisissez un éditeur dans la liste.
+          already_delegated: Cet éditeur a déjà une délégation active sur cette habilitation.
       destroy:
         success:
           title: Délégation révoquée
+        error:
+          not_found: Cette délégation n'existe pas ou a déjà été révoquée.
     sessions_management:
       mfa_required: "Vous ne pouvez pas accéder au service sans avoir une double authentification installée. Veuillez installer une application d'authentification et vous connecter à nouveau."
       session_expired:

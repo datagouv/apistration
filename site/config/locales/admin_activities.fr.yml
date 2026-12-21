@@ -25,6 +25,8 @@ fr:
       editor_delegation_campaign_imported: "Import des clients d'une campagne de délégations éditeur"
       editor_delegation_campaign_documents_attached: "Dépôt de « Cadre juridique document » d'une campagne de délégations éditeur"
       authorization_request_security_settings_updated: "Modification des réglages de sécurité d'une habilitation"
+      editor_delegation_granted: "Délégation d'une habilitation à un éditeur"
+      editor_delegation_revoked: "Révocation d'une délégation d'habilitation à un éditeur"
   admin:
     admin_activities:
       index:
