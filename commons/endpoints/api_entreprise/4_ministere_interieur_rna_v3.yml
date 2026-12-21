@@ -18,7 +18,7 @@ fiche:
         - associations
     call_id: "SIRET / RNA"
     provider_uids:
-      - 'mi'
+      - 'djepva'
     data:
       description: |+
         Cette API délivre les **informations déclarées par l'association en Préfecture**, entre autres :
@@ -53,7 +53,7 @@ fiche:
         - associations
     call_id: "SIRET / RNA"
     provider_uids:
-      - 'mi'
+      - 'djepva'
     data:
       description: |+
         Cette API indique le nombre de documents à télécharger, l’URL d’accès, le type et la date des documents.

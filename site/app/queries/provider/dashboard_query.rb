@@ -433,9 +433,10 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
   end
 
   def build_endpoint_titles
-    filter.controllers_by_endpoint.each_with_object({}) do |(controller, all_controllers), map|
-      title = filter.provider_endpoints.find { |e| e.controller == controller }&.title || controller
-      all_controllers.each { |c| map[c] ||= title }
+    own_titles = filter.endpoint_options.to_h
+
+    filter.controllers_by_endpoint.each_with_object(own_titles.dup) do |(controller, all_controllers), titles|
+      all_controllers.each { |grouped| titles[grouped] ||= own_titles.fetch(controller) }
     end
   end
 
