@@ -88,7 +88,7 @@ RSpec.describe Datagouv::FichePayloadBuilder do
     let(:endpoint) { APIEntreprise::Endpoint.find('ministere_interieur/rna') }
 
     it 'builds tags from the base set and provider_uids only, without raising' do
-      expect(payload[:tags]).to eq(%w[administration administration-et-legislation api-entreprise mi])
+      expect(payload[:tags]).to eq(%w[administration administration-et-legislation api-entreprise djepva])
     end
   end
 
