@@ -190,6 +190,18 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(EditorDelegationRequest.count).to eq(0)
       expect(Sentry).to have_received(:capture_exception).with(having_attributes(cause: an_instance_of(Seahorse::Client::NetworkingError)))
     end
+
+    it 'asks to preview the file again, without importing, when the preview was already purged at the confirmation' do
+      stub_cnil_data_protection_officers([])
+      upload(csv)
+      ActiveStorage::Blob.find_each(&:purge)
+
+      click_on 'Confirmer l’import'
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'L\'aperçu a expiré')
+      expect(EditorDelegationRequest.count).to eq(0)
+    end
   end
 
   describe 'documents' do

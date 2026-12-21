@@ -5,6 +5,7 @@ fr:
       missing_columns: "Colonnes obligatoires absentes : %{columns}."
       unknown_columns: "Colonnes inconnues : %{columns}. Seules siret, contact_email, delegue_protection_donnees_*, contact_metier_* et contact_technique_* sont acceptées."
       column_without_header: "(sans en-tête)"
+      expired_preview: "L'aperçu a expiré ou l'import a déjà été confirmé : chargez à nouveau le fichier pour relancer l'aperçu."
       unreadable: "Fichier CSV illisible : %{message}"
       duplicate_columns: "colonnes en double, %{columns}"
       unknown_encoding: "encodage non reconnu, enregistrez-le en UTF-8"

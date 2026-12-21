@@ -20,7 +20,8 @@ class Admin::EditorDelegationImportsController < AdminController
   end
 
   def create
-    blob = ActiveStorage::Blob.find_signed!(params.expect(:signed_file_id))
+    blob = ActiveStorage::Blob.find_signed(params.expect(:signed_file_id))
+    return redirect_with_error(t('editor_delegation_import.errors.expired_preview')) unless blob
     return redirect_with_error('Un import est déjà en cours pour cette campagne') unless start_import(blob)
 
     success_message(title: 'Import lancé', description: 'Le rapport s’affiche sur cette page à la fin de l’import.')
