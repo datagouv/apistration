@@ -1,3 +1,5 @@
+require 'aws-sdk-s3'
+
 RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
   let(:admin) { create(:user, :admin) }
   let(:editor) { create(:editor, name: 'Crèches & Co', apis: %w[particulier]) }
@@ -160,6 +162,33 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page).to have_css('.fr-alert--error', text: 'Fichier trop volumineux')
       expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+    end
+
+    it 'stays on the campaign page with an error and reports it when no storage service is configured at the preview' do
+      allow(Sentry).to receive(:capture_exception)
+      allow(ActiveStorage::Blob).to receive(:service).and_return(nil)
+
+      upload(csv)
+
+      expect(page).to have_current_path(admin_editor_delegation_campaign_path(editor, campaign))
+      expect(page).to have_css('.fr-alert--error', text: 'Le stockage des fichiers est indisponible')
+      expect(page).to have_no_button('Confirmer l’import')
+      expect(Sentry).to have_received(:capture_exception).with(an_instance_of(StorageUnavailable).and(having_attributes(cause: an_instance_of(ActiveRecord::RecordInvalid))))
+    end
+
+    it 'shows on the campaign page that the storage is unavailable, without importing, when the import fails to read the file back' do
+      allow(Sentry).to receive(:capture_exception)
+      stub_cnil_data_protection_officers([])
+      upload(csv)
+      allow(ActiveStorage::Blob.service).to receive(:download).and_raise(Seahorse::Client::NetworkingError.new(Errno::ECONNREFUSED.new))
+
+      click_on 'Confirmer l’import'
+      perform_enqueued_jobs(only: EditorDelegationImportJob)
+      visit admin_editor_delegation_campaign_path(editor, campaign)
+
+      expect(page).to have_css('#import-report', text: 'le stockage des fichiers est indisponible, réessayez')
+      expect(EditorDelegationRequest.count).to eq(0)
+      expect(Sentry).to have_received(:capture_exception).with(having_attributes(cause: an_instance_of(Seahorse::Client::NetworkingError)))
     end
   end
 

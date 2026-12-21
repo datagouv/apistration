@@ -39,6 +39,10 @@ fr:
       closed: "fermé"
       not_found: "introuvable"
       unknown: "inconnu"
+    storage_unavailable:
+      title: "Le stockage des fichiers est indisponible"
+      description: "Le fichier n'a pas pu être enregistré ni relu. Réessayez dans quelques minutes ; si le problème persiste, contactez l'équipe technique, qui a reçu le détail de l'erreur."
+      import_report: "le stockage des fichiers est indisponible, réessayez dans quelques minutes ou contactez l'équipe technique"
     request_status:
       draft: "Brouillon"
       submitted: "Soumise"

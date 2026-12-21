@@ -1,4 +1,6 @@
 class Admin::EditorDelegationImportsController < AdminController
+  include EditorDelegationCampaignStorage
+
   MAX_FILE_SIZE = 5.megabytes
 
   before_action :set_campaign
@@ -36,7 +38,7 @@ class Admin::EditorDelegationImportsController < AdminController
   end
 
   def store(file)
-    ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv')
+    StorageUnavailable.guard { ActiveStorage::Blob.create_and_upload!(io: file.tap(&:rewind), filename: file.original_filename, content_type: 'text/csv') }
       .signed_id(expires_in: PurgeUnattachedBlobsJob::RETENTION)
   end
 
