@@ -76,7 +76,7 @@ group :test do
   gem 'json-schema'
   gem 'timecop'
   gem 'vcr'
-  gem 'webmock', '~> 4.4'
+  gem 'webmock', '~> 5.1'
 
   gem 'ammeter'
   gem 'rspec-rails'
