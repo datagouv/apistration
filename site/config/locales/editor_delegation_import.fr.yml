@@ -5,6 +5,7 @@ fr:
       missing_columns: "Colonnes obligatoires absentes : %{columns}."
       unknown_columns: "Colonnes inconnues : %{columns}. Seules siret, contact_email, delegue_protection_donnees_*, contact_metier_* et contact_technique_* sont acceptées."
       column_without_header: "(sans en-tête)"
+      expired_preview: "L'aperçu a expiré ou l'import a déjà été confirmé : chargez à nouveau le fichier pour relancer l'aperçu."
       unreadable: "Fichier CSV illisible : %{message}"
       duplicate_columns: "colonnes en double, %{columns}"
       unknown_encoding: "encodage non reconnu, enregistrez-le en UTF-8"
@@ -30,6 +31,7 @@ fr:
     outcomes:
       attached: "Fichiers rattachés"
       unrecognized: "Fichiers non reconnus (nom attendu siret.pdf ou siret-2.pdf, contenu PDF)"
+      storage_failed: "Fichiers non enregistrés, stockage indisponible"
       unknown_siret: "SIRET absents de la campagne"
       too_large: "Fichiers de plus de 10 Mo"
       over_limit: "Au-delà de 6 fichiers pour un SIRET"
@@ -39,6 +41,11 @@ fr:
       closed: "fermé"
       not_found: "introuvable"
       unknown: "inconnu"
+    storage_unavailable:
+      title: "Le stockage des fichiers est indisponible"
+      description: "Le fichier n'a pas pu être enregistré ni relu. Réessayez dans quelques minutes ; si le problème persiste, contactez l'équipe technique, qui a reçu le détail de l'erreur."
+      import_report: "le stockage des fichiers est indisponible, réessayez dans quelques minutes ou contactez l'équipe technique"
+      deposit_description: "Le dépôt s'est arrêté au premier fichier qui n'a pas pu être enregistré. Les fichiers à déposer à nouveau sont listés sous « Fichiers non enregistrés » ; les conventions déjà rattachées restent en place. Réessayez dans quelques minutes ; si le problème persiste, contactez l'équipe technique, qui a reçu le détail de l'erreur."
     request_status:
       draft: "Brouillon"
       submitted: "Soumise"
