@@ -52,9 +52,51 @@ RSpec.describe Provider::DashboardQuery do
       expect(breakdown).to include(success: 2, not_found: 1, errors: 1, total: 4)
     end
 
-    it 'tags v2 503/504 as provider errors' do
-      create(:access_log, controller: insee_etablissements, status: '503', api_version: 'v2', cached: false, duration: '900')
-      expect(query.success_breakdown[:errors]).to eq(2)
+    [%w[v2 503], %w[v2 504], %w[v3 502], %w[v3 504], %w[v4 504]].each do |api_version, status|
+      it "counts a #{api_version} #{status} as a provider error" do
+        create(:access_log, controller: insee_etablissements, status:, api_version:, cached: false, duration: '900')
+        expect(query.success_breakdown).to include(errors: 2, total: 5)
+      end
+    end
+  end
+
+  describe 'refused and unavailable calls' do
+    let(:authorization_request) { create(:authorization_request, external_id: 'AR-CALLER', api: 'entreprise') }
+    let(:token) { create(:token, authorization_request:) }
+
+    before { create(:user_authorization_request_role, authorization_request:, role: 'demandeur') }
+
+    [%w[v2 401], %w[v2 403], %w[v3 401], %w[v3 403], %w[v3 503], %w[v4 503]].each do |api_version, status|
+      it "ignores a consumer which only received #{status} on #{api_version}" do
+        expect { create(:access_log, controller: insee_etablissements, status:, api_version:, token:) }
+          .not_to(change { dashboard_totals })
+        expect(consumer_ids).not_to include('AR-CALLER')
+      end
+    end
+
+    [%w[v2 503], %w[v2 504], %w[v3 200], %w[v3 404], %w[v3 409], %w[v3 422], %w[v3 429], %w[v3 502], %w[v3 504], ['v3', nil]].each do |api_version, status|
+      it "counts a consumer which received #{status || 'no status'} on #{api_version}" do
+        expect { create(:access_log, controller: insee_etablissements, status:, api_version:, token:) }
+          .to change { dashboard_totals[:calls] }.by(1)
+          .and change { dashboard_totals[:consumers] }.by(1)
+        expect(consumer_ids).to include('AR-CALLER')
+      end
+    end
+
+    it 'counts only the accepted calls of a consumer also refused' do
+      create(:access_log, controller: insee_etablissements, status: '200', api_version: 'v3', token:)
+      create(:access_log, controller: insee_etablissements, status: '403', api_version: 'v3', token:)
+
+      expect(query.consumers_rows.find { |row| row[:external_id] == 'AR-CALLER' }).to include(total: 1)
+    end
+
+    def dashboard_totals
+      fresh_query = described_class.new(provider, filter)
+      { calls: fresh_query.total_calls, consumers: fresh_query.total_consumers }
+    end
+
+    def consumer_ids
+      described_class.new(provider, filter).consumers_rows.pluck(:external_id)
     end
   end
 

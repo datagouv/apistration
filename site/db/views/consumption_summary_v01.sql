@@ -14,7 +14,7 @@ SELECT
   AVG(CASE WHEN al.status IN ('200', '404') THEN al.duration::float END) AS avg_duration,
   SUM(
     CASE
-      WHEN al.api_version ~ '^v([3-9]|[1-9][0-9]+)$' AND al.status = '502' THEN 1
+      WHEN al.api_version ~ '^v([3-9]|[1-9][0-9]+)$' AND al.status IN ('502', '504') THEN 1
       WHEN al.api_version = 'v2' AND al.status IN ('503', '504') THEN 1
       ELSE 0
     END
@@ -28,6 +28,8 @@ FROM
   LEFT OUTER JOIN users u ON u.id = uar.user_id
 WHERE
   al.timestamp >= (now() + (INTERVAL '- 18 months'))
+  AND COALESCE(al.status, '') NOT IN ('401', '403')
+  AND (COALESCE(al.status, '') <> '503' OR al.api_version = 'v2')
   AND al.controller NOT IN (
     'uptime', 'ping', 'errors',
     'api_particulier/introspect',
