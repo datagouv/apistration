@@ -57,6 +57,15 @@ fr:
       - uid: 'mi'
         name: 'Ministère de l’Intérieur'
         external_link: 'https://www.interieur.gouv.fr/'
+        scopes:
+          - fondations_mi_siaf
+          - fondations_mi_siaf_beneficiaires_effectifs
+          - fondations_mi_siaf_comptes
+          - fondations_mi_siaf_controle
+          - associations_mi_siaf
+          - associations_mi_siaf_beneficiaires_effectifs
+          - associations_mi_siaf_comptes
+          - associations_mi_siaf_controle
       - uid: 'cibtp'
         name: 'CIBTP'
         external_link: 'https://www.cibtp-idf.fr/entreprise/'
