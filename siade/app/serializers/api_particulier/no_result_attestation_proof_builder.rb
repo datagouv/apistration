@@ -92,10 +92,6 @@ class APIParticulier::NoResultAttestationProofBuilder < APIParticulier::Attestat
   def date_naissance_transmise
     return if @request_params[:annee_date_naissance].blank?
 
-    Civility::FormatDateNaissance.new(
-      @request_params[:annee_date_naissance],
-      @request_params[:mois_date_naissance],
-      @request_params[:jour_date_naissance]
-    ).format
+    Civility::FormatDateNaissance.from_params(@request_params)
   end
 end

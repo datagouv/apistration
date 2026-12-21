@@ -1,0 +1,152 @@
+{
+  "statutRestitution": "DONNEES_RESTITUEES",
+  "message": "Les ressources DRM ont été restituées avec succès.",
+  "dateCreation": "2025-04-15T16:27:24.59781091",
+  "nomNaissance": "CHAMPION",
+  "prenoms": [
+    "Jean-Pascal"
+  ],
+  "dateNaissance": "1980-06-12",
+  "totauxMontants": {
+    "dateDebut": "2025-01-01",
+    "dateFin": "2025-03-01",
+    "montantsNetSocialParAnnee": [
+      {
+        "annee": 2025,
+        "montantsParMois": [
+          {
+            "mois": "2025-03-01",
+            "revenusActivites": 1300.0,
+            "revenusRemplacement": 0.0,
+            "prestationsSociales": 120.0,
+            "montantTotal": 1420.0
+          },
+          {
+            "mois": "2025-02-01",
+            "revenusActivites": 1250.1,
+            "revenusRemplacement": 0.0,
+            "prestationsSociales": 120.0,
+            "montantTotal": 1370.1
+          },
+          {
+            "mois": "2025-01-01",
+            "revenusActivites": 1250.1,
+            "revenusRemplacement": 480.0,
+            "prestationsSociales": 120.0,
+            "montantTotal": 1850.1
+          }
+        ]
+      }
+    ],
+    "montantsNetFiscalParAnnee": [
+      {
+        "annee": 2025,
+        "montantsParMois": [
+          {
+            "mois": "2025-01-01",
+            "revenusActivites": 1320.55,
+            "revenusRemplacement": 500.0,
+            "prestationsSociales": 0.0,
+            "montantTotal": 1820.55
+          },
+          {
+            "mois": "2025-02-01",
+            "revenusActivites": 1320.55,
+            "revenusRemplacement": 0.0,
+            "prestationsSociales": 0.0,
+            "montantTotal": 1320.55
+          },
+          {
+            "mois": "2025-03-01",
+            "revenusActivites": 1374.2,
+            "revenusRemplacement": 0.0,
+            "prestationsSociales": 0.0,
+            "montantTotal": 1374.2
+          }
+        ]
+      }
+    ]
+  },
+  "ressources": [
+    {
+      "type": "REVACT",
+      "ressourcesParPayeur": [
+        {
+          "nom": "Entreprise Exemple",
+          "siret": "39929935300011",
+          "tableauRecapitulatifParAnnee": [
+            {
+              "annee": 2025,
+              "montantsParMois": [
+                {
+                  "mois": "2025-03-01",
+                  "valeurMNS": 1300.0,
+                  "valeurMNF": 1374.2
+                },
+                {
+                  "mois": "2025-02-01",
+                  "valeurMNS": 1250.1,
+                  "valeurMNF": 1320.55
+                },
+                {
+                  "mois": "2025-01-01",
+                  "valeurMNS": 1250.1,
+                  "valeurMNF": 1320.55
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "REVRPT",
+      "ressourcesParPayeur": [
+        {
+          "nom": "France Travail",
+          "siret": "13000548100010",
+          "tableauRecapitulatifParAnnee": [
+            {
+              "annee": 2025,
+              "montantsParMois": [
+                {
+                  "mois": "2025-01-01",
+                  "valeurMNS": 480.0,
+                  "valeurMNF": 500.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "PRESOC",
+      "ressourcesParPayeur": [
+        {
+          "nom": "CAF Exemple",
+          "siret": "77567131600098",
+          "tableauRecapitulatifParAnnee": [
+            {
+              "annee": 2025,
+              "montantsParMois": [
+                {
+                  "mois": "2025-03-01",
+                  "valeurMNF": 120.0
+                },
+                {
+                  "mois": "2025-02-01",
+                  "valeurMNF": 120.0
+                },
+                {
+                  "mois": "2025-01-01",
+                  "valeurMNF": 120.0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

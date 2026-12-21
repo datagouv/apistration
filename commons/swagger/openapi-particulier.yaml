@@ -11587,6 +11587,13 @@ paths:
         required: false
         schema:
           type: string
+      - name: Cache-Control
+        in: header
+        description: Si cette valeur est fixée à "no-cache", le système de cache est
+          alors ignoré et la donnée est directement récupérée depuis le fournisseur
+          de données.
+        schema:
+          type: string
       - name: nomNaissance
         in: query
         description: "**Nom de naissance, également appelé nom de famille**. \n\nLe
@@ -11778,8 +11785,24 @@ paths:
                 "$ref": "#/components/schemas/Error"
           x-summary: Trop de requêtes
         '200':
-          description: Personne sans ressources sur la période
+          description: Ressources trouvées
           headers:
+            X-Response-Cached:
+              schema:
+                type: boolean
+                example: true
+                enum:
+                - true
+                - false
+                default: false
+              description: Indique si la réponse a été caché.
+            X-Cache-Expires-in:
+              schema:
+                type: number
+                nullable: true
+                example: 9001
+              description: Secondes avant que le cache n'expire. Si le cache est vide,
+                ce header est vide (mais présent). La durée du cache est de 1 heure.
             RateLimit-Limit:
               schema:
                 type: integer
@@ -11942,14 +11965,18 @@ paths:
                                   net_social:
                                     title: Montant net social
                                     type: number
+                                    nullable: true
                                     description: Montant net social versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas (cas des prestations sociales).
                                     example: 1250.1
                                   net_fiscal:
                                     title: Montant net fiscal
                                     type: number
+                                    nullable: true
                                     description: Montant net fiscal versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas.
                                     example: 1320.55
                         x-scope: cnav_ressources_revenus_activite
                       revenus_remplacement:
@@ -12003,14 +12030,18 @@ paths:
                                   net_social:
                                     title: Montant net social
                                     type: number
+                                    nullable: true
                                     description: Montant net social versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas (cas des prestations sociales).
                                     example: 480
                                   net_fiscal:
                                     title: Montant net fiscal
                                     type: number
+                                    nullable: true
                                     description: Montant net fiscal versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas.
                                     example: 500
                         x-scope: cnav_ressources_revenus_remplacement
                       prestations_sociales:
@@ -12063,14 +12094,18 @@ paths:
                                   net_social:
                                     title: Montant net social
                                     type: number
+                                    nullable: true
                                     description: Montant net social versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas (cas des prestations sociales).
                                     example: 120
                                   net_fiscal:
                                     title: Montant net fiscal
                                     type: number
+                                    nullable: true
                                     description: Montant net fiscal versé dans le
-                                      mois, en euros.
+                                      mois, en euros. null quand le payeur ne le déclare
+                                      pas.
                                     example: 0
                         x-scope: cnav_ressources_prestations_sociales
                     required:
@@ -12098,13 +12133,18 @@ paths:
                             title: Date de début
                             type: string
                             format: date
-                            description: Premier jour de la période, au format AAAA-MM-JJ.
+                            nullable: true
+                            description: 'Premier jour de la période, au format AAAA-MM-JJ.
+                              null quand la personne n''a aucune ressource : le fournisseur
+                              ne donne alors pas de période.'
                             example: '2025-01-01'
                           date_fin:
                             title: Date de fin
                             type: string
                             format: date
+                            nullable: true
                             description: Dernier jour de la période, au format AAAA-MM-JJ.
+                              null quand la personne n'a aucune ressource.
                             example: '2025-03-31'
                     required:
                     - periode
@@ -12113,30 +12153,6 @@ paths:
                 - data
                 - links
                 - meta
-        '404':
-          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
-            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
-            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_civility),
-            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/cnav/ressources#erreurs).'
-          content:
-            application/json:
-              examples:
-                personne_non_trouvee_36003:
-                  value:
-                    errors:
-                    - code: '36003'
-                      title: Personne non trouvée
-                      detail: Les paramètres fournis ne permettent pas de trouver
-                        la personne auprès de la Sécurité sociale.
-                      source:
-                      meta:
-                        provider: Sécurité sociale
-                  summary: Personne non trouvée
-                  description: Les paramètres fournis ne permettent pas de trouver
-                    la personne auprès de la Sécurité sociale.
-              schema:
-                "$ref": "#/components/schemas/Error"
-          x-summary: Personne non trouvée
         '422':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature
@@ -12145,6 +12161,19 @@ paths:
           content:
             application/json:
               examples:
+                identite_non_reconnue_par_le_fournisseur_de_donnees_36560:
+                  value:
+                    errors:
+                    - code: '36560'
+                      title: Identité non reconnue par le fournisseur de données
+                      detail: Les paramètres d'identité fournis ne correspondent à
+                        aucune personne connue du fournisseur de données.
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Identité non reconnue par le fournisseur de données
+                  description: Les paramètres d'identité fournis ne correspondent
+                    à aucune personne connue du fournisseur de données.
                 unprocessable_content_error:
                   value:
                     errors:
@@ -12255,6 +12284,34 @@ paths:
               schema:
                 "$ref": "#/components/schemas/Error"
           x-summary: Fournisseur de données en maintenance
+        '404':
+          description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
+            liste complète des codes erreurs de cet endpoint est dans la [nomenclature
+            des erreurs](https://particulier.api.gouv.fr/api/errors?operation_id=api_particulier_v3_cnav_ressources_with_civility),
+            et commentée dans la [section « Erreurs » de la fiche](https://particulier.api.gouv.fr/catalogue/cnav/ressources#erreurs).'
+          content:
+            application/json:
+              examples:
+                error_36003:
+                  value:
+                    errors:
+                    - code: '36003'
+                      title: Entité non trouvée
+                      detail: Le ou les paramètre(s) d'entrée n'existent pas, ne sont
+                        pas connus, ou ne comportent aucune information pour cet appel.
+                        Veuillez vérifier que votre recherche est couverte par le
+                        périmètre de l'API.
+                      source:
+                      meta:
+                        provider: Sécurité sociale
+                  summary: Entité non trouvée
+                  description: Le ou les paramètre(s) d'entrée n'existent pas, ne
+                    sont pas connus, ou ne comportent aucune information pour cet
+                    appel. Veuillez vérifier que votre recherche est couverte par
+                    le périmètre de l'API.
+              schema:
+                "$ref": "#/components/schemas/Error"
+          x-summary: Entité non trouvée
         '400':
           description: 'L''exemple ci-dessous n''en est qu''un parmi d''autres : la
             liste complète des codes erreurs de cet endpoint est dans la [nomenclature

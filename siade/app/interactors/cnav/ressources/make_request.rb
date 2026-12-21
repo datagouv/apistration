@@ -1,27 +1,14 @@
-class CNAV::Ressources::MakeRequest < MockedInteractor
+class CNAV::Ressources::MakeRequest < MakeRequest::Post
+  include CNAV::GatewayRequest
   include CivilityMockingParams
-
-  PERSON_NOT_FOUND = raises ::NotFoundError,
-    provider: 'Sécurité sociale',
-    title: 'Personne non trouvée',
-    detail: 'Les paramètres fournis ne permettent pas de trouver la personne auprès de la Sécurité sociale.'
-
-  def call
-    super
-
-    return unless context.status == 404
-
-    context.errors = [build_declared_error(PERSON_NOT_FOUND)]
-    context.fail!
-  end
 
   protected
 
   def request_uri
-    fail NotImplementedError
+    super.tap { |uri| uri.query = URI.encode_www_form(identity_params) }
   end
 
   def request_params
-    fail NotImplementedError
+    {}
   end
 end

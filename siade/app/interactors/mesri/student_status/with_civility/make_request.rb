@@ -69,11 +69,7 @@ class MESRI::StudentStatus::WithCivility::MakeRequest < MakeRequest::Post
   end
 
   def date_naissance
-    Civility::FormatDateNaissance.new(
-      context.params[:annee_date_naissance],
-      context.params[:mois_date_naissance],
-      context.params[:jour_date_naissance]
-    ).format
+    Civility::FormatDateNaissance.from_params(context.params)
   end
 
   def code_cog_insee_commune_naissance

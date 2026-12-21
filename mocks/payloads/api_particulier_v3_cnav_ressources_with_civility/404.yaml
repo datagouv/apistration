@@ -1,5 +1,5 @@
 ---
-description: 'Personne non trouvée'
+description: 'Personne non identifiée par la Sécurité sociale'
 params:
   nomNaissance: 'Lefebvre'
   prenoms:
@@ -9,15 +9,14 @@ params:
   jourDateNaissance: 1
   sexeEtatCivil: 'M'
   codeCogInseePaysNaissance: '99100'
-status: 404
-declared_error: CNAV::Ressources::MakeRequest::PERSON_NOT_FOUND
+status: 422
 payload: |-
   {
     "errors": [
       {
-        "code": "36003",
-        "title": "Personne non trouvée",
-        "detail": "Les paramètres fournis ne permettent pas de trouver la personne auprès de la Sécurité sociale.",
+        "code": "36560",
+        "title": "Identité non reconnue par le fournisseur de données",
+        "detail": "Les paramètres d'identité fournis ne correspondent à aucune personne connue du fournisseur de données.",
         "source": null,
         "meta": {
           "provider": "Sécurité sociale"
