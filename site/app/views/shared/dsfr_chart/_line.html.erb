@@ -4,8 +4,9 @@
     never key by formatted label so colliding labels (e.g. "05/05" two years
     in a row on a daily interval) don't drop points. -%>
 <%
+  series = series.presence || [{ label: title, points: [] }]
   reference = series.find { |s| s[:points].any? } || series.first
-  x_labels = reference ? reference[:points].map(&:first).map(&:to_s) : []
+  x_labels = reference[:points].map(&:first).map(&:to_s)
   x = series.map { x_labels }
   y = series.map { |s| s[:points].map(&:last) }
   names = series.map { |s| s[:label] }
