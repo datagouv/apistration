@@ -1,5 +1,7 @@
 module DatapassWebhook::V2
   class APIParticulier < ApplicationOrganizer
+    include IgnoresPartialRevocation
+
     before do
       context.api = 'particulier'
     end

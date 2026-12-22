@@ -1,5 +1,7 @@
 module DatapassWebhook::V2
   class APIParticulierDemarcheNumerique < ApplicationOrganizer
+    include IgnoresPartialRevocation
+
     before do
       context.api = 'particulier'
       context.authorization_request_data ||= {}
