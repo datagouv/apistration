@@ -161,6 +161,8 @@ jobs:
 
       - name: Checkout code
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Setup ruby
         uses: ruby/setup-ruby@v1.349.0
@@ -185,6 +187,16 @@ jobs:
 
       - name: Run tests
         run: bundle exec rspec
+
+      - name: Replay new migrations
+        shell: bash
+        env:
+          RAILS_ENV: test
+          BASE: ${{ github.ref == 'refs/heads/develop' && 'origin/main' || 'origin/develop' }}
+        run: |
+          git diff --name-only --no-renames --diff-filter=AM "$BASE"... -- db/migrate | sort -r | sed -E 's|.*/([0-9]+)_.*|\1|' |
+            while read -r version; do bundle exec rails db:migrate:down VERSION="$version"; done
+          bundle exec rails db:migrate
 
       - uses: joshmfrankel/simplecov-check-action@main
         if: "${{ github.actor != 'dependabot[bot]' }}"
