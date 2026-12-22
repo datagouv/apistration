@@ -26,6 +26,34 @@ RSpec.describe MI::Associations::ValidateResponse, type: :validate_response do
       its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
     end
 
+    describe 'when the provider answers 403 with its maintenance page' do
+      let(:code) { '403' }
+      let(:body) do
+        <<~HTML.b
+          <html lang="fr"><head>
+            <meta charset="UTF-8">
+            <title>Ministère des Sports, de la Jeunesse et de la Vie associative</title>
+          </head>
+          <body>
+            <span>En raison d'une opération de maintenance, le site est temporairement indisponible.<br>Veuillez nous excuser pour la gêne occasionnée.</span>
+          </body></html>
+        HTML
+      end
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(MaintenanceError)) }
+    end
+
+    describe 'when the provider answers 403 without its maintenance page' do
+      let(:code) { '403' }
+      let(:body) { '<html><body>Forbidden</body></html>' }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(ProviderUnknownError)) }
+    end
+
     describe 'when the provider returns a not found error' do
       let(:code) { '404' }
       let(:body) { '{"message":"Rna W111111111 not found in rna"}' }

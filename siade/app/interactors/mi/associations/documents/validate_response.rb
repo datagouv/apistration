@@ -2,6 +2,8 @@ class MI::Associations::Documents::ValidateResponse < MI::Associations::Validate
   declares_no_specific_errors!
 
   def call
+    check_maintenance!
+
     temporary_error! if body.blank?
 
     handle_not_found! if http_not_found?
