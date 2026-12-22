@@ -1,4 +1,8 @@
 class DGFIP::LiensCapitalistiques::BuildResourceFromLiassesFiscales < ApplicationInteractor
+  PERSONNE_MORALE_CODE_NREFS = [*'304857'..'304867', '306875'].freeze
+  PERSONNE_PHYSIQUE_CODE_NREFS = [*'304868'..'304878', '306874', *'905900'..'905902'].freeze
+  FILIALE_CODE_NREFS = [*'304958'..'304967', '306876'].freeze
+
   def call
     context.bundled_data = BundledData.new(
       data: Resource.new(
@@ -39,29 +43,16 @@ class DGFIP::LiensCapitalistiques::BuildResourceFromLiassesFiscales < Applicatio
   def build_actionnaires
     return [] if declaration('2059F').nil?
 
-    actionnaires = []
+    personnes_morales = filled_indexes('2059F', PERSONNE_MORALE_CODE_NREFS).map { |index| build_personne_morale_actionnaire(index) }
+    personnes_physiques = filled_indexes('2059F', PERSONNE_PHYSIQUE_CODE_NREFS).map { |index| build_personne_physique_actionnaire(index) }
 
-    sirens = values('2059F', '304859')
-
-    sirens.count.times do |index|
-      actionnaires << build_personne_morale_actionnaire(index)
-    end
-
-    noms_personnes_physiques = values('2059F', '304868')
-
-    noms_personnes_physiques.count.times do |index|
-      actionnaires << build_personne_physique_actionnaire(index)
-    end
-
-    actionnaires
+    personnes_morales + personnes_physiques
   end
 
   def build_filiales
     return [] if declaration('2059G').nil?
 
-    values('2059G', '304960').map.with_index do |_, index|
-      build_filiale(index)
-    end
+    filled_indexes('2059G', FILIALE_CODE_NREFS).map { |index| build_filiale(index) }
   end
 
   def build_filiale(index)
@@ -184,6 +175,12 @@ class DGFIP::LiensCapitalistiques::BuildResourceFromLiassesFiscales < Applicatio
     when '2059G'
       '305768'
     end
+  end
+
+  def filled_indexes(imprime, code_nrefs)
+    code_nrefs.flat_map { |code_nref|
+      values(imprime, code_nref).each_index.select { |index| values(imprime, code_nref)[index].present? }
+    }.uniq.sort
   end
 
   def values(imprime, code_nref)

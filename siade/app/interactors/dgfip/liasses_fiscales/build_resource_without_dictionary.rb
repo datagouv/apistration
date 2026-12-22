@@ -54,7 +54,7 @@ class DGFIP::LiassesFiscales::BuildResourceWithoutDictionary < BuildResource
   def aggregate_data_for_code_nref(code_nref, declaration_donnees_attributes)
     case declaration_donnees_attributes
     when Hash
-      [declaration_donnees_attributes['valeur']]
+      extract_single_value_from_declaration(declaration_donnees_attributes)
     when Array
       code_nref_data = declaration_donnees_attributes.select do |declaration_donnee_attributes|
         declaration_donnee_attributes['code_nref'] == code_nref
@@ -71,10 +71,11 @@ class DGFIP::LiassesFiscales::BuildResourceWithoutDictionary < BuildResource
   end
 
   def extract_single_value_from_declaration(code_nref_datum)
-    [
-      code_nref_datum['valeur'] ||
-        code_nref_datum['valeurs']['valeur']
-    ]
+    return [code_nref_datum['valeur']] unless code_nref_datum['valeurs']
+
+    skipped_repetitions = [code_nref_datum['valeurs']['indiceRepetition'].to_i - 1, 0].max
+
+    [*Array.new(skipped_repetitions), code_nref_datum['valeurs']['valeur']]
   end
 
   def extract_multiple_values_from_declaration(code_nref_data)

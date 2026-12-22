@@ -126,6 +126,69 @@ RSpec.describe DGFIP::LiensCapitalistiques::BuildResource, type: :build_resource
     end
   end
 
+  context 'when some fields are not filled for every shareholder or subsidiary' do
+    let(:payload) { JSON.parse(read_payload_file('dgfip/liasses_fiscales/liens_capitalistiques.json')) }
+    let(:body) { payload.to_json }
+
+    let(:personnes_morales) { attributs_of('personne_morale') }
+    let(:personnes_physiques) { attributs_of('personne_physique') }
+    let(:filiales) { resource.participations[:filiales] }
+
+    def attributs_of(type)
+      resource.capital[:actionnaires].select { |actionnaire| actionnaire[:type] == type }.pluck(:attributs)
+    end
+
+    def donnees(imprime)
+      payload['declarations'].find { |declaration| declaration['numero_imprime'] == imprime }['imprime']['donnees']
+    end
+
+    def fill(imprime, code_nref, valeurs_by_indice)
+      donnees(imprime).reject! { |donnee| donnee['code_nref'] == code_nref }
+
+      valeurs_by_indice.each do |indice, valeur|
+        donnees(imprime) << { 'code_nref' => code_nref, 'valeurs' => { 'indiceRepetition' => indice.to_s, 'valeur' => valeur } }
+      end
+    end
+
+    it 'gives the SIREN to the company which declared it' do
+      fill('2059F', '304857', 1 => 'FOREIGN COMPANY', 2 => 'FRENCH COMPANY')
+      fill('2059F', '304859', 2 => '110001013')
+
+      expect(personnes_morales.pluck(:denomination, :siren)).to eq([['FOREIGN COMPANY', nil], ['FRENCH COMPANY', '110001013']])
+    end
+
+    it 'gives the married name to the person who declared it' do
+      fill('2059F', '304869', 2 => 'MARRIED NAME')
+
+      expect(personnes_physiques.pluck(:nom_patronymique_et_prenoms, :nom_marital)).to eq([['CHIRAC Jacques', nil], ['MITTERRAND Francois', 'MARRIED NAME']])
+    end
+
+    it 'keeps the last company when it has no SIREN' do
+      fill('2059F', '304857', 1 => 'FRENCH COMPANY', 2 => 'FOREIGN COMPANY')
+
+      expect(personnes_morales.pluck(:denomination, :siren)).to eq([['FRENCH COMPANY', '110001013'], ['FOREIGN COMPANY', nil]])
+    end
+
+    it 'keeps companies when none has a SIREN' do
+      fill('2059F', '304859', {})
+
+      expect(personnes_morales.pluck(:denomination, :siren)).to eq([['GOUVERNEMENT PREMIER MINISTRE', nil]])
+    end
+
+    it 'keeps the last subsidiary when it has no SIREN' do
+      fill('2059G', '304958', 1 => 'FRENCH SUBSIDIARY', 2 => 'FOREIGN SUBSIDIARY')
+
+      expect(filiales.pluck(:denomination, :siren)).to eq([['FRENCH SUBSIDIARY', '130007669'], ['FOREIGN SUBSIDIARY', nil]])
+    end
+
+    it 'does not list a subsidiary for a row left empty' do
+      fill('2059G', '304958', 1 => 'FIRST SUBSIDIARY', 3 => 'THIRD SUBSIDIARY')
+      fill('2059G', '304960', 1 => '130007669', 3 => '110001013')
+
+      expect(filiales.pluck(:denomination, :siren)).to eq([['FIRST SUBSIDIARY', '130007669'], ['THIRD SUBSIDIARY', '110001013']])
+    end
+  end
+
   context 'when one cerfa is missing' do
     let(:body) do
       data = JSON.parse(read_payload_file('dgfip/liasses_fiscales/liens_capitalistiques.json'))

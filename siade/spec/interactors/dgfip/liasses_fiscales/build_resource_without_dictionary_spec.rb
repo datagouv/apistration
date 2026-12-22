@@ -89,6 +89,33 @@ RSpec.describe DGFIP::LiassesFiscales::BuildResourceWithoutDictionary, type: :bu
       end
     end
 
+    describe 'when a repeatable field is filled only once' do
+      let(:body) do
+        payload = extract_dgfip_liasses_fiscales_payload('one_obligation_fiscale')
+        payload['declarations'].first['imprime']['donnees'] = donnees
+        payload.to_json
+      end
+
+      let(:valeurs) { resource.declarations.first[:donnees].first[:valeurs] }
+      let(:donnee) { { 'code_nref' => '304859', 'valeurs' => { 'indiceRepetition' => '2', 'valeur' => '110001013' } } }
+
+      context 'when the form holds other fields' do
+        let(:donnees) { [donnee, { 'code_nref' => '309323', 'valeur' => '100' }] }
+
+        it 'keeps the value at the position given by the provider' do
+          expect(valeurs).to eq([nil, '110001013'])
+        end
+      end
+
+      context 'when it is the only field of the form' do
+        let(:donnees) { donnee }
+
+        it 'keeps the value at the position given by the provider' do
+          expect(valeurs).to eq([nil, '110001013'])
+        end
+      end
+    end
+
     describe 'with a payload which has repeated obligations fiscales' do
       let(:payload_name) { 'two_obligations_fiscales' }
 
