@@ -77,7 +77,11 @@ class User < ApplicationRecord
   end
 
   def provider?
-    provider_uids.any?
+    %w[entreprise particulier].any? { |namespace| providers_with_dashboard(namespace).any? }
+  end
+
+  def providers_with_dashboard(namespace)
+    providers(namespace).select(&:dashboard?)
   end
 
   def providers(namespace)

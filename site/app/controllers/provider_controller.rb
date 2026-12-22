@@ -12,11 +12,11 @@ class ProviderController < ApplicationController
   end
 
   def user_is_provider?
-    redirect_to_root unless current_user.provider_uids.any?
+    redirect_to_root unless current_user.providers_with_dashboard(namespace).any?
   end
 
   def user_is_current_provider?
-    redirect_to_root unless current_provider&.uid && current_user.provider_uids.include?(current_provider.uid)
+    redirect_to_root unless current_user.providers_with_dashboard(namespace).map(&:uid).include?(params[:provider_uid])
   end
 
   def provider_klass

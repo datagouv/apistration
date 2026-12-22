@@ -6,7 +6,7 @@ class Provider::DashboardController < ProviderController
   before_action -> { build_dashboard(current_provider) }, except: :index
 
   def index
-    @providers = provider_klass.filter_by_uid(current_user.provider_uids)
+    @providers = current_user.providers_with_dashboard(namespace)
 
     return unless @providers.size == 1
 

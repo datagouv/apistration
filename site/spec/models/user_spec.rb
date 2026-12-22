@@ -91,20 +91,17 @@ RSpec.describe User do
   end
 
   describe '#provider?' do
-    context 'when user has provider_uids' do
-      let(:user) { build(:user, provider_uids: ['insee']) }
-
-      it 'returns true' do
-        expect(user.provider?).to be true
-      end
+    it 'is true for a provider with a dashboard on either API' do
+      expect(build(:user, provider_uids: %w[insee])).to be_provider
+      expect(build(:user, provider_uids: %w[cnous])).to be_provider
     end
 
-    context 'when user has no provider_uids' do
-      let(:user) { build(:user, provider_uids: []) }
+    it 'is false for providers without any declared controller' do
+      expect(build(:user, provider_uids: %w[agencebio agefiph cnaf])).not_to be_provider
+    end
 
-      it 'returns false' do
-        expect(user.provider?).to be false
-      end
+    it 'is false without provider' do
+      expect(build(:user, provider_uids: [])).not_to be_provider
     end
   end
 
