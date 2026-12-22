@@ -8,7 +8,6 @@ class APIController < ApplicationController
   rescue_from MockedInteractor::EndpointNotYetImplemented, with: :not_implemented_error
 
   before_action :verify_duplicate_params!
-  after_action :clean_duplicate_param_tracking
 
   attr_reader :organizer
 
@@ -20,6 +19,8 @@ class APIController < ApplicationController
     error = BadRequestError.new(e.message)
 
     render error_json(error, status: 400)
+  ensure
+    clean_duplicate_param_tracking if @duplicate_param_tracked
   end
 
   protected
@@ -64,7 +65,7 @@ class APIController < ApplicationController
 
   def verify_duplicate_params!
     if Rails.cache.fetch(duplicate_param_backend_key).blank?
-      Rails.cache.write(duplicate_param_backend_key, '1', expires_in: 1.minute)
+      @duplicate_param_tracked = Rails.cache.write(duplicate_param_backend_key, '1', expires_in: 1.minute)
     else
       render error_json(ConflictError.new, status: 409)
       false
