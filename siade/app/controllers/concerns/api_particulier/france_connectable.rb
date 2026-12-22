@@ -56,6 +56,12 @@ module APIParticulier::FranceConnectable
     france_connect_service_user_identity.present?
   end
 
+  def duplicate_call_owner_id
+    return super unless france_connect?
+
+    france_connect_client_attributes.sub
+  end
+
   def api_name
     self.class.name.split('::').last.gsub('Controller', '').underscore.gsub('_with_france_connect', '')
   end

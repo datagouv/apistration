@@ -77,7 +77,11 @@ class APIController < ApplicationController
   end
 
   def duplicate_param_backend_key
-    @duplicate_param_backend_key ||= Digest::SHA256.hexdigest("#{operation_id}_#{params.to_unsafe_h.except(:controller, :action)}_#{current_user.id}")
+    @duplicate_param_backend_key ||= Digest::SHA256.hexdigest("#{operation_id}_#{params.to_unsafe_h.except(:controller, :action)}_#{duplicate_call_owner_id}")
+  end
+
+  def duplicate_call_owner_id
+    current_user.id
   end
 
   def render_generic_errors_serializer(klass, status:)

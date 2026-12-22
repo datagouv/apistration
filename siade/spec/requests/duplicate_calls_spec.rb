@@ -55,6 +55,15 @@ RSpec.describe 'Duplicate calls protection' do
       session.get '/v3/dss/quotient_familial/france_connect', params: { recipient: }, headers: { 'Authorization' => "Bearer #{token}" }
     end
 
+    it 'serves a user while the same call is running for another user' do
+      calls_during_first_one << 'second_user'
+
+      call_with('first_user')
+
+      expect(concurrent_statuses).to eq([200])
+      expect(response).to have_http_status(:ok)
+    end
+
     it 'refuses every simultaneous call of the same user until the first one ends, whatever the access token' do
       calls_during_first_one.push('first_user', 'first_user_other_token')
 
@@ -62,6 +71,19 @@ RSpec.describe 'Duplicate calls protection' do
 
       expect(concurrent_statuses).to eq([409, 409])
       expect(response).to have_http_status(:ok)
+    end
+
+    it 'does not write the user identifier in the cache keys' do
+      keys = []
+      allow(Rails.cache).to receive(:write).and_wrap_original do |original, key, *args, **options|
+        keys << key.to_s
+        original.call(key, *args, **options)
+      end
+
+      call_with('first_user')
+
+      expect(keys).not_to be_empty
+      expect(keys.join).not_to include('first_user')
     end
 
     context 'when the user did not grant the scopes' do
