@@ -1,5 +1,7 @@
 module DatapassWebhook::V2
   class APIEntreprise < ApplicationOrganizer
+    include IgnoresPartialRevocation
+
     before do
       context.api = 'entreprise'
     end
