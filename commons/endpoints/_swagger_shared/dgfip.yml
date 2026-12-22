@@ -250,6 +250,7 @@ tableaux de la liasse fiscale'
                       minItems: 1
                       items:
                         type: 'string'
+                        nullable: true
                       example:
                         - '4245'
                         - null
@@ -378,11 +379,13 @@ tableaux de la liasse fiscale'
                   description: "Pourcentage de détention de l'actionnaire (nref: 304861 pour personne morale, 304871 pour personne physique)"
                   type: "number"
                   example: 51.0
+                  nullable: true
                 nombre_parts:
                   title: "Nombre de parts"
                   description: "Nombre de parts détenues par l'actionnaire (nref: 304860 pour personne morale, 304870 pour personne physique)"
                   type: "number"
                   example: 510
+                  nullable: true
                 personne_physique_attributes:
                   title: "Attributs de la personne physique"
                   description: "Attributs spécifiques pour une personne physique. Si l'actionnaire n'est pas de type 'personne_physique', tous les champs seront null (nref: 306874, 304868, 304869, 304878, 905900, 905901, 905902)"
@@ -631,11 +634,13 @@ tableaux de la liasse fiscale'
                   description: "Identifiant SIREN de la filiale (nref: 304960)"
                   type: "string"
                   example: "130007669"
+                  nullable: true
                 denomination:
                   title: "Dénomination"
                   description: "Dénomination de la filiale (nref: 304958)"
                   type: "string"
                   example: "ANSII"
+                  nullable: true
                 complement_denomination:
                   title: "Complément de dénomination"
                   description: "Complément de dénomination de la filiale (nref: 304959)"
@@ -646,11 +651,13 @@ tableaux de la liasse fiscale'
                   description: "Forme juridique de la filiale (nref: 306876)"
                   type: "string"
                   example: "SA"
+                  nullable: true
                 pourcentage_detention:
                   title: "Pourcentage de détention"
                   description: "Pourcentage de détention dans la filiale (nref: 304967)"
                   type: "number"
                   example: 42.0
+                  nullable: true
                 adresse:
                   title: "Adresse de la filiale"
                   description: "Adresse de la filiale (nref: numéro 304961, voie 304962, lieu_dit_hameau 304963, code_postal 304964, ville 304965, pays 304966)"
@@ -669,6 +676,7 @@ tableaux de la liasse fiscale'
                       description: "Numéro de l'adresse (nref: 304961)"
                       type: "string"
                       example: "0051 BOULEVARD DE LA TOUR-MAUBOURG"
+                      nullable: true
                     voie:
                       title: "Voie"
                       description: "Voie de l'adresse (nref: 304962)"
@@ -684,11 +692,13 @@ tableaux de la liasse fiscale'
                       description: "Code postal (nref: 304964)"
                       type: "string"
                       example: "75007"
+                      nullable: true
                     ville:
                       title: "Ville"
                       description: "Ville (nref: 304965)"
                       type: "string"
                       example: "PARIS"
+                      nullable: true
                     pays:
                       title: "Pays"
                       description: "Pays, code iso 3166 (nref: 304966)"
@@ -700,6 +710,7 @@ tableaux de la liasse fiscale'
             description: "Nombre de filiales déclarées (nref: 309327)"
             type: "number"
             example: 1
+            nullable: true
           depose_neant:
             title: "État du dépôt du formulaire 2059G"
             description: "Indique l'état du dépôt du formulaire 2059G concernant les filiales et participations :

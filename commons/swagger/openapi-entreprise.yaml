@@ -6040,6 +6040,7 @@ paths:
                                     minItems: 1
                                     items:
                                       type: string
+                                      nullable: true
                                     example:
                                     - '4245'
                                     -
@@ -6625,6 +6626,7 @@ paths:
                                     minItems: 1
                                     items:
                                       type: string
+                                      nullable: true
                                     example:
                                     - '4245'
                                     -
@@ -7052,6 +7054,7 @@ paths:
                                     personne physique)'
                                   type: number
                                   example: 51.0
+                                  nullable: true
                                 nombre_parts:
                                   title: Nombre de parts
                                   description: 'Nombre de parts détenues par l''actionnaire
@@ -7059,6 +7062,7 @@ paths:
                                     personne physique)'
                                   type: number
                                   example: 510
+                                  nullable: true
                                 personne_physique_attributes:
                                   title: Attributs de la personne physique
                                   description: 'Attributs spécifiques pour une personne
@@ -7319,12 +7323,14 @@ paths:
                                     304960)'
                                   type: string
                                   example: '130007669'
+                                  nullable: true
                                 denomination:
                                   title: Dénomination
                                   description: 'Dénomination de la filiale (nref:
                                     304958)'
                                   type: string
                                   example: ANSII
+                                  nullable: true
                                 complement_denomination:
                                   title: Complément de dénomination
                                   description: 'Complément de dénomination de la filiale
@@ -7337,12 +7343,14 @@ paths:
                                     306876)'
                                   type: string
                                   example: SA
+                                  nullable: true
                                 pourcentage_detention:
                                   title: Pourcentage de détention
                                   description: 'Pourcentage de détention dans la filiale
                                     (nref: 304967)'
                                   type: number
                                   example: 42.0
+                                  nullable: true
                                 adresse:
                                   title: Adresse de la filiale
                                   description: 'Adresse de la filiale (nref: numéro
@@ -7363,6 +7371,7 @@ paths:
                                       description: 'Numéro de l''adresse (nref: 304961)'
                                       type: string
                                       example: 0051 BOULEVARD DE LA TOUR-MAUBOURG
+                                      nullable: true
                                     voie:
                                       title: Voie
                                       description: 'Voie de l''adresse (nref: 304962)'
@@ -7378,11 +7387,13 @@ paths:
                                       description: 'Code postal (nref: 304964)'
                                       type: string
                                       example: '75007'
+                                      nullable: true
                                     ville:
                                       title: Ville
                                       description: 'Ville (nref: 304965)'
                                       type: string
                                       example: PARIS
+                                      nullable: true
                                     pays:
                                       title: Pays
                                       description: 'Pays, code iso 3166 (nref: 304966)'
@@ -7394,6 +7405,7 @@ paths:
                             description: 'Nombre de filiales déclarées (nref: 309327)'
                             type: number
                             example: 1
+                            nullable: true
                           depose_neant:
                             title: État du dépôt du formulaire 2059G
                             description: "Indique l'état du dépôt du formulaire 2059G
