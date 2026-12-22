@@ -26,12 +26,17 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   end
 
   def reopening_event?
-    context.authorization_request.status == 'validated' &&
+    already_validated? &&
+      !context.authorization_request.closed? &&
       %w[archive revoke].exclude?(context.event)
   end
 
+  def already_validated?
+    context.authorization_request.status == 'validated' || context.authorization_request.validated_at.present?
+  end
+
   def should_update_authorization_request?
-    !context.reopening || (context.reopening && %w[transfer approve validate].include?(context.event))
+    !context.reopening || %w[transfer approve validate].include?(context.event)
   end
 
   def create_or_update_contacts_with_roles
@@ -40,6 +45,8 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
       'contact_metier' => 'contact_metier',
       %w[responsable_technique contact_technique] => 'contact_technique'
     }.each do |contact_kind, role|
+      next if transfer_of_reopened_request? && role != 'demandeur'
+
       contact_payload = contact_payload_for(Array(contact_kind))
 
       next if contact_payload.blank?
@@ -73,14 +80,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   end
 
   def authorization_request_attributes
-    context.data['pass'].slice(
-      'public_id',
-      'intitule',
-      'description',
-      'demarche',
-      'status',
-      'siret'
-    ).merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
+    pass_attributes.merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
       'last_update' => fired_at_as_datetime,
       'previous_external_id' => context.data['pass']['copied_from_enrollment_id'],
       'api' => context.api,
@@ -88,8 +88,19 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     )
   end
 
+  def pass_attributes
+    attributes = context.data['pass'].slice('public_id', 'intitule', 'description', 'demarche', 'status', 'siret')
+    return attributes.except('status') if transfer_of_reopened_request?
+
+    attributes
+  end
+
+  def transfer_of_reopened_request?
+    context.reopening && context.event == 'transfer'
+  end
+
   def requested_scopes_attributes
-    return {} if context.reopening
+    return {} if already_validated?
 
     { 'scopes' => pass_scopes }
   end
