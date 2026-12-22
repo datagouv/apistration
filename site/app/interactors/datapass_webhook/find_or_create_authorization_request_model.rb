@@ -83,7 +83,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
 
   def authorization_request_attributes
     pass_attributes.merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
-      'last_update' => fired_at_as_datetime,
+      'last_update' => latest_update,
       'previous_external_id' => context.data['pass']['copied_from_enrollment_id'],
       'api' => context.api,
       'extra_infos' => extra_infos_with_service_provider
@@ -111,6 +111,12 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
 
   def approval_event?
     %w[approve validate].include?(context.event)
+  end
+
+  def latest_update
+    return fired_at_as_datetime unless context.authorization_request.closed?
+
+    [context.authorization_request.last_update, fired_at_as_datetime].compact.max
   end
 
   def requested_scopes_attributes

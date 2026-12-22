@@ -147,6 +147,36 @@ RSpec.describe 'DataPass webhooks on an authorization request already validated'
     end
   end
 
+  %w[api_entreprise api_particulier api_particulier_demarche_numerique].each do |webhook_kind|
+    describe "when an older approval arrives late on #{webhook_kind}" do
+      let(:kind) { webhook_kind }
+
+      before do
+        create(:editor, apis: [authorization_request.api], form_uids: ['api-entreprise'])
+        receive_webhook('revoke', state: 'revoked', fired_at: 1.day.ago)
+      end
+
+      it 'changes nothing once the request is revoked' do
+        expect { receive_webhook('approve', state: 'validated', fired_at: 2.days.ago) }.not_to(change { access })
+      end
+
+      it 'changes nothing once the request is archived' do
+        receive_webhook('archive', state: 'archived', fired_at: 12.hours.ago)
+        expect(authorization_request.status).to eq('archived')
+
+        expect { receive_webhook('approve', state: 'validated', fired_at: 18.hours.ago) }.not_to(change { access })
+      end
+    end
+  end
+
+  it 'ignores an approval between two revocations, even after the first one is delivered again' do
+    receive_webhook('revoke', state: 'revoked', fired_at: 1.day.ago)
+    receive_webhook('revoke', state: 'revoked', fired_at: 3.days.ago)
+    receive_webhook('approve', state: 'validated', fired_at: 2.days.ago)
+
+    expect(authorization_request.status).to eq('revoked')
+  end
+
   it 'stays revoked when its revocation is delivered again and interrupted before its end' do
     receive_webhook('revoke', state: 'draft', fired_at: 1.day.ago)
     allow(DatapassWebhook::RevokeCurrentToken).to receive(:call!).and_raise(ActiveRecord::ConnectionNotEstablished)

@@ -1,5 +1,7 @@
 module DatapassWebhook
   class APIEntreprise < ApplicationOrganizer
+    include ::DatapassWebhook::IgnoresOutdatedApproval
+
     before do
       context.api = 'entreprise'
     end
