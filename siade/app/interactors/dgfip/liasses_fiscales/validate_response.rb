@@ -1,12 +1,10 @@
-class DGFIP::LiassesFiscales::ValidateResponse < ValidateResponse
+class DGFIP::LiassesFiscales::ValidateResponse < DGFIP::ValidateResponse
   declares_no_specific_errors!
 
   def call
-    if http_unavailable?
-      provider_unavailable!
-    elsif dgfip_internal_error?
-      provider_internal_error!
-    elsif http_not_found? || no_declarations?
+    handle_provider_failures
+
+    if http_not_found? || no_declarations?
       resource_not_found!(:siren)
     elsif invalid_json? || !http_ok?
       unknown_provider_response!
@@ -15,8 +13,14 @@ class DGFIP::LiassesFiscales::ValidateResponse < ValidateResponse
 
   private
 
+  def handle_provider_failures
+    provider_unavailable! if http_unavailable?
+    provider_internal_error! if dgfip_internal_error?
+    temporary_error! if runtime_error?
+  end
+
   def no_declarations?
-    json_body['declarations'].blank?
+    http_ok? && json_body['declarations'].blank?
   rescue JSON::ParserError
     false
   end

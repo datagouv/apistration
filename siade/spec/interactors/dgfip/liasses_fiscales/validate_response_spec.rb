@@ -76,6 +76,41 @@ RSpec.describe DGFIP::LiassesFiscales::ValidateResponse, type: :validate_respons
       its(:cacheable) { is_expected.to be(false) }
     end
 
+    context 'when DGFIP fails with a runtime error described in JSON' do
+      let(:code) { 500 }
+      let(:body) { { erreur: { code: 303_001, message: 'Runtime Error' } }.to_json }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(ProviderTemporaryError)) }
+
+      its(:cacheable) { is_expected.to be(false) }
+    end
+
+    context 'when DGFIP fails with a JSON body which does not hold an error code' do
+      let(:code) { 500 }
+      let(:body) { { erreur: 'Service indisponible' }.to_json }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(ProviderUnknownError)) }
+
+      its(:cacheable) { is_expected.to be(false) }
+    end
+
+    [401, 429].each do |refused_status|
+      context "when DGFIP refuses the call with a #{refused_status} described in JSON" do
+        let(:code) { refused_status }
+        let(:body) { { erreur: { message: 'whatever' } }.to_json }
+
+        it { is_expected.to be_a_failure }
+
+        its(:errors) { is_expected.to contain_exactly(instance_of(ProviderUnknownError)) }
+
+        its(:cacheable) { is_expected.to be(false) }
+      end
+    end
+
     context 'when http status is another error' do
       let(:code) { 403 }
       let(:body) { '' }

@@ -43,5 +43,15 @@ RSpec.describe DGFIP::LiensCapitalistiques::ValidateResponse, type: :validate_re
       its(:errors) { is_expected.to include(instance_of(ProviderInternalServerError)) }
       its(:cacheable) { is_expected.to be(false) }
     end
+
+    context 'when DGFIP fails with a runtime error described in JSON (inherited from LiassesFiscales validator)' do
+      let(:response) { instance_double(Net::HTTPInternalServerError, code: '500', body:) }
+      let(:body) { { erreur: { code: 303_001, message: 'Runtime Error' } }.to_json }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(ProviderTemporaryError)) }
+      its(:cacheable) { is_expected.to be(false) }
+    end
   end
 end
