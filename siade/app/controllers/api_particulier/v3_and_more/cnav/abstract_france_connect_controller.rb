@@ -4,13 +4,17 @@ class APIParticulier::V3AndMore::CNAV::AbstractFranceConnectController < APIPart
   protected
 
   def cache_key
-    "#{request.path}:#{civility_parameters_from_france_connect.to_query}"
+    "#{request.path}:#{api_params.to_json}"
   end
 
   private
 
+  def api_params
+    civility_parameters_from_france_connect
+  end
+
   def organizer_params
-    civility_parameters_from_france_connect.merge({ request_id: request.request_id })
+    api_params.merge({ request_id: request.request_id })
   end
 
   def organizer_class

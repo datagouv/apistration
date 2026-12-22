@@ -11,7 +11,7 @@ class APIParticulier::V3AndMore::CNAV::QuotientFamilialWithFranceConnectControll
     ::APIParticulier::CNAV::QuotientFamilial
   end
 
-  def organizer_params
+  def api_params
     super.merge({ mois: params[:mois], annee: params[:annee] })
   end
 
