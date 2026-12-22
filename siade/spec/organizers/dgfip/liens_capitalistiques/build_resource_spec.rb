@@ -150,6 +150,19 @@ RSpec.describe DGFIP::LiensCapitalistiques::BuildResource, type: :build_resource
       end
     end
 
+    it 'gives the SIREN to the company which declared it' do
+      fill('2059F', '304857', 1 => 'FOREIGN COMPANY', 2 => 'FRENCH COMPANY')
+      fill('2059F', '304859', 2 => '110001013')
+
+      expect(personnes_morales.pluck(:denomination, :siren)).to eq([['FOREIGN COMPANY', nil], ['FRENCH COMPANY', '110001013']])
+    end
+
+    it 'gives the married name to the person who declared it' do
+      fill('2059F', '304869', 2 => 'MARRIED NAME')
+
+      expect(personnes_physiques.pluck(:nom_patronymique_et_prenoms, :nom_marital)).to eq([['CHIRAC Jacques', nil], ['MITTERRAND Francois', 'MARRIED NAME']])
+    end
+
     it 'keeps the last company when it has no SIREN' do
       fill('2059F', '304857', 1 => 'FRENCH COMPANY', 2 => 'FOREIGN COMPANY')
 
