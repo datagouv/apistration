@@ -1,9 +1,13 @@
 class MI::Associations::ValidateResponse < ValidateResponse
   include MI::Associations::PayloadParsing
 
+  MAINTENANCE_PAGE_EXCERPT = 'maintenance, le site est temporairement indisponible'.freeze
+
   declares_no_specific_errors!
 
   def call
+    check_maintenance!
+
     internal_server_error! if http_internal_error?
 
     resource_not_found!(id_param) if http_not_found? || http_bad_request?
@@ -16,6 +20,14 @@ class MI::Associations::ValidateResponse < ValidateResponse
   end
 
   private
+
+  def check_maintenance!
+    provider_in_maintenance! if maintenance_page?
+  end
+
+  def maintenance_page?
+    http_forbidden? && body.to_s.include?(MAINTENANCE_PAGE_EXCERPT)
+  end
 
   def id_param
     return :siret_or_rna if context.params[:siret_or_rna]
