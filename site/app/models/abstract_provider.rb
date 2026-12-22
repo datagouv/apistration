@@ -31,6 +31,14 @@ class AbstractProvider
     end
   end
 
+  def self.uids_with_dashboard
+    @uids_with_dashboard = nil if Rails.env.development?
+    @uids_with_dashboard ||= module_parent::Endpoint.all
+      .select { |endpoint| endpoint.controller.present? }
+      .flat_map { |endpoint| endpoint.provider_uids.to_a }
+      .to_set
+  end
+
   def scopes
     @scopes || []
   end
@@ -43,6 +51,10 @@ class AbstractProvider
     open_api_definition_singleton.routes.select do |path|
       path.include?(uid)
     end
+  end
+
+  def dashboard?
+    self.class.uids_with_dashboard.include?(uid)
   end
 
   def users

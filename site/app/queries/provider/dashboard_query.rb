@@ -117,7 +117,7 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
   end
 
   def multiple_endpoints?
-    requested_controllers.nil? || requested_controllers.map { |controller| endpoint_title(controller) }.uniq.many?
+    requested_controllers.map { |controller| endpoint_title(controller) }.uniq.many?
   end
 
   def consumers_cumulative_evolution
@@ -351,8 +351,6 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
   end
 
   def match_routes(relation)
-    return relation if requested_controllers.nil?
-
     relation.where(api: requested_controllers)
   end
 
@@ -362,7 +360,6 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
 
   def compute_requested_controllers
     return all_provider_controllers if all_provider?
-    return nil if !filter.routes_submitted? && provider_controllers.empty?
     return provider_controllers unless filter.routes_submitted?
 
     expand_routes(filter.routes) & provider_controllers
@@ -449,11 +446,9 @@ class Provider::DashboardQuery # rubocop:disable Metrics/ClassLength
   end
 
   def habilitation_scopes
-    controllers = requested_controllers
-    return provider.scopes if controllers.nil?
-    return [] if controllers.empty?
+    return provider.scopes if provider_controllers.empty? && !filter.routes_submitted?
 
-    RouteScopesStore.scopes_for_controllers(controllers)
+    RouteScopesStore.scopes_for_controllers(requested_controllers)
   end
 
   def filter_apis
