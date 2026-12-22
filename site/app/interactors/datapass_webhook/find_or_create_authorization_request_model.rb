@@ -26,12 +26,19 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   end
 
   def reopening_event?
-    context.authorization_request.status == 'validated' &&
-      %w[archive revoke].exclude?(context.event)
+    already_validated? &&
+      !context.authorization_request.closed? &&
+      !closing_event?
+  end
+
+  def already_validated?
+    context.authorization_request.status == 'validated' || context.authorization_request.validated_at.present?
   end
 
   def should_update_authorization_request?
-    !context.reopening || (context.reopening && %w[transfer approve validate].include?(context.event))
+    return approval_event? || closing_event? if context.authorization_request.closed?
+
+    !context.reopening || %w[transfer approve validate].include?(context.event)
   end
 
   def create_or_update_contacts_with_roles
@@ -40,6 +47,8 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
       'contact_metier' => 'contact_metier',
       %w[responsable_technique contact_technique] => 'contact_technique'
     }.each do |contact_kind, role|
+      next if transfer_of_reopened_request? && role != 'demandeur'
+
       contact_payload = contact_payload_for(Array(contact_kind))
 
       next if contact_payload.blank?
@@ -73,25 +82,51 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   end
 
   def authorization_request_attributes
-    context.data['pass'].slice(
-      'public_id',
-      'intitule',
-      'description',
-      'demarche',
-      'status',
-      'siret'
-    ).merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
-      'last_update' => fired_at_as_datetime,
+    pass_attributes.merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
+      'last_update' => latest_update,
       'previous_external_id' => context.data['pass']['copied_from_enrollment_id'],
       'api' => context.api,
       'extra_infos' => extra_infos_with_service_provider
     )
   end
 
+  def pass_attributes
+    attributes = context.data['pass'].slice('public_id', 'intitule', 'description', 'demarche', 'status', 'siret')
+    return attributes.except('status') if transfer_of_reopened_request? || closing_of_draft?
+
+    attributes
+  end
+
+  def transfer_of_reopened_request?
+    context.reopening && context.event == 'transfer'
+  end
+
+  def closing_of_draft?
+    closing_event? && AuthorizationRequest::CLOSED_STATUSES.exclude?(context.data['pass']['status'])
+  end
+
+  def closing_event?
+    %w[archive revoke].include?(context.event)
+  end
+
+  def approval_event?
+    %w[approve validate].include?(context.event)
+  end
+
+  def latest_update
+    return fired_at_as_datetime unless context.authorization_request.closed?
+
+    [context.authorization_request.last_update, fired_at_as_datetime].compact.max
+  end
+
   def requested_scopes_attributes
-    return {} if context.reopening
+    return {} unless requested_scopes_recordable?
 
     { 'scopes' => pass_scopes }
+  end
+
+  def requested_scopes_recordable?
+    approval_event? || !(already_validated? || context.authorization_request.closed?)
   end
 
   def extra_infos_with_service_provider
@@ -105,7 +140,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
 
     authorization_request_attributes_for_current_event['first_submitted_at'] = fired_at_as_datetime if context.event != 'draft' && context.authorization_request.first_submitted_at.nil?
 
-    authorization_request_attributes_for_current_event['validated_at'] = fired_at_as_datetime if %w[approve validate].include?(context.event)
+    authorization_request_attributes_for_current_event['validated_at'] = fired_at_as_datetime if approval_event?
 
     authorization_request_attributes_for_current_event
   end

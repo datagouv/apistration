@@ -1,6 +1,7 @@
 module DatapassWebhook::V2
   class APIParticulierDemarcheNumerique < ApplicationOrganizer
     include IgnoresPartialRevocation
+    include ::DatapassWebhook::IgnoresOutdatedApproval
 
     before do
       context.api = 'particulier'

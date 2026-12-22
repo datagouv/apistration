@@ -1,5 +1,7 @@
 module DatapassWebhook
   class APIParticulier < ApplicationOrganizer
+    include ::DatapassWebhook::IgnoresOutdatedApproval
+
     before do
       context.api = 'particulier'
       context.authorization_request_data ||= {}
