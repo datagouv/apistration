@@ -99,4 +99,76 @@ RSpec.describe 'DataPass webhooks on an authorization request already validated'
 
     expect(authorization_request.scopes).to eq(validated_scopes)
   end
+
+  describe 'when it is revoked while reopened' do
+    before { receive_webhook('revoke', state: 'draft', fired_at: 2.days.ago) }
+
+    %w[update submit request_changes refuse transfer].each do |event|
+      it "stays revoked with its validated scopes on #{event}" do
+        receive_webhook(event, state: 'submitted')
+
+        expect(authorization_request.status).to eq('revoked')
+        expect(authorization_request.scopes).to eq(validated_scopes)
+        expect(authorization_request).not_to be_eligible_for_token_creation
+      end
+    end
+
+    it 'is open again once DataPass approves it after the revocation' do
+      receive_webhook('submit', state: 'submitted', fired_at: 1.day.ago)
+      receive_webhook('approve', state: 'validated')
+
+      expect(authorization_request.status).to eq('validated')
+      expect(authorization_request.scopes).to match_array(requested_scopes)
+      expect(authorization_request).to be_eligible_for_token_creation
+    end
+
+    it 'can still be archived' do
+      receive_webhook('archive', state: 'archived')
+
+      expect(authorization_request.status).to eq('archived')
+    end
+  end
+
+  context 'when it is approved again for a modality without token' do
+    let(:kind) { 'api_particulier' }
+    let(:validated_scopes) { %w[entreprises associations] }
+
+    {
+      'after its revocation' => %w[revoke draft],
+      'after a transfer while reopened' => %w[transfer submitted],
+      'after a mere reopening' => %w[reopen draft]
+    }.each do |history, (event, state)|
+      it "takes the approved scopes and drops the others #{history}" do
+        receive_webhook(event, state:, fired_at: 1.day.ago)
+        receive_webhook('approve', state: 'validated', modalities: %w[formulaire_qf])
+
+        expect(authorization_request.scopes).to match_array(requested_scopes)
+      end
+    end
+  end
+
+  it 'stays revoked when its revocation is delivered again and interrupted before its end' do
+    receive_webhook('revoke', state: 'draft', fired_at: 1.day.ago)
+    allow(DatapassWebhook::RevokeCurrentToken).to receive(:call!).and_raise(ActiveRecord::ConnectionNotEstablished)
+
+    expect { receive_webhook('revoke', state: 'draft', fired_at: 1.day.ago) }.to raise_error(ActiveRecord::ConnectionNotEstablished)
+
+    expect(authorization_request.reload.status).to eq('revoked')
+  end
+
+  it 'is closed to token creation as soon as its revocation is received, even interrupted before its end' do
+    allow(DatapassWebhook::RevokeCurrentToken).to receive(:call!).and_raise(ActiveRecord::ConnectionNotEstablished)
+
+    expect { receive_webhook('revoke', state: 'revoked') }.to raise_error(ActiveRecord::ConnectionNotEstablished)
+
+    expect(authorization_request.reload).not_to be_eligible_for_token_creation
+  end
+
+  it 'still revokes the tokens when a revocation interrupted halfway is delivered again' do
+    authorization_request.update!(status: 'revoked', last_update: 1.day.ago)
+
+    receive_webhook('revoke', state: 'revoked', fired_at: 1.day.ago)
+
+    expect(authorization_request.tokens.active).to be_empty
+  end
 end

@@ -28,7 +28,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   def reopening_event?
     already_validated? &&
       !context.authorization_request.closed? &&
-      %w[archive revoke].exclude?(context.event)
+      !closing_event?
   end
 
   def already_validated?
@@ -36,6 +36,8 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
   end
 
   def should_update_authorization_request?
+    return approval_event? || closing_event? if context.authorization_request.closed?
+
     !context.reopening || %w[transfer approve validate].include?(context.event)
   end
 
@@ -90,7 +92,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
 
   def pass_attributes
     attributes = context.data['pass'].slice('public_id', 'intitule', 'description', 'demarche', 'status', 'siret')
-    return attributes.except('status') if transfer_of_reopened_request?
+    return attributes.except('status') if transfer_of_reopened_request? || closing_of_draft?
 
     attributes
   end
@@ -99,10 +101,26 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     context.reopening && context.event == 'transfer'
   end
 
+  def closing_of_draft?
+    closing_event? && AuthorizationRequest::CLOSED_STATUSES.exclude?(context.data['pass']['status'])
+  end
+
+  def closing_event?
+    %w[archive revoke].include?(context.event)
+  end
+
+  def approval_event?
+    %w[approve validate].include?(context.event)
+  end
+
   def requested_scopes_attributes
-    return {} if already_validated?
+    return {} unless requested_scopes_recordable?
 
     { 'scopes' => pass_scopes }
+  end
+
+  def requested_scopes_recordable?
+    approval_event? || !(already_validated? || context.authorization_request.closed?)
   end
 
   def extra_infos_with_service_provider
@@ -116,7 +134,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
 
     authorization_request_attributes_for_current_event['first_submitted_at'] = fired_at_as_datetime if context.event != 'draft' && context.authorization_request.first_submitted_at.nil?
 
-    authorization_request_attributes_for_current_event['validated_at'] = fired_at_as_datetime if %w[approve validate].include?(context.event)
+    authorization_request_attributes_for_current_event['validated_at'] = fired_at_as_datetime if approval_event?
 
     authorization_request_attributes_for_current_event
   end
