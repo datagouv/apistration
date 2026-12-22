@@ -552,7 +552,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_091000) do
           END) AS avg_duration,
       sum(
           CASE
-              WHEN (((al.api_version)::text ~ '^v([3-9]|[1-9][0-9]+)$'::text) AND ((al.status)::text = '502'::text)) THEN 1
+              WHEN (((al.api_version)::text ~ '^v([3-9]|[1-9][0-9]+)$'::text) AND ((al.status)::text = ANY ((ARRAY['502'::character varying, '504'::character varying])::text[]))) THEN 1
               WHEN (((al.api_version)::text = 'v2'::text) AND ((al.status)::text = ANY ((ARRAY['503'::character varying, '504'::character varying])::text[]))) THEN 1
               ELSE 0
           END) AS appels_erreurs_fournisseur
@@ -561,7 +561,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_18_091000) do
        LEFT JOIN authorization_requests ar ON ((t.authorization_request_model_id = ar.id)))
        LEFT JOIN user_authorization_request_roles uar ON (((ar.id = uar.authorization_request_id) AND ((uar.role)::text = 'demandeur'::text))))
        LEFT JOIN users u ON ((u.id = uar.user_id)))
-    WHERE ((al."timestamp" >= (now() + 'P-1Y-6M'::interval)) AND ((al.controller)::text <> ALL ((ARRAY['uptime'::character varying, 'ping'::character varying, 'errors'::character varying, 'api_particulier/introspect'::character varying, 'api_entreprise/proxied_files'::character varying, 'api_particulier/ping_providers'::character varying, 'api_entreprise/ping_providers'::character varying, 'api_entreprise/inpi_proxy'::character varying, 'api_particulier/france_connect_jwks'::character varying])::text[])))
+    WHERE ((al."timestamp" >= (now() + 'P-1Y-6M'::interval)) AND ((COALESCE(al.status, ''::character varying))::text <> ALL ((ARRAY['401'::character varying, '403'::character varying])::text[])) AND (((COALESCE(al.status, ''::character varying))::text <> '503'::text) OR ((al.api_version)::text = 'v2'::text)) AND ((al.controller)::text <> ALL ((ARRAY['uptime'::character varying, 'ping'::character varying, 'errors'::character varying, 'api_particulier/introspect'::character varying, 'api_entreprise/proxied_files'::character varying, 'api_particulier/ping_providers'::character varying, 'api_entreprise/ping_providers'::character varying, 'api_entreprise/inpi_proxy'::character varying, 'api_particulier/france_connect_jwks'::character varying])::text[])))
     GROUP BY (date(al."timestamp")), ar.external_id, COALESCE(ar.external_id, (((al.params -> 'france_connect_client'::text) ->> 'id'::text))::character varying), al.controller;
   SQL
 end

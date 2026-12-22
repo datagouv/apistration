@@ -757,7 +757,7 @@ fr:
           ms: "%{value} ms"
       section_global:
         title: Appels globaux
-        description: Inclut l'ensemble des appels sans disjonction, même ceux n'atteignant pas les serveurs du fournisseur de données (401, 403, 422).
+        description: Inclut l'ensemble des appels, même ceux n'atteignant pas les serveurs du fournisseur de données, sauf ceux ayant reçu une réponse 401 ou 403, ou une réponse 503 hors API v2.
         charts:
           evolution: Évolution nombre d'appels (total, unique et en cache)
           per_endpoint: Nombre d'appels par endpoint
