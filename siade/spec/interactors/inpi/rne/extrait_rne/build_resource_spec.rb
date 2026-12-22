@@ -7,12 +7,9 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
     instance_double(Net::HTTPOK, body:)
   end
 
-  let(:url_regexp) { %r{^http://test\.entreprise\.api\.gouv\.fr/proxy/inpi/download/\S*$} }
-
   let(:params) do
     {
-      siren: valid_siren(:inpi),
-      token_id: 'token-id'
+      siren: valid_siren(:inpi)
     }
   end
 
@@ -33,7 +30,6 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
 
     context 'with valid.json' do
       it do
-        expect(subject[:document_url]).to match(url_regexp)
         expect(subject).to include(
           {
             identite_entreprise: {
@@ -120,7 +116,6 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
       let(:body) { read_payload_file('inpi/rne/extrait_rne/valid_rcs_with_observations.json') }
 
       it do
-        expect(subject[:document_url]).to match(url_regexp)
         expect(subject).to include(
           {
             identite_entreprise: {
@@ -229,7 +224,6 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
       let(:body) { read_payload_file('inpi/rne/extrait_rne/valid_rnm_with_observations.json') }
 
       it do
-        expect(subject[:document_url]).to match(url_regexp)
         expect(subject).to include(
           {
             identite_entreprise: {
@@ -329,7 +323,6 @@ RSpec.describe INPI::RNE::ExtraitRNE::BuildResource, type: :build_resource do
       let(:body) { read_payload_file('inpi/rne/extrait_rne/valid_ei.json') }
 
       it do
-        expect(subject[:document_url]).to match(url_regexp)
         expect(subject).to include(
           {
             identite_entreprise: {
