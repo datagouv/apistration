@@ -4,6 +4,19 @@ RSpec.describe DGFIPAttestationFiscaleExtractor, type: :extractor do
 
     let(:pdf_content) { Rails.root.join(pdf_path).read }
 
+    {
+      'has several spaces between its words' => 'Impossible  de délivrer votre attestation de  régularité fiscale',
+      'has misread accents' => 'Impossible de dÈlivrer votre attestation de rÈgularitÈ fiscale'
+    }.each do |description, refusal|
+      context "when the refusal #{description}" do
+        let(:pdf_content) { generate_pdf([{ text: refusal }]) }
+
+        it 'does not take the refusal for a valid attestation' do
+          expect(subject).to eq({ valid: false, error: :not_delivered })
+        end
+      end
+    end
+
     context 'with valid files' do
       let(:pdf_path) { "spec/fixtures/pdfs/dgfip_attestations_fiscales/#{kind}.pdf" }
 

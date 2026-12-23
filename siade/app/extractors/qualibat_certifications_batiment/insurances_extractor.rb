@@ -14,7 +14,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   end
 
   def assurance_payload(label)
-    label_index = first_page_chunks.index { |chunk| chunk.include?(label) }
+    label_index = first_page_chunks.index { |chunk| chunk.match?(label_pattern(label)) }
 
     return label_not_found(label) if label_index.nil?
 
@@ -25,7 +25,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
 
   def first_named_assurance_payload(candidate_values)
     candidate_values.each do |assurance_value|
-      assurance_name = insurances_names.find { |insurance_name| assurance_value.include?(insurance_name) }
+      assurance_name = insurances_names.find { |insurance_name| assurance_value.match?(label_pattern(insurance_name)) }
 
       return build_assurance_payload(assurance_name, assurance_value) if assurance_name
     end
@@ -59,7 +59,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   def build_assurance_payload(assurance_name, assurance_value)
     {
       nom: assurance_name,
-      identifiant: assurance_value.sub("#{assurance_name} ", '')
+      identifiant: assurance_value.sub(/#{label_pattern(assurance_name)} +/, '')
     }
   end
 

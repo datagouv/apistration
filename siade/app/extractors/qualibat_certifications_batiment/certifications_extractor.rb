@@ -91,7 +91,7 @@ class QUALIBATCertificationsBatiment::CertificationsExtractor < PDFExtractor
   end
 
   def rge_page?(page)
-    page.text.match?(/CERTIFICAT\s+QUALIBAT.*RGE/)
+    page_text(page).match?(/CERTIFICAT\s+QUALIBAT.*RGE/)
   end
 
   def extract_certification_date(chunk)

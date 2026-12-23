@@ -52,6 +52,19 @@ RSpec.describe URSSAFAttestationVigilanceExtractor, type: :extractor do
       end
     end
 
+    [
+      'à la date du  17/02/2023',
+      'professionnelle  - CFP)  au  17/02/2023'
+    ].each do |date_sentence|
+      context "when the date follows several spaces in '#{date_sentence}'" do
+        let(:pdf_content) { generate_pdf([{ text: '8TFYQDUKZVQ5BIA' }], [{ text: date_sentence }]) }
+
+        it 'reads the security code and the date' do
+          expect(subject).to eq({ code_securite: '8TFYQDUKZVQ5BIA', date_debut_validite: Date.new(2023, 2, 17) })
+        end
+      end
+    end
+
     context 'with invalid pdf' do
       let(:pdf_path) { 'spec/fixtures/dummy.pdf' }
 

@@ -54,6 +54,39 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
       end
     end
 
+    context 'when the text layout differs from the known certificates' do
+      let(:pdf_content) do
+        generate_pdf(
+          [
+            { text: 'CERTIFICAT QUALIBAT' },
+            { text: "ÉDITÉ  LE  17/03/2023     VALABLE  JUSQU'AU  02/04/2024" },
+            { text: 'Assurance  Responsabilité Travaux' },
+            { text: 'SMA  SA  12345' },
+            { text: 'Assurance  Responsabilité Civile' },
+            { text: 'GROUPAMA  67890' },
+            { text: "Date d'attribution" },
+            { text: 'Certification 03/04/2020', x: 80 },
+            { text: '5111', size: 7, rise: -2, same_line: true }
+          ]
+        )
+      end
+
+      it 'reads the emission date printed before the end of validity date' do
+        expect(extract).to include(date_emission: Date.new(2023, 3, 17), date_fin_validite: Date.new(2024, 4, 2))
+      end
+
+      it 'reads insurances whose words are separated by several spaces' do
+        expect(extract[:entity]).to include(
+          assurance_responsabilite_travaux: { nom: 'SMA SA', identifiant: '12345' },
+          assurance_responsabilite_civile: { nom: 'GROUPAMA', identifiant: '67890' }
+        )
+      end
+
+      it 'reads a certification code printed smaller and lower than its line' do
+        expect(extract[:entity][:certifications].pluck(:code)).to eq(%w[5111])
+      end
+    end
+
     context 'when the first page has no insurance label' do
       let(:filename) { 'without_insurance_labels' }
       let(:empty_insurance) { { nom: nil, identifiant: nil } }
