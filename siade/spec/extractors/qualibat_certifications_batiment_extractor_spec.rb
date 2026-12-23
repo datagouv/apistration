@@ -98,6 +98,35 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
       end
     end
 
+    context 'with insurances printed on a certificate' do
+      let(:pdf_content) do
+        generate_pdf(
+          [
+            { text: 'CERTIFICAT QUALIBAT' },
+            { text: "VALABLE JUSQU'AU 02/04/2024" },
+            { text: 'ÉDITÉ LE 17/03/2023' },
+            { text: 'Assurance Responsabilité Travaux :' },
+            { text: works_insurance },
+            { text: 'Assurance Responsabilité Civile :' },
+            { text: civil_insurance },
+            { text: 'Situation fiscale et sociale : A jour au 29/06/2023     E-mail : contact@entreprise.test' }
+          ]
+        )
+      end
+
+      context 'when the insurer name is one word in our list and two on the certificate' do
+        let(:works_insurance) { 'AXA ASSURANCES IARD 6229032404' }
+        let(:civil_insurance) { 'THELEM ASSURANCES 12345' }
+
+        it 'reads the insurers and their policy numbers' do
+          expect(extract[:entity]).to include(
+            assurance_responsabilite_travaux: { nom: 'AXAASSURANCES', identifiant: 'IARD 6229032404' },
+            assurance_responsabilite_civile: { nom: 'THELEMASSURANCES', identifiant: '12345' }
+          )
+        end
+      end
+    end
+
     context 'when the first page has no insurance label' do
       let(:filename) { 'without_insurance_labels' }
       let(:empty_insurance) { { nom: nil, identifiant: nil } }

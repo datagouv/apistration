@@ -1,4 +1,9 @@
 class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
+  PRINTED_NAMES = {
+    'AXAASSURANCES' => 'AXA ASSURANCES',
+    'THELEMASSURANCES' => 'THELEM ASSURANCES'
+  }.freeze
+
   def extract
     @extract ||= assurances
   end
@@ -25,12 +30,16 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
 
   def first_named_assurance_payload(candidate_values)
     candidate_values.each do |assurance_value|
-      assurance_name = insurances_names.find { |insurance_name| assurance_value.match?(label_pattern(insurance_name)) }
+      assurance_name = insurances_names.find { |insurance_name| assurance_value.match?(insurance_name_pattern(insurance_name)) }
 
       return build_assurance_payload(assurance_name, assurance_value) if assurance_name
     end
 
     nil
+  end
+
+  def insurance_name_pattern(insurance_name)
+    Regexp.union(label_pattern(insurance_name), label_pattern(PRINTED_NAMES.fetch(insurance_name, insurance_name)))
   end
 
   def name_not_found(assurance_value)
@@ -59,7 +68,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   def build_assurance_payload(assurance_name, assurance_value)
     {
       nom: assurance_name,
-      identifiant: assurance_value.sub(/#{label_pattern(assurance_name)} +/, '')
+      identifiant: assurance_value.sub(/#{insurance_name_pattern(assurance_name)} +/, '')
     }
   end
 
