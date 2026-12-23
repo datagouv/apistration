@@ -25,6 +25,16 @@ class CNAV::ValidateGatewayResponse < ValidateResponse
     fail NotImplementedError
   end
 
+  def fail_with_error!(error)
+    error.unexposed_provider_error_code = not_found_error_code if http_not_found?
+
+    super
+  end
+
+  def not_found_error_code
+    valid_json? ? error_code_from_body : 'unparseable'
+  end
+
   def handle_http_too_many_requests!
     fail_with_error!(build_error(ProviderRateLimitingError))
   end

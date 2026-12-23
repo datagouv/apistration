@@ -23,8 +23,8 @@ suffit seule.
 
 | Source | Contenu | Rétention | Sert à |
 |---|---|---|---|
-| Réponse à l'appelant | code DINUM (`561`, `565`, `000`, `404`…), caisse dans `meta.provider`, code et libellé du guichet dans `meta.provider_error_code` / `provider_error_message` | — | l'appelant, le support |
-| `access_logs` (Metabase) | statut HTTP, `error_code` / `error_subcode` (notre code), `provider_error_code` (celui du guichet), `recipient`, `token_id`, `annee` / `mois`, `hashed_params` (identité hachée) | 30 jours et plus | volumes, qui appelle, depuis quand, déterminisme par identité |
+| Réponse à l'appelant | code DINUM (`561`, `565`, `000`, `404`…), caisse dans `meta.provider`, code et libellé du guichet dans `meta.provider_error_code` / `provider_error_message` (400 ; code seul sur les 500, rien sur les 404) | — | l'appelant, le support |
+| `access_logs` (Metabase) | statut HTTP, `error_code` / `error_subcode` (notre code), `provider_error_code` (celui du guichet, 404 compris ; `unparseable` si le corps d'un 404 est illisible), `recipient`, `token_id`, `annee` / `mois`, `hashed_params` (identité hachée) | 30 jours et plus | volumes, qui appelle, depuis quand, déterminisme par identité |
 | Sentry `siade-backend` | une issue par code fournisseur (fingerprint `cnav-bad-request` / code), tags `cnav_error_code`, `regime`, `recipient` ; contexte : corps de la réponse, régime, forme des paramètres, paramètres chiffrés | 14 jours | détection, diagnostic d'un cas |
 | Back-office | réponse brute du fournisseur sur une requête (`X-Debug-Provider-Response`, tokens autorisés) | à la demande | reproduire un cas avec un appelant |
 
@@ -84,6 +84,11 @@ where controller like 'api_particulier/%cnav/%'
 group by 1, 2, 3
 order by 1, 4 desc;
 ```
+
+Sur un 404, le code du guichet n'est lisible que dans `access_logs` :
+la réponse à l'appelant ne le porte pas, et le libellé n'est pas
+journalisé, car c'est un texte libre dont le contenu n'est pas garanti
+sans donnée personnelle.
 
 Historique d'une identité :
 

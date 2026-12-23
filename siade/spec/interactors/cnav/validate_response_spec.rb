@@ -227,6 +227,63 @@ RSpec.describe CNAV::ValidateResponse, type: :validate_response do
     end
   end
 
+  describe 'provider error code logged on a 404' do
+    let(:logged_code) do
+      RenderedError.capture(subject.errors)
+      RenderedError.log_fields[:provider_error_code]
+    end
+
+    let(:header) { { 'X-APISECU-FD' => '00810011' } }
+    let(:response) do
+      instance_double(Net::HTTPNotFound, code: 404, body:, header:, to_hash: {})
+    end
+
+    {
+      'a missing CNAF file' => [40_422, '23003'],
+      'an unidentified person (SNGI)' => [40_409, '36560'],
+      'an allocataire not referenced (RNCPS)' => %w[40406 35003]
+    }.each do |label, (provider_code, error_code)|
+      context "with #{label}" do
+        let(:body) { { errorCode: provider_code, error: 'Message' }.to_json }
+
+        it 'logs the CNAV code and leaves the public meta unchanged' do
+          expect(logged_code).to eq(provider_code.to_s)
+          expect(subject.errors.first.code).to eq(error_code)
+          expect(subject.errors.first.meta.keys).not_to include(:provider_error_code, :provider_error_message)
+        end
+      end
+    end
+
+    context 'without regime header' do
+      let(:header) { {} }
+      let(:body) { { errorCode: 40_401, error: 'Message' }.to_json }
+
+      it 'logs the CNAV code of the unknown provider error' do
+        expect(subject.errors).to include(instance_of(ProviderUnknownError))
+        expect(logged_code).to eq('40401')
+      end
+    end
+
+    context 'with a JSON body without error code' do
+      let(:body) { { error: 'Message' }.to_json }
+
+      it 'logs no provider code' do
+        expect(logged_code).to be_nil
+      end
+    end
+
+    ['<html></html>', '', 'null', '[]'].each do |unusable_body|
+      context "with the unusable body #{unusable_body.inspect}" do
+        let(:body) { unusable_body }
+
+        it 'keeps answering an unknown provider error, logged as unparseable' do
+          expect(subject.errors).to include(instance_of(ProviderUnknownError))
+          expect(logged_code).to eq('unparseable')
+        end
+      end
+    end
+  end
+
   context 'with 500 http code response' do
     subject { described_class.call(response:, provider_name: 'Sécurité sociale', dss_prestation_name: 'allocation_adulte_handicape') }
 

@@ -22,7 +22,8 @@ class RenderedError
   end
 
   def self.provider_error_fields
-    provider_error_code = Current.rendered_error.meta[:provider_error_code]
+    error = Current.rendered_error
+    provider_error_code = error.meta[:provider_error_code] || error.unexposed_provider_error_code
 
     return {} if provider_error_code.blank?
 
