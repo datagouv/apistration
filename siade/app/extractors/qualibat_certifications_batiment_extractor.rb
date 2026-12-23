@@ -8,6 +8,9 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
     end
   end
 
+  EMISSION_LABELS = ['ÉDITÉ LE', 'Edité le'].freeze
+  END_OF_VALIDITY_LABELS = ['VALABLE JUSQU\'AU', 'Valable du', 'Validité du'].freeze
+
   def extract
     check_pdf_type!
 
@@ -25,18 +28,11 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
   private
 
   def date_emission
-    extract_date([
-      'ÉDITÉ LE',
-      'Edité le'
-    ])
+    extract_date(EMISSION_LABELS)
   end
 
   def date_fin_validite
-    extract_date([
-      'VALABLE JUSQU\'AU',
-      'Valable du',
-      'Validité du'
-    ])
+    extract_date(END_OF_VALIDITY_LABELS)
   end
 
   def assurance_responsabilite_travaux
@@ -53,7 +49,7 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
 
   def extract_date(identifiers)
     identifiers.each do |date_identifier|
-      date_chunk = first_page_chunks.find { |chunk| chunk.include?(date_identifier) }
+      date_chunk = date_chunks.find { |chunk| chunk.match?(label_pattern(date_identifier)) }
 
       next if date_chunk.blank?
 
@@ -77,7 +73,7 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
       cordistes: 'CORDISTES',
       verification_mesures_systemes_ventilation: 'VÉRIFICATIONS ET MESURES DES SYSTÈMES DE VENTILATION'
     }.each do |kind, identifier|
-      raise PDFNotSupported, kind if first_page_with_text.text.include?(identifier)
+      raise PDFNotSupported, kind if page_text(first_page_with_text).match?(label_pattern(identifier))
     end
 
     extract_certifications!
@@ -85,6 +81,14 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
 
   def extract_certifications!
     certifications
+  end
+
+  def date_chunks
+    @date_chunks ||= first_page_chunks.flat_map { |chunk| chunk.split(/(?=#{date_label_pattern})/) }
+  end
+
+  def date_label_pattern
+    Regexp.union((EMISSION_LABELS + END_OF_VALIDITY_LABELS).map { |label| label_pattern(label) })
   end
 
   def first_page_chunks

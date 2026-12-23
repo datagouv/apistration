@@ -1,4 +1,9 @@
 class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
+  PRINTED_NAMES = {
+    'AXAASSURANCES' => 'AXA ASSURANCES',
+    'THELEMASSURANCES' => 'THELEM ASSURANCES'
+  }.freeze
+
   def extract
     @extract ||= assurances
   end
@@ -14,23 +19,37 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   end
 
   def assurance_payload(label)
-    label_index = first_page_chunks.index { |chunk| chunk.include?(label) }
+    label_index = first_page_chunks.index { |chunk| chunk.match?(label_pattern(label)) }
 
     return label_not_found(label) if label_index.nil?
 
     candidate_values = first_page_chunks[label_index + 1, 2].map { |chunk| sanitized_assurance_value(chunk) }
 
-    first_named_assurance_payload(candidate_values) || name_not_found(candidate_values.last)
+    first_named_assurance_payload(candidate_values) || name_not_found(unknown_insurance_value(candidate_values))
   end
 
   def first_named_assurance_payload(candidate_values)
     candidate_values.each do |assurance_value|
-      assurance_name = insurances_names.find { |insurance_name| assurance_value.include?(insurance_name) }
+      assurance_name = insurances_names.find { |insurance_name| assurance_value.match?(insurance_name_pattern(insurance_name)) }
 
       return build_assurance_payload(assurance_name, assurance_value) if assurance_name
     end
 
     nil
+  end
+
+  def insurance_name_pattern(insurance_name)
+    Regexp.union(label_pattern(insurance_name), label_pattern(PRINTED_NAMES.fetch(insurance_name, insurance_name)))
+  end
+
+  def unknown_insurance_value(candidate_values)
+    candidate_values
+      .map { |value| value.split(/ {3,}/).first.to_s }
+      .find { |value| name_with_policy_number?(value) }
+  end
+
+  def name_with_policy_number?(value)
+    value.match?(/[[:alpha:]].*\d/) && value.exclude?(':') && value.exclude?('@')
   end
 
   def name_not_found(assurance_value)
@@ -59,7 +78,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   def build_assurance_payload(assurance_name, assurance_value)
     {
       nom: assurance_name,
-      identifiant: assurance_value.sub("#{assurance_name} ", '')
+      identifiant: assurance_value.sub(/#{insurance_name_pattern(assurance_name)} +/, '')
     }
   end
 

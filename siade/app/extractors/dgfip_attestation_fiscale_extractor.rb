@@ -1,4 +1,6 @@
 class DGFIPAttestationFiscaleExtractor < PDFExtractor
+  REFUSAL_LABEL = 'Impossible de délivrer votre attestation de régularité fiscale'.freeze
+
   def extract
     {
       valid:,
@@ -9,7 +11,7 @@ class DGFIPAttestationFiscaleExtractor < PDFExtractor
   private
 
   def valid
-    @valid ||= first_page.text.exclude?('Impossible de délivrer votre attestation de régularité fiscale')
+    @valid ||= !page_text(first_page).match?(label_pattern(REFUSAL_LABEL))
   end
 
   def error
