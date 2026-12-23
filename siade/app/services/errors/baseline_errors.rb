@@ -37,7 +37,8 @@ class Errors::BaselineErrors
         AmbiguousDelegationError.new,
         DelegationSiretMismatchError.new,
         TooManyRequestsError.new,
-        NetworkError.new
+        NetworkError.new,
+        AccessLogWriteError.new
       ]
   end
 

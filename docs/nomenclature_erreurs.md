@@ -73,7 +73,8 @@ faire échouer (`CNAV::ValidateTranscogageParams`).
 
 - `platform` : les codes `00` que tout endpoint peut rendre avant même son
   organizer (jeton, IP, paramètres obligatoires, délégation, version, 400,
-  409, 429, erreur réseau). Rendus par Rack, un `before_action` ou un
+  409, 429, erreur réseau), ou après lui (503 quand l'access log de la
+  requête n'a pas pu être écrit). Rendus par Rack, un `before_action` ou un
   `rescue_from`.
 - `for_provider(provider)` : les erreurs génériques de tout fournisseur
   (inconnue, interne, timeout, indisponible, DNS, SSL, rate limit, 404,
