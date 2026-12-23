@@ -8,24 +8,13 @@ class APIEntreprise::MI::SIAF::BaseSerializer < APIEntreprise::V3AndMore::BaseSe
   end
 
   def download_url(document)
-    url_for(
+    download_proxy_url(
       controller: download_proxy_controller,
-      action: :show,
-      uuid: StringEncryptorService.instance.encrypt_url_safe(download_link_payload(document).to_json)
-    )
-  end
-
-  def download_link_payload(document)
-    {
       **organisme_identifier,
       file_id: document[:id],
       mime_type: document[:type_mime],
-      scope: document[:scope],
-      timestamp: Time.zone.now.to_i,
-      token_id: current_user.token_id,
-      token_type: current_user.editor? ? 'editor' : 'classic',
-      authorization_request_id: current_user.authorization_request_id
-    }
+      scope: document[:scope]
+    )
   end
 
   def download_proxy_controller

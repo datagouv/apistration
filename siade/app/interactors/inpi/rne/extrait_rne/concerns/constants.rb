@@ -25,5 +25,4 @@ module INPI::RNE::ExtraitRNE::Concerns::Constants
   FOURNISSEUR_RNM = 'rnm'.freeze
   ENCODING_UTF8 = 'UTF-8'.freeze
   ENCODING_ISO = 'ISO-8859-1'.freeze
-  PRODUCTION_HOST = 'entreprise.api.gouv.fr'.freeze
 end

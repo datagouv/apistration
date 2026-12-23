@@ -4,23 +4,19 @@ require_relative 'concerns/entreprise_extractor'
 require_relative 'concerns/etablissement_extractor'
 require_relative 'concerns/dirigeant_extractor'
 require_relative 'concerns/observation_extractor'
-require_relative 'concerns/url_generator'
 
 class INPI::RNE::ExtraitRNE::BuildResource < BuildResource
-  include Rails.application.routes.url_helpers
   include INPI::RNE::ExtraitRNE::Concerns::Constants
   include INPI::RNE::ExtraitRNE::Concerns::DataFormatters
   include INPI::RNE::ExtraitRNE::Concerns::EntrepriseExtractor
   include INPI::RNE::ExtraitRNE::Concerns::EtablissementExtractor
   include INPI::RNE::ExtraitRNE::Concerns::DirigeantExtractor
   include INPI::RNE::ExtraitRNE::Concerns::ObservationExtractor
-  include INPI::RNE::ExtraitRNE::Concerns::UrlGenerator
 
   protected
 
   def resource_attributes
     {
-      document_url: link(target: 'extrait', document_id: siren),
       identite_entreprise: extract_entreprise,
       dirigeants_et_associes: extract_dirigeants,
       etablissements: extract_etablissements,
