@@ -45,7 +45,11 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
   def unknown_insurance_value(candidate_values)
     candidate_values
       .map { |value| value.split(/ {3,}/).first.to_s }
-      .find { |value| value.present? && value.exclude?(':') && value.exclude?('@') }
+      .find { |value| name_with_policy_number?(value) }
+  end
+
+  def name_with_policy_number?(value)
+    value.match?(/[[:alpha:]].*\d/) && value.exclude?(':') && value.exclude?('@')
   end
 
   def name_not_found(assurance_value)
