@@ -125,6 +125,23 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
           )
         end
       end
+
+      context 'when the insurer is unknown' do
+        let(:works_insurance) { 'ASSUREUR INCONNU 999     Responsable Technique : MARTIN CAMILLE' }
+        let(:civil_insurance) { 'AUTRE INCONNU 888' }
+
+        before { allow(MonitoringService.instance).to receive(:track_with_added_context) }
+
+        it 'reports the insurer without the contact details of the company' do
+          extract
+
+          ['ASSUREUR INCONNU 999', 'AUTRE INCONNU 888'].each do |assurance_value|
+            expect(MonitoringService.instance).to have_received(:track_with_added_context).with(
+              :info, '[Qualibat] No insurance name found', { assurance_value: }
+            )
+          end
+        end
+      end
     end
 
     context 'when the first page has no insurance label' do

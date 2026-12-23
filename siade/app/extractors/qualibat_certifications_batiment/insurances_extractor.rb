@@ -25,7 +25,7 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
 
     candidate_values = first_page_chunks[label_index + 1, 2].map { |chunk| sanitized_assurance_value(chunk) }
 
-    first_named_assurance_payload(candidate_values) || name_not_found(candidate_values.last)
+    first_named_assurance_payload(candidate_values) || name_not_found(unknown_insurance_value(candidate_values))
   end
 
   def first_named_assurance_payload(candidate_values)
@@ -40,6 +40,12 @@ class QUALIBATCertificationsBatiment::InsurancesExtractor < PDFExtractor
 
   def insurance_name_pattern(insurance_name)
     Regexp.union(label_pattern(insurance_name), label_pattern(PRINTED_NAMES.fetch(insurance_name, insurance_name)))
+  end
+
+  def unknown_insurance_value(candidate_values)
+    candidate_values
+      .map { |value| value.split(/ {3,}/).first.to_s }
+      .find { |value| value.present? && value.exclude?(':') && value.exclude?('@') }
   end
 
   def name_not_found(assurance_value)
