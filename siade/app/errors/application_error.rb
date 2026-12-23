@@ -49,6 +49,8 @@ class ApplicationError
     monitoring_private_context.merge!(context)
   end
 
+  attr_accessor :unexposed_provider_error_code
+
   def tracked?
     @tracked == true
   end
