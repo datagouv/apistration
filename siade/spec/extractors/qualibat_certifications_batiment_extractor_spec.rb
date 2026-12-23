@@ -54,6 +54,17 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
       end
     end
 
+    context 'when the first page prints both dates on one line, in a font whose accents are misread' do
+      let(:filename) { 'first_page_with_misread_accents' }
+
+      it 'reads the emission date and the end of validity date' do
+        expect(extract).to include(
+          date_emission: Date.new(2023, 10, 17),
+          date_fin_validite: Date.new(2024, 11, 16)
+        )
+      end
+    end
+
     context 'when the text layout differs from the known certificates' do
       let(:pdf_content) do
         generate_pdf(
