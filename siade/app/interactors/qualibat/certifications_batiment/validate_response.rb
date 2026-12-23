@@ -3,14 +3,14 @@ class QUALIBAT::CertificationsBatiment::ValidateResponse < ValidateResponse
 
   def call
     internal_server_error! if http_internal_error?
-    resource_not_found! if http_not_found? || json_has_errors?
+    resource_not_found! if http_not_found? || json_not_found?
 
     if empty_body? && http_ok?
       track_empty_file_error
       empty_file_error!
     end
 
-    return if http_ok?
+    return if file_received?
 
     unknown_provider_response!
   end
@@ -32,11 +32,11 @@ class QUALIBAT::CertificationsBatiment::ValidateResponse < ValidateResponse
     body.empty?
   end
 
-  def json_has_errors?
-    json_valid? && json_body['status_code'] == 404
+  def file_received?
+    http_ok? && invalid_json?
   end
 
-  def json_valid?
-    !invalid_json?
+  def json_not_found?
+    valid_json? && Hash.try_convert(json_body)&.fetch('status_code', nil) == 404
   end
 end

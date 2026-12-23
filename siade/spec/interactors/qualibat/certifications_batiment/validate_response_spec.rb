@@ -37,6 +37,21 @@ RSpec.describe QUALIBAT::CertificationsBatiment::ValidateResponse, type: :valida
     end
   end
 
+  [
+    { status_code: 500, error: 'Internal Server Error' },
+    { status_code: 403, error: 'Forbidden' },
+    [{ error: 'Internal Server Error' }]
+  ].each do |payload|
+    context "with http ok but a json body which is not a not found error: #{payload.to_json}" do
+      let(:response) { instance_double(Net::HTTPOK, body: payload.to_json, code: '200', to_hash: {}) }
+
+      it { is_expected.to be_a_failure }
+
+      its(:errors) { is_expected.to contain_exactly(instance_of(ProviderUnknownError)) }
+      its(:cacheable) { is_expected.to be(false) }
+    end
+  end
+
   context 'with another http code' do
     let(:response) { instance_double(Net::HTTPBadRequest, code: '400') }
 

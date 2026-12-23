@@ -117,7 +117,8 @@ class CacheResourceRetriever < ApplicationInteractor
       NetworkError,
       ForbiddenError,
       MaintenanceError,
-      NotImplementedError
+      NotImplementedError,
+      BadFileFromProviderError
     ].any? { |error| retrieved_context.errors.any?(error) }
   end
 end

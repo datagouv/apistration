@@ -206,6 +206,16 @@ RSpec.describe CacheResourceRetriever do
           end
         end
 
+        context 'when the provider returned an invalid file' do
+          let(:errors) { [BadFileFromProviderError.new('Qualibat', :invalid_extension)] }
+
+          it 'does not write errors in the cache' do
+            subject
+
+            expect(EncryptedCache.read(cache_key)).to be_nil
+          end
+        end
+
         context 'when no cache key nor expiration time are provided' do
           let(:default_key) { cache_key }
           let(:default_expiration_time) { 1.hour }
