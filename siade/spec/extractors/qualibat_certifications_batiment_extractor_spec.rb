@@ -218,6 +218,14 @@ RSpec.describe QUALIBATCertificationsBatimentExtractor, type: :extractor do
     end
 
     context 'with invalid files' do
+      context 'when the kind of an unsupported certificate is printed with several spaces' do
+        let(:pdf_content) { generate_pdf([{ text: 'CERTIFICAT QUALIBAT' }, { text: 'TRAITEMENT  DES  BOIS' }]) }
+
+        it 'refuses the certificate' do
+          expect { extract }.to raise_error(QUALIBATCertificationsBatimentExtractor::PDFNotSupported)
+        end
+      end
+
       %i[
         amiante
         permeabilite_air
