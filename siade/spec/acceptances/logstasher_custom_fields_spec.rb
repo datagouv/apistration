@@ -522,7 +522,6 @@ RSpec.describe 'logstasher custom fields', type: :controller do
       context 'when a provider error is rendered' do
         controller(APIEntreprise::V3AndMore::DummyController) do
           skip_before_action :authenticate_user!, :set_monitoring_context, :authorize_access_to_resource!, :verify_duplicate_params!
-          skip_after_action :clean_duplicate_param_tracking
 
           def index
             render json: ErrorsSerializer.new([ProviderUnknownError.new('CIBTP')]).as_json,
@@ -549,7 +548,6 @@ RSpec.describe 'logstasher custom fields', type: :controller do
       context 'when several errors are rendered' do
         controller(APIEntreprise::V3AndMore::DummyController) do
           skip_before_action :authenticate_user!, :set_monitoring_context, :authorize_access_to_resource!, :verify_duplicate_params!
-          skip_after_action :clean_duplicate_param_tracking
 
           def index
             errors = [MissingMandatoryParamError.new(:context), MissingMandatoryParamError.new(:object)]
@@ -576,7 +574,6 @@ RSpec.describe 'logstasher custom fields', type: :controller do
       context 'when no error is rendered' do
         controller(APIEntreprise::V3AndMore::DummyController) do
           skip_before_action :authenticate_user!, :set_monitoring_context, :authorize_access_to_resource!, :verify_duplicate_params!
-          skip_after_action :clean_duplicate_param_tracking
 
           def index
             head :ok
@@ -631,7 +628,6 @@ RSpec.describe 'logstasher custom fields', type: :controller do
       context 'when a provider error is rendered in the flat format' do
         controller(APIParticulier::V2::DummyController) do
           skip_before_action :authenticate_user!, :set_monitoring_context, :authorize_access_to_resource!, :verify_duplicate_params!
-          skip_after_action :clean_duplicate_param_tracking
 
           def index
             render json: format_error(NotFoundError.new('CNAV')),
@@ -659,7 +655,6 @@ RSpec.describe 'logstasher custom fields', type: :controller do
       context 'when no error is rendered' do
         controller(APIParticulier::V2::DummyController) do
           skip_before_action :authenticate_user!, :set_monitoring_context, :authorize_access_to_resource!, :verify_duplicate_params!
-          skip_after_action :clean_duplicate_param_tracking
 
           def index
             head :ok
