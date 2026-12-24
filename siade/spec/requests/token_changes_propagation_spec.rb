@@ -123,5 +123,32 @@ RSpec.describe 'Propagation of token and authorization request changes', api: :e
         end
       end
     end
+
+    context 'when the database answers in more than 500 ms, below its default timeout' do
+      def slow_down_database
+        allow(Token).to receive(:find).and_wrap_original do |find, *args|
+          Token.connection.execute('SELECT pg_sleep(0.7)')
+          find.call(*args)
+        end
+      end
+
+      it 'accepts a token that was never cached, having no last known token to serve' do
+        slow_down_database
+
+        expect(call_api).to be_accepted
+        expect(MonitoringService.instance).not_to have_received(:track_with_added_context)
+      end
+
+      it 'does not wait for the reload of a cached token: serves the last known one and raises an alert' do
+        expect(call_api).to be_accepted
+
+        slow_down_database
+        travel 11.seconds
+
+        expect(call_api).to be_accepted
+        expect(MonitoringService.instance).to have_received(:track_with_added_context)
+          .with(:warn, 'JwtUser served stale: database reload failed', hash_including(error_class: 'ActiveRecord::QueryCanceled'), fingerprint: ['jwt_user_served_stale'])
+      end
+    end
   end
 end
