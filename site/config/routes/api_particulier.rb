@@ -5,7 +5,6 @@ constraints(APIParticulierDomainConstraint.new) do
     post '/datapass/v2/api_particulier_demarche_numerique/webhook' => 'datapass_webhooks_v2#api_particulier_demarche_numerique'
   end
 
-  post '/auth/api_gouv_particulier', as: :login_api_gouv_particulier
   post '/auth/proconnect_api_particulier', as: :login_proconnect_particulier
 
   scope module: :api_particulier do
