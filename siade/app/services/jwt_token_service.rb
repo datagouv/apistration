@@ -26,7 +26,7 @@ class JwtTokenService
     cached = cache.read(jwt_token)
     return cached.user if cached&.fresh?
 
-    load_and_cache_user!(jwt_token)
+    load_and_cache_user!(jwt_token, reload: cached.present?)
   rescue *TRANSIENT_DATABASE_ERRORS => e
     raise if cached.nil?
 
@@ -46,27 +46,31 @@ class JwtTokenService
     EncryptedCache.instance
   end
 
-  def load_and_cache_user!(jwt_token)
+  def load_and_cache_user!(jwt_token, reload:)
     decoded_token = decode_token(jwt_token)
 
     jwt_data = decoded_token.slice(:uid, :roles, :scopes, :jti, :iat, :exp, :mcp)
 
     jwt_data[:scopes] ||= jwt_data.delete(:roles) if jwt_data[:roles].present?
 
-    jwt_data = enhance_jwt_data(jwt_data, decoded_token)
+    jwt_data = enhance_jwt_data(jwt_data, decoded_token, reload:)
 
     build_and_cache_user!(jwt_token, jwt_data)
   end
 
-  def enhance_jwt_data(jwt_data, decoded_token)
+  def enhance_jwt_data(jwt_data, decoded_token, reload:)
     return enhanced_jwt_data_with_token_for_internal_token(jwt_data, decoded_token) if internal_token?(decoded_token[:jti])
 
-    with_reload_statement_timeout do
-      if decoded_token[:editor]
-        enhanced_jwt_data_for_editor_token(jwt_data, decoded_token)
-      else
-        enhanced_jwt_data_with_token_from_database(jwt_data, decoded_token)
-      end
+    return enhanced_jwt_data_from_database(jwt_data, decoded_token) unless reload
+
+    with_reload_statement_timeout { enhanced_jwt_data_from_database(jwt_data, decoded_token) }
+  end
+
+  def enhanced_jwt_data_from_database(jwt_data, decoded_token)
+    if decoded_token[:editor]
+      enhanced_jwt_data_for_editor_token(jwt_data, decoded_token)
+    else
+      enhanced_jwt_data_with_token_from_database(jwt_data, decoded_token)
     end
   end
 
