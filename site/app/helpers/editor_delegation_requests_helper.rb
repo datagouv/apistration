@@ -34,6 +34,10 @@ module EditorDelegationRequestsHelper
     DATA_SUBJECTS.fetch(batch.api)
   end
 
+  def delegation_establishment_name(batch, siret, fallback = 'Établissement')
+    batch.establishment(siret)&.display_name || fallback
+  end
+
   def proconnect_login_path(batch)
     public_send(:"login_proconnect_#{batch.api}_path")
   end

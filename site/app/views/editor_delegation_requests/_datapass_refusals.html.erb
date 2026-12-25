@@ -5,7 +5,7 @@
     <p>Corrigez ce qui est indiqué, puis soumettez à nouveau&nbsp;:</p>
     <ul>
       <% refused.each do |request| %>
-        <li><%= @batch.establishment(request.siret)&.denomination || "SIRET #{request.siret}" %> (SIRET <%= request.siret %>)&nbsp;: <%= request.datapass_error %></li>
+        <li><%= delegation_establishment_name(@batch, request.siret) %> (SIRET <%= request.siret %>)&nbsp;: <%= request.datapass_error %></li>
       <% end %>
     </ul>
   </div>

@@ -41,7 +41,7 @@
           <tbody>
             <% @submitted_requests.each do |request| %>
               <tr>
-                <td><%= @batch.establishment(request.siret)&.denomination %></td>
+                <td><%= render 'establishment_name', siret: request.siret, fallback: nil %></td>
                 <td><%= request.siret %></td>
                 <td><%= l(request.submitted_at, format: :long) %></td>
               </tr>

@@ -22,7 +22,7 @@
                 <label class="fr-label fr-text--sm fr-mb-0" for="included_<%= request.id %>"><span class="fr-sr-only">Soumettre pour le SIRET </span><%= request.siret %></label>
               </div>
             </td>
-            <td><%= @batch.establishment(request.siret)&.denomination || organization.name %></td>
+            <td><%= render 'establishment_name', siret: request.siret, fallback: organization.name %></td>
             <% if @batch.cadre_juridique_documents? %>
               <td><%= render 'cadre_juridique_documents', request: %></td>
             <% end %>

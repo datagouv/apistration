@@ -7,7 +7,7 @@
     <p>
       La personne qui suit l’usage des données au sein de votre organisation. DataPass demande ses coordonnées complètes,
       que <%= @batch.editor.name.strip %> ne nous a pas toutes transmises<% if asking.size == @batch.pending_requests.size %>.<% elsif asking.one? %>
-        pour <%= @batch.establishment(asking.first.siret)&.denomination || 'l’établissement' %> (SIRET <%= asking.first.siret %>)&nbsp;: ce contact ne vaudra que pour lui.<% else %>
+        pour <%= delegation_establishment_name(@batch, asking.first.siret, 'l’établissement') %> (SIRET <%= asking.first.siret %>)&nbsp;: ce contact ne vaudra que pour lui.<% else %>
         pour <%= asking.size %> de vos établissements&nbsp;: ce contact vaudra pour eux.<% end %>
     </p>
 
@@ -16,7 +16,7 @@
         <%= render layout: 'accordion', locals: { id: 'establishments_asking_contact_metier', title: "Les #{asking.size} établissements concernés", expanded: asking.size <= 5 } do %>
           <ul>
             <% asking.each do |request| %>
-              <li><%= @batch.establishment(request.siret)&.denomination || 'Établissement' %>, SIRET <%= request.siret %></li>
+              <li><%= delegation_establishment_name(@batch, request.siret, 'Établissement') %>, SIRET <%= request.siret %></li>
             <% end %>
           </ul>
         <% end %>

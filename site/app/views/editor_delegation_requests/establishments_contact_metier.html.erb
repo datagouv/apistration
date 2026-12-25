@@ -24,7 +24,7 @@
             <% complete = missing.exclude?(request) %>
             <tr>
               <td>
-                <%= @batch.establishment(request.siret)&.denomination || "SIRET #{request.siret}" %><br>
+                <%= render 'establishment_name', siret: request.siret, fallback: 'Établissement' %><br>
                 <span class="fr-text--xs">SIRET <%= request.siret %></span>
               </td>
               <td>

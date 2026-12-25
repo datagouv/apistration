@@ -16,7 +16,7 @@
         <% @batch.organizations.each do |organization| %>
           <% organization.requests.each do |request| %>
             <tr>
-              <td><%= @batch.establishment(request.siret)&.denomination || organization.name %></td>
+              <td><%= render 'establishment_name', siret: request.siret, fallback: organization.name %></td>
               <td><%= request.siret %></td>
               <% if @batch.cadre_juridique_documents? %>
                 <td><%= render 'cadre_juridique_documents', request: %></td>
