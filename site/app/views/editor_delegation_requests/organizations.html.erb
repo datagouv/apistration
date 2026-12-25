@@ -3,6 +3,8 @@
   <div class="fr-col-12 fr-col-lg-10">
     <%= render 'journey_header', current_step: 1 %>
 
+    <%= render 'inactive_at_insee' %>
+
     <%= render 'establishments_list' %>
 
     <p>Un délégué à la protection des données (DPD) par organisation (SIREN). Ceux que <%= @batch.editor.name.strip %> nous a transmis ou déclarés à la CNIL sont préremplis&nbsp;: vérifiez-les.</p>

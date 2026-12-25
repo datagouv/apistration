@@ -59,6 +59,7 @@ module EditorDelegationRequestsManagement
 
   def confirmation
     @submitted_requests = @batch.submitted_requests.to_a
+    render :nothing_to_submit if @submitted_requests.empty? && @batch.pending_requests.empty?
   end
 
   def cadre_juridique_document

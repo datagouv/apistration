@@ -19,7 +19,11 @@ class EditorDelegationBatch
   end
 
   def pending_requests
-    @pending_requests ||= requests.not_submitted.to_a
+    @pending_requests ||= unsubmitted_requests.reject { |request| inactive_at_insee?(request) }
+  end
+
+  def inactive_at_insee_requests
+    @inactive_at_insee_requests ||= unsubmitted_requests.select { |request| inactive_at_insee?(request) }
   end
 
   def requests_without_contact_metier
@@ -164,6 +168,14 @@ class EditorDelegationBatch
 
   def preload_cadre_juridique_documents
     ActiveRecord::Associations::Preloader.new(records: pending_requests, associations: { cadre_juridique_documents_attachments: :blob }).call
+  end
+
+  def unsubmitted_requests
+    @unsubmitted_requests ||= requests.not_submitted.to_a
+  end
+
+  def inactive_at_insee?(request)
+    establishments[request.siret]&.inactive_at_insee? || false
   end
 
   def establishments

@@ -417,6 +417,25 @@ RSpec.describe 'Editor delegation request journey', app: :api_entreprise do
       expect(contact_metier_email_of(other_organization)).to eq('metier@autre-commune.fr')
     end
 
+    it 'leaves out an establishment closed at INSEE, saying so, and submits the others' do
+      create(:organization, siret: '21030190500018', insee_payload: insee_sirene_fixture_payload('21340172201787').deep_merge('etablissement' => { 'siret' => '21030190500018', 'periodesEtablissement' => [{ 'etatAdministratifEtablissement' => 'F', 'dateDebut' => '2025-03-31' }] }))
+
+      visit editor_delegation_request.invitation_path
+
+      expect(page).to have_text('Vos 2 habilitations DataPass')
+      expect(page).to have_text('(SIRET 21030190500018) est fermé ou introuvable à l’INSEE')
+
+      fill_in_data_protection_officer
+      click_on 'Continuer'
+      consent
+      click_on 'Soumettre les 2 demandes'
+
+      expect(page).to have_text('Vos demandes d’habilitation sont soumises')
+      expect([editor_delegation_request, same_organization].map(&:reload)).to all(be_submitted)
+      expect(page).to have_text('(SIRET 21030190500018) est fermé ou introuvable à l’INSEE')
+      expect(other_organization.reload).not_to be_submitted
+    end
+
     it 'leaves the excluded establishments pending' do
       visit editor_delegation_request.invitation_path
 
