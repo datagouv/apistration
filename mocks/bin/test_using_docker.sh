@@ -9,7 +9,15 @@ RUBY_VERSION="$(cat "$PROJECT_PATH/.ruby-version" | head -n1)"
 TMP_FOLDER="/tmp/apistration_mocks_test_bundler_cache"
 CONTAINER_NAME="apistration_mocks_test"
 
+IMAGE="$CONTAINER_NAME:$RUBY_VERSION"
+
 mkdir -p "$TMP_FOLDER" || exit 1
+
+docker build -t "$IMAGE" - <<DOCKERFILE || exit 1
+FROM ruby:$RUBY_VERSION
+ENV RUSTUP_HOME=/usr/local/rustup
+RUN apt-get update && apt-get install -y --no-install-recommends rustup libclang-dev && rustup default stable
+DOCKERFILE
 
 exec docker run \
   --rm \
@@ -18,7 +26,7 @@ exec docker run \
   -it \
   -v "$PROJECT_PATH:/app" \
   -v "$TMP_FOLDER:/tmp/gems" \
-  ruby:"$RUBY_VERSION" \
+  "$IMAGE" \
   sh -c '\
     cd /app && \
     export BUNDLE_PATH=/tmp/gems && \

@@ -19,10 +19,12 @@ FROM base AS build
 #   build-essential : compilateurs C/C++ (gcc, make…)
 #   git             : une gem (active_model_serializers) est tirée de GitHub
 #   libgpgme-dev    : fichiers de GPG nécessaires pour compiler la gem gpgme
+#   libpq-dev       : fichiers du client PostgreSQL nécessaires pour compiler la
+#                     gem pg quand elle n'est pas publiée déjà compilée pour ce Ruby
 #   libssl-dev      : fichiers d'OpenSSL nécessaires pour compiler la gem openssl
 #   pkg-config      : aide le compilateur à trouver ces bibliothèques
 RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential git libgpgme-dev libssl-dev pkg-config \
+ && apt-get install -y --no-install-recommends build-essential git libgpgme-dev libpq-dev libssl-dev pkg-config \
  && rm -rf /var/lib/apt/lists/*
 
 # On copie la liste des gems
@@ -65,9 +67,10 @@ FROM base AS runtime
 # Bibliothèques nécessaires à l'exécution, sans leurs fichiers de compilation :
 #   tzdata         : fuseaux horaires (config.time_zone = 'Europe/Paris')
 #   libgpgme11t64  : bibliothèque GPG utilisée par la gem gpgme
+#   libpq5         : client PostgreSQL utilisé par la gem pg
 #   gpg, gpg-agent : programmes GPG appelés pour chiffrer et signer
 RUN apt-get update \
- && apt-get install -y --no-install-recommends tzdata libgpgme11t64 gpg gpg-agent \
+ && apt-get install -y --no-install-recommends tzdata libgpgme11t64 libpq5 gpg gpg-agent \
  && rm -rf /var/lib/apt/lists/*
 
 # Utilisateur sans privilèges qui fera tourner l'application. L'identifiant
