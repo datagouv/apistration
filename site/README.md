@@ -118,9 +118,9 @@ Les comptes suivants sont disponibles :
 - user@yopmail.com / user@yopmail.com -> utilisateur normal
 - api-entreprise@yopmail.com / api-entreprise@yopmail.com -> Admin
 
-#### Bypass de connexion (development, staging, sandbox)
+#### Bypass de connexion (development, staging)
 
-Pour contourner ProConnect (utile si le 2FA bloque la connexion), une route de bypass est disponible en environnements non-production :
+Pour contourner ProConnect (utile si le 2FA bloque la connexion), une route de bypass est disponible en development et staging (en sandbox comme en production, la connexion passe par ProConnect) :
 
 ```
 # Development
@@ -130,10 +130,6 @@ http://particulier.api.localtest.me:5000/compte/dev-login?email=user@yopmail.com
 # Staging
 https://staging.entreprise.api.gouv.fr/compte/dev-login?email=user@yopmail.com
 https://staging.particulier.api.gouv.fr/compte/dev-login?email=user@yopmail.com
-
-# Sandbox
-https://sandbox.entreprise.api.gouv.fr/compte/dev-login?email=user@yopmail.com
-https://sandbox.particulier.api.gouv.fr/compte/dev-login?email=user@yopmail.com
 ```
 
 Emails disponibles dans les seeds : `user@yopmail.com`, `contact_technique@yopmail.com`, `editeur@yopmail.com`, `user10@yopmail.com`

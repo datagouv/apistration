@@ -1,7 +1,7 @@
 module SessionsManagement
   extend ActiveSupport::Concern
 
-  BYPASS_LOGIN_ENVIRONMENTS = %w[development staging sandbox].freeze
+  BYPASS_LOGIN_ENVIRONMENTS = %w[development staging].freeze
 
   def new
     redirect_current_user_to_homepage if user_signed_in?
