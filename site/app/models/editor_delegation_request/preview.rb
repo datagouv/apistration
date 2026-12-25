@@ -6,7 +6,6 @@ class EditorDelegationRequest::Preview
   }.freeze
   REQUEST_KEYS = %w[intitule description scopes].freeze
   LEGAL_KEYS = [EditorDelegationCampaign::CADRE_JURIDIQUE_URL_KEY, 'cadre_juridique_nature', DatapassReferential::RECIPIENTS_KEY, DatapassReferential::RETENTION_KEY].freeze
-  CONTACT_METIER_EMAIL_KEY = 'contact_metier_email'.freeze
   SIGNATURE_REQUIREMENT_BY_KEY = EditorDelegationRequest::SIGNATURE_REQUIREMENTS.invert.freeze
 
   Section = Data.define(:key, :fields)
@@ -63,11 +62,17 @@ class EditorDelegationRequest::Preview
   end
 
   def field(key)
-    Field.new(key:, value: datapass_data[key], source: source(key), missing: missing.include?(SIGNATURE_REQUIREMENT_BY_KEY[key]), asked: key == CONTACT_METIER_EMAIL_KEY && contact_metier_asked?)
+    Field.new(key:, value: datapass_data[key], source: source(key), missing: missing.include?(SIGNATURE_REQUIREMENT_BY_KEY[key]), asked: asked?(key))
+  end
+
+  def asked?(key)
+    EditorDelegationRequest::CONTACT_METIER_ATTRIBUTES.include?(key) && !Field.given?(datapass_data[key]) && contact_metier_asked?
   end
 
   def source(key)
     return unless Field.given?(datapass_data[key])
+    return 'signatory' if signatory_contact_metier.key?(key)
+    return 'editor_default' if data_protection_officer_default?(key)
     return imported_source(key) if request.data.key?(key)
     return technical_contact_source(key) if technical_contact_data.key?(key)
     return 'campaign' if key == EditorDelegationCampaign::CADRE_JURIDIQUE_URL_KEY
@@ -89,7 +94,15 @@ class EditorDelegationRequest::Preview
   end
 
   def datapass_data
-    @datapass_data ||= campaign_data.merge(request.data)
+    @datapass_data ||= campaign_data.merge(request.data, signatory_contact_metier, request.datapass_data_protection_officer)
+  end
+
+  def data_protection_officer_default?(key)
+    EditorDelegationRequest::DATA_PROTECTION_OFFICER_DEFAULTS.key?(key) && request.data[key].blank?
+  end
+
+  def signatory_contact_metier
+    @signatory_contact_metier ||= request.contact_metier(campaign_data:).except(*request.editor_contact_metier(campaign_data:).keys)
   end
 
   def campaign_data

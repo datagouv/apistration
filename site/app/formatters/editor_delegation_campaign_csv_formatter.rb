@@ -1,5 +1,5 @@
 class EditorDelegationCampaignCsvFormatter < CsvFormatter
-  COLUMNS = %i[siret nom adresse etat_insee contact_email statut absent_du_dernier_import documents dpo_pris_a_la_cnil contact_metier_demande_au_signataire manquant].freeze
+  COLUMNS = %i[siret nom adresse etat_insee contact_email statut absent_du_dernier_import documents dpo_pris_a_la_cnil contact_metier_demande_au_signataire manquant lien_invitation].freeze
 
   private
 
@@ -49,5 +49,9 @@ class EditorDelegationCampaignCsvFormatter < CsvFormatter
 
   def manquant(row)
     row.missing.map { |requirement| I18n.t(requirement, scope: 'editor_delegation_campaigns.missing') }.join(', ')
+  end
+
+  def lien_invitation(row)
+    row.request.invitation_url unless row.request.superseded?
   end
 end

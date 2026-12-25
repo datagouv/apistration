@@ -18,6 +18,11 @@ fr:
         token_created_subject: "✅ Habilitation validée : votre jeton %{api_name} est disponible"
         update_subject: ✅ Mise à jour de l'habilitation validée
 
+      delegation_editeur_demande_recue:
+        subject: 📬 Votre demande d'habilitation à l'%{api_name} a bien été reçue par nos services.
+      delegation_editeur_demande_refusee:
+        subject: 🚫 Votre demande d'habilitation à l'%{api_name} est refusée.
+
     token_mailer:
       expiration_notice:
         subject_90: 🔑 Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} expire dans 90 jours

@@ -85,7 +85,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       expect(page).to have_css('#import-batches', text: '1 lot de 2 établissements')
       expect(page).to have_text('SIRET invalide')
       expect(page).to have_css('#import-without-data-protection-officer', text: '1 ligne importée sans DPO : il sera cherché à la CNIL')
-      expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier : il sera demandé au signataire')
+      expect(page).to have_css('#import-without-contact-metier', text: '2 lignes importées sans contact métier complet : ce qui manque sera demandé au signataire')
       expect(EditorDelegationRequest.count).to eq(0)
 
       click_on 'Confirmer l’import'
@@ -316,7 +316,7 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
   describe 'campaign page' do
     let(:campaign) { create(:editor_delegation_campaign, :imported, editor:, cadre_juridique_document_required: true) }
-    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_email' => 'metier@creche.fr' }) }
+    let!(:with_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '21750001600019', imported_data: { 'delegue_protection_donnees_email' => 'dpo@creche.fr', 'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice', 'contact_metier_email' => 'metier@creche.fr', 'contact_metier_phone_number' => '0467000000' }) }
     let!(:without_document) { create(:editor_delegation_request, editor_delegation_campaign: campaign, siret: '13002526500013', contact_email: 'directrice@creche.fr', imported_at: 1.day.ago) }
 
     before { with_document.cadre_juridique_documents.attach(io: StringIO.new('%PDF-1.4'), filename: '21750001600019.pdf', content_type: 'application/pdf') }
@@ -517,6 +517,16 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       end
     end
 
+    it 'shows, in the preview, the business contact the signatory entered and the DPO defaults the signature sends' do
+      without_document.update!(signatory_contact_metier: { 'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice', 'contact_metier_email' => 'camille.martin@creche.fr', 'contact_metier_phone_number' => '0102030405' })
+
+      visit admin_editor_delegation_campaign_request_path(editor, campaign, without_document)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_metier_email)}", text: /camille.martin@creche.fr\s+Signataire/)
+      expect(page).to have_no_text('À saisir par le signataire')
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_delegue_protection_donnees_phone_number)}", text: /0100000000\s+Valeur par défaut/)
+    end
+
     it 'tells apart, in the preview, the technical contact values the editor gave from the defaults filling the gaps' do
       create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr', phone: nil)
       campaign.update!(technical_contact_from_editor: true)
@@ -525,6 +535,14 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
 
       expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_technique_email)}", text: /tech@creches.fr\s+Éditeur/)
       expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_technique_phone_number)}", text: /0100000000\s+Valeur par défaut, absente de l’éditeur/)
+    end
+
+    it 'exports the invitation link of each establishment, to hand over to the editor' do
+      visit admin_editor_delegation_campaign_path(editor, campaign, format: :csv)
+
+      lines = CSV.parse(page.body.delete_prefix(CsvFormatter::BOM), col_sep: ';', headers: true)
+      request = campaign.editor_delegation_requests.find_by!(siret: '13002526500013')
+      expect(lines.find { |line| line['siret'] == '13002526500013' }['lien_invitation']).to eq(request.invitation_url)
     end
 
     it 'serves an attached document to the admin' do

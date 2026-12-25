@@ -64,7 +64,7 @@ class EditorDelegationImport::Analysis
   end
 
   def without_contact_metier_count
-    importable_rows.count { |row| campaign_data.merge(row.data)['contact_metier_email'].blank? }
+    importable_rows.count { |row| campaign_data.merge(row.data).values_at(*EditorDelegationRequest::CONTACT_METIER_ATTRIBUTES).any?(&:blank?) }
   end
 
   def batch_sizes

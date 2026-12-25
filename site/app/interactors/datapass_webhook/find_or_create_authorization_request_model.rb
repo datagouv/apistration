@@ -1,25 +1,52 @@
 # TODO: can be factorized better with previous interactor
 class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationInteractor
   include DatapassWebhook::PassScopes
+  include DatapassWebhook::SnapshotFreshness
 
-  def call # rubocop:disable Metrics/AbcSize
-    context.authorization_request = AuthorizationRequest.find_or_initialize_by(external_id: context.data['pass']['id'])
+  def call
+    AuthorizationRequest.transaction { find_and_update_authorization_request }
+  rescue StandardError
+    context.role_changes = []
+    raise
+  end
+
+  private
+
+  def find_and_update_authorization_request
+    context.authorization_request = find_or_initialize_authorization_request
     context.role_changes = []
 
     set_reopening_event_flag
 
-    if should_update_authorization_request?
-      context.authorization_request.assign_attributes(authorization_request_attributes)
-
-      create_or_update_contacts_with_roles
-    end
+    assign_webhook_attributes
 
     return if context.authorization_request.save
 
     fail!('Authorization request not valid', 'error', context.authorization_request.errors.to_hash)
   end
 
-  private
+  def find_or_initialize_authorization_request
+    AuthorizationRequest.lock.find_by(external_id: datapass_id) ||
+      editor_delegation_request_authorization_request_without_datapass_id ||
+      AuthorizationRequest.new(external_id: datapass_id)
+  end
+
+  def editor_delegation_request_authorization_request_without_datapass_id
+    editor_delegation_request_id = context.data['pass'].dig('metadata', 'editor_delegation_request_id')
+    return if editor_delegation_request_id.blank?
+
+    authorization_request = AuthorizationRequest
+      .lock
+      .joins(:editor_delegation_request)
+      .find_by(external_id: nil, editor_delegation_requests: { id: editor_delegation_request_id })
+
+    authorization_request&.external_id = datapass_id
+    authorization_request
+  end
+
+  def datapass_id
+    context.data['pass']['id']
+  end
 
   def set_reopening_event_flag
     context.reopening = reopening_event?
@@ -35,10 +62,24 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     context.authorization_request.status == 'validated' || context.authorization_request.validated_at.present?
   end
 
+  def assign_webhook_attributes
+    if stale_snapshot?
+      context.authorization_request.assign_attributes(missing_event_facts)
+    elsif should_update_authorization_request?
+      context.authorization_request.assign_attributes(authorization_request_attributes)
+
+      create_or_update_contacts_with_roles
+    end
+  end
+
   def should_update_authorization_request?
     return approval_event? || closing_event? if context.authorization_request.closed?
 
     !context.reopening || %w[transfer approve validate].include?(context.event)
+  end
+
+  def authorization_request_attributes
+    datapass_attributes.merge('datapass_updated_at' => datapass_updated_at || context.authorization_request.datapass_updated_at)
   end
 
   def create_or_update_contacts_with_roles
@@ -81,7 +122,7 @@ class DatapassWebhook::FindOrCreateAuthorizationRequestModel < ApplicationIntera
     user
   end
 
-  def authorization_request_attributes
+  def datapass_attributes
     pass_attributes.merge(authorization_request_attributes_for_current_event).merge(requested_scopes_attributes).merge(
       'last_update' => latest_update,
       'previous_external_id' => context.data['pass']['copied_from_enrollment_id'],

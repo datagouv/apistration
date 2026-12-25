@@ -90,6 +90,7 @@ RSpec.configure do |config|
   config.include SimplifionsMocks
   config.include BrevoAPIMocks
   config.include DatapassReferentialMocks
+  config.include DatapassAPIMocks
   config.include CnilDataProtectionOfficersMocks
 
   config.around(:each, :js) do |example|

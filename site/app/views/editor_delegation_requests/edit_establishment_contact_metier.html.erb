@@ -1,0 +1,13 @@
+<% request = @request_asking_contact_metier %>
+<div class="fr-grid-row">
+  <div class="fr-col-12 fr-col-md-8">
+    <%= render 'header', title: "Contact métier de #{delegation_establishment_name(@batch, request.siret, 'l’établissement')}" %>
+    <p>SIRET <%= request.siret %>. Ce contact ne vaut que pour cet établissement.</p>
+
+    <%= form_with(model: @contact_metier_form, url: editor_delegation_request_establishment_contact_metier_path(siret: request.siret), method: :patch) do |f| %>
+      <%= render 'contact_metier_fields', form: f %>
+
+      <%= render 'form_actions', form: f, submit: 'Enregistrer', back: 'Annuler', back_path: editor_delegation_request_establishments_contact_metier_path %>
+    <% end %>
+  </div>
+</div>

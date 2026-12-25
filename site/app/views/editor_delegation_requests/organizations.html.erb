@@ -1,0 +1,48 @@
+<% missing = @batch.organizations_without_data_protection_officer %>
+<div class="fr-grid-row">
+  <div class="fr-col-12 fr-col-lg-10">
+    <%= render 'journey_header', current_step: 1 %>
+
+    <%= render 'withheld_requests' %>
+
+    <%= render 'establishments_list' %>
+
+    <p>Un délégué à la protection des données (DPD) par organisation (SIREN). Ceux que <%= @batch.editor.name.strip %> nous a transmis ou déclarés à la CNIL sont préremplis&nbsp;: vérifiez-les.</p>
+
+    <div class="fr-table">
+      <table>
+        <caption class="fr-sr-only">DPD de vos <%= @batch.organizations.size %> organisations</caption>
+        <thead>
+          <tr>
+            <th scope="col">Organisation</th>
+            <th scope="col">DPD</th>
+            <th scope="col"><span class="fr-sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @batch.organizations.each do |organization| %>
+            <tr>
+              <td>
+                <%= organization.name %><br>
+                <span class="fr-text--xs">SIREN <%= organization.siren %></span>
+              </td>
+              <td>
+                <% if organization.data_protection_officer_complete? %>
+                  <%= organization.data_protection_officer['delegue_protection_donnees_email'] %>
+                  <% if organization.data_protection_officer_from_cnil? %>
+                    <br><span class="fr-text--xs">Déclaré à la CNIL</span>
+                  <% end %>
+                <% else %>
+                  <p class="fr-badge fr-badge--warning fr-badge--sm">À compléter</p>
+                <% end %>
+              </td>
+              <td><%= link_to organization.data_protection_officer_complete? ? 'Modifier' : 'Compléter', editor_delegation_request_organization_path(siren: organization.siren), class: 'fr-link', title: "DPD de #{organization.name}" %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render 'continue_when_complete', complete: missing.none?, missing_message: 'Complétez le DPD de chaque organisation pour continuer.' %>
+  </div>
+</div>

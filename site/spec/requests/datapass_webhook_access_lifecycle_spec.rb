@@ -22,7 +22,7 @@ RSpec.describe 'DataPass webhooks on an authorization request already validated'
   before do
     stub_brevo_contacts_upsert
     allow(AuthorizationRequestConditionFacade).to receive(:new).and_return(
-      double(demandeur_first_name_is_run?: false, demandeur_last_name_is_run?: false)
+      double(demandeur_first_name_is_run?: false, demandeur_last_name_is_run?: false, not_editor_delegation_request?: true, editor_delegation_request?: false)
     )
   end
 

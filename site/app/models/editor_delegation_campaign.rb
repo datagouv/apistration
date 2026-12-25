@@ -1,4 +1,6 @@
 class EditorDelegationCampaign < ApplicationRecord
+  class DatapassFormUnavailable < StandardError; end
+
   CADRE_JURIDIQUE_URL_KEY = 'cadre_juridique_url'.freeze
   IMPORT_LOCK_EXPIRY = 6.hours
   SETTINGS = %w[name api datapass_form_uid cadre_juridique_url cadre_juridique_document_required technical_contact_from_editor].freeze
@@ -42,6 +44,8 @@ class EditorDelegationCampaign < ApplicationRecord
   end
 
   def datapass_data
+    raise DatapassFormUnavailable, datapass_form_uid if datapass_form.nil?
+
     datapass_form.prefilled_data.except(CADRE_JURIDIQUE_URL_KEY).merge({ CADRE_JURIDIQUE_URL_KEY => cadre_juridique_url }.compact).merge(editor_technical_contact.datapass_data)
   end
 

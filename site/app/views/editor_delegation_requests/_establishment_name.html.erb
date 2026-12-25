@@ -1,0 +1,5 @@
+<% address = @batch.establishment(siret)&.address %>
+<%= delegation_establishment_name(@batch, siret, fallback) %>
+<% if address %>
+  <br><span class="fr-text--xs fr-text-mention--grey"><%= address %></span>
+<% end %>

@@ -1,0 +1,12 @@
+<%# locals: (complete:, missing_message:, back_path: nil) -%>
+<% unless complete %>
+  <p class="fr-text--sm fr-mb-2w"><%= missing_message %></p>
+<% end %>
+<ul class="fr-btns-group fr-btns-group--inline-md fr-btns-group--right">
+  <% if back_path %>
+    <li><%= link_to 'Revenir', back_path, class: %w(fr-btn fr-btn--secondary) %></li>
+  <% end %>
+  <% if complete %>
+    <li><%= link_to 'Continuer', editor_delegation_request_verification_path, class: 'fr-btn' %></li>
+  <% end %>
+</ul>
