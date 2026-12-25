@@ -517,6 +517,16 @@ RSpec.describe 'Admin: editor delegation campaigns', app: :api_particulier do
       end
     end
 
+    it 'shows, in the preview, the business contact the signatory entered and the DPO defaults the signature sends' do
+      without_document.update!(signatory_contact_metier: { 'contact_metier_given_name' => 'Camille', 'contact_metier_family_name' => 'Martin', 'contact_metier_job_title' => 'Directrice', 'contact_metier_email' => 'camille.martin@creche.fr', 'contact_metier_phone_number' => '0102030405' })
+
+      visit admin_editor_delegation_campaign_request_path(editor, campaign, without_document)
+
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_contact_metier_email)}", text: /camille.martin@creche.fr\s+Signataire/)
+      expect(page).to have_no_text('À saisir par le signataire')
+      expect(page).to have_css("##{ActionView::RecordIdentifier.dom_id(without_document, :preview_field_delegue_protection_donnees_phone_number)}", text: /0100000000\s+Valeur par défaut/)
+    end
+
     it 'tells apart, in the preview, the technical contact values the editor gave from the defaults filling the gaps' do
       create(:editor_contact, editor:, role: 'technical', email: 'tech@creches.fr', phone: nil)
       campaign.update!(technical_contact_from_editor: true)

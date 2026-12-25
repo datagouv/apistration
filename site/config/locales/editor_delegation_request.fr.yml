@@ -13,6 +13,7 @@ fr:
       editor: "Éditeur"
       editor_default: "Valeur par défaut, absente de l’éditeur"
       campaign: "Campagne"
+      signatory: "Signataire"
       datapass_form: "Formulaire DataPass"
     fields:
       intitule: "Intitulé"
