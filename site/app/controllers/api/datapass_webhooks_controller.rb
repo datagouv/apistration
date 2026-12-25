@@ -13,7 +13,9 @@ class API::DatapassWebhooksController < APIController
   end
 
   def datapass_id
-    params[:data][:pass][:id]
+    params.expect(data: { pass: [:id] }).dig(:pass, :id)
+  rescue ActionController::ParameterMissing
+    nil
   end
 
   def extract_organizer(kind)
