@@ -24,7 +24,7 @@ done_marker() { touch "$STATE_DIR/$1"; }
 has_marker()  { [ -f "$STATE_DIR/$1" ]; }
 
 # -- 1. system packages -------------------------------------------------------
-if has_marker apt.done; then
+if has_marker apt-rust.done; then
   skip "system packages"
 else
   log "Installing system packages (postgres, redis, gpgme, libpq, …)"
@@ -37,8 +37,10 @@ else
     gnupg2 \
     libyaml-dev libffi-dev libreadline-dev zlib1g-dev libssl-dev \
     libxml2-dev libxslt1-dev \
-    pkg-config
-  done_marker apt.done
+    pkg-config \
+    rustup libclang-dev
+  rustup default stable
+  done_marker apt-rust.done
 fi
 
 # -- 2. services --------------------------------------------------------------
