@@ -1,5 +1,8 @@
 class PDFExtractor
   class InvalidFile < StandardError; end
+  class ExtractionTimeout < InvalidFile; end
+
+  MAX_DURATION_IN_SECONDS = 15
 
   attr_reader :pdf_content
 
@@ -14,8 +17,12 @@ class PDFExtractor
   end
 
   def perform
-    extract
-  rescue PDF::Reader::MalformedPDFError
+    Timeout.timeout(MAX_DURATION_IN_SECONDS) { extract }
+  rescue Timeout::Error
+    extraction_timeout!
+  rescue PDF::Reader::MalformedPDFError => e
+    extraction_timeout! if interrupted_by_timeout?(e)
+
     raise InvalidFile
   rescue NoMethodError => e
     raise InvalidFile if raised_by_pdf_reader?(e)
@@ -50,6 +57,25 @@ class PDFExtractor
   end
 
   private
+
+  def extraction_timeout!
+    track_timeout
+
+    raise ExtractionTimeout
+  end
+
+  def interrupted_by_timeout?(error)
+    error.cause in Timeout::ExitException
+  end
+
+  def track_timeout
+    MonitoringService.instance.track_with_added_context(
+      'error',
+      '[PDF] Text extraction timed out',
+      { extractor: self.class.name, max_duration_in_seconds: MAX_DURATION_IN_SECONDS },
+      fingerprint: ['pdf-extraction-timeout', self.class.name]
+    )
+  end
 
   def spacing_tolerant_pattern(text)
     Regexp.new(text.split.map { |word| Regexp.escape(word) }.join(' +'))

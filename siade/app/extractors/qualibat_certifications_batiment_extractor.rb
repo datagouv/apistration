@@ -44,7 +44,7 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
   end
 
   def certifications
-    @certifications ||= QUALIBATCertificationsBatiment::CertificationsExtractor.initialize_with_reader(pdf_reader).perform
+    @certifications ||= QUALIBATCertificationsBatiment::CertificationsExtractor.initialize_with_reader(pdf_reader).extract
   end
 
   def extract_date(identifiers)
@@ -60,7 +60,7 @@ class QUALIBATCertificationsBatimentExtractor < PDFExtractor
   end
 
   def assurances
-    @assurances ||= QUALIBATCertificationsBatiment::InsurancesExtractor.initialize_with_reader(pdf_reader).perform
+    @assurances ||= QUALIBATCertificationsBatiment::InsurancesExtractor.initialize_with_reader(pdf_reader).extract
   end
 
   def check_pdf_type!

@@ -89,5 +89,23 @@ RSpec.describe QUALIBAT::CertificationsBatiment::BuildResource do
         expect(build_resource.bundled_data.data.to_h[:extractor_error]).to eq('invalid_file')
       end
     end
+
+    context 'when Qualibat sends a PDF too long to read' do
+      subject(:build_resource) { described_class.call(url:, params:, content:) }
+
+      let(:content) { Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read }
+
+      around { |example| Timeout.timeout(5) { example.run } }
+
+      before do
+        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        allow(QUALIBATCertificationsBatimentExtractor).to receive(:new).and_call_original
+      end
+
+      it 'still delivers the document, flagged as an invalid file' do
+        expect(build_resource).to be_a_success
+        expect(build_resource.bundled_data.data.to_h).to include(document_url: url, extractor_error: 'invalid_file')
+      end
+    end
   end
 end

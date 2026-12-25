@@ -88,6 +88,24 @@ RSpec.describe URSSAF::AttestationsSociales::BuildResource, type: :build_resourc
       end
     end
 
+    context 'when URSSAF sends a PDF too long to read' do
+      let(:response) { instance_double(Net::HTTPOK, code: '200', body:) }
+      let(:url) { 'https://entreprise.api.gouv.fr/file/attestation.pdf' }
+      let(:body) { Base64.strict_encode64(Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read) }
+
+      around { |example| Timeout.timeout(5) { example.run } }
+
+      before do
+        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        allow(URSSAFAttestationVigilanceExtractor).to receive(:new).and_call_original
+      end
+
+      it 'still delivers the document, flagged as an invalid file' do
+        expect(subject).to be_success
+        expect(subject.bundled_data.data.to_h).to include(document_url: url, extractor_error: 'invalid_file')
+      end
+    end
+
     context 'when there is no url, but a FUNC502' do
       let(:response) { instance_double(Net::HTTPOK, code: '200', body:) }
       let(:body) do
