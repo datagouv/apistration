@@ -1,10 +1,14 @@
 RSpec.describe 'Test environment banner' do
-  context 'when in a bypass login environment' do
-    before do
-      stub_const('SessionsManagement::BYPASS_LOGIN_ENVIRONMENTS', %w[test])
+  context 'when outside production' do
+    it 'is displayed on the public site', app: :api_entreprise do
+      visit root_path
+
+      expect(page).to have_css('#test_environment_banner', text: "n'y saisissez aucune donnée personnelle")
     end
 
-    it 'is displayed on the public site', app: :api_entreprise do
+    it 'is displayed in sandbox', app: :api_entreprise do
+      allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new('sandbox'))
+
       visit root_path
 
       expect(page).to have_css('#test_environment_banner', text: "n'y saisissez aucune donnée personnelle")
@@ -35,8 +39,10 @@ RSpec.describe 'Test environment banner' do
     end
   end
 
-  context 'when in another environment', app: :api_entreprise do
+  context 'when in production', app: :api_entreprise do
     it 'is not displayed' do
+      allow(Rails.env).to receive(:production?).and_return(true)
+
       visit root_path
 
       expect(page).to have_css('header[role="banner"]')

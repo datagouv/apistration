@@ -317,7 +317,7 @@ RSpec.describe APIEntreprise::SessionsController do
       end
     end
 
-    %w[development staging sandbox].each do |env|
+    %w[development staging].each do |env|
       context "when in #{env} environment" do
         before do
           allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new(env))
@@ -327,18 +327,20 @@ RSpec.describe APIEntreprise::SessionsController do
       end
     end
 
-    context 'when in production environment' do
-      before do
-        allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new('production'))
-      end
+    %w[sandbox production].each do |env|
+      context "when in #{env} environment" do
+        before do
+          allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new(env))
+        end
 
-      it 'redirects to root without signing in' do
-        create(:user, email: 'test@example.com')
+        it 'redirects to root without signing in' do
+          create(:user, email: 'test@example.com')
 
-        get :dev_login, params: { email: 'test@example.com' }
+          get :dev_login, params: { email: 'test@example.com' }
 
-        expect(session[:current_user_id]).to be_nil
-        expect(response).to redirect_to(root_path)
+          expect(session[:current_user_id]).to be_nil
+          expect(response).to redirect_to(root_path)
+        end
       end
     end
   end

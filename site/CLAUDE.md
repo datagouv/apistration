@@ -165,7 +165,7 @@ depuis un contrôleur ni un modèle.
 Le port 5000 est celui du checkout principal ; dans un worktree, c'est le
 `PORT` de `.env.local` (`2NNNN`, cf. `CLAUDE.md` racine § Worktrees).
 
-## Local Login (dev only)
+## Local Login (development and staging only)
 Bypass ProConnect via: `/compte/dev-login?email=user@yopmail.com`
 
 Available test emails: `user@yopmail.com`, `contact_technique@yopmail.com`, `contact_metier@yopmail.com`, `editeur@yopmail.com`, `user10@yopmail.com`
