@@ -2,10 +2,17 @@
   <div class="fr-col-12 fr-col-md-8">
     <%= render 'header', title: 'Aucune demande à soumettre' %>
 
-    <%= render 'inactive_at_insee' %>
+    <%= render 'withheld_requests' %>
 
-    <p>
-      Si un établissement est toujours ouvert, écrivez-nous à l’adresse ci-dessous.
-    </p>
+    <% if @batch.missing_document_requests.any? %>
+      <p>
+        Ces établissements vous seront proposés sur ce même lien dès que l’éditeur <%= @batch.editor.name.strip %> nous aura transmis les documents manquants.
+      </p>
+    <% end %>
+    <% if @batch.inactive_at_insee_requests.any? %>
+      <p>
+        Si un établissement est toujours ouvert, écrivez-nous à l’adresse ci-dessous.
+      </p>
+    <% end %>
   </div>
 </div>

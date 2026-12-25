@@ -11,7 +11,7 @@
       qui délivrera, ou non, <%= several ? 'les habilitations' : 'l’habilitation' %>.
     </p>
 
-    <%= render 'inactive_at_insee' %>
+    <%= render 'withheld_requests' %>
 
     <% if @batch.pending_requests.any? %>
       <div class="fr-alert fr-alert--info fr-mb-4w">

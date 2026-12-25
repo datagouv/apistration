@@ -56,6 +56,43 @@ RSpec.describe 'Editor delegation request journey on API Particulier', app: :api
     expect(datapass).to have_received(:attach_documents).with('1002', 'cadre_juridique_document' => [an_instance_of(ActiveStorage::Attachment)])
   end
 
+  it 'leaves out, saying so, an establishment whose required legal frame document the editor has not sent yet, and submits the others' do
+    editor_delegation_campaign.update!(cadre_juridique_document_required: true)
+    without_document = create(:editor_delegation_request, :with_dpo, :with_contact_metier, editor_delegation_campaign:, siret: '21340172200011', contact_email: user.email)
+    editor_delegation_request.cadre_juridique_documents.attach(io: Rails.root.join('spec/fixtures/files/convention.pdf').open, filename: '21340172201787.pdf', content_type: 'application/pdf')
+
+    visit editor_delegation_request.invitation_path
+
+    expect(page).to have_text('Habilitation DataPass de SIREN 213401722')
+    expect(page).to have_text('(SIRET 21340172200011) n’est pas encore proposé : l’éditeur Hoptis ne nous a pas transmis son « Cadre juridique document »')
+
+    click_on 'Continuer'
+    check 'terms_of_service_accepted'
+    check 'data_protection_officer_informed'
+    perform_enqueued_jobs { click_on 'Soumettre la demande' }
+
+    expect(page).to have_text('Votre demande d’habilitation est soumise')
+    expect(editor_delegation_request.reload).to be_submitted
+    expect(without_document.reload).not_to be_submitted
+  end
+
+  it 'has nothing to submit while no establishment of the batch has its required legal frame document' do
+    editor_delegation_campaign.update!(cadre_juridique_document_required: true)
+    logout
+
+    visit editor_delegation_request.invitation_path
+
+    expect(page).to have_text('Aucune demande n’est à soumettre pour l’instant')
+    expect(page).to have_no_text('puis soumettez')
+
+    login_as(user)
+    visit editor_delegation_request.invitation_path
+
+    expect(page).to have_text('Aucune demande à soumettre')
+    expect(page).to have_text('proposés sur ce même lien dès que l’éditeur Hoptis nous aura transmis les documents manquants')
+    expect(page).to have_no_button('Continuer')
+  end
+
   it 'refuses to serve a document of another batch' do
     other_batch_request = create(:editor_delegation_request, editor_delegation_campaign:, siret: '21340172200011', contact_email: 'autre@saint-exemple.fr')
     other_batch_request.cadre_juridique_documents.attach(io: Rails.root.join('spec/fixtures/files/convention.pdf').open, filename: '21340172200011.pdf', content_type: 'application/pdf')

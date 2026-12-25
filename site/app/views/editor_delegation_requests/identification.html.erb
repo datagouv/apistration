@@ -7,29 +7,37 @@
     <%= delegation_stepper(0) %>
 
     <% procedure_name = delegation_procedure_name(@batch) %>
-    <p>
-      Vous allez soumettre
-      <% if count > 1 %>
-        <strong><%= count %> demandes d’habilitation DataPass</strong>, une par établissement,
-      <% else %>
-        une demande d’habilitation DataPass
-      <% end %>
-      <% if procedure_name %>
-        pour la démarche «&nbsp;<%= procedure_name %>&nbsp;»,
-      <% end %>
-      en déléguant l’accès technique à l’<%= delegation_api_name(@batch) %> à l’éditeur <%= editor_name %>.
-      Nous <%= count > 1 ? 'les avons préparées' : 'l’avons préparée' %>.
-    </p>
+    <% if count.zero? %>
+      <p>
+        Aucune demande n’est à soumettre pour l’instant. Identifiez-vous pour voir où en sont vos demandes.
+      </p>
+    <% else %>
+      <p>
+        Vous allez soumettre
+        <% if count > 1 %>
+          <strong><%= count %> demandes d’habilitation DataPass</strong>, une par établissement,
+        <% else %>
+          une demande d’habilitation DataPass
+        <% end %>
+        <% if procedure_name %>
+          pour la démarche «&nbsp;<%= procedure_name %>&nbsp;»,
+        <% end %>
+        en déléguant l’accès technique à l’<%= delegation_api_name(@batch) %> à l’éditeur <%= editor_name %>.
+        Nous <%= count > 1 ? 'les avons préparées' : 'l’avons préparée' %>.
+      </p>
+    <% end %>
 
-    <%= render 'legal_frame' %>
+    <% unless count.zero? %>
+      <%= render 'legal_frame' %>
 
-    <h2 class="fr-h5">Comment ça se passe&nbsp;?</h2>
-    <ol>
-      <li>Identifiez-vous avec ProConnect.</li>
-      <li>Complétez ou vérifiez vos contacts&nbsp;: le délégué à la protection des données (DPD), et le contact métier s’il nous manque.</li>
-      <li>Vérifiez le résumé, puis soumettez.</li>
-    </ol>
-    <p class="fr-text--sm">Vous soumettez au nom de votre organisation, et non en votre nom propre.</p>
+      <h2 class="fr-h5">Comment ça se passe&nbsp;?</h2>
+      <ol>
+        <li>Identifiez-vous avec ProConnect.</li>
+        <li>Complétez ou vérifiez vos contacts&nbsp;: le délégué à la protection des données (DPD), et le contact métier s’il nous manque.</li>
+        <li>Vérifiez le résumé, puis soumettez.</li>
+      </ol>
+      <p class="fr-text--sm">Vous soumettez au nom de votre organisation, et non en votre nom propre.</p>
+    <% end %>
 
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
       <p>Identifiez-vous avec le compte ProConnect de <strong><%= @batch.masked_contact_email %></strong>.</p>

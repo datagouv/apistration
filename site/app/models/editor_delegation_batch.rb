@@ -19,11 +19,15 @@ class EditorDelegationBatch
   end
 
   def pending_requests
-    @pending_requests ||= unsubmitted_requests.reject { |request| inactive_at_insee?(request) }
+    @pending_requests ||= unsubmitted_requests - inactive_at_insee_requests - missing_document_requests
   end
 
   def inactive_at_insee_requests
     @inactive_at_insee_requests ||= unsubmitted_requests.select { |request| inactive_at_insee?(request) }
+  end
+
+  def missing_document_requests
+    @missing_document_requests ||= (unsubmitted_requests - inactive_at_insee_requests).select(&:missing_cadre_juridique_document?)
   end
 
   def requests_without_contact_metier
@@ -171,7 +175,7 @@ class EditorDelegationBatch
   end
 
   def unsubmitted_requests
-    @unsubmitted_requests ||= requests.not_submitted.to_a
+    @unsubmitted_requests ||= requests.not_submitted.includes(:editor_delegation_campaign, :cadre_juridique_documents_attachments).to_a
   end
 
   def inactive_at_insee?(request)

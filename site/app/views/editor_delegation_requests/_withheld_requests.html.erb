@@ -1,0 +1,28 @@
+<% inactive = @batch.inactive_at_insee_requests %>
+<% missing_document = @batch.missing_document_requests %>
+<% if inactive.any? || missing_document.any? %>
+  <div class="fr-notice fr-notice--info fr-mb-3w">
+    <div class="fr-container">
+      <div class="fr-notice__body">
+        <% if inactive.one? %>
+          <p class="fr-notice__title">
+            L’établissement <%= delegation_establishment_name(@batch, inactive.first.siret) %> (SIRET <%= inactive.first.siret %>) est fermé ou introuvable à l’INSEE&nbsp;: il ne peut pas être habilité et n’est pas proposé.
+          </p>
+        <% elsif inactive.any? %>
+          <p class="fr-notice__title">
+            <%= inactive.size %> établissements fermés ou introuvables à l’INSEE ne peuvent pas être habilités et ne sont pas proposés&nbsp;: SIRET <%= inactive.map(&:siret).to_sentence %>.
+          </p>
+        <% end %>
+        <% if missing_document.one? %>
+          <p class="fr-notice__title">
+            L’établissement <%= delegation_establishment_name(@batch, missing_document.first.siret) %> (SIRET <%= missing_document.first.siret %>) n’est pas encore proposé&nbsp;: l’éditeur <%= @batch.editor.name.strip %> ne nous a pas transmis son «&nbsp;Cadre juridique document&nbsp;» (par exemple sa convention).
+          </p>
+        <% elsif missing_document.any? %>
+          <p class="fr-notice__title">
+            <%= missing_document.size %> établissements ne sont pas encore proposés&nbsp;: l’éditeur <%= @batch.editor.name.strip %> ne nous a pas transmis leur «&nbsp;Cadre juridique document&nbsp;» (par exemple leur convention)<% if missing_document.size <= EditorDelegationBatch::SMALL_SIZE %>&nbsp;: SIRET <%= missing_document.map(&:siret).to_sentence %><% end %>.
+          </p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>
