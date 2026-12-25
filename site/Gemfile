@@ -5,6 +5,8 @@ git_source(:github) do |repo_name|
   "https://github.com/#{repo_name}.git"
 end
 
+ENV['RB_SYS_STABLE_API_COMPILED_FALLBACK'] ||= 'true'
+
 gem 'anchored'
 gem 'aws-sdk-s3', require: false
 gem 'bcrypt', '~> 3.1.22'
