@@ -1,4 +1,4 @@
-<% if SessionsManagement::BYPASS_LOGIN_ENVIRONMENTS.include?(Rails.env) %>
+<% unless Rails.env.production? %>
   <div id="test_environment_banner" class="fr-notice fr-notice--info">
     <div class="fr-container">
       <div class="fr-notice__body">
