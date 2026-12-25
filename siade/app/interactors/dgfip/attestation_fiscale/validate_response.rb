@@ -13,6 +13,8 @@ class DGFIP::AttestationFiscale::ValidateResponse < DGFIP::ValidateResponse
     extract = DGFIPAttestationFiscaleExtractor.new(context.response.body).perform
 
     !extract[:valid] && extract[:error] == :not_delivered
+  rescue PDFExtractor::ExtractionTimeout
+    fail_with_error!(build_error(::ProviderUnknownError))
   rescue PDFExtractor::InvalidFile
     false
   end
