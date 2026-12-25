@@ -19,10 +19,15 @@ FROM base AS build
 # Outils nécessaires seulement pour compiler les gems qui contiennent du C :
 #   build-essential : compilateurs C/C++ (gcc, g++, make…), dont sassc
 #                     (feuilles de style), longue à compiler
+#   cargo, libclang-dev : compilateur Rust et bibliothèque de Clang nécessaires
+#                     pour compiler la gem mrml (mails) quand elle n'est pas
+#                     publiée déjà compilée pour ce Ruby
+#   libpq-dev       : fichiers du client PostgreSQL nécessaires pour compiler la
+#                     gem pg dans le même cas
 #   zlib1g-dev      : fichiers de zlib nécessaires pour compiler la gem zlib
 #                     (version plus récente que celle de Ruby, demandée par faraday-gzip)
 RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential zlib1g-dev \
+ && apt-get install -y --no-install-recommends build-essential cargo libclang-dev libpq-dev zlib1g-dev \
  && rm -rf /var/lib/apt/lists/*
 
 # On copie la liste des gems
@@ -73,9 +78,11 @@ RUN RAILS_ENV=staging bundle exec rails sitemap:create \
 # ─── runtime : l'image livrée ────────────────────────────
 FROM base AS runtime
 
-# Fuseaux horaires (config.time_zone = 'Europe/Paris')
+# Bibliothèques nécessaires à l'exécution :
+#   tzdata : fuseaux horaires (config.time_zone = 'Europe/Paris')
+#   libpq5 : client PostgreSQL utilisé par la gem pg
 RUN apt-get update \
- && apt-get install -y --no-install-recommends tzdata \
+ && apt-get install -y --no-install-recommends tzdata libpq5 \
  && rm -rf /var/lib/apt/lists/*
 
 # Utilisateur sans privilèges qui fera tourner l'application. L'identifiant
