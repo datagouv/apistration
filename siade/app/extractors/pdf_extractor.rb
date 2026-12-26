@@ -2,7 +2,7 @@ class PDFExtractor
   class InvalidFile < StandardError; end
   class ExtractionTimeout < InvalidFile; end
 
-  MAX_DURATION_IN_SECONDS = 15
+  MAX_DURATION_IN_SECONDS = 60
 
   attr_reader :pdf_content
 
