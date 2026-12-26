@@ -47,11 +47,11 @@ class QUALIBAT::CertificationsBatiment::BuildResource < BuildResource
       entity: {
         assurance_responsabilite_travaux: {
           nom: nil,
-          numero: nil
+          identifiant: nil
         },
         assurance_responsabilite_civile: {
           nom: nil,
-          numero: nil
+          identifiant: nil
         },
         certifications: []
       }
