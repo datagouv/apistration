@@ -8,6 +8,18 @@ RSpec.describe PDFExtractor, type: :extractor do
       end
     end
 
+    class SlowHexData < String
+      def gsub!(*)
+        loop { hash }
+      end
+    end
+
+    class FilterBoundPDFExtractor < PDFExtractor
+      def extract
+        PDF::Reader::Filter::AsciiHex.new.filter(SlowHexData.new('41'))
+      end
+    end
+
     class BuggyPDFExtractor < PDFExtractor
       def extract
         pages.first.text.undefined_extraction_step
@@ -29,6 +41,37 @@ RSpec.describe PDFExtractor, type: :extractor do
 
       it 'raises an error' do
         expect { subject }.to raise_error(PDFExtractor::InvalidFile)
+      end
+    end
+
+    context 'when the pdf nests form XObjects to make its text exponentially long to read (CVE-2026-159134)' do
+      let(:pdf_io) { Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read }
+
+      before { stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5) }
+
+      it 'gives up once the maximum duration is reached' do
+        expect { Timeout.timeout(5) { subject } }.to raise_error(PDFExtractor::ExtractionTimeout)
+      end
+
+      it 'alerts with the extractor concerned' do
+        expect(MonitoringService.instance).to receive(:track_with_added_context).with(
+          'error',
+          '[PDF] Text extraction timed out',
+          { extractor: 'DummyPDFExtractor', max_duration_in_seconds: 0.5 },
+          fingerprint: %w[pdf-extraction-timeout DummyPDFExtractor]
+        )
+
+        expect { Timeout.timeout(5) { subject } }.to raise_error(PDFExtractor::ExtractionTimeout)
+      end
+    end
+
+    context 'when the maximum duration is reached inside a pdf-reader filter which rescues every exception' do
+      subject { FilterBoundPDFExtractor.new(nil).perform }
+
+      before { stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.2) }
+
+      it 'still reports a timeout, not a malformed file' do
+        expect { Timeout.timeout(5, RuntimeError) { subject } }.to raise_error(PDFExtractor::ExtractionTimeout)
       end
     end
 
