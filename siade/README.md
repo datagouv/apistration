@@ -4,7 +4,8 @@ API pour API Entreprise et API Particulier
 
 ## Requirements
 
-- ruby 4.0.10
+- ruby 4.1.0
+- rust >= 1.89 and libclang, to compile the gems without a binary for this Ruby
 - postgresql >= 9
 - redis-server >= 5
 - gnugpg and gpgme (installed with script below)

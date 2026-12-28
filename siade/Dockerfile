@@ -1,7 +1,7 @@
 # ─── base ─────────────────────────────
 #
 # Image officielle Ruby, variante « slim » (Debian minimal) sur Debian 13
-FROM ruby:4.0.9-slim-trixie@sha256:d8cb2c0714bdaba0f318af897a01d2dbde3cfa8e62d47e99cea55feb13c0e90d AS base
+FROM ruby:4.1.0-slim-trixie@sha256:3f3a5326879d9881702b780805a42d9b2865ba103564f66a60c7eb8adcfeac6a AS base
 
 #   BUNDLE_DEPLOYMENT : mode strict, le Gemfile.lock doit être respecté à la lettre
 #   BUNDLE_PATH       : les gems vont dans un dossier à part, hors du code
