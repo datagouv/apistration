@@ -219,6 +219,24 @@ events:
     details: [changed_settings, before, after]
     since: 2026-12
 
+  habilitation.authorization_request.suspended:
+    criticality: critical
+    services: [site]
+    description: Un admin suspend une habilitation, en cas de jeton volé ou de compte compromis. siade refuse alors tous ses appels sous 10 secondes, une heure au plus si siade ne joint plus sa base (api.request.blocked, reason authorization_request_suspended), y compris par éditeur délégué, sans que ses tokens soient bannis. Aucun webhook DataPass ne lève la suspension. reason est le motif saisi par l'admin
+    actor_types: [admin]
+    target_type: authorization_request
+    details: [reason]
+    since: 2026-12
+
+  habilitation.authorization_request.reactivated:
+    criticality: critical
+    services: [site]
+    description: Un admin réactive une habilitation suspendue, dont les appels repassent. reason est le motif saisi par l'admin, suspended_at la date de la suspension levée, banned_jtis les tokens qu'il a choisi de bannir au même moment (liste vide si aucun), chacun portant aussi son event token.api_token.banned. Les autres tokens refonctionnent avec leur secret d'origine
+    actor_types: [admin]
+    target_type: authorization_request
+    details: [reason, suspended_at, banned_jtis]
+    since: 2026-12
+
   token.editor_token.rotated:
     criticality: notable
     services: [site]

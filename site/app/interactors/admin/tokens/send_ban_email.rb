@@ -1,6 +1,6 @@
 class Admin::Tokens::SendBanEmail < ApplicationInteractor
   def call
-    return if recipients.empty?
+    return if context.without_ban_email || recipients.empty?
 
     mailer.with(token:, recipients:, comment: context.comment).banned.deliver_later
   end

@@ -6,7 +6,10 @@ module AuthorizationRequestHelper
   end
 
   def authorization_request_raw_status_badge(authorization_request)
-    tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')
+    badges = [tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')]
+    badges << tag.p('suspendue', class: 'fr-badge fr-badge--sm fr-badge--warning fr-mb-1v') if authorization_request.suspended?
+
+    safe_join(badges, ' ')
   end
 
   def token_creation_closed_message(authorization_request)

@@ -131,6 +131,14 @@ class AuthorizationRequest < ApplicationRecord
     suspended_at.present?
   end
 
+  def last_suspension
+    AdminActivity.where(entity: self, name: 'authorization_request_suspended').recent.first
+  end
+
+  def reusable_tokens
+    tokens.not_blacklisted.where(exp: Token::EXPIRED_EXTENSION_LIMIT.ago.to_i..).order(created_at: :desc)
+  end
+
   def displayed_status
     suspended? && !closed? ? 'suspended' : status
   end

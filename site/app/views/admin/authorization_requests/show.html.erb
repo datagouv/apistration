@@ -13,6 +13,17 @@
   </div>
 </div>
 
+<% if @authorization_request.suspended? %>
+  <% suspension = @authorization_request.last_suspension %>
+  <div id="admin_suspension_notice" class="fr-alert fr-alert--warning fr-my-3w">
+    <h2 class="fr-alert__title">Habilitation suspendue depuis le <%= l(@authorization_request.suspended_at, format: :long) %></h2>
+    <% if suspension %>
+      <p>Par <%= suspension.admin.email %>. Motif : <%= suspension.after_attributes['reason'] %></p>
+    <% end %>
+    <p><%= link_to "Réactiver l'habilitation", admin_authorization_request_path(@authorization_request, onglet: 'securite', anchor: 'suspension'), class: 'fr-link' %></p>
+  </div>
+<% end %>
+
 <%= render 'shared/permalink_tabs',
   dom_prefix: 'authorization-request',
   aria_label: 'Fiche habilitation',
