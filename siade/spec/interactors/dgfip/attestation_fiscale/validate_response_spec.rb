@@ -35,11 +35,14 @@ RSpec.describe DGFIP::AttestationFiscale::ValidateResponse, type: :validate_resp
     end
 
     context 'when body is a pdf too long to read to know whether the document is delivered' do
-      let(:body) { Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read }
+      let(:body) { Rails.root.join('spec/fixtures/dummy.pdf').read }
 
       around { |example| Timeout.timeout(5) { example.run } }
 
-      before { stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5) }
+      before do
+        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        allow(PDF::Reader).to receive(:new) { loop { hash } }
+      end
 
       it { is_expected.to be_a_failure }
 

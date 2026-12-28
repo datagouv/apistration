@@ -91,12 +91,13 @@ RSpec.describe URSSAF::AttestationsSociales::BuildResource, type: :build_resourc
     context 'when URSSAF sends a PDF too long to read' do
       let(:response) { instance_double(Net::HTTPOK, code: '200', body:) }
       let(:url) { 'https://entreprise.api.gouv.fr/file/attestation.pdf' }
-      let(:body) { Base64.strict_encode64(Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read) }
+      let(:body) { Base64.strict_encode64(Rails.root.join('spec/fixtures/pdfs/urssaf_attestations_sociales/basic.pdf').read) }
 
       around { |example| Timeout.timeout(5) { example.run } }
 
       before do
         stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        allow(PDF::Reader).to receive(:new) { loop { hash } }
         allow(URSSAFAttestationVigilanceExtractor).to receive(:new).and_call_original
       end
 
