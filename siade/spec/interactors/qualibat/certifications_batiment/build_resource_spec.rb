@@ -93,12 +93,13 @@ RSpec.describe QUALIBAT::CertificationsBatiment::BuildResource do
     context 'when Qualibat sends a PDF too long to read' do
       subject(:build_resource) { described_class.call(url:, params:, content:) }
 
-      let(:content) { Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read }
+      let(:content) { Rails.root.join('spec/fixtures/pdfs/qualibat_certifications_batiment/one_page.pdf').read }
 
       around { |example| Timeout.timeout(5) { example.run } }
 
       before do
-        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 2)
+        allow(PDF::Reader).to receive(:new) { loop { hash } }
         allow(QUALIBATCertificationsBatimentExtractor).to receive(:new).and_call_original
       end
 

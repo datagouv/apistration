@@ -47,7 +47,18 @@ RSpec.describe PDFExtractor, type: :extractor do
     context 'when the pdf nests form XObjects to make its text exponentially long to read (CVE-2026-159134)' do
       let(:pdf_io) { Rails.root.join('spec/fixtures/pdfs/nested_form_xobjects.pdf').read }
 
-      before { stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5) }
+      it 'rejects it as an invalid file without waiting for the maximum duration' do
+        expect { Timeout.timeout(5) { subject } }.to raise_error(PDFExtractor::InvalidFile) { |error| expect(error).not_to be_a(PDFExtractor::ExtractionTimeout) }
+      end
+    end
+
+    context 'when the pdf is too long to read' do
+      let(:pdf_io) { Rails.root.join('spec/fixtures/dummy.pdf').read }
+
+      before do
+        stub_const('PDFExtractor::MAX_DURATION_IN_SECONDS', 0.5)
+        allow(PDF::Reader).to receive(:new) { loop { hash } }
+      end
 
       it 'gives up once the maximum duration is reached' do
         expect { Timeout.timeout(5) { subject } }.to raise_error(PDFExtractor::ExtractionTimeout)
