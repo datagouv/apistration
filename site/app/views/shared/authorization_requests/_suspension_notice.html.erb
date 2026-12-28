@@ -1,0 +1,4 @@
+<div id="suspension_notice" class="fr-alert fr-alert--warning fr-mb-4w">
+  <h2 class="fr-alert__title"><%= t('.title') %></h2>
+  <p><%= t('.description_html', date: l(authorization_request.suspended_at.to_date), support_link: suspension_support_link(authorization_request)) %></p>
+</div>

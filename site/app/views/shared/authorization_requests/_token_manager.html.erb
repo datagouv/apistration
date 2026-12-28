@@ -14,7 +14,7 @@
 
   <% if !authorization_request.eligible_for_token_creation? %>
     <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
-      <p><%= t(".creation_closed.#{authorization_request.status}", default: t('.creation_closed.default')) %></p>
+      <p><%= token_creation_closed_message(authorization_request) %></p>
     </div>
   <% elsif authorization_request.active_tokens_limit_reached? %>
     <div id="active_tokens_limit_reached" class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">

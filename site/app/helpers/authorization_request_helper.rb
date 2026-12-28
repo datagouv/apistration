@@ -9,6 +9,14 @@ module AuthorizationRequestHelper
     tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')
   end
 
+  def token_creation_closed_message(authorization_request)
+    t("shared.authorization_requests.token_manager.creation_closed.#{authorization_request.displayed_status}", default: t('shared.authorization_requests.token_manager.creation_closed.default'))
+  end
+
+  def suspension_support_link(authorization_request)
+    mail_to support_email, support_email, subject: t('shared.authorization_requests.suspension_notice.support_subject', external_id: authorization_request.external_id)
+  end
+
   def allowed_ip_ranges_support_link(authorization_request)
     mail_to support_email, support_email, subject: I18n.t('shared.authorization_requests.allowed_ip_ranges.support_subject', external_id: authorization_request.external_id)
   end
@@ -16,14 +24,14 @@ module AuthorizationRequestHelper
   private
 
   def authorization_request_status_color(authorization_request)
-    I18n.t("shared.authorization_requests.status.color.#{authorization_request.status}")
+    I18n.t("shared.authorization_requests.status.color.#{authorization_request.displayed_status}")
   end
 
   def authorization_request_status_icon(authorization_request)
-    I18n.t("shared.authorization_requests.status.icon.#{authorization_request.status}")
+    I18n.t("shared.authorization_requests.status.icon.#{authorization_request.displayed_status}")
   end
 
   def authorization_request_status_label(authorization_request)
-    I18n.t("shared.authorization_requests.status.label.#{authorization_request.status}")
+    I18n.t("shared.authorization_requests.status.label.#{authorization_request.displayed_status}")
   end
 end

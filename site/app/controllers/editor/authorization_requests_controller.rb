@@ -21,7 +21,7 @@ class Editor::AuthorizationRequestsController < EditorController
   def reveal_copied_tokens
     Token::RevealEditorList.call(
       editor: current_editor,
-      authorization_requests: @authorization_requests,
+      authorization_requests: @authorization_requests.reject(&:suspended?),
       impersonating: true_user != current_user
     )
   end

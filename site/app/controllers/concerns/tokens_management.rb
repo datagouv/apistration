@@ -1,5 +1,6 @@
 module TokensManagement
   extend ActiveSupport::Concern
+  include TokenModalDenial
 
   def show
     authorize @token

@@ -58,10 +58,12 @@
           </td>
           <td class="authorization_request-token">
             <% token = authorization_request.latest_active_token %>
-            <% if token %>
+            <% if token && !authorization_request.suspended? %>
               <%= render partial: 'shared/tokens/detail_short', locals: { token: token.decorate, hide_reveal_token: true } %>
             <% end %>
-            <% if current_editor.copy_token? && token %>
+            <% if authorization_request.suspended? %>
+              <p class="fr-badge fr-badge--sm fr-badge--warning"><%= t('editor.authorization_requests.index.suspended') %></p>
+            <% elsif current_editor.copy_token? && token %>
               <div class="copy-token" data-controller="clipboard" data-clipboard-alert-message-value="Jeton copié">
                 <%= button_tag 'Copier le jeton', class: 'fr-btn fr-btn--sm fr-icon-window-fill fr-btn--icon-right', id: dom_id(token, :copy_token_button), data: { action: 'click->clipboard#copy' } %>
 

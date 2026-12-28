@@ -1,7 +1,7 @@
 class Admin::Tokens::CreateToken < ApplicationInteractor
   def call
     authorization_request.with_lock do
-      context.fail!(message: "La demande n'est plus validée : il n'est pas possible d'y créer de jeton") unless authorization_request.eligible_for_token_creation?
+      context.fail!(message: "La demande n'est plus validée, ou est suspendue : il n'est pas possible d'y créer de jeton") unless authorization_request.eligible_for_token_creation?
 
       context.token = context.created_token = build_token
       save_token

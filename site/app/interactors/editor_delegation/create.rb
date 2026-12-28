@@ -17,7 +17,7 @@ class EditorDelegation::Create < ApplicationInteractor
   def ensure_authorization_request_open!
     return if context.authorization_request.eligible_for_token_creation?
 
-    context.fail!(message: I18n.t('concerns.delegations_management.create.error.closed'))
+    context.fail!(message: I18n.t("concerns.delegations_management.create.error.#{context.authorization_request.suspended? ? 'suspended' : 'closed'}"))
   end
 
   def find_editor

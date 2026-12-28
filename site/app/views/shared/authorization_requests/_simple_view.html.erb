@@ -25,7 +25,7 @@
     <h2 id="simple_view_title" class="fr-h3"><%= t('.title') %></h2>
     <% if !authorization_request.eligible_for_token_creation? %>
       <div class="fr-alert fr-alert--info fr-alert--sm">
-        <p><%= t("shared.authorization_requests.token_manager.creation_closed.#{authorization_request.status}", default: t('shared.authorization_requests.token_manager.creation_closed.default')) %></p>
+        <p><%= token_creation_closed_message(authorization_request) %></p>
       </div>
     <% elsif expired_token %>
       <%= render('shared/authorization_requests/expired_token_alert', token: expired_token, id: :simple_expired_token_alert, extend_link_id: dom_id(expired_token, :simple_extend)) %>

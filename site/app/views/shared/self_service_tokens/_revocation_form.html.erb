@@ -3,9 +3,11 @@
 
   <p><%= t('.description', name: token.name) %></p>
 
-  <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
-    <p><%= t('.replace_first') %></p>
-  </div>
+  <% unless authorization_request.suspended? %>
+    <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
+      <p><%= t('.replace_first') %></p>
+    </div>
+  <% end %>
 
   <p class="fr-text--sm"><%= t('.notice') %></p>
 

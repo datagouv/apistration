@@ -108,7 +108,7 @@
 <% end %>
 <% delegable_editors = authorization_request.available_editors_for_delegation.order(:name) %>
 <% if !authorization_request.eligible_for_token_creation? %>
-  <p class="fr-text--sm fr-mb-4w">Habilitation non éligible à la délégation : elle doit être validée, ni archivée ni révoquée.</p>
+  <p class="fr-text--sm fr-mb-4w">Habilitation non éligible à la délégation : elle doit être validée, ni archivée, ni révoquée, ni suspendue.</p>
 <% elsif delegable_editors.empty? %>
   <p class="fr-text--sm fr-mb-4w">Aucun autre éditeur ne sert cette API.</p>
 <% else %>

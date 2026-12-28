@@ -1,7 +1,7 @@
 class DatapassWebhook::CreateEditorDelegationModel < ApplicationInteractor
   def call
     return if %w[approve validate].exclude?(context.event)
-    return if editor.nil?
+    return if editor.nil? || context.authorization_request.suspended?
 
     context.delegation = EditorDelegation.active.find_or_create_by!(
       editor:,

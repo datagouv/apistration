@@ -160,7 +160,7 @@ events:
   token.api_token.shared_link_accessed:
     criticality: critical
     services: [site]
-    description: Ouverture de la page publique d'un lien magique, qui affiche le token sans authentification et reste réutilisable jusqu'à son expiration (4 h pour un partage). Acteur anonymous sauf si le visiteur est connecté. outcome denied avec reason unknown (lien inexistant), expired ou missing (token supprimé). expires_at est l'expiration du lien, datapass_id l'id de la demande DataPass
+    description: Ouverture de la page publique d'un lien magique, qui affiche le token sans authentification et reste réutilisable jusqu'à son expiration (4 h pour un partage). Acteur anonymous sauf si le visiteur est connecté. outcome denied avec reason unknown (lien inexistant), expired, missing (token supprimé) ou suspended (habilitation suspendue). expires_at est l'expiration du lien, datapass_id l'id de la demande DataPass
     actor_types: [anonymous, user, editor, admin]
     target_type: token
     details: [datapass_id, expires_at, reason]
