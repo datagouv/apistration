@@ -80,5 +80,13 @@ Rails.application.configure do
     logger           = ActiveSupport::Logger.new(STDOUT)
     logger.formatter = config.log_formatter
     config.logger = ActiveSupport::TaggedLogging.new(logger)
+    config.logstasher.logger = ActiveSupport::Logger.new(STDOUT)
   end
+
+  config.logstasher.enabled = true
+  config.logstasher.job_enabled = false
+  config.logstasher.suppress_app_log = false
+  config.logstasher.log_controller_parameters = true
+  config.logstasher.backtrace = true
+  config.logstasher.source = ENV.fetch("LOGSTASHER_SOURCE") { "siadelibre_#{Socket.gethostname}" }
 end
