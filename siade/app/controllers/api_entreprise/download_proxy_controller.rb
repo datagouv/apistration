@@ -52,8 +52,15 @@ class APIEntreprise::DownloadProxyController < APIController
     raise NotValidTokenError if user.blacklisted?
 
     @current_user = enrich_with_delegation(user.not_expired!)
+    refuse_suspended_authorization_request!
   rescue ActiveRecord::RecordNotFound
     handle_params_error!([TokenNotFoundError.new], :unauthorized)
+  end
+
+  def refuse_suspended_authorization_request!
+    return unless current_user.authorization_request_suspended?
+
+    handle_params_error!([SuspendedAuthorizationRequestError.new], :forbidden)
   end
 
   def enrich_with_delegation(user)

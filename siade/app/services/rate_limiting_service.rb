@@ -18,9 +18,11 @@ class RateLimitingService
   end
 
   def whitelisted_access?(req)
-    whitelist.include?(
-      resolved_token(req)
-    )
+    whitelist.include?(resolved_token(req)) && !suspended_access?(req)
+  end
+
+  def suspended_access?(req)
+    resolved_user(req)&.authorization_request_suspended? || false
   end
 
   def blacklisted_access?(req)

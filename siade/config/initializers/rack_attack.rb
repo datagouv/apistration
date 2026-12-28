@@ -10,6 +10,7 @@ Rails.configuration.middleware.insert_before Rack::Attack, UserResolutionMiddlew
 require_relative '../../app/errors/application_error'
 require_relative '../../app/errors/forbidden_error'
 require_relative '../../app/errors/forbidden_ip_error'
+require_relative '../../app/errors/suspended_authorization_request_error'
 
 class Rack::Attack
   cache.store = ActiveSupport::Cache.lookup_store(*Rails.configuration.rack_attack_cache_store)
@@ -44,6 +45,10 @@ class Rack::Attack
 
   blocklist('JWT blacklist') do |req|
     rate_limiting_service.blacklisted_access?(req)
+  end
+
+  blocklist('Suspended authorization request') do |req|
+    rate_limiting_service.suspended_access?(req)
   end
 
   blocklist('IP whitelist') do |req|
@@ -105,23 +110,20 @@ class Rack::Attack
   end
 
   self.blocklisted_responder = lambda do |req|
-    matched = req.env['rack.attack.matched']
     api = req.host.split('.').first
     error_format = req.env['PATH_INFO'].include?('/api/v2/') ? 'flat' : 'json_api'
 
-    if matched == 'IP whitelist'
-      [
-        403,
-        { 'Content-Type' => 'application/json' },
-        [ErrorsSerializer.new([ForbiddenIpError.new(api)], format: error_format).to_json]
-      ]
-    else
-      [
-        401,
-        { 'Content-Type' => 'application/json' },
-        [ErrorsSerializer.new([BlacklistedTokenError.new(api)], format: error_format).to_json]
-      ]
-    end
+    status, error = case req.env['rack.attack.matched']
+                    when 'IP whitelist' then [403, ForbiddenIpError.new(api)]
+                    when 'Suspended authorization request' then [403, SuspendedAuthorizationRequestError.new]
+                    else [401, BlacklistedTokenError.new(api)]
+                    end
+
+    [
+      status,
+      { 'Content-Type' => 'application/json' },
+      [ErrorsSerializer.new([error], format: error_format).to_json]
+    ]
   end
 
   self.throttled_responder = lambda do |req|

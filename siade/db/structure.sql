@@ -44,7 +44,8 @@ CREATE TABLE public.authorization_requests (
     siret character varying,
     -- api character varying NOT NULL,
     -- demarche character varying
-    scopes jsonb DEFAULT '[]'::jsonb NOT NULL
+    scopes jsonb DEFAULT '[]'::jsonb NOT NULL,
+    suspended_at timestamp(6) without time zone
 );
 
 ALTER TABLE ONLY public.authorization_requests ADD CONSTRAINT authorization_requests_pkey PRIMARY KEY (id);

@@ -67,7 +67,8 @@ Fichier : `app/services/rate_limiting_service.rb`
 
 Pur lecteur de `request.env` — ne fait aucune requête DB.
 
-- `whitelisted_access?` → compare `env['siade.token']` à `jwt_whitelist`
+- `whitelisted_access?` → compare `env['siade.token']` à `jwt_whitelist`, sauf si l'habilitation du user est suspendue : une suspension l'emporte sur la safelist
+- `suspended_access?` → lit `user.authorization_request_suspended?` (`authorization_requests.suspended_at`, posé par un admin depuis le site ; pour un jeton éditeur, celui de l'habilitation déléguée) : 403 (code 00110), contrôlé après la liste noire et avant les IP. Le user étant relu au plus toutes les 10 s, une suspension ou une réactivation prend effet dans ce délai ; si la base ne répond pas, le dernier user connu est servi (1 h au plus)
 - `ip_forbidden_access?` → lit `user.allowed_ips` (habilitation, déjà enrichi par le middleware), `user.token_allowed_ips` (IP fixées par le contact à la création du jeton), `user.editor_token_allowed_ips` (jeton éditeur) et `user.editor_allowed_ips` (plage déclarée de l'éditeur) : l'IP doit être autorisée par chaque liste non vide
 - `custom_rate_limit_for` → lit `user.rate_limit_per_minute`
 - `authorization_request_discriminator` → lit `user.authorization_request_id`
@@ -107,7 +108,7 @@ Inclus dans les base controllers V3+ (API Entreprise, API Particulier) **après*
 
 ### INPIProxyController
 
-Override complet de `authenticate_user!`. Utilise `token_id`, `token_type` et `authorization_request_id` chiffrés dans l'URL du proxy pour re-résoudre le token depuis la DB (`Token` ou `EditorToken`). Pour les jetons éditeur, ré-enrichit le user avec la délégation via `authorization_request_id`. Ne passe pas par le middleware.
+Override complet de `authenticate_user!`. Utilise `token_id`, `token_type` et `authorization_request_id` chiffrés dans l'URL du proxy pour re-résoudre le token depuis la DB (`Token` ou `EditorToken`). Pour les jetons éditeur, ré-enrichit le user avec la délégation via `authorization_request_id`. Ne passe pas par le middleware : il refuse lui-même un jeton banni ou une habilitation suspendue (403, code 00110).
 
 ### FranceConnectable
 

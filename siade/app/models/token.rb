@@ -26,7 +26,8 @@ class Token < ApplicationRecord
       iat:,
       exp:,
       siret:,
-      blacklisted_at:
+      blacklisted_at:,
+      authorization_request_suspended: authorization_request&.suspended?
     }
   end
 end

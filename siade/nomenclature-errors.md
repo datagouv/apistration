@@ -146,6 +146,7 @@ Ces erreurs sont comprises entre `000` et `049`, à l'exception de `XX999`.
 - `00103` = Jeton expiré
 - `00105` = Jeton sur liste noire
 - `00107` = Adresse IP non autorisée
+- `00110` = Habilitation suspendue
 
 ##### 0020Z Erreurs associés aux paramètres obligatoires
 

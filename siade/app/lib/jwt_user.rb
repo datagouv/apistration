@@ -15,7 +15,7 @@ class JwtUser
   def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted_at: nil, siret: nil, mcp: false,
                  rate_limit_per_minute: nil, allowed_ips: nil, token_allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
                  editor_id: nil, editor_name: nil, editor_siret: nil,
-                 authorization_request_id: nil, datapass_id: nil, throttle_overrides: nil)
+                 authorization_request_id: nil, authorization_request_suspended: false, datapass_id: nil, throttle_overrides: nil)
     @id = uid
     @scopes = scopes
     @jti = jti
@@ -28,6 +28,7 @@ class JwtUser
     @throttle_overrides = throttle_overrides || {}
     assign_editor(editor_id:, editor_name:, editor_siret:)
     @authorization_request_id = authorization_request_id
+    @authorization_request_suspended = authorization_request_suspended
     @datapass_id = datapass_id
     assign_ip_allowlists(allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
   end
@@ -47,10 +48,11 @@ class JwtUser
     nil
   end
 
-  def with_delegation(authorization_request_id:, scopes:, allowed_ips:, rate_limit_per_minute:, throttle_overrides: nil)
+  def with_delegation(authorization_request_id:, scopes:, allowed_ips:, rate_limit_per_minute:, throttle_overrides: nil, authorization_request_suspended: false)
     self.class.new(
       **token_attributes,
       authorization_request_id:,
+      authorization_request_suspended:,
       scopes:,
       allowed_ips:,
       rate_limit_per_minute:,
@@ -63,6 +65,7 @@ class JwtUser
 
     with_delegation(
       authorization_request_id: authorization_request.id,
+      authorization_request_suspended: authorization_request.suspended?,
       scopes: authorization_request.scopes,
       allowed_ips: security_settings&.allowed_ips,
       rate_limit_per_minute: security_settings&.rate_limit_per_minute,
@@ -103,6 +106,10 @@ class JwtUser
 
   def blacklisted?
     @blacklisted_at.present? && @blacklisted_at < Time.zone.now
+  end
+
+  def authorization_request_suspended?
+    @authorization_request_suspended.present?
   end
 
   def mcp?

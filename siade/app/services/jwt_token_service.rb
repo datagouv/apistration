@@ -108,6 +108,7 @@ class JwtTokenService
 
   def enrich_with_authorization_request(jwt_data, token)
     jwt_data[:authorization_request_id] = token.authorization_request_model_id
+    jwt_data[:authorization_request_suspended] = token.authorization_request&.suspended?
     jwt_data[:datapass_id] = token.authorization_request&.external_id
   end
 

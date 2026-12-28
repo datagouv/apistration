@@ -16,6 +16,10 @@ class AuthorizationRequest < ApplicationRecord
     siret.to_s.first(SIREN_LENGTH)
   end
 
+  def suspended?
+    has_attribute?(:suspended_at) && self[:suspended_at].present?
+  end
+
   def accepts_recipient?(recipient)
     siret == recipient || (accepts_same_siren_recipients? && Siret.new(recipient).valid? && self.class.siren_of(siret) == self.class.siren_of(recipient))
   end

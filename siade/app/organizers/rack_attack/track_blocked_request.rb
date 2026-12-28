@@ -3,6 +3,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
 
   BLOCKLIST_REASONS = {
     'JWT blacklist' => 'blacklisted',
+    'Suspended authorization request' => 'authorization_request_suspended',
     'IP whitelist' => 'ip_not_allowed'
   }.freeze
 

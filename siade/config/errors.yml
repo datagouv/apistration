@@ -134,6 +134,11 @@
     api_particulier: "Ce jeton est un jeton de staging, il ne fonctionne que sur https://staging.particulier.api.gouv.fr. En production, utilisez le jeton de votre habilitation, disponible sur votre espace personnel : https://particulier.api.gouv.fr/compte"
   source: *source_token
 
+- code: '00110'
+  title: 'Habilitation suspendue'
+  detail: "L'habilitation utilisée pour cet appel est temporairement suspendue par mesure de sécurité : tous ses appels sont refusés jusqu'à sa réactivation. Contactez le support pour en savoir plus."
+  source: *source_token
+
 - code: '00201'
   title: 'Entité non traitable'
   detail: "Le paramètre context est obligatoire"
