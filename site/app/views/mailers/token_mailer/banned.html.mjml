@@ -1,8 +1,8 @@
 <%= render partial: "mailers/header" %>
-<%= render "mailers/status_band", tone: :error, status: "Révoqué le #{@blacklisted_at}", title: 'Votre jeton va être révoqué' %>
+<%= render "mailers/status_band", tone: :error, status: "#{@effective ? 'Révoqué' : 'Révocation'} le #{@blacklisted_at}", title: @effective ? 'Votre jeton a été révoqué' : 'Votre jeton va être révoqué' %>
 <%= render layout: "mailers/status_body", locals: { href: @authorization_request_url, cta: 'Créer un nouveau jeton' } do %>
   <p>
-    L'équipe <%= api_full_name %> a programmé la révocation du jeton <b>« <%= @token.name %> »</b>
+    L'équipe <%= api_full_name %> <%= @effective ? 'a révoqué le jeton' : 'a programmé la révocation du jeton' %> <b>« <%= @token.name %> »</b>
     de l'habilitation DataPass n°<%= @authorization_request.external_id %> (<%= @intitule %>) le <b><%= @blacklisted_at %></b>.
   </p>
   <% if @comment.present? %>
@@ -12,7 +12,7 @@
     </p>
   <% end %>
   <%= render "mailers/ways", ways: [
-    ['Je saisis le jeton moi-même', "créez un nouveau jeton depuis la page de l'habilitation et collez-le dans votre logiciel avant le #{@blacklisted_at}."],
+    ['Je saisis le jeton moi-même', "créez un nouveau jeton depuis la page de l'habilitation et collez-le dans votre logiciel#{" avant le #{@blacklisted_at}" unless @effective}."],
     ["J'ai un prestataire technique", "créez un nouveau jeton et transmettez-le-lui avec le bouton « Transmettre »."]
   ] %>
 <% end %>

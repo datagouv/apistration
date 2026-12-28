@@ -96,11 +96,29 @@ RSpec.shared_examples 'a token mailer' do |api_name, prolong_path_method|
 
     before { token.update!(blacklisted_at: 1.month.from_now) }
 
+    context 'when the token is already revoked' do
+      let(:comment) { nil }
+
+      before { token.update!(blacklisted_at: 1.minute.ago) }
+
+      it 'does not ask to replace it before a date already past' do
+        expect(subject.subject).to include('a été révoqué le')
+        [subject.html_part, subject.text_part].each do |part|
+          expect(part.decoded).to include('a révoqué le jeton')
+          expect(part.decoded).not_to include('dans votre logiciel avant le')
+        end
+      end
+    end
+
     context 'without comment' do
       let(:comment) { nil }
 
       its(:subject) { is_expected.to eq("🔑⚠️ #{banned_subject}") }
       its(:to) { is_expected.to match_array(recipients) }
+
+      it 'does not say the token is revoked already' do
+        expect(subject.html_part.decoded).not_to include('Révoqué le')
+      end
 
       it 'includes the intitule' do
         expect(subject.html_part.decoded).to include(authorization_request.intitule)

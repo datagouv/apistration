@@ -35,8 +35,9 @@ module TokenMailersCommons
     @comment = params[:comment]
     @intitule = @authorization_request.intitule
     @blacklisted_at = Time.at(@token.blacklisted_at).in_time_zone.strftime('%d/%m/%Y')
+    @effective = @token.blacklisted?
 
-    mail(to: params[:recipients], subject: t('mailers.token_mailer.banned.subject', name: @token.name, external_id: @authorization_request.external_id, date: @blacklisted_at))
+    mail(to: params[:recipients], subject: banned_subject)
   end
 
   def created
@@ -53,6 +54,12 @@ module TokenMailersCommons
   end
 
   private
+
+  def banned_subject
+    details = { name: @token.name, external_id: @authorization_request.external_id, date: @blacklisted_at }
+
+    @effective ? t('mailers.token_mailer.banned.subject_effective', **details) : t('mailers.token_mailer.banned.subject', **details)
+  end
 
   def token_extendable?
     @token.extendable? &&
