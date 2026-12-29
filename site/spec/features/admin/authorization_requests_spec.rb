@@ -265,5 +265,24 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
       expect(authorization_request.reload.security_settings.accept_same_siren_recipients).to be true
     end
+
+    it 'lets a client whose servers are abroad call from there, traced in the admin journal and told to the CISRT' do
+      within_security_tab { check 'Accepter les appels hors de France' }
+
+      expect { save_security_settings }.to change(AdminActivity, :count).by(1).and(
+        emit_security_event('access.authorization_request_security.changed').with(
+          actor: { email: admin.email, role: 'admin' },
+          target: { type: 'authorization_request', id: authorization_request.id, datapass_id: '46238' },
+          details: {
+            changed_settings: %w[allow_foreign_ips],
+            before: { 'allow_foreign_ips' => false },
+            after: { 'allow_foreign_ips' => true }
+          }
+        )
+      )
+
+      expect(authorization_request.reload.security_settings.allow_foreign_ips).to be true
+      within_security_tab { expect(page).to have_checked_field('Accepter les appels hors de France') }
+    end
   end
 end

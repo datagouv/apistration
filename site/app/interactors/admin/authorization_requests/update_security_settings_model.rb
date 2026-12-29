@@ -21,7 +21,8 @@ class Admin::AuthorizationRequests::UpdateSecuritySettingsModel < ApplicationInt
     {
       allowed_ips:,
       rate_limit_per_minute: params[:rate_limit_per_minute].presence,
-      accept_same_siren_recipients: params[:accept_same_siren_recipients] == '1'
+      accept_same_siren_recipients: params[:accept_same_siren_recipients] == '1',
+      allow_foreign_ips: params[:allow_foreign_ips] == '1'
     }
   end
 
