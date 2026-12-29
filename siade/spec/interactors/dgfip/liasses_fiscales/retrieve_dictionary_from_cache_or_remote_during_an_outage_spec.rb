@@ -13,6 +13,17 @@ RSpec.describe DGFIP::LiassesFiscales::RetrieveDictionaryFromCacheOrRemote, 'dur
     stub_request(:get, %r{#{Siade.credentials[:dgfip_apim_base_url]}/adelie/v1/dictionnaire})
   end
 
+  def stub_token_endpoint
+    stub_request(:post, "#{Siade.credentials[:dgfip_apim_base_url]}/token")
+  end
+
+  def cache_of_another_process
+    ActiveSupport::Cache.lookup_store(
+      :redis_cache_store,
+      Rails.application.config_for(:cache_redis).merge(namespace: "another_process_#{SecureRandom.uuid}")
+    )
+  end
+
   let(:unpublished_year) { 2042 }
   let(:remote_entry) { { 'numero_imprime' => 'only-served-by-dgfip', 'millesimes' => { 'declaration' => [{ 'code_nref' => '1' }] } } }
   let(:remote_answer) { { status: 200, body: { dictionnaire: [remote_entry] }.to_json } }
@@ -129,18 +140,55 @@ RSpec.describe DGFIP::LiassesFiscales::RetrieveDictionaryFromCacheOrRemote, 'dur
     end
 
     it 'stops calling DGFIP after an authentication timeout' do
-      authentication_endpoint = stub_request(:post, "#{Siade.credentials[:dgfip_apim_base_url]}/token").to_timeout
+      authentication_endpoint = stub_token_endpoint.to_timeout
 
       dictionary_of(2022)
       dictionary_of(2021)
 
       expect(authentication_endpoint).to have_been_requested.once
     end
+
+    it 'stops calling DGFIP after a token refused as a bad request' do
+      authentication_endpoint = stub_token_endpoint.to_return(status: 400, body: { error: 'invalid_client' }.to_json)
+
+      expect(dictionary_of(2022).dictionary).to eq(local_dictionary(2022))
+      dictionary_of(2021)
+
+      expect(authentication_endpoint).to have_been_requested.once
+    end
+
+    it 'serves the local dictionary after a timeout while the token was already obtained' do
+      authentication_endpoint = stub_token_endpoint
+        .to_return(status: 200, body: { access_token: 'bearer_token', expires_in: 3600 }.to_json)
+      dictionary_endpoint = stub_dictionary_endpoint.to_timeout
+      DGFIP::ADELIE::Authenticate.call(provider_name: 'DGFIP - Adélie')
+
+      expect(dictionary_of(2022).dictionary).to eq(local_dictionary(2022))
+      dictionary_of(2021)
+
+      expect(authentication_endpoint).to have_been_requested.once
+      expect(dictionary_endpoint).to have_been_requested.once
+    end
+  end
+
+  describe 'when another server process met the outage' do
+    it 'does not call DGFIP' do
+      dictionary_endpoint = stub_dictionary_endpoint.to_timeout
+      dictionary_of(2022)
+
+      allow(Rails).to receive(:cache).and_return(cache_of_another_process)
+
+      expect(dictionary_of(2021).dictionary).to eq(local_dictionary(2021))
+      expect(dictionary_endpoint).to have_been_requested.once
+    end
   end
 
   describe 'when DGFIP answers but has not published the dictionary of a year' do
     [
+      { status: 204 },
+      { status: 400 },
       { status: 404 },
+      { status: 422 },
       { status: 200, body: { dictionnaire: [] }.to_json }
     ].each do |answer|
       it "keeps calling DGFIP for the other years after a #{answer[:status]}" do
