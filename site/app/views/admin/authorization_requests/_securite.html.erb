@@ -29,12 +29,8 @@
   <% end %>
 
   <h2 class="fr-h4 fr-mt-6w">Éditeurs délégués</h2>
-  <div class="fr-checkbox-group fr-mb-4w">
-    <%= f.check_box :accept_same_siren_recipients %>
-    <%= f.label :accept_same_siren_recipients, class: 'fr-label' do %>
-      Accepter les destinataires du même SIREN
-      <span class="fr-hint-text">Les éditeurs délégués peuvent appeler avec un destinataire (recipient) d'un autre établissement du même SIREN que l'habilitation.</span>
-    <% end %>
+  <div class="fr-mb-4w">
+    <%= editor_profile_checkbox(f, :accept_same_siren_recipients, 'Accepter les destinataires du même SIREN', hint: "Les éditeurs délégués peuvent appeler avec un destinataire (recipient) d'un autre établissement du même SIREN que l'habilitation.") %>
   </div>
 
   <%= f.submit 'Enregistrer', class: 'fr-btn' %>

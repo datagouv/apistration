@@ -28,9 +28,9 @@ module EditorProfileHelper
     end
   end
 
-  def editor_profile_checkbox(form, attribute, label)
+  def editor_profile_checkbox(form, attribute, label, hint: nil)
     content_tag(:div, class: 'fr-checkbox-group') do
-      form.check_box(attribute, class: 'fr-checkbox') + form.label(attribute, label, class: 'fr-label')
+      form.check_box(attribute, class: 'fr-checkbox') + form.label(attribute, class: 'fr-label') { editor_profile_label_text(label, hint) }
     end
   end
 
