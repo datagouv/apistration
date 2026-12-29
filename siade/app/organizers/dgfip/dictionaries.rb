@@ -1,5 +1,5 @@
 class DGFIP::Dictionaries < RetrieverOrganizer
-  organize DGFIP::ADELIE::Authenticate,
+  organize DGFIP::ADELIE::Dictionnaire::Authenticate,
     DGFIP::ADELIE::Dictionnaire::MakeRequest,
     DGFIP::Dictionaries::ValidateResponse,
     DGFIP::Dictionaries::BuildResource,
