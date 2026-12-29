@@ -54,10 +54,6 @@ class Admin::UsersController < AdminController
     update_params
   end
 
-  def provider_klass
-    Kernel.const_get("API#{namespace.classify}::Provider")
-  end
-
   def downcase_params
     params[:q][:email_or_authorization_requests_siret_or_authorization_requests_external_id_eq] = params[:q][:email_or_authorization_requests_siret_or_authorization_requests_external_id_eq].downcase if params[:q][:email_or_authorization_requests_siret_or_authorization_requests_external_id_eq].present? # rubocop:disable Rails/StrongParametersExpect
   end

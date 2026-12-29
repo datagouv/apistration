@@ -35,10 +35,6 @@ class Admin::ProviderDashboardsController < AdminController
     @provider = params[:id] == 'all' ? Provider::All.new(namespace) : provider_klass.find(params.expect(:id))
   end
 
-  def provider_klass
-    Kernel.const_get("API#{namespace.classify}::Provider")
-  end
-
   def current_provider
     @provider
   end
