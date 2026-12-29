@@ -18,6 +18,7 @@
               </a>
             </p>
         <% end %>
+        <p class="fr-text--sm"><%= t('.identity_verification') %></p>
       </div>
 
       <%= render 'shared/sessions/bypass_login_info' if SessionsManagement::BYPASS_LOGIN_ENVIRONMENTS.include?(Rails.env) %>

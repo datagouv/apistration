@@ -270,6 +270,7 @@ fr:
     sessions:
       new:
         title: Accéder à mon compte<br>et aux jetons d'accès 🔑
+        identity_verification: ProConnect doit vérifier votre identité, avec FranceConnect si besoin, votre double authentification et votre rattachement à votre organisation.
         faq: Une difficulté à vous connecter ? Consultez %{link}
         faq_link: notre FAQ
     public_token_magic_links:

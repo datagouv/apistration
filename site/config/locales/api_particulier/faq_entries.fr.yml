@@ -389,6 +389,8 @@ fr:
                 La connexion se fait par le mode d'authentification "ProConnect" en cliquant sur le bouton bleu disponible à [cette page](<%= user_profile_path %>). Une adresse e-mail vous est alors demandée, il vous faut **utiliser l'e-mail renseigné dans la demande d'habilitation**.
                 Configurez votre mot de passe ou utilisez le mode de connexion par lien magique.
 
+                **Votre identité doit être vérifiée.** ProConnect vous demande une double authentification et, selon votre compte, de vérifier votre identité avec FranceConnect, vérification à refaire régulièrement. Il doit aussi avoir vérifié votre rattachement à votre organisation. Si la connexion n'aboutit pas malgré ces étapes, écrivez à <a href="mailto:support@particulier.api.gouv.fr">support@particulier.api.gouv.fr</a> : vos jetons déjà en service continuent de fonctionner.
+
                 {:.fr-highlight}
                 _Dans certains cas spécifiques comme le départ du demandeur, un changement de poste, etc.,_ un transfert des habilitations par le demandeur à un tiers peut être nécessaire. Cette opération nécessite l’accord explicite du demandeur et est instruite manuellement par nos services. [En savoir plus.](#comment-transferer-mes-habilitations-a-une-autre-personne) Si le demandeur a quitté l'organisation, vous pouvez [devenir vous-même demandeur](#comment-devenir-demandeur-d-une-habilitation-de-mon-organisation).
 
