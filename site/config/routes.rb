@@ -50,6 +50,7 @@ Rails.application.routes.draw do
         get :consumers_export
         get :habilitations_export
       end
+      resources :members, only: %i[index create edit update destroy], controller: 'provider_members', path: 'membres'
     end
     resources :audit_notifications, only: %i[index new create]
     resources :api_requests, only: %i[index create]

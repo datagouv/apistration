@@ -15,22 +15,22 @@ RSpec.describe 'Admin: provider dashboards', app: :api_entreprise do
       expect(page).to have_no_text('France Travail')
     end
 
-    it 'lists each provider users, loaded in a single query' do
-      create(:user, email: 'insee-agent@example.gouv.fr', provider_uids: %w[insee])
-      create(:user, email: 'dgfip-agent@example.gouv.fr', provider_uids: %w[dgfip])
+    it 'lists each provider members with their type, loaded in a single query' do
+      create(:provider_member, provider_uid: 'insee', kind: 'technical', user: create(:user, email: 'insee-agent@example.gouv.fr'))
+      create(:provider_member, provider_uid: 'dgfip', kind: 'other', user: create(:user, email: 'dgfip-agent@example.gouv.fr'))
       create(:user, email: 'no-provider@example.gouv.fr')
 
-      provider_users_queries = []
-      track_provider_users_queries = lambda do |*, payload|
-        provider_users_queries << payload[:sql] if payload[:sql].match?(/WHERE.*provider_uids/)
+      provider_members_queries = []
+      track_provider_members_queries = lambda do |*, payload|
+        provider_members_queries << payload[:sql] if payload[:sql].match?(/FROM "provider_members"/)
       end
 
-      ActiveSupport::Notifications.subscribed(track_provider_users_queries, 'sql.active_record') do
+      ActiveSupport::Notifications.subscribed(track_provider_members_queries, 'sql.active_record') do
         visit admin_provider_dashboards_path
       end
 
-      expect(provider_users_queries.size).to eq(1)
-      expect(provider_row('INSEE')).to have_text('insee-agent@example.gouv.fr')
+      expect(provider_members_queries.size).to eq(1)
+      expect(provider_row('INSEE')).to have_text('insee-agent@example.gouv.fr (Contact technique)')
       expect(provider_row('INSEE')).to have_no_text('dgfip-agent@example.gouv.fr')
       expect(provider_row('DGFIP')).to have_text('dgfip-agent@example.gouv.fr')
       expect(page).to have_no_text('no-provider@example.gouv.fr')

@@ -13,7 +13,7 @@
           <tr>
             <th scope="col">Nom</th>
             <th scope="col">Scopes</th>
-            <th scope="col">Users</th>
+            <th scope="col">Membres</th>
             <th scope="col">Actions</th>
           </tr>
         </thead>
@@ -23,20 +23,21 @@
               <td><%= provider.name %></td>
               <td><%= provider.scopes.join(", ") %></td>
               <td>
-                <% provider_users = @users_by_provider_uid.fetch(provider.uid) %>
-                <% if provider_users.any? %>
+                <% members = @members_by_provider_uid.fetch(provider.uid) %>
+                <% if members.any? %>
                   <ul>
-                    <% provider_users.each do |user| %>
-                      <li>
-                        <%= user.email %>
-                      </li>
+                    <% members.each do |member| %>
+                      <li><%= member.email %> (<%= member.kind_label %>)</li>
                     <% end %>
                   </ul>
                 <% end %>
-
-                <td>
-                  <%= link_to "Tableau de bord", admin_provider_dashboard_path(provider.uid), class: "fr-btn" %>
-                </td>
+              </td>
+              <td>
+                <ul class="fr-btns-group fr-btns-group--sm">
+                  <li><%= link_to editor_profile_action_label('Tableau de bord', "de #{provider.name}"), admin_provider_dashboard_path(provider.uid), class: "fr-btn" %></li>
+                  <li><%= link_to editor_profile_action_label('Gérer les membres', "de #{provider.name}"), admin_provider_dashboard_members_path(provider.uid), class: "fr-btn fr-btn--secondary" %></li>
+                </ul>
+              </td>
             </tr>
           <% end %>
         </tbody>

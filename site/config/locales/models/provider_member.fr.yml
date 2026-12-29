@@ -14,7 +14,7 @@ fr:
         provider_member:
           attributes:
             provider_uid:
-              taken: "a déjà cette personne parmi ses membres"
+              taken: "Cette personne est déjà membre du fournisseur"
   provider_members:
     kinds:
       business: "Contact métier"

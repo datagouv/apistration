@@ -1,0 +1,58 @@
+<%= render('admin/provider_dashboards/page_header', title: "Membres du fournisseur #{@provider.name}") %>
+
+<% unless @provider.dashboard? %>
+  <p>Ce fournisseur n'a pas de tableau de bord.</p>
+<% end %>
+
+<% if @members.any? %>
+  <div class="fr-table fr-table--bordered">
+    <table>
+      <caption>Membres (<%= @members.size %>)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Email</th>
+          <th scope="col">Nom</th>
+          <th scope="col">Type</th>
+          <% if @provider.dashboard? %>
+            <th scope="col">Accès au tableau de bord</th>
+          <% end %>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @members.each do |member| %>
+          <tr>
+            <td><%= link_to member.email, edit_admin_user_path(member.user), class: 'fr-link' %></td>
+            <td><%= [member.user.first_name, member.user.last_name].compact_blank.join(' ').presence || editor_profile_blank %></td>
+            <td><%= member.kind_label %></td>
+            <% if @provider.dashboard? %>
+              <td><%= member.dashboard_access? ? 'Oui' : 'Non' %></td>
+            <% end %>
+            <td>
+              <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm">
+                <li><%= editor_profile_edit_link(edit_admin_provider_dashboard_member_path(@provider.uid, member), "le membre #{member.email}") %></li>
+                <li><%= editor_profile_remove_button(admin_provider_dashboard_member_path(@provider.uid, member), "le membre #{member.email}", provider_member_removal_confirmation(member, @provider)) %></li>
+              </ul>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <p>Aucun membre pour ce fournisseur.</p>
+<% end %>
+
+<h2 class="fr-h4 fr-mt-6w">Ajouter un membre</h2>
+
+<p>Sauf mention contraire, tous les champs sont obligatoires.</p>
+
+<%= form_with model: @new_member, url: admin_provider_dashboard_members_path(@provider.uid) do |f| %>
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-6">
+      <%= editor_profile_field(f, :email_field, :email, 'Email', hint: 'Format attendu : nom@domaine.fr', required: true, autofocus: @new_member.errors.any?) %>
+      <%= render('fields', f: f) %>
+      <%= f.submit 'Ajouter le membre', class: 'fr-btn fr-mt-3w' %>
+    </div>
+  </div>
+<% end %>

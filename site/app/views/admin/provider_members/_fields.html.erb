@@ -1,0 +1,4 @@
+<%= editor_profile_select(f, :kind, 'Type', ProviderMember.kind_options) %>
+<% if @provider.dashboard? %>
+  <%= editor_profile_checkbox(f, :dashboard_access, 'Donner accès au tableau de bord du fournisseur : consommation, habilitations (optionnel)') %>
+<% end %>
