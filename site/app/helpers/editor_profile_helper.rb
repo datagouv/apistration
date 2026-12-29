@@ -1,7 +1,7 @@
 module EditorProfileHelper
   def editor_profile_field(form, type, attribute, label, **options)
     editor_profile_input_group(form, attribute, label, hint: options.delete(:hint)) do
-      form.public_send(type, attribute, class: 'fr-input', **options)
+      form.public_send(type, attribute, class: 'fr-input', aria: editor_profile_error_aria(form, attribute), **options)
     end
   end
 
@@ -12,8 +12,8 @@ module EditorProfileHelper
       safe_join([
         form.label(attribute, class: 'fr-label') { editor_profile_label_text(label, hint) },
         capture(&),
-        *errors.map { |message| content_tag(:p, message, class: 'fr-error-text') }
-      ])
+        editor_profile_errors(form, attribute)
+      ].compact)
     end
   end
 
@@ -35,14 +35,15 @@ module EditorProfileHelper
   end
 
   def editor_profile_choices(form, attribute, legend, options, **choice_options)
-    errors = form.object.errors[attribute]
+    id = editor_profile_fieldset_id(form, attribute, legend)
+    error_aria = editor_profile_error_aria(form, attribute).slice(:describedby)
 
-    content_tag(:fieldset, class: ['fr-fieldset', ('fr-fieldset--error' if errors.any?)], id: editor_profile_fieldset_id(form, attribute, legend)) do
+    content_tag(:fieldset, class: ['fr-fieldset', ('fr-fieldset--error' if error_aria.any?)], id:, role: 'group', aria: { labelledby: "#{id}-legend", **error_aria }) do
       safe_join([
-        content_tag(:legend, legend, class: 'fr-fieldset__legend fr-fieldset__legend--regular'),
+        content_tag(:legend, legend, class: 'fr-fieldset__legend fr-fieldset__legend--regular', id: "#{id}-legend"),
         (hidden_field_tag("#{form.object_name}[#{attribute}][]", '', id: nil) if choice_options[:multiple]),
         *editor_profile_choice_elements(form, attribute, options, **choice_options),
-        *editor_profile_errors(errors)
+        editor_profile_errors(form, attribute, classes: 'fr-fieldset__element')
       ].compact)
     end
   end
@@ -55,10 +56,6 @@ module EditorProfileHelper
 
   def editor_profile_fieldset_id(form, attribute, legend)
     "#{form.object_name}-#{attribute}-#{legend.parameterize}".dasherize
-  end
-
-  def editor_profile_errors(errors)
-    errors.map { |message| content_tag(:p, message, class: 'fr-error-text fr-fieldset__element') }
   end
 
   def editor_profile_remove_button(path, subject, confirmation, action: 'Retirer', classes: 'fr-btn--tertiary')
