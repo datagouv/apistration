@@ -294,10 +294,10 @@ events:
   api.request.blocked:
     criticality: notable
     services: [siade]
-    description: Appel API refusé par Rack::Attack avant le contrôleur, donc absent des logs d'appels. outcome denied, reason blacklisted (token banni ou révoqué, 401 00105), authorization_request_suspended (habilitation suspendue par un admin, 403 00110), ip_not_allowed (IP hors de la liste du token, 403 00107) ou throttled (429), rule le nom de la règle Rack::Attack. jti, credential_type (token, editor_token, france_connect), datapass_id (l'id de la demande DataPass, celle de la délégation pour un token éditeur), editor_id et delegation_id identifient le token quand il a pu être lu. La cible est ce token, de type editor_token pour un token éditeur, comme dans les events token.editor_token.* du site. Un token porte target.datapass_id, un token éditeur target.editor_name et target.editor_siret. ip, method, path (sans query string) et user_agent décrivent la requête
+    description: Appel API refusé par Rack::Attack avant le contrôleur, donc absent des logs d'appels. outcome denied, reason blacklisted (token banni ou révoqué, 401 00105), authorization_request_suspended (habilitation suspendue par un admin, 403 00110), ip_not_allowed (IP hors de la liste du token, 403 00107), country_not_allowed (IP localisée hors de France sans autorisation de l'habilitation, 403 00111) ou throttled (429), rule le nom de la règle Rack::Attack. jti, credential_type (token, editor_token, france_connect), datapass_id (l'id de la demande DataPass, celle de la délégation pour un token éditeur), editor_id et delegation_id identifient le token quand il a pu être lu. La cible est ce token, de type editor_token pour un token éditeur, comme dans les events token.editor_token.* du site. Un token porte target.datapass_id, un token éditeur target.editor_name et target.editor_siret. ip, method, path (sans query string) et user_agent décrivent la requête, ip_country est le code ISO du pays de l'IP, absent quand il est inconnu ou que l'appel a été refusé avant ce contrôle
     actor_types: [api_client]
     target_type: token
-    details: [reason, rule, jti, credential_type, datapass_id, editor_id, delegation_id, ip, method, path, user_agent]
+    details: [reason, rule, jti, credential_type, datapass_id, editor_id, delegation_id, ip, ip_country, method, path, user_agent]
     since: 2026-11
 
   admin.provider_response.revealed:

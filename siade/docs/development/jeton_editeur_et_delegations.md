@@ -32,6 +32,7 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 | N délégations sans `delegation_id` | 422 (ambiguïté) |
 | `delegation_id` ne matche pas | 403 |
 | habilitation déléguée suspendue | 403 (code 00110) |
+| IP hors de France, sans autorisation de l'habilitation déléguée | 403 (code 00111) quand le contrôle est en `enforce` |
 
 ## Recipient du même SIREN
 

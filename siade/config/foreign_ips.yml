@@ -1,0 +1,9 @@
+---
+shared:
+  mode: 'off'
+
+production:
+  mode: 'observe'
+
+sandbox:
+  mode: 'observe'

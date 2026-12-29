@@ -70,6 +70,7 @@ Pur lecteur de `request.env` — ne fait aucune requête DB.
 - `whitelisted_access?` → compare `env['siade.token']` à `jwt_whitelist`, sauf si l'habilitation du user est suspendue : une suspension l'emporte sur la safelist
 - `suspended_access?` → lit `user.authorization_request_suspended?` (`authorization_requests.suspended_at`, posé par un admin depuis le site ; pour un jeton éditeur, celui de l'habilitation déléguée) : 403 (code 00110), contrôlé après la liste noire et avant les IP. Le user étant relu au plus toutes les 10 s, une suspension ou une réactivation prend effet dans ce délai ; si la base ne répond pas, le dernier user connu est servi (1 h au plus)
 - `ip_forbidden_access?` → lit `user.allowed_ips` (habilitation, déjà enrichi par le middleware), `user.token_allowed_ips` (IP fixées par le contact à la création du jeton), `user.editor_token_allowed_ips` (jeton éditeur) et `user.editor_allowed_ips` (plage déclarée de l'éditeur) : l'IP doit être autorisée par chaque liste non vide
+- `foreign_ip_forbidden_access?` → délègue à `ForeignIpControl`, voir [Pays de l'IP appelante](#pays-de-lip-appelante)
 - `custom_rate_limit_for` → lit `user.rate_limit_per_minute`
 - `authorization_request_discriminator` → lit `user.authorization_request_id`
 - Fallback pour tokens classiques sans AR : `"token:<token_id>"`
@@ -77,6 +78,24 @@ Pur lecteur de `request.env` — ne fait aucune requête DB.
 - Fallback pour tokens opaques (FC, X-Api-Key V2) : `SHA256(env['siade.token'])`
 
 Le throttle global API Particulier V2 est lui aussi discriminé par `env['siade.token']`, quelle que soit la source du token.
+
+## Pays de l'IP appelante
+
+Fichiers : `app/services/foreign_ip_control.rb`, `geoip_database.rb`, `geoip_database_storage.rb`, `config/foreign_ips.yml`
+
+Un appel est refusé (403, code 00111) si son IP est localisée hors de France et d'outre-mer. Il passe quand même si l'un de ces cas s'applique :
+
+- un admin a coché « Accepter les appels hors de France » sur l'habilitation (`allow_foreign_ips`) ;
+- un admin a renseigné des IP autorisées sur l'habilitation : elles remplacent le contrôle du pays. Les IP fixées sur le jeton n'en dispensent pas, car celui qui crée le jeton les choisit ;
+- le pays est inconnu, ou aucune base n'a pu être chargée ;
+- aucune habilitation n'est connue : appel sans jeton (pings), FranceConnect, jeton éditeur sans délégation résolue ;
+- le jeton est dans `jwt_whitelist`.
+
+Pings et liens de téléchargement (`/proxy/...`) s'appellent sans jeton, donc sans contrôle. Appelés avec un jeton, ils sont contrôlés, comme pour les IP autorisées.
+
+`mode` vaut `off`, `observe` (rien n'est refusé) ou `enforce`. Hors `off`, chaque ligne de log d'un appel avec jeton porte `ip_country_refused`, qui dit si l'appel est, ou serait, refusé, et `ip_country`, absent quand le pays est inconnu.
+
+La base GeoLite2 est déposée chaque jour par le site dans son bucket (`GeoipDatabaseSyncJob`). Chaque processus la garde en mémoire (8 Mo) et vérifie toutes les heures, dans un fil à part, si elle a changé : jusqu'à la fin de son premier chargement, il ne connaît aucun pays. Une copie locale (`tmp/geoip/`) sert au redémarrage si le bucket ne répond pas. Une base absente ou de plus de 30 jours remonte dans Sentry. L'accès au bucket est décrit dans [les credentials](utilisation_et_edition_credentials.md#base-de-géolocalisation-des-ip).
 
 ## HandleTokens (controller)
 

@@ -55,6 +55,10 @@ class Rack::Attack
     rate_limiting_service.ip_forbidden_access?(req)
   end
 
+  blocklist('IP country') do |req|
+    rate_limiting_service.foreign_ip_forbidden_access?(req)
+  end
+
   throttle(
     'custom_rate_limit',
     limit: proc { |req| rate_limiting_service.custom_rate_limit_for(req) || Float::INFINITY },
@@ -115,6 +119,7 @@ class Rack::Attack
 
     status, error = case req.env['rack.attack.matched']
                     when 'IP whitelist' then [403, ForbiddenIpError.new(api)]
+                    when 'IP country' then [403, ForeignIpError.new]
                     when 'Suspended authorization request' then [403, SuspendedAuthorizationRequestError.new]
                     else [401, BlacklistedTokenError.new(api)]
                     end

@@ -4,7 +4,8 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
   BLOCKLIST_REASONS = {
     'JWT blacklist' => 'blacklisted',
     'Suspended authorization request' => 'authorization_request_suspended',
-    'IP whitelist' => 'ip_not_allowed'
+    'IP whitelist' => 'ip_not_allowed',
+    'IP country' => 'country_not_allowed'
   }.freeze
 
   tracks_security_event 'api.request.blocked',
@@ -24,6 +25,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
       rule: request.env['rack.attack.matched'],
       **credential_details(user, request.env[UserResolutionMiddleware::DELEGATION_ENV_KEY]),
       ip: request.ip,
+      ip_country: request.env[ForeignIpControl::COUNTRY_ENV_KEY],
       method: request.request_method,
       path: SecurityEvent.filtered_path(request.path),
       user_agent: request.user_agent
