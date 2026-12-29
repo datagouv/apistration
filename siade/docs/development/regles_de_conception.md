@@ -134,7 +134,9 @@ panne, et l'endpoint n'est disponible que si tous ses FD le sont.
   (`app/interactors/dgfip/liasses_fiscales/retrieve_dictionaries_with_fallback.rb`,
   `app/organizers/dgfip/dictionaries.rb`). Mis en cache et stockés en
   local avec repli
-  (`app/interactors/dgfip/liasses_fiscales/retrieve_dictionary_from_cache_or_remote.rb`) :
+  (`app/interactors/dgfip/liasses_fiscales/retrieve_dictionary_from_cache_or_remote.rb`),
+  sans rappeler la DGFIP pendant 5 minutes après une panne
+  (`app/interactors/dgfip/dictionaries/hold_back_during_outage.rb`) :
   le risque de panne est faible.
 - **Transcogage INSEE (Métadonnées)**, pour les endpoints avec civilité
   qui acceptent le nom de la commune de naissance à la place de son code
