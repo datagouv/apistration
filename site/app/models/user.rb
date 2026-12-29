@@ -12,6 +12,8 @@ class User < ApplicationRecord
 
   has_many :changelog_subscriptions, dependent: :destroy
 
+  has_many :provider_members, dependent: :destroy
+
   belongs_to :editor,
     optional: true
 

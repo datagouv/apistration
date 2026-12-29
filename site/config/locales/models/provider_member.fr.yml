@@ -1,0 +1,22 @@
+fr:
+  activerecord:
+    models:
+      provider_member:
+        one: "Membre d'un fournisseur"
+        other: "Membres d'un fournisseur"
+    attributes:
+      provider_member:
+        email: "Email"
+        kind: "Type"
+        provider_uid: "Fournisseur"
+    errors:
+      models:
+        provider_member:
+          attributes:
+            provider_uid:
+              taken: "a déjà cette personne parmi ses membres"
+  provider_members:
+    kinds:
+      business: "Contact métier"
+      technical: "Contact technique"
+      other: "Autre"

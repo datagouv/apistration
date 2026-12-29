@@ -43,6 +43,14 @@ RSpec.describe Admin::Users::Update, type: :organizer do
         details: { provider_uids: %w[dgfip insee], previous_provider_uids: %w[dgfip] }
       )
     end
+
+    it 'lists the user among the members of the new provider, keeping the kind already set elsewhere' do
+      create(:provider_member, user:, provider_uid: 'dgfip', kind: 'business')
+
+      result
+
+      expect(user.provider_members.pluck(:provider_uid, :kind)).to contain_exactly(%w[dgfip business], %w[insee other])
+    end
   end
 
   context 'when the admin keeps the providers of the user' do
