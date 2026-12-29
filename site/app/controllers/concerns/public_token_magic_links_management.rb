@@ -1,5 +1,10 @@
 module PublicTokenMagicLinksManagement
   extend ActiveSupport::Concern
+  include TokenRevealAvailability
+
+  included do
+    before_action :ensure_token_reveal_available
+  end
 
   def show
     result = Token::AccessSharedLink.call(access_token: magic_token_show_params[:access_token])

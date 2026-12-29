@@ -1,6 +1,11 @@
 module TransferTokensManagement
   extend ActiveSupport::Concern
   include TokenModalDenial
+  include TokenRevealAvailability
+
+  included do
+    before_action :ensure_token_reveal_available
+  end
 
   def new
     @token = authorize(current_user.tokens.find(params.expect(:id)), :transfer?)

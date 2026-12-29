@@ -2,7 +2,7 @@ class TokenPolicy < ApplicationPolicy
   alias token record
 
   def show?
-    contact? && !authorization_request.suspended?
+    FeatureFlags.token_reveal? && contact? && !authorization_request.suspended?
   end
 
   def revoke?
@@ -10,7 +10,7 @@ class TokenPolicy < ApplicationPolicy
   end
 
   def transfer?
-    contact? && token.active? && !authorization_request.suspended?
+    show? && token.active?
   end
 
   def extend?

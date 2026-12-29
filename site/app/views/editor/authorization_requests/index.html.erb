@@ -13,6 +13,10 @@
   la délégation pour n'avoir qu'un seul secret à gérer côté éditeur.
 </p>
 
+<% if current_editor.copy_token? && !FeatureFlags.token_reveal? %>
+  <%= render 'shared/tokens/reveal_unavailable' %>
+<% end %>
+
 <%= search_form_for(@q, url: editor_authorization_requests_path, html: { method: :get, data: { turbo: false }, class: %w[search-box] }) do |f| %>
   <div class="fr-input-group input">
     <%= f.search_field :siret_or_external_id_or_intitule_or_demandeur_email_eq, placeholder: 'demandeur email, siret, datapass id..', id: 'search_main_input', class: %[fr-input] %>
@@ -64,12 +68,14 @@
             <% if authorization_request.suspended? %>
               <p class="fr-badge fr-badge--sm fr-badge--warning"><%= t('editor.authorization_requests.index.suspended') %></p>
             <% elsif current_editor.copy_token? && token %>
-              <div class="copy-token" data-controller="clipboard" data-clipboard-alert-message-value="Jeton copié">
-                <%= button_tag 'Copier le jeton', class: 'fr-btn fr-btn--sm fr-icon-window-fill fr-btn--icon-right', id: dom_id(token, :copy_token_button), data: { action: 'click->clipboard#copy' } %>
+              <% if FeatureFlags.token_reveal? %>
+                <div class="copy-token" data-controller="clipboard" data-clipboard-alert-message-value="Jeton copié">
+                  <%= button_tag 'Copier le jeton', class: 'fr-btn fr-btn--sm fr-icon-window-fill fr-btn--icon-right', id: dom_id(token, :copy_token_button), data: { action: 'click->clipboard#copy' } %>
 
-                <% hashed_value = true_user == current_user ? token.rehash : 'NotAValidValue' %>
-                <input id="<%= dom_id(token, :token_hash) %>" class="fr-input" style="position: absolute; left: -9999px" type="text" data-clipboard-target="source" readonly value="<%= hashed_value %>" />
-              </div>
+                  <% hashed_value = true_user == current_user ? token.rehash : 'NotAValidValue' %>
+                  <input id="<%= dom_id(token, :token_hash) %>" class="fr-input" style="position: absolute; left: -9999px" type="text" data-clipboard-target="source" readonly value="<%= hashed_value %>" />
+                </div>
+              <% end %>
             <% elsif current_editor.copy_token? && authorization_request.eligible_for_token_creation? %>
               <%= button_to t('editor.authorization_requests.index.generate_token'),
                 editor_authorization_request_token_path(authorization_request),
