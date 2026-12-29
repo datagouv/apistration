@@ -246,7 +246,7 @@ GEM
       guard-compat (~> 1.1)
       rspec (>= 2.99.0, < 4.0)
     hashdiff (2.0.1)
-    hashie (5.2.0)
+    hashie (6.1.0)
       logger
     herb (0.11.3-aarch64-linux-gnu)
     herb (0.11.3-aarch64-linux-musl)
