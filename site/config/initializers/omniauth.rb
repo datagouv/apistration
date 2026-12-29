@@ -42,7 +42,43 @@ end
 
 module OmniAuth
   module Strategies
+    module ProconnectAuthorizationErrors
+      REFUSAL_ERRORS = %w[access_denied invalid_request].freeze
+
+      def callback_phase
+        return super unless request.params['error']
+
+        verify_state!(request.params['state'])
+        track_authorization_error
+        fail!(authorization_failure, authorization_error)
+      end
+
+      private
+
+      def authorization_failure
+        REFUSAL_ERRORS.include?(request.params['error']) ? 'proconnect_refused' : 'proconnect_error'
+      end
+
+      def authorization_error
+        Proconnect::Error.new(authorization_error_details)
+      end
+
+      def authorization_error_details
+        request.params.values_at('error', 'error_description').inspect.truncate(300)
+      end
+
+      def track_authorization_error
+        MonitoringService.instance.track(
+          'OAuth security: ProConnect returned an error',
+          level: 'warning',
+          context: { provider: name, error: authorization_error_details }
+        )
+      end
+    end
+
     class Proconnect
+      prepend ProconnectAuthorizationErrors
+
       REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do

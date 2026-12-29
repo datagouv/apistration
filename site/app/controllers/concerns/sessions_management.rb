@@ -22,7 +22,11 @@ module SessionsManagement
   end
 
   def failure
-    error_message(title: t(".#{failure_message}", default: t('.unknown')))
+    if failure_message == 'proconnect_refused'
+      proconnect_level_error_message
+    else
+      error_message(title: t(".#{failure_message}", default: t('.unknown')))
+    end
 
     redirect_to login_path
   end

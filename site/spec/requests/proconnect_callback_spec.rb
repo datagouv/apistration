@@ -92,4 +92,73 @@ RSpec.describe 'GET /auth/proconnect_api_entreprise/callback' do
       )
     end
   end
+
+  context 'when ProConnect sends the user back with an error instead of a code' do
+    subject(:refused_callback) do
+      post "/auth/proconnect_api_#{type}"
+      state = Rack::Utils.parse_query(URI(response.location.to_s).query)['state']
+
+      get "/auth/proconnect_api_#{type}/callback", params: { error:, error_description:, state: }
+      follow_redirect!
+      follow_redirect!
+    end
+
+    let(:type) { 'entreprise' }
+    let(:acr) { nil }
+
+    before do
+      stub_request(:post, 'https://proconnect.test/token').and_return(status: 400)
+    end
+
+    {
+      'ProConnect Identité refuses the login, relayed as a technical error' =>
+        ['invalid_request', 'authentication aborted due to a technical error on the authorization server'],
+      'the federation cannot reach the required acr' =>
+        ['access_denied', 'requested ACRs could not be satisfied']
+    }.each do |reason, (error_code, description)|
+      context "when #{reason}" do
+        let(:error) { error_code }
+        let(:error_description) { description }
+
+        %w[entreprise particulier].each do |api|
+          context "when on API #{api.capitalize}" do
+            let(:type) { api }
+
+            before { host! "#{api}.api.localtest.me" }
+
+            it 'tells the user on the login page what ProConnect must verify and whom to contact' do
+              refused_callback
+
+              expect(request.path).to eq(login_path)
+              expect(response.body).to include('FranceConnect si elle vous est demandée', "support@#{api}.api.gouv.fr")
+            end
+          end
+        end
+      end
+    end
+
+    context 'when ProConnect is failing' do
+      let(:error) { 'server_error' }
+      let(:error_description) { "something\nbad happened" }
+
+      it 'shows the unknown error message without exchanging a missing code' do
+        refused_callback
+
+        expect(response.body).to include('Une erreur inconnue est survenue')
+        expect(WebMock).not_to have_requested(:post, 'https://proconnect.test/token')
+      end
+
+      it 'alerts us with the error, on a single line' do
+        allow(MonitoringService.instance).to receive(:track)
+
+        refused_callback
+
+        expect(MonitoringService.instance).to have_received(:track).with(
+          'OAuth security: ProConnect returned an error',
+          level: 'warning',
+          context: { provider: :proconnect_api_entreprise, error: '["server_error", "something\\nbad happened"]' }
+        )
+      end
+    end
+  end
 end
