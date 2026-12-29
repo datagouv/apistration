@@ -39,6 +39,23 @@ document (`expires_in`). Droits nécessaires : `s3:PutObject` et
 bucket une règle de cycle de vie qui expire les objets après 1 jour, sans
 quoi rien n'est purgé.
 
+## Base de géolocalisation des IP
+
+La base GeoLite2 est dans le bucket du site (`object_storage` dans ses
+credentials), sous la clé `geoip/GeoLite2-Country.mmdb`. SIADE la lit avec sa
+propre clé, `geoip_storage`, de même format que `s3_credentials`. Ne jamais
+utiliser `s3_credentials` pour cela : en production, elle basculerait le
+stockage des documents.
+
+Droit nécessaire : `s3:GetObject`, limité à `geoip/` si l'hébergeur le permet,
+car ce bucket contient aussi des documents du site. Le versionnement doit y
+rester coupé : la licence de GeoLite2 impose de supprimer les anciennes versions
+sous 30 jours.
+
+Sans cette clé et sans copie locale (`tmp/geoip/`), aucun pays n'est connu et
+tous les appels passent. La retirer ne coupe donc pas le contrôle : c'est
+`mode: off` dans `config/foreign_ips.yml` qui le fait.
+
 ## Développement et test
 
 Il n'y a pas de fichier de credentials pour dev/test. Le dossier
