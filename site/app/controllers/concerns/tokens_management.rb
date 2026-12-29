@@ -1,6 +1,11 @@
 module TokensManagement
   extend ActiveSupport::Concern
   include TokenModalDenial
+  include TokenRevealAvailability
+
+  included do
+    before_action :ensure_token_reveal_available, only: :show
+  end
 
   def show
     authorize @token

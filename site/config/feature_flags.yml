@@ -1,0 +1,4 @@
+shared:
+  token_reveal: true
+production:
+  token_reveal: false

@@ -28,6 +28,10 @@
         <%= render 'shared/authorization_requests/suspension_notice', authorization_request: @authorization_request %>
       <% end %>
 
+      <% if token_reveal_notice?(@authorization_request, @active_tokens) %>
+        <%= render 'shared/tokens/reveal_unavailable' %>
+      <% end %>
+
       <% unless @authorization_request.suspended? %>
         <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, token: @simple_view_token, active_tokens: @active_tokens, expired_token: @expired_token_to_extend %>
       <% end %>

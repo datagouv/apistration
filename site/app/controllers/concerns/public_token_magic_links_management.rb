@@ -1,5 +1,10 @@
 module PublicTokenMagicLinksManagement
   extend ActiveSupport::Concern
+  include TokenRevealAvailability
+
+  included do
+    before_action :ensure_token_reveal_available
+  end
 
   def show
     result = Token::AccessSharedLink.call(access_token: magic_token_show_params[:access_token])
@@ -11,6 +16,10 @@ module PublicTokenMagicLinksManagement
   end
 
   private
+
+  def token_reveal_unavailable_description
+    t('shared.tokens.reveal_unavailable.shared_link_description')
+  end
 
   def handle_invalid_magic_link!(reason)
     if reason == 'expired'

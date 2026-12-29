@@ -2,7 +2,7 @@
   <% if token %>
     <h2 id="simple_view_title" class="fr-h3 fr-mb-1w">
       <% active_tokens.each do |choice| %>
-        <%= tag.span t('.title_named', name: choice.name), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
+        <%= tag.span (FeatureFlags.token_reveal? ? t('.title_named', name: choice.name) : t('.title_reveal_unavailable', name: choice.name)), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
       <% end %>
     </h2>
     <p class="fr-mb-3w">
@@ -10,7 +10,7 @@
         <%= tag.span t(".end.#{choice.card_end_kind}_html", date: friendly_date_from_timestamp(choice.card_end_timestamp)), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
       <% end %>
     </p>
-    <% if active_tokens.many? %>
+    <% if active_tokens.many? && simple_view_offers_action?(active_tokens) %>
       <%= render 'shared/authorization_requests/simple_token_choice', token:, active_tokens: %>
     <% end %>
     <% active_tokens.each do |choice| %>

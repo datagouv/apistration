@@ -272,6 +272,11 @@ fr:
           title: Durée de validité du lien
           description: Cette page contient votre jeton d'accès à %{api_name} et ne doit en aucun cas être partagée avec un tiers non habilité ! Ce lien expirera dans %{expiration_time}.
     tokens:
+      reveal_unavailable:
+        title: "Copie et transmission des jetons momentanément indisponibles"
+        description: "Vos jetons actifs déjà installés continuent de fonctionner : vous n'avez rien à y changer. Un jeton créé maintenant ne pourra être copié qu'au retour de cette fonctionnalité : d'ici là, ne révoquez pas un jeton en service pour le remplacer."
+        editor_description: "Les jetons de vos clients ne peuvent pas être copiés pour le moment. Ceux qui sont actifs et déjà installés continuent de fonctionner. Vos jetons éditeur et vos délégations ne sont pas concernés."
+        shared_link_description: "Le jeton qui vous a été transmis ne peut pas être affiché pour le moment. Vous n'avez pas besoin de vous connecter : demandez un nouveau lien à la personne qui vous l'a envoyé, quand cette fonctionnalité sera rétablie."
       reveal_token_button:
         cta: Afficher le jeton
       stats:
@@ -483,6 +488,7 @@ fr:
       simple_view:
         title: "Que voulez-vous faire de votre jeton ?"
         title_named: "Que voulez-vous faire du jeton « %{name} » ?"
+        title_reveal_unavailable: "Votre jeton « %{name} »"
         end:
           expiry_html: "Il expire le <strong>%{date}</strong>. Nous vous préviendrons par e-mail avant son expiration."
           revoked_later_html: "Sa révocation est programmée le <strong>%{date}</strong>, il cessera alors de fonctionner. Créez-en un autre depuis la vue experte et installez-le avant cette date."

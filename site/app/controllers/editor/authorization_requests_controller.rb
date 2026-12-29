@@ -10,7 +10,7 @@ class Editor::AuthorizationRequestsController < EditorController
       format.html do
         @authorization_requests = @q.result(distinct: true).page(params[:page])
         render :index
-        reveal_copied_tokens
+        reveal_copied_tokens if FeatureFlags.token_reveal?
       end
       format.csv { send_csv_data }
     end

@@ -1,4 +1,14 @@
 module AuthorizationRequestHelper
+  def simple_view_offers_action?(active_tokens)
+    FeatureFlags.token_reveal? || active_tokens.any? { |token| token.card_status == 'expiring_soon' }
+  end
+
+  def token_reveal_notice?(authorization_request, active_tokens)
+    return false if FeatureFlags.token_reveal? || authorization_request.suspended?
+
+    active_tokens.any? || authorization_request.eligible_for_token_creation?
+  end
+
   def authorization_request_status_badge(authorization_request)
     tag.p(class: "fr-badge fr-mb-1v fr-badge--sm fr-badge--#{authorization_request_status_color(authorization_request)}") do
       safe_join([tag.span(authorization_request_status_icon(authorization_request), aria: { hidden: true }), ' ', authorization_request_status_label(authorization_request)])
