@@ -61,6 +61,8 @@
                 <td>
                   <% if delegation.revoked_at.present? %>
                     <p class="fr-badge fr-badge--pink-tuile"><%= t('.status_revoked') %></p>
+                  <% elsif ar.suspended? %>
+                    <p class="fr-badge fr-badge--sm fr-badge--warning"><%= t('.status_suspended') %></p>
                   <% else %>
                     <p class="fr-badge fr-badge--green-emeraude"><%= t('.status_active') %></p>
                   <% end %>

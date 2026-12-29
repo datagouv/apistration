@@ -69,7 +69,7 @@ class AuthorizationRequest < ApplicationRecord
   scope :not_archived, -> { where.not(status: 'archived') }
   scope :archived, -> { where(status: 'archived') }
   scope :closed, -> { where(status: CLOSED_STATUSES) }
-  scope :eligible_for_token_creation, -> { where.not(validated_at: nil).where.not(status: CLOSED_STATUSES) }
+  scope :eligible_for_token_creation, -> { where.not(validated_at: nil).where.not(status: CLOSED_STATUSES).where(suspended_at: nil) }
   scope :for_api, ->(api) { where(api:) }
   scope :viewable_by_users, -> { where('(status in (?) or validated_at is not null) and status is distinct from ?', %w[archived revoked validated], 'refused') }
   scope :listed_to_users, -> { viewable_by_users.where('status is distinct from ?', 'archived') }
@@ -124,7 +124,23 @@ class AuthorizationRequest < ApplicationRecord
   end
 
   def eligible_for_token_creation?
-    validated_at.present? && !closed?
+    validated_at.present? && !closed? && !suspended?
+  end
+
+  def suspended?
+    suspended_at.present?
+  end
+
+  def last_suspension
+    AdminActivity.where(entity: self, name: 'authorization_request_suspended').recent.first
+  end
+
+  def reusable_tokens
+    tokens.not_blacklisted.where(exp: Token::EXPIRED_EXTENSION_LIMIT.ago.to_i..).order(created_at: :desc)
+  end
+
+  def displayed_status
+    suspended? && !closed? ? 'suspended' : status
   end
 
   def allowed_ip_ranges

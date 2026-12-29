@@ -218,6 +218,9 @@ fr:
           missing:
             title: Jeton(s) non trouvés
             description: Le jeton ou les jetons demandé(s) n'ont pas été trouvés. Veuillez contacter le support à support@entreprise.api.gouv.fr
+          suspended:
+            title: Habilitation suspendue
+            description: L'habilitation de ce jeton est suspendue par mesure de sécurité, il ne peut pas être affiché. Veuillez contacter le support à support@entreprise.api.gouv.fr
         disclaimer:
           title: Durée de validité du lien
           description: Cette page contient votre jeton d'accès à API Entreprise et ne doit en aucun cas être partagée avec un tiers non habilité ! Ce lien expirera dans %{expiration_time}.

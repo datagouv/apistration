@@ -160,7 +160,7 @@ events:
   token.api_token.shared_link_accessed:
     criticality: critical
     services: [site]
-    description: Ouverture de la page publique d'un lien magique, qui affiche le token sans authentification et reste réutilisable jusqu'à son expiration (4 h pour un partage). Acteur anonymous sauf si le visiteur est connecté. outcome denied avec reason unknown (lien inexistant), expired ou missing (token supprimé). expires_at est l'expiration du lien, datapass_id l'id de la demande DataPass
+    description: Ouverture de la page publique d'un lien magique, qui affiche le token sans authentification et reste réutilisable jusqu'à son expiration (4 h pour un partage). Acteur anonymous sauf si le visiteur est connecté. outcome denied avec reason unknown (lien inexistant), expired, missing (token supprimé) ou suspended (habilitation suspendue). expires_at est l'expiration du lien, datapass_id l'id de la demande DataPass
     actor_types: [anonymous, user, editor, admin]
     target_type: token
     details: [datapass_id, expires_at, reason]
@@ -217,6 +217,24 @@ events:
     actor_types: [admin]
     target_type: authorization_request
     details: [changed_settings, before, after]
+    since: 2026-12
+
+  habilitation.authorization_request.suspended:
+    criticality: critical
+    services: [site]
+    description: Un admin suspend une habilitation, en cas de jeton volé ou de compte compromis. siade refuse alors tous ses appels sous 10 secondes, une heure au plus si siade ne joint plus sa base (api.request.blocked, reason authorization_request_suspended), y compris par éditeur délégué, sans que ses tokens soient bannis. Aucun webhook DataPass ne lève la suspension. reason est le motif saisi par l'admin
+    actor_types: [admin]
+    target_type: authorization_request
+    details: [reason]
+    since: 2026-12
+
+  habilitation.authorization_request.reactivated:
+    criticality: critical
+    services: [site]
+    description: Un admin réactive une habilitation suspendue, dont les appels repassent. reason est le motif saisi par l'admin, suspended_at la date de la suspension levée, banned_jtis les tokens qu'il a choisi de bannir au même moment (liste vide si aucun), chacun portant aussi son event token.api_token.banned. Les autres tokens refonctionnent avec leur secret d'origine
+    actor_types: [admin]
+    target_type: authorization_request
+    details: [reason, suspended_at, banned_jtis]
     since: 2026-12
 
   token.editor_token.rotated:
@@ -276,7 +294,7 @@ events:
   api.request.blocked:
     criticality: notable
     services: [siade]
-    description: Appel API refusé par Rack::Attack avant le contrôleur, donc absent des logs d'appels. outcome denied, reason blacklisted (token banni ou révoqué, 401 00105), ip_not_allowed (IP hors de la liste du token, 403 00107) ou throttled (429), rule le nom de la règle Rack::Attack. jti, credential_type (token, editor_token, france_connect), datapass_id (l'id de la demande DataPass, celle de la délégation pour un token éditeur), editor_id et delegation_id identifient le token quand il a pu être lu. La cible est ce token, de type editor_token pour un token éditeur, comme dans les events token.editor_token.* du site. Un token porte target.datapass_id, un token éditeur target.editor_name et target.editor_siret. ip, method, path (sans query string) et user_agent décrivent la requête
+    description: Appel API refusé par Rack::Attack avant le contrôleur, donc absent des logs d'appels. outcome denied, reason blacklisted (token banni ou révoqué, 401 00105), authorization_request_suspended (habilitation suspendue par un admin, 403 00110), ip_not_allowed (IP hors de la liste du token, 403 00107) ou throttled (429), rule le nom de la règle Rack::Attack. jti, credential_type (token, editor_token, france_connect), datapass_id (l'id de la demande DataPass, celle de la délégation pour un token éditeur), editor_id et delegation_id identifient le token quand il a pu être lu. La cible est ce token, de type editor_token pour un token éditeur, comme dans les events token.editor_token.* du site. Un token porte target.datapass_id, un token éditeur target.editor_name et target.editor_siret. ip, method, path (sans query string) et user_agent décrivent la requête
     actor_types: [api_client]
     target_type: token
     details: [reason, rule, jti, credential_type, datapass_id, editor_id, delegation_id, ip, method, path, user_agent]

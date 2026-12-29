@@ -1,0 +1,36 @@
+<p>Avant de réactiver, vérifiez que les comptes des contacts et l'origine de la fuite sont traités. Les délégations aux éditeurs redeviennent utilisables : révoquez celles qui sont en cause dans l'onglet Informations.</p>
+<%= form_with url: admin_authorization_request_suspension_path(authorization_request), method: :delete, id: 'reactivation-form' do |form| %>
+  <%= render 'admin/authorization_requests/suspension_reason', form: %>
+
+  <% tokens = authorization_request.reusable_tokens %>
+  <% choices = (flash[:reactivation_choices] || {}).with_indifferent_access %>
+  <% if tokens.any? %>
+    <fieldset class="fr-fieldset" id="tokens-to-ban" aria-labelledby="tokens-to-ban-legend">
+      <legend class="fr-fieldset__legend fr-fieldset__legend--regular" id="tokens-to-ban-legend">
+        Jetons à bannir immédiatement
+        <span class="fr-hint-text">Un jeton volé et non banni refonctionne dès la réactivation. Un jeton expiré depuis moins de 6 mois peut encore être prolongé par un contact, avec le même secret.</span>
+      </legend>
+      <% tokens.each do |token| %>
+        <div class="fr-fieldset__element">
+          <div class="fr-checkbox-group">
+            <%= check_box_tag 'token_ids_to_ban[]', token.id, choices.fetch(:token_ids_to_ban, [token.id]).include?(token.id), id: dom_id(token, :ban) %>
+            <%= label_tag dom_id(token, :ban), class: 'fr-label' do %>
+              <%= token.name %>
+              <span class="fr-hint-text"><%= token.id %> · <%= token.expired? ? 'expiré' : 'expire' %> le <%= friendly_date_from_timestamp(token.exp) %><% if token.blacklisted_at %> · bannissement déjà programmé le <%= l(token.blacklisted_at.to_date) %><% end %></span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <div class="fr-checkbox-group fr-mb-3w">
+      <%= form.check_box :notify_contacts, { id: 'notify_contacts', checked: choices[:notify_contacts] }, '1', nil %>
+      <%= form.label :notify_contacts, for: 'notify_contacts', class: 'fr-label' do %>
+        Prévenir les contacts par email des jetons bannis
+        <span class="fr-hint-text">Un email par jeton, à : <%= authorization_request.users.map(&:email).uniq.join(', ') %>. À éviter si l'une de ces boîtes peut être compromise.</span>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form.submit "Réactiver l'habilitation", class: 'fr-btn', data: { turbo_confirm: "Réactiver cette habilitation ? Les jetons cochés seront bannis immédiatement et définitivement, les autres jetons non expirés refonctionneront." } %>
+<% end %>

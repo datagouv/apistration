@@ -24,7 +24,13 @@
         </div>
       </header>
 
-      <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, token: @simple_view_token, active_tokens: @active_tokens, expired_token: @expired_token_to_extend %>
+      <% if @authorization_request.suspended? %>
+        <%= render 'shared/authorization_requests/suspension_notice', authorization_request: @authorization_request %>
+      <% end %>
+
+      <% unless @authorization_request.suspended? %>
+        <%= render 'shared/authorization_requests/simple_view', authorization_request: @authorization_request, token: @simple_view_token, active_tokens: @active_tokens, expired_token: @expired_token_to_extend %>
+      <% end %>
 
       <div class="account-view__expert">
         <%= render 'shared/authorization_requests/token_manager', authorization_request: @authorization_request, tokens: @tokens, expired_token: @expired_token_to_extend %>
@@ -53,7 +59,11 @@
                             <tr id="<%= dom_id(delegation) %>">
                               <td><%= delegation.editor.name %></td>
                               <td>
-                                <p class="fr-badge fr-badge--green-emeraude"><%= t('.delegations.status_active') %></p>
+                                <% if @authorization_request.suspended? %>
+                                  <p class="fr-badge fr-badge--warning"><%= t('.delegations.status_suspended') %></p>
+                                <% else %>
+                                  <p class="fr-badge fr-badge--green-emeraude"><%= t('.delegations.status_active') %></p>
+                                <% end %>
                               </td>
                               <td>
                                 <%= button_to authorization_request_delegation_path(@authorization_request, delegation), method: :delete, class: 'fr-btn fr-btn--secondary' do %>

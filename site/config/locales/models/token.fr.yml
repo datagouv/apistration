@@ -17,5 +17,5 @@ fr:
               taken: "est déjà utilisé par un autre jeton actif de cette habilitation"
             lifetime_in_months:
               shorter_than_current_validity: "est trop courte : le jeton expirerait avant sa date d'expiration actuelle"
-          authorization_request_closed: "Cette habilitation n'est pas ou plus validée : il n'est pas possible d'y créer de jeton."
+          authorization_request_closed: "Cette habilitation n'est pas ou plus validée, ou est suspendue : il n'est pas possible d'y créer de jeton."
           active_tokens_limit_reached: "Cette habilitation a déjà %{count} jetons actifs : révoquez-en un avant d'en créer un nouveau."

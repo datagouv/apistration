@@ -26,7 +26,7 @@
         </div>
       </div>
       <div class="fr-card__footer">
-        <% if token.active? %>
+        <% if token.active? && policy(token.object).show? %>
           <%= render 'shared/tokens/reveal_token_button', token:, extra_classes: 'fr-btn--sm fr-mb-2w', name_for_screen_readers: true %>
         <% end %>
         <ul class="fr-btns-group fr-btns-group--sm fr-btns-group--inline fr-btns-group--icon-left">

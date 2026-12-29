@@ -15,6 +15,8 @@ class MagicLink::FindUsable < ApplicationInteractor
       'expired'
     elsif context.magic_link.token.nil?
       'missing'
+    elsif context.magic_link.token.authorization_request.suspended?
+      'suspended'
     end
   end
 end

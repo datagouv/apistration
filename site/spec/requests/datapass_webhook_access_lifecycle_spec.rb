@@ -169,6 +169,39 @@ RSpec.describe 'DataPass webhooks on an authorization request already validated'
     end
   end
 
+  describe 'when an admin suspended it' do
+    before { authorization_request.update!(suspended_at: 1.hour.ago) }
+
+    %w[approve reopen submit refuse revoke archive].each do |event|
+      it "stays suspended on #{event}" do
+        receive_webhook(event, state: 'validated')
+
+        expect(authorization_request).to be_suspended
+      end
+    end
+
+    it 'stays suspended when an approval reopens it after a revocation' do
+      receive_webhook('revoke', state: 'revoked', fired_at: 1.day.ago)
+      receive_webhook('approve', state: 'validated')
+
+      expect(authorization_request.status).to eq('validated')
+      expect(authorization_request).to be_suspended
+      expect(authorization_request).not_to be_eligible_for_token_creation
+    end
+
+    it 'gets no token from an approval' do
+      token.destroy!
+
+      expect { receive_webhook('approve', state: 'validated') }.not_to change(Token, :count)
+    end
+
+    it 'is not delegated to the editor of its form by an approval' do
+      create(:editor, apis: [authorization_request.api], form_uids: ['api-entreprise'])
+
+      expect { receive_webhook('approve', state: 'validated') }.not_to change(EditorDelegation, :count)
+    end
+  end
+
   it 'ignores an approval between two revocations, even after the first one is delivered again' do
     receive_webhook('revoke', state: 'revoked', fired_at: 1.day.ago)
     receive_webhook('revoke', state: 'revoked', fired_at: 3.days.ago)

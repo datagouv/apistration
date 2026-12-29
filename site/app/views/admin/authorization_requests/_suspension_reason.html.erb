@@ -1,0 +1,7 @@
+<div class="fr-input-group">
+  <%= form.label :reason, class: 'fr-label' do %>
+    Motif
+    <span class="fr-hint-text">Conservé dans le journal d'activité et transmis au CISRT, jamais montré aux usagers. Pas de donnée personnelle.</span>
+  <% end %>
+  <%= form.text_area :reason, class: 'fr-input', rows: 2, required: true %>
+</div>

@@ -1,3 +1,9 @@
+- date: 2026-12-28
+  scope: both
+  title: "Suspension temporaire d'une habilitation par mesure de sécurité"
+  description: |
+    En cas de jeton volé ou de compte compromis, notre équipe peut désormais suspendre une habilitation le temps de traiter l'incident, puis la réactiver. Pendant la suspension, tous ses appels sont refusés avec une erreur `403` dédiée (code `00110`, sauf sur les versions d'API Particulier dont les erreurs n'ont pas de code), y compris ceux des éditeurs délégués, et un bandeau l'indique sur [la page de l'habilitation](<%= authorization_requests_path %>) : ses jetons ne peuvent être ni créés, ni prolongés, ni affichés, ni transmis. À la réactivation, les jetons compromis sont bannis, les autres, s'ils n'ont pas expiré, refonctionnent sans rien y changer.
+
 - date: 2026-12-18
   scope: both
   title: "IP autorisées : adresses IPv6 refusées"

@@ -32,6 +32,7 @@ fr:
         link_description: Un lien vers un jeton d'accès %{api_name} vient d'être généré à votre intention. Vous pouvez accéder à ce jeton via le lien
       banned:
         subject: 🔑⚠️ Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} sera révoqué le %{date}
+        subject_effective: 🔑⚠️ Le jeton « %{name} » de l'habilitation DataPass n°%{external_id} a été révoqué le %{date}
       created:
         subject: 🔑 Jeton "%{name}" créé sur votre habilitation DataPass n°%{external_id}
       extended:

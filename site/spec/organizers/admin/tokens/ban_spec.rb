@@ -42,6 +42,13 @@ RSpec.describe Admin::Tokens::Ban, type: :organizer do
         )
       end
 
+      it 'keeps in the journal the date of a ban already scheduled, when it is brought forward' do
+        token.update!(blacklisted_at: 2.months.from_now)
+        subject
+
+        expect(Time.zone.parse(AdminActivity.last.before_attributes['blacklisted_at'])).to be_within(1.minute).of(2.months.from_now)
+      end
+
       it 'emits no token creation' do
         expect { subject }.not_to emit_security_event('token.api_token.created')
       end

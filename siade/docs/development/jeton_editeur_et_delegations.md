@@ -31,6 +31,7 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 | 1 délégation | succès |
 | N délégations sans `delegation_id` | 422 (ambiguïté) |
 | `delegation_id` ne matche pas | 403 |
+| habilitation déléguée suspendue | 403 (code 00110) |
 
 ## Recipient du même SIREN
 

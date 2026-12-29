@@ -59,7 +59,8 @@ class Errors::BaselineErrors
       BlacklistedTokenError.new(api.to_s),
       ProductionTokenOnStagingError.new,
       StagingTokenOnProductionError.new("api_#{api}"),
-      ForbiddenIpError.new(api.to_s)
+      ForbiddenIpError.new(api.to_s),
+      SuspendedAuthorizationRequestError.new
     ]
   end
 

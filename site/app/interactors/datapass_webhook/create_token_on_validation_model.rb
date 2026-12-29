@@ -19,7 +19,7 @@ class DatapassWebhook::CreateTokenOnValidationModel < ApplicationInteractor
   end
 
   def token_expected?
-    context.token_id.nil? && authorization_request.tokens.none? && !delegated_to_ready_editor?
+    !authorization_request.suspended? && context.token_id.nil? && authorization_request.tokens.none? && !delegated_to_ready_editor?
   end
 
   def create_token_and_announce_it

@@ -517,6 +517,9 @@ fr:
           missing:
             title: Jeton(s) non trouvés
             description: Le jeton ou les jetons demandé(s) n'ont pas été trouvés. Veuillez contacter le support à support@particulier.api.gouv.fr
+          suspended:
+            title: Habilitation suspendue
+            description: L'habilitation de ce jeton est suspendue par mesure de sécurité, il ne peut pas être affiché. Veuillez contacter le support à support@particulier.api.gouv.fr
     changelogs:
       index:
         page_title: Nouveautés

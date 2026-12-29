@@ -1,4 +1,7 @@
 module TransferTokensManagement
+  extend ActiveSupport::Concern
+  include TokenModalDenial
+
   def new
     @token = authorize(current_user.tokens.find(params.expect(:id)), :transfer?)
 
@@ -17,11 +20,15 @@ module TransferTokensManagement
 
       redirect_to authorization_requests_path
     else
-      head :forbidden
+      deny_transfer
     end
   end
 
   private
+
+  def deny_transfer
+    token_modal_request? ? render_token_modal_denial(:forbidden) : head(:forbidden)
+  end
 
   def transfer_allowed?
     TokenPolicy.new(current_user, @token).transfer?
