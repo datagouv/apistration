@@ -1,0 +1,46 @@
+<% content_for :page_title, 'Vérifier avant envoi' %>
+
+<h1>Vérifier avant envoi à <%= @provider.name %></h1>
+
+<% if @recipients_changed %>
+  <div class="fr-alert fr-alert--warning fr-mb-4w" id="recipients-changed" tabindex="-1" autofocus>
+    <h2 class="fr-alert__title">Les destinataires ont changé</h2>
+    <p>Les membres ont été modifiés depuis votre relecture. Vérifiez la liste, puis envoyez.</p>
+  </div>
+<% end %>
+
+<p>Rien n'est encore envoyé.</p>
+
+<h2 class="fr-h4">Destinataires</h2>
+
+<p>Expéditeur et destinataire : <%= t("api_#{namespace}.team_email") %></p>
+
+<p>En copie :</p>
+
+<ul>
+  <% @notification.recipient_emails.each do |email| %>
+    <li class="break-anywhere"><%= email %></li>
+  <% end %>
+</ul>
+
+<h2 class="fr-h4">Objet</h2>
+
+<p><%= @notification.subject %></p>
+
+<h2 class="fr-h4">Message</h2>
+
+<div class="fr-p-3w fr-mb-4w fr-background-default--grey break-anywhere">
+  <%= simple_format(h(@notification.body)) %>
+</div>
+
+<%= form_with model: @notification, url: admin_provider_dashboard_incident_notifications_path(@provider.uid), method: :post do |f| %>
+  <%= hidden_field_tag :recipients_digest, @notification.recipients_digest, id: nil %>
+  <%= f.hidden_field :id %>
+  <%= f.hidden_field :subject %>
+  <%= f.hidden_field :body %>
+
+  <div class="fr-btns-group fr-btns-group--inline">
+    <%= f.submit 'Envoyer', class: 'fr-btn' %>
+    <%= f.submit 'Modifier', name: 'modify', class: 'fr-btn fr-btn--secondary' %>
+  </div>
+<% end %>

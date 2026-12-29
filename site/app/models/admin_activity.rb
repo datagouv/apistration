@@ -19,6 +19,7 @@ class AdminActivity < ApplicationRecord
     provider_member_added
     provider_member_updated
     provider_member_removed
+    provider_incident_notified
     audit_notification_created
     editor_delegation_campaign_created
     editor_delegation_campaign_updated

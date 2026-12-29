@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_100100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -448,6 +448,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_100100) do
     t.index ["token_id"], name: "index_prolong_token_wizards_on_token_id"
   end
 
+  create_table "provider_incident_notifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "admin_id", null: false
+    t.string "namespace", null: false
+    t.string "provider_uid", null: false
+    t.string "subject", null: false
+    t.text "body", null: false
+    t.string "recipient_emails", default: [], null: false, array: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_provider_incident_notifications_on_admin_id"
+    t.index ["namespace", "created_at"], name: "idx_on_namespace_created_at_6b20055a6d"
+  end
+
   create_table "provider_members", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "user_id", null: false
     t.string "provider_uid", null: false
@@ -525,6 +538,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_100100) do
   add_foreign_key "oauth_access_grants", "users", column: "resource_owner_id"
   add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_access_tokens", "users", column: "resource_owner_id"
+  add_foreign_key "provider_incident_notifications", "users", column: "admin_id"
   add_foreign_key "provider_members", "users"
   add_foreign_key "user_authorization_request_roles", "authorization_requests"
   add_foreign_key "user_authorization_request_roles", "users"

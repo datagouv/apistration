@@ -20,6 +20,7 @@ fr:
       provider_member_added: "Ajout d'un membre à un fournisseur"
       provider_member_updated: "Modification d'un membre d'un fournisseur"
       provider_member_removed: "Retrait d'un membre d'un fournisseur"
+      provider_incident_notified: "Email d'incident au fournisseur"
       audit_notification_created: "Notification d'audit"
       editor_delegation_campaign_created: "Création d'une campagne de délégations éditeur"
       editor_delegation_campaign_updated: "Modification d'une campagne de délégations éditeur"
