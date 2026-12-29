@@ -43,12 +43,7 @@ end
 module OmniAuth
   module Strategies
     class Proconnect
-      MFA_ACR_VALUES = [
-        'eidas0-mfa',
-        'eidas1-mfa',
-        'eidas2',
-        'eidas3'
-      ].freeze
+      REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do
         {
@@ -68,7 +63,7 @@ module OmniAuth
             scope: options[:scope],
             state: store_new_state!,
             nonce: store_new_nonce!,
-            claims: mfa_claims.to_json
+            claims: required_acr_claims.to_json
           )
         end
       end
@@ -77,10 +72,10 @@ module OmniAuth
         JSON::JWT.decode(session['omniauth.pc.id_token'], :skip_verification)
       end
 
-      def mfa_claims
+      def required_acr_claims
         {
           id_token: {
-            acr: { essential: true, values: MFA_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES }
           }
         }
       end
