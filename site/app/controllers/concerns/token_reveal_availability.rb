@@ -9,9 +9,13 @@ module TokenRevealAvailability
 
     info_message(
       title: t('shared.tokens.reveal_unavailable.title'),
-      description: t('shared.tokens.reveal_unavailable.description')
+      description: token_reveal_unavailable_description
     )
     redirect_to user_signed_in? ? authorization_requests_path : login_path
+  end
+
+  def token_reveal_unavailable_description
+    t('shared.tokens.reveal_unavailable.description')
   end
 
   def render_token_reveal_unavailable_modal

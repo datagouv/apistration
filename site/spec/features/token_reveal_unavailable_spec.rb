@@ -3,7 +3,7 @@ RSpec.describe 'Token reveal switched off by its feature flag' do
   let(:api) { 'entreprise' }
   let(:authorization_request) { create(:authorization_request, :validated, :with_demandeur, demandeur:, api:, demarche: 'form1') }
   let!(:token) { create(:token, authorization_request:, name: 'Production', exp: 30.days.from_now.to_i) }
-  let(:unavailable) { 'Affichage et transmission des jetons momentanément indisponibles' }
+  let(:unavailable) { 'Copie et transmission des jetons momentanément indisponibles' }
 
   before { allow(FeatureFlags).to receive(:token_reveal?).and_return(false) }
 
@@ -31,10 +31,12 @@ RSpec.describe 'Token reveal switched off by its feature flag' do
 
       it 'is not asked what to do with a token on which the simplified view offers no action' do
         token.update!(exp: 18.months.from_now.to_i)
+        create(:token, authorization_request:, name: 'Recette', exp: 12.months.from_now.to_i)
 
         visit authorization_request_path(id: authorization_request.id)
 
-        expect(page).to have_css('#simple_view_title', text: 'Votre jeton « Production »')
+        expect(page).to have_css('#simple_view_title', text: 'Votre jeton «')
+        expect(page).to have_no_css('#simple_token_choice')
         expect(page).to have_no_text('Que voulez-vous faire')
       end
 
@@ -70,7 +72,7 @@ RSpec.describe 'Token reveal switched off by its feature flag' do
       expect { visit token_show_magic_link_path(access_token: magic_link.access_token) }
         .not_to emit_security_event('token.api_token.shared_link_accessed')
 
-      expect(page).to have_css('.fr-alert--info', text: unavailable)
+      expect(page).to have_css('.fr-alert--info', text: 'demandez un nouveau lien à la personne')
       expect(page.html).not_to include(token.rehash)
     end
   end
@@ -84,7 +86,7 @@ RSpec.describe 'Token reveal switched off by its feature flag' do
       it 'is given no token in its list, is told so, and no reveal is reported' do
         expect { visit editor_authorization_requests_path }.not_to emit_security_event('token.api_token.revealed')
 
-        expect(page).to have_css('#token_reveal_unavailable', text: unavailable)
+        expect(page).to have_css('#token_reveal_unavailable', text: 'Les jetons de vos clients')
         expect(page).to have_css("##{dom_id(authorization_request)}")
         expect(page).to have_no_button('Copier le jeton')
         expect(page).to have_no_css("##{dom_id(authorization_request, :generate_token_button)}")

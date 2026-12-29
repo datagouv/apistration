@@ -1,4 +1,8 @@
 module AuthorizationRequestHelper
+  def simple_view_offers_action?(active_tokens)
+    FeatureFlags.token_reveal? || active_tokens.any? { |token| token.card_status == 'expiring_soon' }
+  end
+
   def token_reveal_notice?(authorization_request, active_tokens)
     return false if FeatureFlags.token_reveal? || authorization_request.suspended?
 

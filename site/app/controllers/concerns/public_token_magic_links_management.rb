@@ -17,6 +17,10 @@ module PublicTokenMagicLinksManagement
 
   private
 
+  def token_reveal_unavailable_description
+    t('shared.tokens.reveal_unavailable.shared_link_description')
+  end
+
   def handle_invalid_magic_link!(reason)
     if reason == 'expired'
       handle_error!(reason, initial_expiration_delay_in_hours: @magic_link.initial_expiration_delay_in_hours)

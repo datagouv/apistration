@@ -14,7 +14,7 @@
 </p>
 
 <% if current_editor.copy_token? && !FeatureFlags.token_reveal? %>
-  <%= render 'shared/tokens/reveal_unavailable' %>
+  <%= render 'shared/tokens/reveal_unavailable', description: t('shared.tokens.reveal_unavailable.editor_description') %>
 <% end %>
 
 <%= search_form_for(@q, url: editor_authorization_requests_path, html: { method: :get, data: { turbo: false }, class: %w[search-box] }) do |f| %>

@@ -10,7 +10,7 @@
         <%= tag.span t(".end.#{choice.card_end_kind}_html", date: friendly_date_from_timestamp(choice.card_end_timestamp)), hidden: choice != token, data: { token_choice_token_id: choice.id } %>
       <% end %>
     </p>
-    <% if active_tokens.many? %>
+    <% if active_tokens.many? && simple_view_offers_action?(active_tokens) %>
       <%= render 'shared/authorization_requests/simple_token_choice', token:, active_tokens: %>
     <% end %>
     <% active_tokens.each do |choice| %>
