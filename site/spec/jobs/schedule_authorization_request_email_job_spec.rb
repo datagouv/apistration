@@ -95,6 +95,19 @@ RSpec.describe ScheduleAuthorizationRequestEmailJob do
       end
     end
 
+    context 'when a revoked authorization request without demandeur is refused' do
+      let(:authorization_request) { create(:authorization_request, api: 'particulier', status: authorization_request_status) }
+      let(:authorization_request_status) { 'revoked' }
+      let(:template_name) { 'embarquement_demande_refusee' }
+      let(:recipients) { { to: [] } }
+
+      it 'sends no email and does not fail' do
+        expect {
+          perform_enqueued_jobs { subject }
+        }.not_to change { ActionMailer::Base.deliveries.count }
+      end
+    end
+
     context 'when the job was enqueued before the switch with a removed template' do
       let(:authorization_request_status) { 'validated' }
 

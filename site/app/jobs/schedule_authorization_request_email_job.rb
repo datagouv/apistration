@@ -8,6 +8,7 @@ class ScheduleAuthorizationRequestEmailJob < ApplicationJob
 
     return if authorization_request.blank?
     return if authorization_request_status_changed?(authorization_request_status)
+    return if recipients[:to].blank?
 
     mailer_klass.public_send(
       current_template_name(template_name),
