@@ -3,8 +3,8 @@ module DGFIP::ADELIE::Dictionnaire::FailFast
 
   def extra_http_start_options
     {
-      open_timeout: 2,
-      read_timeout: 2,
+      open_timeout: 3,
+      read_timeout: 3,
       max_retries: 0
     }
   end
