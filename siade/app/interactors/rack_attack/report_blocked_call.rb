@@ -1,4 +1,4 @@
-class RackAttack::ReportBlockedIp < ApplicationInteractor
+class RackAttack::ReportBlockedCall < ApplicationInteractor
   MESSAGES = {
     'ip_not_allowed' => 'IP not in the allowed list',
     'country_not_allowed' => 'IP located abroad'
@@ -18,7 +18,7 @@ class RackAttack::ReportBlockedIp < ApplicationInteractor
       fingerprint: ['blocked-ip', reason, habilitation_key]
     )
   rescue StandardError => e
-    Rails.logger.error("Blocked IP not reported to Sentry (#{e.class.name})")
+    Rails.logger.error("Blocked call not reported to Sentry (#{e.class.name})")
   end
 
   private

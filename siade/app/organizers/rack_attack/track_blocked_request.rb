@@ -14,7 +14,7 @@ class RackAttack::TrackBlockedRequest < ApplicationOrganizer
     target_fields: ->(context) { readable_target(resolved_user(context.request)) },
     computed_details: ->(context) { blocked_details(context.request) }
 
-  organize RackAttack::ReportBlockedIp, SecurityEvent::Track
+  organize RackAttack::ReportBlockedCall, SecurityEvent::Track
 
   def self.blocked_details(request)
     user = resolved_user(request)
