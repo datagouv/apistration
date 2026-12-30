@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   end
   mount GoodJob::Engine => '/workers'
 
+  post '/csp_reports', to: 'csp_reports#create', constraints: ->(request) { request.media_type == 'application/csp-report' }
+
   get '/admin', to: redirect('/admin/users')
 
   namespace :admin do

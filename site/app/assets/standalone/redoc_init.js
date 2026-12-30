@@ -1,6 +1,8 @@
 (function () {
   var config = document.currentScript.dataset;
 
+  document.documentElement.dataset.turbo = 'false';
+
   var options = {
     jsonSampleExpandLevel: 'all',
     expandResponses: '200',
