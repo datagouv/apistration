@@ -27,6 +27,22 @@ MCP, qui garde son propre throttle.
 
 Changer une valeur ne demande que ce fichier et un déploiement.
 
+## Exceptions
+
+Un admin relève un plafond d'une habilitation depuis son onglet Sécurité
+du back-office (table `daily_cap_exceptions`, écrite par site) : un
+endpoint ou le total de son API, une limite au-dessus du défaut, une
+fenêtre datée d'un an au plus, une raison prise dans `exception_reasons`
+du même fichier (commentaire obligatoire pour « Autre »). Deux exceptions
+d'une habilitation ne se chevauchent pas sur un même plafond. Chaque ajout
+et retrait est tracé dans le journal admin.
+
+Une exception sur un endpoint relève aussi le total de son API d'autant,
+sauf si une exception porte sur ce total. Les exceptions ne sont lues
+qu'au-delà d'un plafond par défaut, pour ne pas ajouter de requête aux
+appels ordinaires ; une base indisponible met la mesure en pause comme un
+Redis en échec.
+
 ## Comptage
 
 - Après la réponse, dans le middleware placé derrière Rack::Attack : un

@@ -88,4 +88,40 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
       expect([response.status, response.body]).to eq(healthy_response)
     end
   end
+
+  context 'with exceptions granted in the back-office' do
+    def grant(scope, daily_limit, starts_on: today, ends_on: today + 1.month)
+      DailyCapException.create!(authorization_request:, scope:, daily_limit:, starts_on:, ends_on:, reason: 'campagne_nationale')
+    end
+
+    it 'raises the endpoint cap and the total of its API by as much' do
+      grant('api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', 5)
+
+      Timecop.freeze(paris_noon) do
+        call(annual_headcount_url, times: 5)
+
+        expect(report(today)).to be_empty
+      end
+    end
+
+    it 'raises the total alone when the exception is on the total' do
+      grant('api_entreprise_total', 10)
+
+      Timecop.freeze(paris_noon) do
+        call(annual_headcount_url, times: 4)
+
+        expect(report(today)).to contain_exactly(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 4))
+      end
+    end
+
+    it 'stops raising the cap once the exception has ended' do
+      grant('api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', 5, starts_on: today - 1.month, ends_on: today - 1.day)
+
+      Timecop.freeze(paris_noon) do
+        call(annual_headcount_url, times: 3)
+
+        expect(report(today)).to include(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 3))
+      end
+    end
+  end
 end

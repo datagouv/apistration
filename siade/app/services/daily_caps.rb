@@ -20,6 +20,15 @@ class DailyCaps
     @total_limits.fetch(api_of(operation_id))
   end
 
+  def limits(operation_id, exceptions = {})
+    total_scope = total_scope(operation_id)
+
+    {
+      operation_id => exceptions.fetch(operation_id, endpoint_limit(operation_id)),
+      total_scope => exceptions.fetch(total_scope) { total_limit(operation_id) + raised_by(exceptions, api_of(operation_id)) }
+    }
+  end
+
   def operation_ids
     @endpoint_limits.keys
   end
@@ -29,6 +38,13 @@ class DailyCaps
   def index_endpoint_limits(tiers)
     tiers.each_value.with_object({}) do |tier, limits|
       tier[:endpoints].each { |operation_id| limits[operation_id] = tier[:limit] }
+    end
+  end
+
+  def raised_by(exceptions, api)
+    exceptions.sum do |scope, daily_limit|
+      default = endpoint_limit(scope)
+      default && api_of(scope) == api ? [daily_limit - default, 0].max : 0
     end
   end
 

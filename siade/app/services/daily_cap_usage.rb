@@ -51,11 +51,11 @@ class DailyCapUsage
   def record
     return unless countable?
 
-    counts = @counter.increment(discriminator, limits.keys, @day)
-    crossed = limits.select { |scope, limit| counts.fetch(scope) > limit }
-    return if crossed.empty?
+    default_limits = @caps.limits(operation_id)
+    counts = @counter.increment(discriminator, default_limits.keys, @day)
+    return if crossed(default_limits, counts).empty?
 
-    @counter.record_crossings(@day, discriminator, crossed).each { |scope| log_first_crossing(scope, crossed[scope]) }
+    record_crossings(crossed(@caps.limits(operation_id, exceptions), counts))
   end
 
   private
@@ -67,11 +67,20 @@ class DailyCapUsage
       @caps.endpoint_limit(operation_id).present?
   end
 
-  def limits
-    @limits ||= {
-      operation_id => @caps.endpoint_limit(operation_id),
-      @caps.total_scope(operation_id) => @caps.total_limit(operation_id)
-    }
+  def record_crossings(crossed)
+    return if crossed.empty?
+
+    @counter.record_crossings(@day, discriminator, crossed).each { |scope| log_first_crossing(scope, crossed[scope]) }
+  end
+
+  def crossed(limits, counts)
+    limits.select { |scope, limit| counts.fetch(scope) > limit }
+  end
+
+  def exceptions
+    return {} unless DailyCapReport::UUID_FORMAT.match?(discriminator)
+
+    DailyCapException.covering(@day).where(authorization_request_id: discriminator).pluck(:scope, :daily_limit).to_h
   end
 
   def log_first_crossing(scope, limit)
