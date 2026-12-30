@@ -28,8 +28,10 @@
   <%= render 'admin/authorization_requests/follow_up_notice', authorization_request: @authorization_request %>
 <% end %>
 
-<%= render 'shared/permalink_tabs',
-  dom_prefix: 'authorization-request',
-  aria_label: 'Fiche habilitation',
-  tabs: AdminAuthorizationRequestSection.all.map { |section| section.tab(authorization_request: @authorization_request, security_settings: @security_settings, traffic_window: @traffic_window) },
-  selected_key: @section.key %>
+<div data-controller="unsaved-forms" data-action="submit->unsaved-forms#warn">
+  <%= render 'shared/permalink_tabs',
+    dom_prefix: 'authorization-request',
+    aria_label: 'Fiche habilitation',
+    tabs: AdminAuthorizationRequestSection.all.map { |section| section.tab(authorization_request: @authorization_request, security_settings: @security_settings, traffic_window: @traffic_window) },
+    selected_key: @section.key %>
+</div>
