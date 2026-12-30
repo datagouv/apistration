@@ -43,7 +43,16 @@ class AdminActivity < ApplicationRecord
   scope :recent, -> { reorder(created_at: :desc) }
 
   def self.last_change(entity, name)
-    where(entity:, name:).where('before_attributes <> after_attributes').recent.first
+    last_changes([entity], name)[entity.id]
+  end
+
+  def self.last_changes(entities, name)
+    where(entity: entities, name:)
+      .where('before_attributes <> after_attributes')
+      .select('DISTINCT ON (entity_id) admin_activities.*')
+      .order(:entity_id, created_at: :desc)
+      .includes(:admin)
+      .index_by(&:entity_id)
   end
 
   def self.ransackable_attributes(_ = nil)
