@@ -10,6 +10,15 @@ class AuthorizationRequest < ApplicationRecord
     class_name: 'AuthorizationRequestSecuritySettings',
     dependent: :destroy
 
+  has_many :active_editor_delegations,
+    -> { active },
+    class_name: 'EditorDelegation',
+    inverse_of: :authorization_request
+
+  has_many :delegated_editors,
+    through: :active_editor_delegations,
+    source: :editor
+
   scope :not_archived_nor_revoked, -> { where(status: nil).or(where.not(status: %w[archived revoked])) }
 
   def self.siren_of(siret)
@@ -18,6 +27,12 @@ class AuthorizationRequest < ApplicationRecord
 
   def suspended?
     has_attribute?(:suspended_at) && self[:suspended_at].present?
+  end
+
+  def editor_ips_for_own_tokens
+    return [] if security_settings&.allowed_ips.present?
+
+    delegated_editors.pluck(:allowed_ips).flatten
   end
 
   def allow_foreign_ips

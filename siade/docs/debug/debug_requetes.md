@@ -27,8 +27,9 @@ Trois conditions cumulatives (`ProviderResponseDebuggingService`) :
     l'`external_id` de son habilitation figure dans
     `commons/data/back_office_authorization_requests.yml`, la même liste que
     celle où le site (`AdminAPIToken`) cherche son jeton ;
-* ce jeton est restreint par IP (`JwtUser#ip_restricted?`) : retirer la liste
-    d'IP de l'habilitation coupe l'exposition ;
+* ce jeton est restreint par les IP de son habilitation ou par les siennes,
+    celles d'un éditeur délégué ne comptant pas : sans aucune de ces deux
+    listes, l'exposition est coupée ;
 * l'appel porte le header `X-Debug-Provider-Response`.
 
 Aucun autre jeton (jeton interne, jeton éditeur, autre habilitation, quels que

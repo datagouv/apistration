@@ -45,6 +45,20 @@ RSpec.describe 'Provider response exposure', api: :entreprise do
     end
   end
 
+  describe 'the back-office token restricted by the IPs of a delegated editor only', vcr: { cassette_name: 'insee/siren/active_GE_with_token' } do
+    let(:jwt) do
+      authorization_request = AuthorizationRequest.create!(siret: '13002526500013', scopes: Scope.all, external_id: BackOfficeAuthorizationRequests.datapass_ids.first)
+      EditorDelegation.create!(authorization_request:, editor: Editor.create!(name: 'Editeur', allowed_ips: ['127.0.0.1']))
+
+      TokenFactory.new(Scope.all).valid(uid: Token.create!(authorization_request:, iat: 1.day.ago.to_i, exp: 1.year.from_now.to_i).id)
+    end
+
+    it 'never receives the raw provider response' do
+      expect(payload[:data]).to be_present
+      expect(provider_response).to be_nil
+    end
+  end
+
   describe 'any other token, whatever its scopes and headers', vcr: { cassette_name: 'insee/siren/active_GE_with_token' } do
     context 'with an IP-restricted token of another authorization request holding every scope' do
       let(:jwt) { authorization_request_jwt(external_id: '4242', allowed_ips: ['127.0.0.1']) }

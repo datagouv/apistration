@@ -125,10 +125,11 @@ RSpec.describe 'Control of the country of the calling IP', api: :entreprise do
       expect(call_api(from: :germany, with: editor_bearer)).to have_attributes(status: 403, body: a_string_including('"code":"00107"'))
     end
 
-    it 'still refuses calls from abroad with the own token of the client, even from an IP listed on its editor' do
+    it 'leaves the IPs listed on the editor decide alone for the own token of its client too' do
       editor.update!(allowed_ips: ['203.0.113.128/26'])
 
-      expect(call_api(from: :germany)).to be_refused_as_foreign
+      expect(call_api(from: :germany)).to be_accepted
+      expect(call_api(from: :netherlands)).to have_attributes(status: 403, body: a_string_including('"code":"00107"'))
     end
 
     it 'refuses calls from abroad even from an IP listed on the editor token, a list chosen by the editor' do
