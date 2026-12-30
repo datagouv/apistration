@@ -1,5 +1,4 @@
 class CallingIpsAggregation
-  LATE_LOGS_DAYS = 2
   STATEMENT_TIMEOUT = '10min'.freeze
   INSERT_DAY = <<~SQL.squish.freeze
     INSERT INTO calling_ips (authorization_request_id, day, ip, calls_count)
@@ -12,24 +11,19 @@ class CallingIpsAggregation
   LOCATE_IPS = 'UPDATE calling_ips SET country_code = :country_code WHERE country_code IS NULL AND ip IN (:ips)'.freeze
 
   def call
-    days_to_aggregate.each { |day| aggregate(day) }
-    CallingIp.where(day: ...CallingIp.window.begin).delete_all
+    CallingIpsDay.left_to_count.each { |day| aggregate(day) }
+    [CallingIp, CallingIpsDay].each { |counts| counts.where(day: ...CallingIp.window.begin).delete_all }
     locate_unknown_ips
   end
 
   private
-
-  def days_to_aggregate
-    days = CallingIp.window.to_a.reverse
-
-    days.first(LATE_LOGS_DAYS) | (days - CallingIp.distinct.pluck(:day))
-  end
 
   def aggregate(day)
     CallingIp.transaction do
       execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
       CallingIp.where(day:).delete_all
       execute(INSERT_DAY, day:, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
+      CallingIpsDay.record(day)
     end
   end
 

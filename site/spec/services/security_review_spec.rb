@@ -2,7 +2,7 @@ RSpec.describe SecurityReview do
   let!(:habilitation) { create(:authorization_request, :validated, demarche: 'demarche-libre') }
   let(:token) { habilitation.tokens.first }
 
-  before { create(:calling_ip, authorization_request: create(:authorization_request, api: 'particulier'), day: 90.days.ago.to_date) }
+  before { CallingIp.window.each { |day| CallingIpsDay.record(day) } }
 
   def points(namespace: 'entreprise')
     described_class.new(namespace).entries.find { |entry| entry.authorization_request == habilitation }&.points.to_a.map(&:key)
@@ -144,7 +144,7 @@ RSpec.describe SecurityReview do
     end
 
     it 'is not raised while the 90 days are not all counted' do
-      CallingIp.update_all(day: 10.days.ago.to_date)
+      CallingIpsDay.find(40.days.ago.to_date).destroy!
 
       expect(points).to eq(%w[no_ip_list])
     end

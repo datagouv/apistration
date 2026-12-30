@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_110100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -132,6 +132,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_110100) do
     t.string "country_code"
     t.index ["authorization_request_id", "day", "ip"], name: "index_calling_ips_on_authorization_request_id_and_day_and_ip", unique: true
     t.index ["day"], name: "index_calling_ips_on_day"
+  end
+
+  create_table "calling_ips_days", primary_key: "day", id: :date, force: :cascade do |t|
+    t.datetime "counted_at", null: false
   end
 
   create_table "changelog_subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

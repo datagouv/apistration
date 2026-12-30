@@ -7,8 +7,8 @@ RSpec.describe AggregateCallingIpsJob do
     allow(countries).to receive(:code_for) { |ip| { '192.0.2.10' => 'FR', '198.51.100.20' => 'DE' }[ip] }
   end
 
-  def call_api(ip_address, moment: Date.yesterday.noon, count: 1)
-    count.times { create(:access_log, token: authorization_request.tokens.first, authorization_request_id: authorization_request.id, ip: ip_address, timestamp: moment) }
+  def call_api(ip_address, moment: Date.yesterday.noon, count: 1, caller: authorization_request)
+    count.times { create(:access_log, token: caller.tokens.first, authorization_request_id: caller.id, ip: ip_address, timestamp: moment) }
   end
 
   def aggregates
@@ -57,22 +57,53 @@ RSpec.describe AggregateCallingIpsJob do
     expect(aggregates).to be_empty
   end
 
-  it 'purges the counts older than 90 days' do
-    create(:calling_ip, day: 91.days.ago.to_date)
+  it 'counts apart two habilitations calling from the same IP on the same day' do
+    other = create(:authorization_request, :validated)
+    call_api('192.0.2.10', count: 2)
+    call_api('192.0.2.10', caller: other)
 
     described_class.new.perform
 
-    expect(CallingIp.count).to eq(0)
+    expect(CallingIp.pluck(:authorization_request_id, :calls_count)).to contain_exactly([authorization_request.id, 2], [other.id, 1])
+  end
+
+  it 'adds the calls logged after the first count of a day, even when a night was missed' do
+    call_api('192.0.2.10')
+    described_class.new.perform
+    call_api('198.51.100.20')
+
+    travel_to(3.days.from_now) { described_class.new.perform }
+
+    expect(aggregates.map(&:second)).to eq(%w[192.0.2.10 198.51.100.20])
+  end
+
+  it 'covers the 90 days once each of them is counted, and no longer after a missed night' do
+    call_api('192.0.2.10')
+    expect(CallingIp.covers_window?).to be(false)
+
+    described_class.new.perform
+    expect(CallingIp.covers_window?).to be(true)
+
+    travel_to(2.days.from_now) { expect(CallingIp.covers_window?).to be(false) }
+  end
+
+  it 'purges the counts older than 90 days, not those of the 90th day' do
+    [90, 91].each { |age| create(:calling_ip, day: age.days.ago.to_date) }
+    CallingIpsDay.record(90.days.ago.to_date)
+
+    described_class.new.perform
+
+    expect(CallingIp.pluck(:day)).to eq([90.days.ago.to_date])
   end
 
   it 'keeps the counts without country while the IP database is missing, then fills it in' do
-    call_api('198.51.100.20')
+    call_api('198.51.100.20', moment: 10.days.ago)
     allow(GeoipCountries).to receive(:load).and_return(nil)
     described_class.new.perform
-    expect(aggregates).to eq([[Date.yesterday, '198.51.100.20', 1, nil]])
+    expect(aggregates).to eq([[10.days.ago.to_date, '198.51.100.20', 1, nil]])
 
     allow(GeoipCountries).to receive(:load).and_return(countries)
     described_class.new.perform
-    expect(aggregates).to eq([[Date.yesterday, '198.51.100.20', 1, 'DE']])
+    expect(aggregates).to eq([[10.days.ago.to_date, '198.51.100.20', 1, 'DE']])
   end
 end

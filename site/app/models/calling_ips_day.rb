@@ -1,0 +1,19 @@
+class CallingIpsDay < ApplicationRecord
+  LATE_LOGS_DAYS = 2
+
+  def self.record(day)
+    upsert({ day:, counted_at: Time.current })
+  end
+
+  def self.left_to_count
+    CallingIp.window.to_a.reverse - all.select(&:settled?).map(&:day)
+  end
+
+  def self.cover?(days)
+    (days.to_a - where(day: days).pluck(:day)).empty?
+  end
+
+  def settled?
+    counted_at.to_date >= day + LATE_LOGS_DAYS
+  end
+end

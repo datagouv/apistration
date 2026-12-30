@@ -1,6 +1,5 @@
 class CallingIp < ApplicationRecord
   WINDOW_IN_DAYS = 90
-  COVERAGE_TOLERANCE_IN_DAYS = 3
   FRENCH_COUNTRY_CODES = %w[FR RE GP MQ GF YT NC PF PM BL MF WF TF].freeze
 
   belongs_to :authorization_request
@@ -12,9 +11,7 @@ class CallingIp < ApplicationRecord
   end
 
   def self.covers_window?
-    first_day = in_window.minimum(:day)
-
-    first_day.present? && first_day <= window.begin + COVERAGE_TOLERANCE_IN_DAYS
+    CallingIpsDay.cover?(window.begin..window.end.prev_day)
   end
 
   def self.countries_known?
