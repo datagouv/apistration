@@ -31,6 +31,7 @@ RSpec.describe 'Admin: email to a provider during an incident', app: :api_entrep
     perform_enqueued_jobs { click_button 'Envoyer' }
 
     mail = ActionMailer::Base.deliveries.sole
+    expect(mail.subject).to eq('Incident en cours')
     expect(mail.cc).to match_array(insee_emails)
     expect(mail.body.decoded.force_encoding('UTF-8')).to eq('Vos API ne répondent plus depuis 10h.')
     expect(page).to have_css('tbody tr', text: admin.email).and have_css('tbody tr', text: 'INSEE').and have_text('insee-tech@example.gouv.fr')
@@ -43,6 +44,8 @@ RSpec.describe 'Admin: email to a provider during an incident', app: :api_entrep
 
     expect(page).to have_css('#incident-errors', text: "Renseignez l'objet").and have_css('#incident-errors', text: 'Renseignez le message')
     expect(page).to have_no_button('Envoyer')
+    expect(error_announced_with('Objet')).to have_text("Renseignez l'objet", exact: true)
+    expect(error_announced_with('Message')).to have_text('Renseignez le message', exact: true)
   end
 
   it 'offers to add a member when the provider has nobody to write to' do
@@ -89,6 +92,10 @@ RSpec.describe 'Admin: email to a provider during an incident', app: :api_entrep
     expect { page.driver.submit(:post, admin_provider_dashboard_incident_notifications_path('insee'), Rack::Utils.parse_nested_query(URI.encode_www_form(confirmation))) }.not_to have_enqueued_mail
     expect(page).to have_text('Cet email a déjà été envoyé')
     expect(ProviderIncidentNotification.count).to eq(1)
+  end
+
+  def error_announced_with(label)
+    find_by_id(find_field(label)['aria-describedby'].split.last)
   end
 
   def review_message_to_insee
