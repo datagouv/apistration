@@ -22,10 +22,11 @@ class DailyCaps
 
   def limits(operation_id, exceptions = {})
     total_scope = total_scope(operation_id)
+    total = total_limit(operation_id)
 
     {
-      operation_id => exceptions.fetch(operation_id, endpoint_limit(operation_id)),
-      total_scope => exceptions.fetch(total_scope) { total_limit(operation_id) + raised_by(exceptions, api_of(operation_id)) }
+      operation_id => [endpoint_limit(operation_id), exceptions[operation_id]].compact.max,
+      total_scope => [total + raised_by(exceptions, api_of(operation_id)), exceptions[total_scope]].compact.max
     }
   end
 

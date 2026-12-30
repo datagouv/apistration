@@ -37,8 +37,9 @@ du même fichier (commentaire obligatoire pour « Autre »). Deux exceptions
 d'une habilitation ne se chevauchent pas sur un même plafond. Chaque ajout
 et retrait est tracé dans le journal admin.
 
-Une exception sur un endpoint relève aussi le total de son API d'autant,
-sauf si une exception porte sur ce total. Les exceptions ne sont lues
+Une exception sur un endpoint relève aussi le total de son API d'autant ;
+une exception sur le total ne s'applique que si elle va plus haut. Une
+exception que le défaut a rattrapée (défaut relevé depuis) est ignorée. Les exceptions ne sont lues
 qu'au-delà d'un plafond par défaut, pour ne pas ajouter de requête aux
 appels ordinaires ; une base indisponible met la mesure en pause comme un
 Redis en échec.

@@ -80,7 +80,7 @@ class DailyCapUsage
   def exceptions
     return {} unless DailyCapReport::UUID_FORMAT.match?(discriminator)
 
-    DailyCapException.covering(@day).where(authorization_request_id: discriminator).pluck(:scope, :daily_limit).to_h
+    DailyCapException.covering(@day).where(authorization_request_id: discriminator).order(:daily_limit).pluck(:scope, :daily_limit).to_h
   end
 
   def log_first_crossing(scope, limit)

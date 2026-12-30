@@ -99,8 +99,13 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
 
       Timecop.freeze(paris_noon) do
         call(annual_headcount_url, times: 5)
-
         expect(report(today)).to be_empty
+
+        call(annual_headcount_url, times: 2)
+        expect(report(today)).to contain_exactly(
+          hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 5, count: 7),
+          hash_including(scope: 'api_entreprise_total', limit: 6, count: 7)
+        )
       end
     end
 
@@ -108,9 +113,11 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
       grant('api_entreprise_total', 10)
 
       Timecop.freeze(paris_noon) do
-        call(annual_headcount_url, times: 4)
+        call(annual_headcount_url, times: 10)
+        expect(report(today)).to contain_exactly(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 10))
 
-        expect(report(today)).to contain_exactly(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 4))
+        call(annual_headcount_url)
+        expect(report(today)).to include(hash_including(scope: 'api_entreprise_total', limit: 10, count: 11))
       end
     end
 
