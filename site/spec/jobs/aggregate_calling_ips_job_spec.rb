@@ -29,6 +29,16 @@ RSpec.describe AggregateCallingIpsJob do
     ])
   end
 
+  it 'counts an IPv4 address written as IPv6 with the same address in IPv4' do
+    call_api('192.0.2.10')
+    call_api('::ffff:192.0.2.10')
+    call_api('2001:db8::1')
+
+    described_class.new.perform
+
+    expect(aggregates).to eq([[Date.yesterday, '192.0.2.10', 2, 'FR'], [Date.yesterday, '2001:db8::1', 1, nil]])
+  end
+
   it 'counts a call around midnight on its day in Paris' do
     call_api('192.0.2.10', moment: Date.yesterday.beginning_of_day + 5.minutes)
 
@@ -72,7 +82,7 @@ RSpec.describe AggregateCallingIpsJob do
     described_class.new.perform
     call_api('198.51.100.20')
 
-    travel_to(3.days.from_now) { described_class.new.perform }
+    Timecop.freeze(3.days.from_now) { described_class.new.perform }
 
     expect(aggregates.map(&:second)).to eq(%w[192.0.2.10 198.51.100.20])
   end
@@ -84,7 +94,7 @@ RSpec.describe AggregateCallingIpsJob do
     described_class.new.perform
     expect(CallingIp.covers_window?).to be(true)
 
-    travel_to(2.days.from_now) { expect(CallingIp.covers_window?).to be(false) }
+    Timecop.freeze(2.days.from_now) { expect(CallingIp.covers_window?).to be(false) }
   end
 
   it 'purges the counts older than 90 days, not those of the 90th day' do

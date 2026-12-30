@@ -1,8 +1,9 @@
 class CallingIpsAggregation
   STATEMENT_TIMEOUT = '10min'.freeze
+  MAPPED_IPV4_PREFIX = '^::ffff:(?=[0-9]+[.])'.freeze
   INSERT_DAY = <<~SQL.squish.freeze
     INSERT INTO calling_ips (authorization_request_id, day, ip, calls_count)
-    SELECT access_logs.authorization_request_id, :day, COALESCE(access_logs.ip, ''), count(*)
+    SELECT access_logs.authorization_request_id, :day, COALESCE(regexp_replace(access_logs.ip, :mapped_ipv4_prefix, '', 'i'), ''), count(*)
     FROM access_logs
     JOIN authorization_requests ON authorization_requests.id = access_logs.authorization_request_id
     WHERE access_logs.timestamp >= :from AND access_logs.timestamp < :until
@@ -22,7 +23,7 @@ class CallingIpsAggregation
     CallingIp.transaction do
       execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
       CallingIp.where(day:).delete_all
-      execute(INSERT_DAY, day:, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
+      execute(INSERT_DAY, day:, mapped_ipv4_prefix: MAPPED_IPV4_PREFIX, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
       CallingIpsDay.record(day)
     end
   end
