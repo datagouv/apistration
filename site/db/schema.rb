@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -122,6 +122,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
     t.index ["external_id"], name: "index_authorization_requests_on_external_id", unique: true, where: "(external_id IS NOT NULL)"
     t.index ["scopes"], name: "index_authorization_requests_on_scopes", using: :gin
     t.check_constraint "NOT status::text IS DISTINCT FROM 'draft'::text OR COALESCE(btrim(external_id::text), ''::text) <> ''::text", name: "external_id_required_outside_draft"
+  end
+
+  create_table "calling_ips", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "authorization_request_id", null: false
+    t.date "day", null: false
+    t.string "ip", null: false
+    t.integer "calls_count", null: false
+    t.string "country_code"
+    t.index ["authorization_request_id", "day", "ip"], name: "index_calling_ips_on_authorization_request_id_and_day_and_ip", unique: true
+    t.index ["day"], name: "index_calling_ips_on_day"
   end
 
   create_table "changelog_subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -528,6 +538,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_activities", "users", column: "admin_id"
   add_foreign_key "authorization_request_security_settings", "authorization_requests"
+  add_foreign_key "calling_ips", "authorization_requests", on_delete: :cascade
   add_foreign_key "changelog_subscriptions", "users", validate: false
   add_foreign_key "editor_contacts", "editors"
   add_foreign_key "editor_delegation_campaigns", "editors"
