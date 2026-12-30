@@ -52,16 +52,47 @@ RSpec.describe AuthorizationRequestSearchQuery do
       expect(matching('203.0.113.5')).to be_empty
     end
 
-    it 'ignores the IPs of a delegated editor, shared by all its clients' do
-      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['203.0.113.5']))
+    describe 'of a delegated editor' do
+      let(:editor) { create(:editor, allowed_ips: ['203.0.113.0/28']) }
 
-      expect(matching('203.0.113.5')).to be_empty
+      it 'finds the habilitation delegated to an editor allowing the IP, and that editor' do
+        create(:editor_delegation, authorization_request: habilitation, editor:)
+        create(:editor, allowed_ips: ['198.51.100.7'])
+
+        expect(matching('203.0.113.5')).to eq([habilitation])
+        expect(Editor.allowing_ip('203.0.113.5')).to eq([editor])
+      end
+
+      it 'finds them by the IP of an active token of the editor, not of a revoked or expired one' do
+        editor.update!(allowed_ips: [])
+        create(:editor_delegation, authorization_request: habilitation, editor:)
+        create(:editor_token, editor:, allowed_ips: ['198.51.100.7'])
+        create(:editor_token, :blacklisted, editor:, allowed_ips: ['198.51.100.8'])
+        create(:editor_token, :expired, editor:, allowed_ips: ['198.51.100.8'])
+
+        expect(matching('198.51.100.7')).to eq([habilitation])
+        expect(Editor.allowing_ip('198.51.100.7')).to eq([editor])
+        expect(matching('198.51.100.8')).to be_empty
+      end
+
+      it 'ignores a revoked delegation' do
+        create(:editor_delegation, authorization_request: habilitation, editor:, revoked_at: 1.day.ago)
+
+        expect(matching('203.0.113.5')).to be_empty
+      end
+
+      it 'finds no editor for a term that is not an IP' do
+        editor
+
+        expect([nil, '', '46238', 'portail', '%'].flat_map { |term| Editor.allowing_ip(term).to_a }).to be_empty
+      end
     end
 
     it 'returns once a habilitation allowing the IP in several lists' do
       restrict_habilitation_to('203.0.113.5', '203.0.113.0/28')
       create_token(['203.0.113.5'])
       create_token(['203.0.113.0/28'])
+      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['203.0.113.5']))
 
       expect(matching('203.0.113.5')).to eq([habilitation])
     end

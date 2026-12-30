@@ -20,43 +20,14 @@ class AuthorizationRequestSearchQuery
   private
 
   def matches
-    return allowing_ip if ip
+    return allowed_ips.authorization_requests if allowed_ips.ip
     return matching_text.or(AuthorizationRequest.where(id: ids_by_contact_email)) if @term.include?('@')
 
     matching_text
   end
 
-  def ip
-    return if @term.include?('%')
-
-    @ip ||= parse_ip(@term)
-  end
-
-  def parse_ip(entry)
-    AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(entry))
-  end
-
-  def allowing_ip
-    AuthorizationRequest
-      .where(id: ids_by_own_allowed_ips)
-      .or(AuthorizationRequest.where(id: ids_by_token_allowed_ips))
-  end
-
-  def ids_by_own_allowed_ips
-    AuthorizationRequestSecuritySettings
-      .where("allowed_ips <> '[]'")
-      .pluck(:authorization_request_id, :allowed_ips)
-      .filter_map { |id, entries| id if allows_ip?(entries) }
-  end
-
-  def allows_ip?(entries)
-    Array(entries).any? { |entry| parse_ip(entry)&.include?(ip) }
-  end
-
-  def ids_by_token_allowed_ips
-    Token.active
-      .where('CAST(:ip AS inet) <<= ANY(tokens.allowed_ips)', ip: ip.cidr)
-      .select(:authorization_request_model_id)
+  def allowed_ips
+    @allowed_ips ||= AllowedIpsQuery.new(@term)
   end
 
   def matching_text
