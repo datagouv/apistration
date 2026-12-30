@@ -5,7 +5,7 @@
     grouped_options: @facade.endpoints_grouped_by_tag,
     selected: @facade.selected_endpoint_uid,
     placeholder: 'Sélectionner un endpoint',
-    select_options: { onchange: "this.form.action='#{admin_api_requests_path}'; this.form.method='get'; this.form.submit();" } %>
+    select_options: { data: { controller: 'form-submit', action: 'change->form-submit#reloadWith', form_submit_url_param: admin_api_requests_path } } %>
 
 <div class="fr-input-group fr-mt-2w">
   <%= label_tag :context, "Contexte", class: "fr-label" %>

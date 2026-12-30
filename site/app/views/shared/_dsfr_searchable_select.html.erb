@@ -10,7 +10,7 @@
 
   <%= select_tag name,
       grouped_options_for_select(grouped_options, selected),
-      { include_blank: placeholder, class: "fr-select", id: id, aria: error_aria, data: { dsfr_searchable_select_target: "nativeSelect" } }.merge(select_options) %>
+      { include_blank: placeholder, class: "fr-select", id: id, aria: error_aria, data: { dsfr_searchable_select_target: "nativeSelect" } }.deep_merge(select_options) %>
 
   <div class="dsfrx-searchable-select dsfrx-searchable-select--js-only" data-dsfr-searchable-select-target="container">
     <div class="fr-select"
