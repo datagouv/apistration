@@ -6,12 +6,12 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
     within('#plafond-journalier', &)
   end
 
-  def fill_exception(scope:, limit:, starts_on:, ends_on:, reason:, comment: nil)
+  def fill_exception(scope:, limit:, window:, reason:, comment: nil)
     within_daily_cap do
       select scope, from: 'Plafond relevé'
       fill_in 'Appels par jour', with: limit
-      fill_in 'Début', with: starts_on
-      fill_in 'Fin', with: ends_on
+      fill_in 'Début', with: window.first
+      fill_in 'Fin', with: window.last
       select reason, from: 'Raison'
       fill_in 'Commentaire', with: comment if comment
     end
@@ -29,7 +29,7 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
   it 'raises the cap of an endpoint over a dated window, for a reason, traced in the admin journal' do
     starts_on = 1.month.from_now.to_date
     ends_on = 3.months.from_now.to_date
-    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '50000', starts_on: starts_on.iso8601, ends_on: ends_on.iso8601, reason: 'Campagne nationale')
+    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '50000', window: [starts_on.iso8601, ends_on.iso8601], reason: 'Campagne nationale')
 
     expect { add_exception }.to change(AdminActivity, :count).by(1)
 
@@ -45,7 +45,7 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
   end
 
   it 'refuses the reason « Autre » without a comment, keeping what the admin typed' do
-    fill_exception(scope: 'Total, tous endpoints (défaut : 3)', limit: '20000', starts_on: '2027-01-04', ends_on: '2027-01-31', reason: 'Autre (commentaire obligatoire)')
+    fill_exception(scope: 'Total, tous endpoints (défaut : 3)', limit: '20000', window: %w[2027-01-04 2027-01-31], reason: 'Autre (commentaire obligatoire)')
 
     expect { add_exception }.not_to change(AdminActivity, :count)
 
@@ -57,14 +57,14 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
   end
 
   it 'refuses a permanent exception: a window of more than a year' do
-    fill_exception(scope: 'Total, tous endpoints (défaut : 3)', limit: '20000', starts_on: '2027-01-04', ends_on: '2028-02-01', reason: 'Service à fort volume (parcours usager national ou territorial)')
+    fill_exception(scope: 'Total, tous endpoints (défaut : 3)', limit: '20000', window: %w[2027-01-04 2028-02-01], reason: 'Service à fort volume (parcours usager national ou territorial)')
     add_exception
 
     expect(authorization_request.daily_cap_exceptions).to be_empty
   end
 
   it 'refuses an exception that does not raise the default cap, keeping the form' do
-    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '2000', starts_on: '2027-01-04', ends_on: '2027-01-31', reason: 'Campagne nationale')
+    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '2000', window: %w[2027-01-04 2027-01-31], reason: 'Campagne nationale')
     add_exception
 
     expect(authorization_request.daily_cap_exceptions).to be_empty

@@ -1,6 +1,7 @@
 class DailyCapException < ApplicationRecord
   MAX_DURATION = 1.year
   MAX_DAILY_LIMIT = (2**31) - 1
+  TRACKED_ATTRIBUTES = %w[id scope daily_limit starts_on ends_on reason comment].freeze
   REASON_REQUIRING_COMMENT = 'autre'.freeze
 
   belongs_to :authorization_request
@@ -15,6 +16,10 @@ class DailyCapException < ApplicationRecord
   validate :no_overlap, if: -> { starts_on.present? && ends_on.present? }
 
   scope :not_ended, ->(day = Date.current) { where(ends_on: day..) }
+
+  def tracked_attributes
+    attributes.slice(*TRACKED_ATTRIBUTES)
+  end
 
   def cap_scope
     return if authorization_request.blank?
