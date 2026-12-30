@@ -86,10 +86,10 @@ fi
 
 for db_prefix in siade admin_apientreprise; do
   for env in development test; do
-    db="${db_prefix}_${env}_${SLUG}"
-    if psql -X -Atc "SELECT 1 FROM pg_database WHERE datname = '$db'" postgres | grep -q 1; then
-      dropdb --force "$db"
-      echo "Dropped database $db"
-    fi
+    psql -X -Atc "SELECT datname FROM pg_database WHERE datname ~ '^${db_prefix}_${env}_${SLUG}(-[0-9]+)?\$'" postgres |
+      while read -r db; do
+        dropdb --force "$db"
+        echo "Dropped database $db"
+      done
   done
 done
