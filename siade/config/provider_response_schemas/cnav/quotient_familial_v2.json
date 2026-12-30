@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "quotientFamilial",
+    "allocataires",
+    "adresse"
+  ],
+  "properties": {
+    "quotientFamilial": { "type": ["integer", "null"] },
+    "annee": { "type": ["integer", "null"] },
+    "mois": { "type": ["integer", "null"] },
+    "allocataires": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/personne" }
+    },
+    "enfants": {
+      "type": ["array", "null"],
+      "items": { "$ref": "#/$defs/personne" }
+    },
+    "adresse": { "$ref": "#/$defs/adresse" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "personne": {
+      "type": "object",
+      "required": [
+        "nomNaissance",
+        "listePrenoms",
+        "dateNaissance",
+        "genre"
+      ],
+      "properties": {
+        "nomNaissance": { "type": ["string", "null"] },
+        "listePrenoms": { "type": ["string", "null"] },
+        "dateNaissance": {
+          "type": ["string", "null"],
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "genre": { "type": ["string", "null"] },
+        "nomUsage": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "adresse": {
+      "type": "object",
+      "required": [
+        "identite",
+        "codePostalVille"
+      ],
+      "properties": {
+        "identite": { "type": ["string", "null"] },
+        "codePostalVille": { "type": ["string", "null"] },
+        "complementInformation": { "type": ["string", "null"] },
+        "complementInformationGeo": { "type": ["string", "null"] },
+        "numeroLibelleVoie": { "type": ["string", "null"] },
+        "lieuDit": { "type": ["string", "null"] },
+        "pays": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

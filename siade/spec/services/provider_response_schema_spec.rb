@@ -37,7 +37,8 @@ RSpec.describe ProviderResponseSchema do
 
   let(:valid_responses) do
     {
-      'insee/etablissement' => recorded_bodies('insee/{siret,siege}/*.yml') + payloads('insee/partially_diffusible_etablissement_*.json')
+      'insee/etablissement' => recorded_bodies('insee/{siret,siege}/*.yml') + payloads('insee/partially_diffusible_etablissement_*.json'),
+      'cnav/quotient_familial_v2' => payloads('cnav/quotient_familial_v2/make_request_valid*.json')
     }
   end
 
