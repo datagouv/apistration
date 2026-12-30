@@ -1,7 +1,7 @@
 class Admin::AuthorizationRequestsController < AdminController
   def index
-    @q = AuthorizationRequest.for_api(namespace).ransack(params[:q])
-    @authorization_requests = @q.result.includes(:demandeur).order(created_at: :desc).page(params[:page])
+    @search = params[:search].to_s
+    @authorization_requests = AuthorizationRequest.for_api(namespace).matching(@search).includes(:demandeur).order(created_at: :desc).page(params[:page])
   end
 
   def show

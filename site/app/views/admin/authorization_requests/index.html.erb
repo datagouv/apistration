@@ -1,15 +1,18 @@
 <h1>Habilitations</h1>
 
-<%= search_form_for(@q, url: admin_authorization_requests_path, html: { method: :get, data: { turbo: false }, class: 'fr-mb-4w' }) do |f| %>
+<%= form_with url: admin_authorization_requests_path, method: :get, data: { turbo: false }, class: 'fr-mb-4w' do |f| %>
   <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
     <div class="fr-col-8">
       <div class="fr-input-group">
-        <%= f.label :external_id_or_siret_or_intitule_i_cont, 'Rechercher par numéro DataPass, SIRET ou intitulé', class: 'fr-label' %>
-        <%= f.search_field :external_id_or_siret_or_intitule_i_cont, class: 'fr-input' %>
+        <%= f.label :search, class: 'fr-label' do %>
+          Rechercher par IP autorisée, numéro DataPass, email, SIRET ou intitulé
+          <span class="fr-hint-text">Une IP est cherchée dans les IP autorisées de l'habilitation et de ses jetons actifs, plages comprises, et non dans les IP des appels ni dans celles des éditeurs délégués.</span>
+        <% end %>
+        <%= f.search_field :search, value: @search, class: 'fr-input' %>
       </div>
     </div>
     <div class="fr-col-4">
-      <%= f.submit 'Rechercher', class: 'fr-btn' %>
+      <%= f.submit 'Rechercher', name: nil, class: 'fr-btn' %>
     </div>
   </div>
 <% end %>
