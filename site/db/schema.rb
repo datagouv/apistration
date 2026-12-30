@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -117,6 +117,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_170000) do
     t.string "status"
     t.datetime "validated_at", precision: nil
     t.datetime "suspended_at"
+    t.boolean "needs_follow_up", default: false, null: false
+    t.text "follow_up_note"
     t.index ["external_id"], name: "index_authorization_requests_on_external_id", unique: true, where: "(external_id IS NOT NULL)"
     t.index ["scopes"], name: "index_authorization_requests_on_scopes", using: :gin
     t.check_constraint "NOT status::text IS DISTINCT FROM 'draft'::text OR COALESCE(btrim(external_id::text), ''::text) <> ''::text", name: "external_id_required_outside_draft"

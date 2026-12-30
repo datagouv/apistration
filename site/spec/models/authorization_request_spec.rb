@@ -153,6 +153,16 @@ RSpec.describe AuthorizationRequest do
       it { is_expected.to     include(*authorization_request) }
     end
 
+    describe '.needing_follow_up' do
+      subject { described_class.needing_follow_up }
+
+      let!(:flagged) { create(:authorization_request, needs_follow_up: true, follow_up_note: 'IP partagée') }
+
+      before { create(:authorization_request, follow_up_note: 'Doute levé') }
+
+      it { is_expected.to contain_exactly(have_attributes(id: flagged.id, follow_up_note: 'IP partagée')) }
+    end
+
     describe '.for_api' do
       subject { described_class.for_api('particulier') }
 

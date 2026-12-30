@@ -1,0 +1,5 @@
+<div id="admin_follow_up_notice" class="fr-alert fr-alert--info fr-my-3w">
+  <h2 class="fr-alert__title">Habilitation à suivre</h2>
+  <%= simple_format(h(authorization_request.follow_up_note_in_database)) %>
+  <p><%= link_to 'Modifier le suivi', admin_authorization_request_path(authorization_request, onglet: 'securite', anchor: 'suivi'), class: 'fr-link' %></p>
+</div>

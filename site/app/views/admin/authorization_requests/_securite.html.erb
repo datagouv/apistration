@@ -1,4 +1,5 @@
 <%= render 'admin/authorization_requests/suspension', authorization_request: %>
+<%= render('admin/authorization_requests/follow_up', authorization_request:) %>
 
 <%= form_with(model: security_settings, scope: :security_settings, url: admin_authorization_request_security_settings_path(authorization_request), method: :patch) do |f| %>
   <h2 class="fr-h4">Plages IP autorisées de l'habilitation</h2>

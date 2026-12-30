@@ -30,6 +30,7 @@ class AdminActivity < ApplicationRecord
     authorization_request_security_settings_updated
     authorization_request_suspended
     authorization_request_reactivated
+    authorization_request_follow_up_updated
     editor_delegation_granted
     editor_delegation_revoked
   ].freeze

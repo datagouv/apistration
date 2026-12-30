@@ -37,6 +37,7 @@ Rails.application.routes.draw do
     resources :authorization_requests, only: %i[index show], path: 'habilitations' do
       resource :security_settings, only: %i[update], controller: 'authorization_request_security_settings'
       resource :suspension, only: %i[create destroy], controller: 'authorization_request_suspensions'
+      resource :follow_up, only: %i[update], controller: 'authorization_request_follow_ups', path: 'suivi'
       resource :traffic, only: %i[show], controller: 'authorization_request_traffic', path: 'trafic'
       resources :editor_delegations, only: %i[create destroy], controller: 'authorization_request_editor_delegations', path: 'delegations'
     end
