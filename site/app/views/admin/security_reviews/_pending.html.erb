@@ -1,10 +1,11 @@
 <%= form_with url: admin_security_reviews_path, method: :get, id: 'security-review-filters', data: { turbo: false } do |f| %>
   <%= hidden_field_tag :point, @point, id: nil %>
+  <%= hidden_field_tag :tri, @sort, id: nil %>
   <%= render 'admin/authorization_requests/search_field',
     form: f,
     search: @search,
-    label: 'Rechercher par IP, numéro DataPass ou email',
-    hint: 'Une IP est cherchée dans les IP autorisées et dans celles des appels des 90 derniers jours.' %>
+    label: 'Rechercher par IP, numéro DataPass, email, SIRET ou intitulé',
+    hint: 'Une IP est cherchée dans les IP autorisées, éditeurs délégués compris, et dans celles des appels des 90 derniers jours.' %>
   <ul class="fr-tags-group fr-mt-3w" aria-label="Filtrer par problème">
     <li><%= button_tag "Tous (#{number_with_delimiter(review.entries.size)})", type: 'submit', name: 'point', value: '', class: 'fr-tag', 'aria-pressed': @point.nil? %></li>
     <% review.counts.each do |key, count| %>
@@ -20,8 +21,23 @@
   <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-3w"><p>Pays des IP indisponible : les appels depuis l'étranger ne sont pas signalés.</p></div>
 <% end %>
 
-<h2 class="fr-h5 fr-mt-3w fr-mb-1v"><%= pluralize(entries.total_count, 'habilitation', plural: 'habilitations') %> à traiter</h2>
-<p class="fr-text--sm">Les problèmes les plus graves d'abord, puis les habilitations qui appellent le plus. Appels des 90 derniers jours, recalculés chaque nuit.</p>
+<h2 class="fr-h5 fr-mt-3w fr-mb-1v"><%= number_with_delimiter(entries.total_count) %> <%= entries.total_count > 1 ? 'habilitations' : 'habilitation' %> à traiter</h2>
+<p class="fr-text--sm fr-mb-1w">Appels des 90 derniers jours, recalculés chaque nuit.</p>
+<nav aria-label="Trier les habilitations" class="fr-mb-3w">
+  <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm">
+    <% SecurityReviewsHelper::SORT_LABELS.each do |key, label| %>
+      <li>
+        <%= link_to "Trier par #{label.downcase_first}", admin_security_reviews_path(security_review_filters.except(:page).merge(tri: key)),
+          class: ['fr-btn', 'fr-btn--sm', ('fr-btn--secondary' unless key == @sort)],
+          aria: { current: (key == @sort ? 'true' : nil) } %>
+      </li>
+    <% end %>
+  </ul>
+</nav>
+
+<% if entries.empty? && @search.present? %>
+  <p>Aucune habilitation à traiter ne correspond à cette recherche : elle est peut-être déjà sécurisée, ignorée ou suspendue. <%= link_to 'Chercher dans toutes les habilitations', admin_authorization_requests_path(search: @search), class: 'fr-link' %></p>
+<% end %>
 
 <% entries.each do |entry| %>
   <%= render 'admin/security_reviews/entry', entry: entry %>

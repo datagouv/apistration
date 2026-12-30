@@ -8,6 +8,11 @@ class SecurityReview
     SecurityReview::NoIpList
   ].freeze
 
+  SORTS = {
+    'gravite' => ->(entry) { [entry.gravity, -entry.calls_count] },
+    'appels' => ->(entry) { [-entry.calls_count, entry.gravity] }
+  }.freeze
+
   def self.point_keys
     POINTS.map(&:key)
   end
@@ -19,9 +24,10 @@ class SecurityReview
     ignored.reject { |ignored_point| listed[ignored_point.authorization_request]&.point(ignored_point.point) }
   end
 
-  def initialize(namespace, search: nil, authorization_requests: AuthorizationRequest.all)
+  def initialize(namespace, search: nil, sort: nil, authorization_requests: AuthorizationRequest.all)
     @namespace = namespace
     @search = search.to_s
+    @sort = SORTS.fetch(sort, SORTS['gravite'])
     @authorization_requests = authorization_requests.for_api(namespace)
   end
 
@@ -41,7 +47,7 @@ class SecurityReview
     @all_entries ||= SecurityReview::Subjects.new(reviewed, @namespace)
       .map { |subject| SecurityReview::Entry.new(subject) }
       .select { |entry| entry.points.any? }
-      .sort_by { |entry| [entry.gravity, -entry.calls_count, entry.authorization_request.id] }
+      .sort_by { |entry| [*@sort.call(entry), entry.authorization_request.id] }
   end
 
   def reviewed

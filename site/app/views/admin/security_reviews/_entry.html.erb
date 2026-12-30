@@ -2,7 +2,7 @@
 <article id="<%= dom_id(authorization_request) %>" class="security-review-card">
   <h3 class="fr-h6 fr-mb-0"><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %></h3>
   <p class="fr-text--sm fr-mb-1w security-review-card__meta">
-    <%= authorization_request.external_id.present? ? "DataPass ##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %> · <%= security_calls_count(entry.calls_count) %> en 90 jours
+    <%= authorization_request.external_id.present? ? "DataPass ##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %> · <strong><%= security_calls_count(entry.calls_count) %></strong> en 90 jours
   </p>
   <table class="security-review-card__points">
     <caption class="fr-sr-only">Problèmes de <%= security_review_title(authorization_request) %></caption>

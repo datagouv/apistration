@@ -1,10 +1,11 @@
 module SecurityReviewsHelper
+  SORT_LABELS = { 'gravite' => 'Gravité', 'appels' => "Nombre d'appels" }.freeze
   POINT_LABELS = {
     'follow_up' => 'À suivre',
-    'foreign_calls' => 'IP étrangère',
-    'wide_range' => 'Plage trop large',
+    'foreign_calls' => "Appels depuis l'étranger",
+    'wide_range' => "Plage d'IP trop large",
     'silent_token' => 'Jeton sans appel',
-    'unlinked_editor' => 'Éditeur à rattacher',
+    'unlinked_editor' => 'Éditeur probable',
     'no_ip_list' => "Pas de liste d'IP"
   }.freeze
   POINT_PROBLEMS = {
@@ -13,7 +14,7 @@ module SecurityReviewsHelper
     'wide_range' => "Plage d'IP trop large",
     'silent_token' => 'Jeton valide sans appel depuis 90 jours',
     'unlinked_editor' => 'Éditeur probable, sans délégation',
-    'no_ip_list' => "Appels acceptés depuis n'importe quelle IP"
+    'no_ip_list' => "Pas de liste d'IP : appels acceptés de partout"
   }.freeze
   POINT_ACTIONS = {
     'follow_up' => ['Modifier le suivi', { onglet: 'securite', anchor: 'suivi' }],
@@ -33,7 +34,7 @@ module SecurityReviewsHelper
   }.freeze
 
   def security_review_filters
-    params.permit(:search, :point, :page).to_h.compact_blank.symbolize_keys
+    params.permit(:search, :point, :tri, :page).to_h.compact_blank.symbolize_keys
   end
 
   def security_point_action(authorization_request, point)

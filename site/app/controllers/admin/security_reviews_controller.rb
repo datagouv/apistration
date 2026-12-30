@@ -11,17 +11,24 @@ class Admin::SecurityReviewsController < AdminController
   private
 
   def load_filters
-    filters = params.permit(:onglet, :search, :point)
+    filters = params.permit(:onglet, :search, :point, :tri)
 
     @tab = filters[:onglet].presence_in(TABS) || TABS.first
     @search = filters[:search].to_s
+    @sort = filters[:tri].presence_in(SecurityReview::SORTS.keys) || SecurityReview::SORTS.keys.first
     @point = filters[:point].presence_in(SecurityReview.point_keys)
   end
 
   def load_pending
-    @review = SecurityReview.new(namespace, search: @search)
-    @entries = Kaminari.paginate_array(@review.entries(point: @point)).page(params[:page])
+    @review = SecurityReview.new(namespace, search: @search, sort: @sort)
+    @entries = page_of(@review.entries(point: @point))
     @follow_up_updates = AdminActivity.last_changes(@entries.map(&:authorization_request), 'authorization_request_follow_up_updated')
+  end
+
+  def page_of(entries)
+    pages = Kaminari.paginate_array(entries)
+
+    pages.page(params[:page].to_i.clamp(1, [pages.page(1).total_pages, 1].max))
   end
 
   def load_set_aside

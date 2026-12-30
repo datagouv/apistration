@@ -7,7 +7,7 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
 
   def search(term)
     visit admin_security_reviews_path
-    fill_in 'Rechercher par IP, numéro DataPass ou email', with: term
+    fill_in 'Rechercher par IP, numéro DataPass, email, SIRET ou intitulé', with: term
     click_on 'Rechercher'
   end
 
@@ -26,7 +26,7 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     create(:calling_ip, authorization_request: habilitation, calls_count: 39)
 
     visit admin_security_reviews_path
-    click_on 'IP étrangère (1)'
+    click_on "Appels depuis l'étranger (1)"
     expect(page).to have_no_css(card(other))
 
     within(card(habilitation)) do
@@ -42,7 +42,7 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     fill_in 'Motif', with: 'Serveurs du client en Allemagne'
     expect { within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' } }.to change(AdminActivity, :count).by(1)
 
-    expect(page).to have_css('button[aria-pressed="true"]', text: 'IP étrangère (0)')
+    expect(page).to have_css('button[aria-pressed="true"]', text: "Appels depuis l'étranger (0)")
     expect(AdminActivity.last).to have_attributes(
       name: 'authorization_request_security_point_ignored', admin:, entity: habilitation,
       after_attributes: include('point' => 'foreign_calls', 'reason' => 'Serveurs du client en Allemagne', 'known_facts' => ['DE'])
@@ -51,7 +51,7 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     click_on 'Tous (2)'
     within(card(habilitation)) do
       expect(page).to have_no_text("Appels depuis l'étranger")
-      expect(page).to have_text("Appels acceptés depuis n'importe quelle IP")
+      expect(page).to have_text("Pas de liste d'IP : appels acceptés de partout")
     end
   end
 
@@ -135,6 +135,38 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     expect(page).to have_css('.security-review-card', count: 1)
     expect(page).to have_field('search', with: 'Gestion')
     expect(page).to have_css('button[aria-pressed="true"]', text: "Pas de liste d'IP")
+  end
+
+  it 'sorts by number of calls within a problem and a search, from page to page' do
+    create_list(:authorization_request, Kaminari.config.default_per_page - 1, :validated, intitule: 'Gestion des stages')
+    create(:calling_ip, authorization_request: other, calls_count: 500)
+    create(:calling_ip, authorization_request: habilitation, calls_count: 9000)
+    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
+    habilitation.update!(intitule: 'Gestion des aides')
+    quiet = create(:authorization_request, :validated, intitule: 'Gestion des visas')
+    create(:calling_ip, authorization_request: quiet, country_code: 'DE', calls_count: 2)
+
+    search('Gestion')
+    expect(first('.security-review-card')).to have_text('9 001 appels', normalize_ws: true)
+    click_on "Pas de liste d'IP (#{Kaminari.config.default_per_page + 2})"
+    expect(all('.security-review-card h3').map(&:text).first(3)).to eq(['Gestion des aides', 'Gestion des visas', 'Gestion des bourses'])
+
+    click_on "Trier par nombre d'appels"
+    expect(all('.security-review-card h3').map(&:text).first(3)).to eq(['Gestion des aides', 'Gestion des bourses', 'Gestion des visas'])
+
+    within('.fr-pagination') { click_on '2' }
+    expect(page).to have_css('.security-review-card', count: 2)
+    expect(page).to have_css('a[aria-current="true"]', text: "Trier par nombre d'appels")
+    expect(page).to have_field('search', with: 'Gestion')
+  end
+
+  it 'shows the last page when the asked one no longer exists, and says where to look when nothing matches' do
+    visit admin_security_reviews_path(page: 2)
+    expect(page).to have_css('.security-review-card', count: 2)
+
+    search('introuvable')
+    expect(page).to have_text('0 habilitation à traiter')
+    expect(page).to have_link('Chercher dans toutes les habilitations', href: admin_authorization_requests_path(search: 'introuvable'))
   end
 
   it 'lists the ongoing suspensions, even of a revoked habilitation, with their reason' do
