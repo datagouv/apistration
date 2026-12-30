@@ -17,9 +17,9 @@ class Admin::IgnoredSecurityPointsController < AdminController
     result = Admin::AuthorizationRequests::RestoreSecurityPoint.call(
       ignored_security_point: IgnoredSecurityPoint.where(authorization_request: @authorization_request).find(params.expect(:id)), admin: true_user, namespace:
     )
-    flash_result(result, 'Point remis dans la liste')
+    flash_result(result, "Ce point n'est plus ignoré")
 
-    redirect_to admin_security_reviews_path(onglet: 'ignores')
+    redirect_to admin_security_reviews_path(onglet: 'ignores', **filters)
   end
 
   private

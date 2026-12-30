@@ -17,7 +17,7 @@
             <td><%= ignored_point.admin.email %></td>
             <td><%= l(ignored_point.expires_at.to_date) %></td>
             <td>
-              <%= button_to admin_authorization_request_ignored_security_point_path(ignored_point.authorization_request, ignored_point), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
+              <%= button_to admin_authorization_request_ignored_security_point_path(ignored_point.authorization_request, ignored_point, **security_review_filters), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
                 <%= editor_profile_action_label('Remettre dans la liste', "#{problem}, #{title}") %>
               <% end %>
             </td>

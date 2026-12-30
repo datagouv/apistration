@@ -60,7 +60,7 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     create(:ignored_security_point, authorization_request: other, known_facts: [])
     create(:ignored_security_point, authorization_request: create(:authorization_request, :validated, api: 'particulier'))
 
-    visit admin_security_reviews_path(onglet: 'ignores')
+    visit admin_security_reviews_path(onglet: 'ignores', tri: 'appels')
     within('#security-review-ignores-panel') do
       expect(page).to have_css('tbody tr', count: 1)
       expect(page).to have_text('Portail des aides')
@@ -69,8 +69,9 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
       click_on 'Remettre dans la liste'
     end
 
-    expect(page).to have_text('Point remis dans la liste')
+    expect(page).to have_text("Ce point n'est plus ignoré")
     expect(page).to have_css(card(habilitation))
+    expect(page).to have_css('a[aria-current="true"]', text: "Trier par nombre d'appels")
     expect(IgnoredSecurityPoint.exists?(ignored.id)).to be(false)
     expect(AdminActivity.last).to have_attributes(
       name: 'authorization_request_security_point_restored', admin:, entity: habilitation,
@@ -145,6 +146,10 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     habilitation.update!(intitule: 'Gestion des aides')
     quiet = create(:authorization_request, :validated, intitule: 'Gestion des visas')
     create(:calling_ip, authorization_request: quiet, country_code: 'DE', calls_count: 2)
+
+    wide = create(:authorization_request, :validated, intitule: 'Gestion des prêts')
+    create(:authorization_request_security_settings, authorization_request: wide, allowed_ips: ['203.0.112.0/20'])
+    create(:calling_ip, authorization_request: wide, calls_count: 8000)
 
     search('Gestion')
     expect(first('.security-review-card')).to have_text('9 001 appels', normalize_ws: true)
