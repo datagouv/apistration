@@ -73,6 +73,7 @@ RSpec.configure do |config|
   config.before do
     Rails.cache.clear
     INSEE::Authenticate.clear_guards!
+    DGFIP::DictionariesBackoff.clear!
     INPI::RNE::Authenticate.lift_all_rejections!
   end
 

@@ -49,4 +49,18 @@ RSpec.describe DGFIP::Dictionaries, type: :retriever_organizer do
       expect(subject.bundled_data.data.dictionnaire.pluck('numero_imprime')).to match_array(local_numeros_imprimes | dictionnaire.pluck('numero_imprime'))
     end
   end
+
+  it 'reuses the token already obtained by the other DGFIP endpoints' do
+    authentication_endpoint = stub_request(:post, "#{Siade.credentials[:dgfip_apim_base_url]}/token")
+      .to_return(status: 200, body: { access_token: 'bearer_token', expires_in: 3600 }.to_json)
+    dictionary_endpoint = stub_request(:get, %r{#{Siade.credentials[:dgfip_apim_base_url]}/adelie/v1/dictionnaire})
+      .with(headers: { 'Authorization' => 'Bearer bearer_token' })
+      .to_return(status: 200, body: read_payload_file('dgfip/dictionary.json'))
+
+    DGFIP::ADELIE::Authenticate.call(provider_name: 'DGFIP - Adélie')
+
+    expect(subject).to be_a_success
+    expect(authentication_endpoint).to have_been_requested.once
+    expect(dictionary_endpoint).to have_been_requested.once
+  end
 end
