@@ -101,6 +101,28 @@ RSpec.describe User::ProconnectSignIn, type: :organizer do
     end
   end
 
+  %w[eidas2 eidas3].each do |stronger_acr|
+    context "when ProConnect returns the stronger #{stronger_acr}" do
+      let(:acr) { stronger_acr }
+
+      it { is_expected.to be_a_success }
+    end
+  end
+
+  context 'when ProConnect performed MFA on a self-declared identity' do
+    let(:acr) { 'eidas0-mfa' }
+
+    it { is_expected.to be_a_failure }
+
+    it 'emits a denied login attempt with the acr and the MFA performed' do
+      expect { sign_in }.to emit_security_event('auth.login.attempted').with(
+        actor: { email: user.email, role: 'anonymous' },
+        target: { type: 'user', id: nil },
+        details: { method: 'proconnect', idp: 'idp-uuid', mfa: true, acr:, reason: 'mfa_missing', outcome: 'denied' }
+      )
+    end
+  end
+
   context 'when ProConnect did not perform MFA' do
     let(:acr) { 'eidas1' }
 

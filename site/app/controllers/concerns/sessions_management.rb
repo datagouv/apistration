@@ -22,7 +22,11 @@ module SessionsManagement
   end
 
   def failure
-    error_message(title: t(".#{failure_message}", default: t('.unknown')))
+    if failure_message == 'proconnect_refused'
+      proconnect_level_error_message
+    else
+      error_message(title: t(".#{failure_message}", default: t('.unknown')))
+    end
 
     redirect_to login_path
   end
@@ -70,11 +74,18 @@ module SessionsManagement
     when 'invalid_provider', 'missing_omniauth_data', 'invalid_identity'
       redirect_to login_path
     when 'mfa_missing'
-      error_message(title: t('concerns.sessions_management.mfa_required'))
+      proconnect_level_error_message
       redirect_to login_path
     else
       reject_proconnect_login(sign_in)
     end
+  end
+
+  def proconnect_level_error_message
+    error_message(
+      title: t('concerns.sessions_management.proconnect_level_required.title'),
+      description: t('concerns.sessions_management.proconnect_level_required.description', support_email: t("#{namespace}.support_email"))
+    )
   end
 
   def reject_proconnect_login(sign_in)

@@ -128,10 +128,10 @@ RSpec.describe APIEntreprise::SessionsController do
         expect(session[:current_user_id]).to be_nil
       end
 
-      it 'tells the user that MFA is required' do
+      it 'tells the user what ProConnect must confirm' do
         get :create_from_oauth, params: { provider: valid_provider }
 
-        expect(flash[:error]['title']).to include('double authentification')
+        expect(flash[:error]['description']).to include('double authentification', 'FranceConnect', 'support@entreprise.api.gouv.fr')
       end
 
       it 'emits a denied login attempt' do
@@ -144,11 +144,11 @@ RSpec.describe APIEntreprise::SessionsController do
         )
       end
 
-      it 'tracks the missing MFA' do
+      it 'tracks the insufficient acr' do
         get :create_from_oauth, params: { provider: valid_provider }
 
         expect(MonitoringService.instance).to have_received(:track).with(
-          'OAuth security: Missing MFA',
+          'OAuth security: Insufficient ACR',
           level: 'error',
           context: {
             provider: valid_provider,

@@ -42,13 +42,44 @@ end
 
 module OmniAuth
   module Strategies
+    module ProconnectAuthorizationErrors
+      REFUSAL_ERRORS = %w[access_denied invalid_request].freeze
+
+      def callback_phase
+        return super unless request.params['error']
+
+        verify_state!(request.params['state'])
+        track_authorization_error
+        fail!(authorization_failure, authorization_error)
+      end
+
+      private
+
+      def authorization_failure
+        REFUSAL_ERRORS.include?(request.params['error']) ? 'proconnect_refused' : 'proconnect_error'
+      end
+
+      def authorization_error
+        Proconnect::Error.new(authorization_error_details)
+      end
+
+      def authorization_error_details
+        request.params.values_at('error', 'error_description').inspect.truncate(300)
+      end
+
+      def track_authorization_error
+        MonitoringService.instance.track(
+          'OAuth security: ProConnect returned an error',
+          level: 'warning',
+          context: { provider: name, error: authorization_error_details }
+        )
+      end
+    end
+
     class Proconnect
-      MFA_ACR_VALUES = [
-        'eidas0-mfa',
-        'eidas1-mfa',
-        'eidas2',
-        'eidas3'
-      ].freeze
+      prepend ProconnectAuthorizationErrors
+
+      REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do
         {
@@ -68,7 +99,7 @@ module OmniAuth
             scope: options[:scope],
             state: store_new_state!,
             nonce: store_new_nonce!,
-            claims: mfa_claims.to_json
+            claims: required_acr_claims.to_json
           )
         end
       end
@@ -77,10 +108,10 @@ module OmniAuth
         JSON::JWT.decode(session['omniauth.pc.id_token'], :skip_verification)
       end
 
-      def mfa_claims
+      def required_acr_claims
         {
           id_token: {
-            acr: { essential: true, values: MFA_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES }
           }
         }
       end
