@@ -21,6 +21,10 @@ class ProviderResponseDebuggingService
   def ip_restricted_back_office_token?
     user.present? &&
       user.back_office? &&
-      user.ip_restricted?
+      restricted_by_own_ips?
+  end
+
+  def restricted_by_own_ips?
+    user.allowed_ips.present? || user.token_allowed_ips.present?
   end
 end
