@@ -80,6 +80,13 @@ RSpec.describe SecurityReview do
       expect(points).to be_empty
     end
 
+    it 'is not settled while another delegated editor can call without an IP list' do
+      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['198.51.100.20']))
+      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor_token, allowed_ips: ['203.0.113.10']).editor)
+
+      expect(points).to eq(%w[foreign_calls])
+    end
+
     it 'is settled by accepting calls from abroad, which leaves the missing list' do
       allow_ips(allow_foreign_ips: true)
 

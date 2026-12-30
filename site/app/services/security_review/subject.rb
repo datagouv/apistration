@@ -15,12 +15,18 @@ SecurityReview::Subject = Data.define(:authorization_request, :tokens, :delegate
     some_calls.sum(&:calls_count).fdiv(calls_count)
   end
 
-  def filtered_by_admin_list?
-    [authorization_request.allowed_ip_ranges, *delegated_editors.map(&:allowed_ips)].any?(&:present?)
+  def country_control_replaced?
+    return true if authorization_request.allowed_ip_ranges.any?
+
+    (tokens.empty? || own_tokens_filtered_by_admin?) && editors_with_token.all? { |editor| editor.allowed_ips.any? }
+  end
+
+  def own_tokens_filtered_by_admin?
+    authorization_request.allowed_ip_ranges.any? || delegated_editors.any? { |editor| editor.allowed_ips.any? }
   end
 
   def unlisted_tokens
-    return [] if filtered_by_admin_list?
+    return [] if own_tokens_filtered_by_admin?
 
     tokens.select { |token| token.allowed_ips.empty? }
   end

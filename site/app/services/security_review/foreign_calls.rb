@@ -1,6 +1,6 @@
 class SecurityReview::ForeignCalls < SecurityReview::Point
   def raised?
-    foreign_calls.any? && !subject.filtered_by_admin_list? && !authorization_request.security_settings&.allow_foreign_ips
+    foreign_calls.any? && !subject.country_control_replaced? && !authorization_request.security_settings&.allow_foreign_ips
   end
 
   def facts
