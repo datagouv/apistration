@@ -54,6 +54,46 @@ Bien ajouter le provider dans les fichiers suivants:
 - Ajouter les scopes dans le fichier `commons/data/authorizations.yml` (à la racine du dépôt).
 - Ajouter le(s) throttles adéquat dans le fichier `config/throttles.yml`.
 
+## Schéma des réponses du fournisseur
+
+Un fournisseur qui renomme un champ sans prévenir ne provoque aucune
+erreur : la donnée sort à `null` chez le client, ou `BuildResource`
+plante. Pour être alerté, décrire la réponse JSON attendue dans
+`config/provider_response_schemas/<fournisseur>/<ressource>.json`
+(JSON Schema) et la déclarer dans le `ValidateResponse` :
+
+```ruby
+class INSEE::Etablissement::ValidateResponse < INSEE::UniteLegale::ValidateResponse
+  expects_response_schema 'insee/etablissement'
+```
+
+La déclaration est héritée par les sous-classes. Chaque réponse validée
+est contrôlée avant `BuildResource` ; un écart envoie un warning dans
+Sentry et dans les logs, sans changer la réponse au client.
+
+Écrire le schéma à la main, à chaque niveau d'objet dont on lit des
+champs :
+
+- champ lu : son type, et `required` s'il est présent dans toutes les
+  réponses (même à `null`) ;
+- valeur dont dépend notre réponse (statut de diffusion, code comparé) :
+  `enum` ou `pattern` ;
+- champ connu mais non lu : `true`, quel que soit son contenu ;
+- `additionalProperties: false`, pour repérer les champs ajoutés.
+
+Le warning donne le nom du schéma, la règle violée (`required`, `type`,
+`unknown_field`, `pattern`…) et le chemin du champ, jamais sa valeur. Un
+nom de champ qui n'est ni en camelCase ni en snake_case devient `?` : ce
+peut être une donnée (nom, date) utilisée comme clé. Le warning
+part au plus une fois par jour et par écart, 10 écarts au plus par
+réponse, avec une issue Sentry par écart. Un warning légitime se traite
+en corrigeant le code ou le schéma : un nouveau champ sans intérêt se
+déclare à `true`.
+
+Ajouter les réponses valides du fournisseur à
+`spec/services/provider_response_schema_spec.rb`, qui vérifie que le schéma
+est valide et les accepte.
+
 ## Sortie en production : ping et test case
 
 Un endpoint ne sort pas du mode prochainement sans son ping : sans lui,

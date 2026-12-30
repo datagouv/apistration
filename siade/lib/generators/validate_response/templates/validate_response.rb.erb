@@ -3,6 +3,9 @@ class <%= name %>::ValidateResponse < ValidateResponse
   # declares_no_specific_errors!
   # raises SomeProviderError, kind: :some_kind
 
+  # Report the responses that drift from config/provider_response_schemas/<provider>/<resource>.json:
+  # expects_response_schema '<provider>/<resource>'
+
   def call
     #resource_not_found! if not_found?
 
