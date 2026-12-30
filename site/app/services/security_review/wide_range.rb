@@ -29,7 +29,7 @@ class SecurityReview::WideRange < SecurityReview::Point
   def applied_entries
     own_entries = authorization_request.allowed_ip_ranges.map { |entry| [entry, nil] }
 
-    own_entries.presence || subject.delegated_editors.flat_map { |editor| editor.allowed_ips.map { |entry| [entry, editor] } }
+    own_entries.presence || subject.editors_applied.flat_map { |editor| editor.allowed_ips.map { |entry| [entry, editor] } }
   end
 
   def size_of(address)

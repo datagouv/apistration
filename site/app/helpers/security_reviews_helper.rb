@@ -28,7 +28,7 @@ module SecurityReviewsHelper
   POINT_REOPENINGS = {
     'foreign_calls' => ", ou dès qu'un appel viendra d'un autre pays",
     'wide_range' => ", ou dès qu'une autre plage trop large sera saisie",
-    'silent_token' => ', ou dès que la validité du jeton changera',
+    'silent_token' => ', ou dès que le jeton sera prolongé',
     'unlinked_editor' => ", ou dès qu'un autre éditeur sera probable",
     'no_ip_list' => ", ou dès qu'un autre jeton ou éditeur pourra appeler sans liste"
   }.freeze
@@ -41,7 +41,7 @@ module SecurityReviewsHelper
     label, target = POINT_ACTIONS.fetch(point.key)
     editor = point.editor if point.key == 'wide_range'
 
-    link_to editor ? admin_editor_path(editor) : admin_authorization_request_path(authorization_request, target), class: 'fr-btn fr-btn--sm fr-btn--secondary' do
+    link_to editor ? admin_editor_path(editor, onglet: 'security') : admin_authorization_request_path(authorization_request, target), class: 'fr-btn fr-btn--sm fr-btn--secondary' do
       editor_profile_action_label(label, security_review_title(authorization_request))
     end
   end

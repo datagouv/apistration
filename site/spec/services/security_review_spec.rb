@@ -133,6 +133,15 @@ RSpec.describe SecurityReview do
       expect(points).to be_empty
     end
 
+    it 'is not raised for the range of an editor that cannot call' do
+      token.update!(blacklisted_at: 1.day.ago)
+      wide = build(:editor, allowed_ips: ['203.0.112.0/20']).tap { |editor| editor.save!(validate: false) }
+      calling = create(:editor_token).editor.tap { |editor| editor.update!(allowed_ips: ['203.0.113.10']) }
+      [wide, calling].each { |editor| create(:editor_delegation, authorization_request: habilitation, editor:) }
+
+      expect(points).to be_empty
+    end
+
     it 'is raised for an IPv6 range that holds every IPv4 address' do
       settings = allow_ips('203.0.113.10')
       settings.allowed_ips = ['::/48']
@@ -251,6 +260,19 @@ RSpec.describe SecurityReview do
 
       editor.update!(allowed_ips: ['192.0.2.10'])
       expect(points).to be_empty
+    end
+
+    it 'comes back once ignored when another token of the same editor loses its list' do
+      token.update!(blacklisted_at: 1.day.ago)
+      open_token = create(:editor_token)
+      listed_token = create(:editor_token, editor: open_token.editor, allowed_ips: ['203.0.113.10'])
+      create(:editor_delegation, authorization_request: habilitation, editor: open_token.editor)
+      ignore('no_ip_list', known_facts: [open_token.id])
+      expect(points).to be_empty
+
+      open_token.update!(allowed_ips: ['203.0.113.10'])
+      listed_token.update!(allowed_ips: [])
+      expect(points).to eq(%w[no_ip_list])
     end
 
     it 'comes back once ignored when another editor can call without a list' do

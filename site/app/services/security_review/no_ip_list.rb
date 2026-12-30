@@ -4,7 +4,7 @@ class SecurityReview::NoIpList < SecurityReview::Point
   end
 
   def facts
-    [*subject.unlisted_tokens, *editors].map(&:id).sort
+    [*subject.unlisted_tokens, *subject.unlisted_editor_tokens].map(&:id).sort
   end
 
   def unlisted_tokens_count

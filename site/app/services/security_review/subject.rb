@@ -31,10 +31,16 @@ SecurityReview::Subject = Data.define(:authorization_request, :tokens, :delegate
     tokens.select { |token| token.allowed_ips.empty? }
   end
 
+  def unlisted_editor_tokens
+    editors_with_token.select { |editor| editor.allowed_ips.empty? }.flat_map(&:tokens).select { |token| token.active? && token.allowed_ips.empty? }
+  end
+
   def unlisted_editors
-    editors_with_token.select do |editor|
-      editor.allowed_ips.empty? && editor.tokens.select(&:active?).any? { |token| token.allowed_ips.empty? }
-    end
+    editors_with_token.select { |editor| unlisted_editor_tokens.map(&:editor_id).include?(editor.id) }
+  end
+
+  def editors_applied
+    tokens.any? ? delegated_editors : editors_with_token
   end
 
   def ignored_point(key)
