@@ -1,4 +1,11 @@
 module AuthorizationRequestHelper
+  RAW_STATUS_BADGE_MODIFIERS = {
+    'validated' => 'success',
+    'refused' => 'error',
+    'changes_requested' => 'warning',
+    'revoked' => 'purple-glycine'
+  }.freeze
+
   def simple_view_offers_action?(active_tokens)
     FeatureFlags.token_reveal? || active_tokens.any? { |token| token.card_status == 'expiring_soon' }
   end
@@ -16,7 +23,7 @@ module AuthorizationRequestHelper
   end
 
   def authorization_request_raw_status_badge(authorization_request)
-    badges = [tag.p(authorization_request.status.presence || 'sans statut', class: 'fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v')]
+    badges = [tag.p(authorization_request.status.presence || 'sans statut', class: ['fr-badge fr-badge--sm fr-badge--no-icon fr-mb-1v', raw_status_badge_color_class(authorization_request)])]
     badges << tag.p('suspendue', class: 'fr-badge fr-badge--sm fr-badge--warning fr-mb-1v') if authorization_request.suspended?
 
     safe_join(badges, ' ')
@@ -35,6 +42,12 @@ module AuthorizationRequestHelper
   end
 
   private
+
+  def raw_status_badge_color_class(authorization_request)
+    modifier = RAW_STATUS_BADGE_MODIFIERS[authorization_request.status]
+
+    "fr-badge--#{modifier}" if modifier
+  end
 
   def authorization_request_status_color(authorization_request)
     I18n.t("shared.authorization_requests.status.color.#{authorization_request.displayed_status}")
