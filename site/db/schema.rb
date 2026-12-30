@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -133,6 +133,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
     t.uuid "user_id", null: false
     t.index ["unsubscribe_token"], name: "index_changelog_subscriptions_on_unsubscribe_token", unique: true
     t.index ["user_id", "scope"], name: "index_changelog_subscriptions_on_user_id_and_scope_active", unique: true, where: "(disabled_at IS NULL)"
+  end
+
+  create_table "daily_cap_exceptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "authorization_request_id", null: false
+    t.string "scope", null: false
+    t.integer "daily_limit", null: false
+    t.date "starts_on", null: false
+    t.date "ends_on", null: false
+    t.string "reason", null: false
+    t.text "comment"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorization_request_id"], name: "index_daily_cap_exceptions_on_authorization_request_id"
   end
 
   create_table "editor_contacts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -529,6 +542,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
   add_foreign_key "admin_activities", "users", column: "admin_id"
   add_foreign_key "authorization_request_security_settings", "authorization_requests"
   add_foreign_key "changelog_subscriptions", "users", validate: false
+  add_foreign_key "daily_cap_exceptions", "authorization_requests"
   add_foreign_key "editor_contacts", "editors"
   add_foreign_key "editor_delegation_campaigns", "editors"
   add_foreign_key "editor_delegation_requests", "authorization_requests"

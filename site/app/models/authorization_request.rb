@@ -29,6 +29,8 @@ class AuthorizationRequest < ApplicationRecord
     foreign_key: 'authorization_request_model_id',
     dependent: nil
 
+  has_many :daily_cap_exceptions, dependent: :destroy
+
   has_one :security_settings,
     class_name: 'AuthorizationRequestSecuritySettings',
     dependent: :destroy

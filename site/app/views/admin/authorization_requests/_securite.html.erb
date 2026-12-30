@@ -38,3 +38,5 @@
 
   <%= f.submit 'Enregistrer', class: 'fr-btn' %>
 <% end %>
+
+<%= render('admin/authorization_requests/daily_cap_exceptions', authorization_request:, daily_cap_exception: @daily_cap_exception || DailyCapException.new(starts_on: Date.current)) %>

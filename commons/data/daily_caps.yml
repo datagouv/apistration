@@ -1,4 +1,14 @@
 shared:
+  exception_reasons:
+    campagne_nationale: "Campagne nationale"
+    campagne_locale: "Campagne locale"
+    service_fort_volume: "Service à fort volume (parcours usager national ou territorial)"
+    synchronisation_registre: "Synchronisation d'un registre"
+    enrichissement_base: "Enrichissement d'une base"
+    lot_ponctuel: "Lot ponctuel"
+    migration_donnees: "Migration de données"
+    migration_editeur: "Éditeur en attente de migration"
+    autre: "Autre (commentaire obligatoire)"
   totals:
     api_entreprise: 5000
     api_particulier: 5000
