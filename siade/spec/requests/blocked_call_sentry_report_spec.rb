@@ -1,6 +1,6 @@
 require 'sentry/test_helper'
 
-RSpec.describe 'Report to Sentry of the calls blocked because of their IP', api: :entreprise do
+RSpec.describe 'Report to Sentry of the calls blocked for their IP or a suspended habilitation', api: :entreprise do
   include ActiveSupport::Testing::TimeHelpers
   include GeoipDatabaseHelper
   include Sentry::TestHelper
@@ -150,13 +150,75 @@ RSpec.describe 'Report to Sentry of the calls blocked because of their IP', api:
     expect(sent_reports).to be_empty
   end
 
-  it 'does not report blacklisted tokens nor suspended habilitations' do
-    blacklisted = create_token(authorization_request, blacklisted_at: 1.day.ago)
+  it 'does not report blacklisted tokens, whether or not their habilitation is suspended' do
     suspended = AuthorizationRequest.create!(siret: '41816609600069', scopes: Scope.all, suspended_at: 1.day.ago)
 
-    expect(call_api(from: :france, with: bearer_of(blacklisted))).to have_http_status(:unauthorized)
-    expect(call_api(from: :france, with: bearer_of(create_token(suspended)))).to have_http_status(:forbidden)
+    [authorization_request, suspended].each do |habilitation|
+      blacklisted = create_token(habilitation, blacklisted_at: 1.day.ago)
+
+      expect(call_api(from: :france, with: bearer_of(blacklisted))).to have_http_status(:unauthorized)
+    end
     expect(sent_reports).to be_empty
+  end
+
+  describe 'a suspended habilitation' do
+    before { authorization_request.update!(suspended_at: 1.day.ago) }
+
+    it 'is reported as such when it calls, with what identifies the client' do
+      expect(call_api(from: :france)).to have_http_status(:forbidden)
+
+      report = sent_reports.sole
+      expect(report).to have_attributes(level: 'warning', message: 'Call blocked, habilitation suspended: DataPass 4242')
+      expect(blocked_call(report)).to include(
+        reason: 'authorization_request_suspended',
+        datapass_id: '4242',
+        ip: GeoipDatabaseHelper::IPS.fetch(:france),
+        ip_country: 'FR',
+        endpoint: 'api_entreprise/v3_and_more/opqibi/certifications_ingenierie#show',
+        request_id: be_present
+      )
+    end
+
+    it 'is reported as suspended rather than for its IP when both would block it' do
+      allow_only_ips(['192.168.1.0/24'])
+
+      call_api(from: :germany)
+
+      expect(blocked_call(sent_reports.sole)[:reason]).to eq('authorization_request_suspended')
+    end
+
+    it 'has an issue of its own, apart from its IP issues and from the other suspended habilitations' do
+      other_suspended = AuthorizationRequest.create!(siret: '41816609600069', scopes: Scope.all, external_id: '4343', suspended_at: 1.day.ago)
+      call_api(from: :france)
+      call_api(from: :france, with: bearer_of(create_token(other_suspended)))
+      authorization_request.update!(suspended_at: nil)
+      travel 11.seconds
+      call_api(from: :germany)
+
+      expect(sent_reports.map { |report| blocked_call(report)[:reason] }).to eq(%w[authorization_request_suspended authorization_request_suspended country_not_allowed])
+      expect(sent_reports.map(&:fingerprint).uniq.size).to eq(3)
+    end
+
+    it 'is reported once per hour and per IP when it calls in a loop' do
+      3.times { call_api(from: :france) }
+      expect(sent_reports.size).to eq(1)
+
+      call_api(from: :germany)
+      expect(sent_reports.size).to eq(2)
+      expect(sent_reports.map(&:fingerprint).uniq.size).to eq(1)
+    end
+
+    it 'is named with its DataPass number when a delegated editor calls for it' do
+      editor = Editor.create!(name: 'Éditeur', siret: '12345678901234')
+      editor_token = EditorToken.create!(editor:, iat: 1.day.ago.to_i, exp: 1.year.from_now.to_i)
+      EditorDelegation.create!(editor:, authorization_request:)
+
+      expect(call_api(from: :france, with: TokenFactory.new([]).editor_valid(uid: editor_token.id))).to have_http_status(:forbidden)
+
+      report = sent_reports.sole
+      expect(report.message).to eq('Call blocked, habilitation suspended: DataPass 4242')
+      expect(blocked_call(report)).to include(datapass_id: '4242', editor_name: 'Éditeur', editor_siret: '12345678901234')
+    end
   end
 
   it 'does not report calls over their quota' do
