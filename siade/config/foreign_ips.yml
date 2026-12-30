@@ -3,4 +3,4 @@ shared:
   mode: 'off'
 
 production:
-  mode: 'observe'
+  mode: 'enforce'

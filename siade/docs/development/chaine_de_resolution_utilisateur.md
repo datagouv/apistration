@@ -107,7 +107,9 @@ Les IP fixées sur un jeton, d'habilitation (`token_allowed_ips`) ou éditeur (`
 
 Pings et liens de téléchargement (`/proxy/...`) s'appellent sans jeton, donc sans contrôle. Appelés avec un jeton, ils sont contrôlés, comme pour les IP autorisées.
 
-`mode` vaut `off`, `observe` (rien n'est refusé) ou `enforce`. Hors `off`, chaque ligne de log d'un appel avec jeton porte `ip_country_refused`, qui dit si l'appel est, ou serait, refusé, et `ip_country`, absent quand le pays est inconnu.
+`mode` vaut `off`, `observe` (rien n'est refusé) ou `enforce`. La production est en `enforce`, les autres environnements en `off`. Pour arrêter les refus, repasser la production à `observe` et déployer : les logs disent alors ce qui serait refusé.
+
+Hors `off`, chaque ligne de log d'un appel dont le pays a été contrôlé et qui atteint un contrôleur porte `ip_country_refused`, qui dit en `observe` si l'appel serait refusé, et `ip_country`, absent quand le pays est inconnu. Un appel refusé en `enforce` s'arrête avant : il n'écrit que l'event `api.request.blocked`, avec `reason` à `country_not_allowed` et `ip_country`.
 
 La base GeoLite2 est déposée chaque jour par le site dans son bucket (`GeoipDatabaseSyncJob`). Chaque processus la garde en mémoire (8 Mo) et vérifie toutes les heures, dans un fil à part, si elle a changé : jusqu'à la fin de son premier chargement, il ne connaît aucun pays. Une copie locale (`tmp/geoip/`) sert au redémarrage si le bucket ne répond pas. Une base absente ou de plus de 30 jours remonte dans Sentry. L'accès au bucket est décrit dans [les credentials](utilisation_et_edition_credentials.md#base-de-géolocalisation-des-ip).
 
