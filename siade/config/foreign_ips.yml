@@ -4,6 +4,3 @@ shared:
 
 production:
   mode: 'observe'
-
-sandbox:
-  mode: 'observe'
