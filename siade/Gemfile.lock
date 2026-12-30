@@ -317,6 +317,8 @@ GEM
     ox (2.14.30)
       bigdecimal (>= 3.0)
     parallel (2.3.0)
+    parallel_tests (5.9.0)
+      parallel
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
@@ -587,6 +589,7 @@ DEPENDENCIES
   oauth2 (~> 2.1)
   openapi3_parser (~> 0.10.1)
   ox
+  parallel_tests (~> 5.9)
   pdf-reader
   pg
   pry
