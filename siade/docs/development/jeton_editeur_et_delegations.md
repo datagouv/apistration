@@ -19,7 +19,7 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 
 1. Le middleware décode le JWT et détecte un jeton éditeur (`editor` claim).
 2. Si `recipient` est présent, `EditorDelegationResolver` cherche les délégations actives de l'éditeur dont l'`authorization_request.siret` correspond. À défaut, il cherche celles dont l'habilitation accepte les recipients du même SIREN (voir [Recipient du même SIREN](#recipient-du-même-siren)).
-3. Le user est enrichi avec les scopes, `allowed_ips` et `rate_limit_per_minute` de l'habilitation résolue. Les `allowed_ips` du jeton éditeur (`editor_token_allowed_ips`) et la plage déclarée de l'éditeur (`editor_allowed_ips`) sont conservées à côté : une requête doit satisfaire chacune des trois listes non vides, sinon 403 (code 00107), délégation résolue ou non.
+3. Le user est enrichi avec les scopes, `allowed_ips` et `rate_limit_per_minute` de l'habilitation résolue. Les `allowed_ips` du jeton éditeur (`editor_token_allowed_ips`) et la plage déclarée de l'éditeur (`editor_allowed_ips`) sont conservées à côté : une requête doit satisfaire chacune des trois listes non vides, sinon 403 (code 00107), délégation résolue ou non. La plage de l'éditeur, fixée par un admin, dispense aussi ses appels du [contrôle du pays](chaine_de_resolution_utilisateur.md#pays-de-lip-appelante) ; les IP du jeton éditeur, choisies par l'éditeur, non.
 4. Le controller (`HandleEditorDelegation`) valide que la délégation existe et gère les erreurs.
 
 ### Réponses possibles
@@ -32,7 +32,7 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 | N délégations sans `delegation_id` | 422 (ambiguïté) |
 | `delegation_id` ne matche pas | 403 |
 | habilitation déléguée suspendue | 403 (code 00110) |
-| IP hors de France, sans autorisation de l'habilitation déléguée | 403 (code 00111) quand le contrôle est en `enforce` |
+| IP hors de France, sans autorisation de l'habilitation déléguée ni IP autorisées par un admin sur l'éditeur ou l'habilitation | 403 (code 00111) quand le contrôle est en `enforce` |
 
 ## Recipient du même SIREN
 

@@ -85,7 +85,7 @@ class JwtUser
   end
 
   def refuses_foreign_ips?
-    allow_foreign_ips == false && allowed_ips.blank?
+    allow_foreign_ips == false && admin_ip_allowlists.all?(&:blank?)
   end
 
   def has_custom_rate_limit?
@@ -186,6 +186,10 @@ class JwtUser
 
   def ip_allowlists
     [allowed_ips, token_allowed_ips, editor_token_allowed_ips, editor_allowed_ips]
+  end
+
+  def admin_ip_allowlists
+    [allowed_ips, editor_allowed_ips]
   end
 
   def uuid_regex
