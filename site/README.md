@@ -6,7 +6,8 @@
 
 ## Requirements
 
-- ruby 4.0.10
+- ruby 4.1.0
+- rust et libclang, pour compiler les gems sans binaire pour ce Ruby
 - redis-server >= 6
 - postgresql >= 15 (strong_migrations refuse de migrer en dessous)
 

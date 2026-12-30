@@ -301,7 +301,8 @@ payloads automatiquement, sans étape de rechargement séparée.
 
 #### Dépendances
 
-- ruby 4.0.10
+- ruby 4.1.0
+- rust >= 1.89 et libclang, pour compiler les gems sans binaire pour ce Ruby
 
 ```sh
 bundle install

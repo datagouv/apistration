@@ -1,7 +1,7 @@
 # ─── base ─────────────────────────────
 #
 # Image officielle Ruby, variante « slim » (Debian minimal) sur Debian 13
-FROM ruby:4.0.9-slim-trixie@sha256:d8cb2c0714bdaba0f318af897a01d2dbde3cfa8e62d47e99cea55feb13c0e90d AS base
+FROM ruby:4.1.0-slim-trixie@sha256:3f3a5326879d9881702b780805a42d9b2865ba103564f66a60c7eb8adcfeac6a AS base
 
 #   BUNDLE_DEPLOYMENT : mode strict, le Gemfile.lock doit être respecté à la lettre
 #   BUNDLE_PATH       : les gems vont dans un dossier à part, hors du code
@@ -19,10 +19,12 @@ FROM base AS build
 #   build-essential : compilateurs C/C++ (gcc, make…)
 #   git             : une gem (active_model_serializers) est tirée de GitHub
 #   libgpgme-dev    : fichiers de GPG nécessaires pour compiler la gem gpgme
+#   libpq-dev       : fichiers du client PostgreSQL nécessaires pour compiler la
+#                     gem pg quand elle n'est pas publiée déjà compilée pour ce Ruby
 #   libssl-dev      : fichiers d'OpenSSL nécessaires pour compiler la gem openssl
 #   pkg-config      : aide le compilateur à trouver ces bibliothèques
 RUN apt-get update \
- && apt-get install -y --no-install-recommends build-essential git libgpgme-dev libssl-dev pkg-config \
+ && apt-get install -y --no-install-recommends build-essential git libgpgme-dev libpq-dev libssl-dev pkg-config \
  && rm -rf /var/lib/apt/lists/*
 
 # On copie la liste des gems
@@ -65,9 +67,10 @@ FROM base AS runtime
 # Bibliothèques nécessaires à l'exécution, sans leurs fichiers de compilation :
 #   tzdata         : fuseaux horaires (config.time_zone = 'Europe/Paris')
 #   libgpgme11t64  : bibliothèque GPG utilisée par la gem gpgme
+#   libpq5         : client PostgreSQL utilisé par la gem pg
 #   gpg, gpg-agent : programmes GPG appelés pour chiffrer et signer
 RUN apt-get update \
- && apt-get install -y --no-install-recommends tzdata libgpgme11t64 gpg gpg-agent \
+ && apt-get install -y --no-install-recommends tzdata libgpgme11t64 libpq5 gpg gpg-agent \
  && rm -rf /var/lib/apt/lists/*
 
 # Utilisateur sans privilèges qui fera tourner l'application. L'identifiant
