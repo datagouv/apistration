@@ -1,0 +1,22 @@
+<%# locals: (versions:, usage:, result:, audience:, src: nil) -%>
+<% pending = result.nil? && !usage.failed? %>
+<%= turbo_frame_tag 'version-usage', target: '_top', src: (src if pending) do %>
+  <% unless pending || src %>
+    <%= turbo_stream.update('usage-status', result ? t('.done') : t('.failed')) %>
+  <% end %>
+  <% if result %>
+    <%= render 'admin/version_migrations/audience', versions: versions, result: result, audience: audience %>
+  <% elsif usage.failed? %>
+    <div class="fr-alert fr-alert--error" id="usage-failed">
+      <h2 class="fr-alert__title">Le calcul n'a pas abouti</h2>
+      <p>Une partie des 3 derniers mois n'a pas pu être lue : aucun chiffre n'est affiché, il serait incomplet.</p>
+    </div>
+    <%= button_to 'Relancer le calcul', admin_version_usage_path, params: { endpoint_uid: versions.uid }, class: 'fr-btn fr-mt-2w' %>
+  <% else %>
+    <div class="fr-alert fr-alert--info" id="usage-running">
+      <h2 class="fr-alert__title">Calcul en cours</h2>
+      <p>Lecture des appels des 3 derniers mois, jusqu'à quelques minutes sur les fiches les plus utilisées. Les usagers s'affichent ici à la fin.</p>
+    </div>
+    <div data-controller="frame-reload"></div>
+  <% end %>
+<% end %>

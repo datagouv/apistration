@@ -60,6 +60,8 @@ Rails.application.routes.draw do
     end
     resources :provider_incident_notifications, only: %i[index], path: 'incidents-fournisseurs'
     resources :audit_notifications, only: %i[index new create]
+    resources :version_migrations, only: %i[index], path: 'migrations-de-version'
+    resource :version_usage, only: %i[show create], path: 'consommation-par-version'
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'
     resource :facilitators, only: %i[show], path: 'facilitateurs'

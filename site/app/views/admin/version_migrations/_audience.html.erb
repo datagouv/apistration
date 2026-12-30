@@ -1,0 +1,56 @@
+<%# locals: (versions:, result:, audience:) -%>
+<h2>Usagers des anciennes versions de « <%= versions.title %> »</h2>
+
+<% if audience.groups.any? %>
+  <p id="audience-summary">
+    <strong><%= t('.habilitations', count: audience.consumptions.size) %></strong> ont encore appelé <%= versions.old.map { |version| versions.label(version) }.to_sentence %>, hors appels refusés : <strong><%= t('.people', count: audience.people_count) %></strong> à prévenir.
+  </p>
+<% end %>
+
+<p class="fr-text--sm" id="audience-period">
+  Du <%= l((result.computed_at - VersionMigration::Usage::WINDOW).to_date, format: :long) %> au <%= l(result.computed_at.to_date, format: :long) %>, calculé le <%= l(result.computed_at.to_date) %> à <%= l(result.computed_at, format: '%H:%M') %>.
+</p>
+
+<% if audience.set_aside_count.positive? %>
+  <p class="fr-text--sm" id="audience-set-aside"><%= t('.set_aside', count: audience.set_aside_count) %></p>
+<% end %>
+
+<% if audience.groups.any? %>
+  <div class="fr-table fr-table--bordered fr-table--stretch">
+    <table id="audience">
+      <caption>Usagers par éditeur</caption>
+      <%= table_head('Éditeur', 'Habilitations', 'Appels aux anciennes versions', "Contacts de l'éditeur", 'Contacts des habilitations') %>
+      <% audience.groups.each do |group| %>
+        <tbody data-controller="disclosure">
+          <tr>
+            <td>
+              <strong><%= group.name %></strong><br>
+              <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="group-<%= group.id %>" data-disclosure-target="button" data-action="disclosure#toggle">
+                Voir le détail<span class="fr-sr-only"> : <%= group.name %></span>
+              </button>
+            </td>
+            <td><%= number_with_delimiter(group.consumptions.size) %></td>
+            <td><%= number_with_delimiter(group.old_total) %></td>
+            <td>
+              <% if group.unreachable_editor? %>
+                <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
+              <% elsif group.editor %>
+                <%= t('.people', count: group.editor_people.size) %>
+              <% else %>
+                Sans objet
+              <% end %>
+            </td>
+            <td><%= t('.people', count: group.holder_people.size) %></td>
+          </tr>
+          <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
+            <td colspan="5" class="fr-p-2w">
+              <%= render('admin/version_migrations/group', group:, versions:) %>
+            </td>
+          </tr>
+        </tbody>
+      <% end %>
+    </table>
+  </div>
+<% else %>
+  <p>Aucune habilitation active n'a appelé une ancienne version sur cette période.</p>
+<% end %>

@@ -1,0 +1,35 @@
+class VersionMigration::Consumption
+  attr_reader :authorization_request
+
+  def initialize(authorization_request, calls, old_uids)
+    @authorization_request = authorization_request
+    @calls = calls
+    @old_uids = old_uids
+  end
+
+  def total(uid)
+    @calls[uid]&.total || 0
+  end
+
+  def old_total
+    old_calls.sum(&:total)
+  end
+
+  def last_old_call_on
+    old_calls.map(&:last_at).max.in_time_zone.to_date
+  end
+
+  def editor
+    authorization_request.editor_delegations.find { |delegation| delegation.revoked_at.nil? }&.editor
+  end
+
+  def organization_name
+    authorization_request.organization&.display_name || "SIRET #{authorization_request.siret}"
+  end
+
+  private
+
+  def old_calls
+    @calls.values_at(*@old_uids).compact
+  end
+end

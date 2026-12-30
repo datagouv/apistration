@@ -1,0 +1,19 @@
+fr:
+  admin:
+    version_usages:
+      frame:
+        done: Calcul terminé, les usagers sont affichés.
+        failed: Le calcul n'a pas abouti.
+    version_migrations:
+      audience:
+        habilitations:
+          zero: Aucune habilitation
+          one: 1 habilitation
+          other: "%{count} habilitations"
+        people:
+          zero: Aucune personne
+          one: 1 personne
+          other: "%{count} personnes"
+        set_aside:
+          one: 1 habilitation archivée, révoquée ou suspendue a aussi appelé une ancienne version, elle n'est pas listée.
+          other: "%{count} habilitations archivées, révoquées ou suspendues ont aussi appelé une ancienne version, elles ne sont pas listées."
