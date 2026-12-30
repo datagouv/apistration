@@ -4,6 +4,10 @@ class Admin::DailyCapExceptions::Destroy < ApplicationOrganizer
     context.admin_entity_key = :authorization_request
   end
 
+  around do |organizer|
+    ActiveRecord::Base.transaction { organizer.call }
+  end
+
   organize Admin::DailyCapExceptions::DestroyModel,
     Admin::TrackActivity
 end

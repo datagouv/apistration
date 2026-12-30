@@ -1,10 +1,11 @@
 class DailyCapException < ApplicationRecord
   MAX_DURATION = 1.year
+  MAX_DAILY_LIMIT = (2**31) - 1
   REASON_REQUIRING_COMMENT = 'autre'.freeze
 
   belongs_to :authorization_request
 
-  validates :daily_limit, numericality: { only_integer: true, greater_than: 0 }
+  validates :daily_limit, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: MAX_DAILY_LIMIT }
   validates :starts_on, :ends_on, presence: true
   validates :reason, inclusion: { in: ->(_) { DailyCapStore.reasons.keys } }
   validates :comment, presence: true, if: -> { reason == REASON_REQUIRING_COMMENT }
@@ -16,6 +17,8 @@ class DailyCapException < ApplicationRecord
   scope :not_ended, ->(day = Date.current) { where(ends_on: day..) }
 
   def cap_scope
+    return if authorization_request.blank?
+
     DailyCapStore.scope_for(authorization_request.api, scope)
   end
 
@@ -36,7 +39,7 @@ class DailyCapException < ApplicationRecord
   end
 
   def above_default_limit
-    errors.add(:daily_limit, :not_above_default, default: cap_scope.default_limit) if daily_limit <= cap_scope.default_limit
+    errors.add(:daily_limit, :not_above_default, default_limit: cap_scope.default_limit) if daily_limit <= cap_scope.default_limit
   end
 
   def no_overlap
@@ -46,6 +49,6 @@ class DailyCapException < ApplicationRecord
 
   def dated_window
     errors.add(:ends_on, :before_start) if ends_on < starts_on
-    errors.add(:ends_on, :too_far, count: MAX_DURATION.in_days.to_i) if ends_on > starts_on + MAX_DURATION
+    errors.add(:ends_on, :too_far) if ends_on >= starts_on + MAX_DURATION
   end
 end

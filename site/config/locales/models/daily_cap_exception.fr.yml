@@ -17,9 +17,9 @@ fr:
         daily_cap_exception:
           attributes:
             daily_limit:
-              not_above_default: "doit dépasser le plafond par défaut (%{default}) : une exception ne sert qu'à le relever"
+              not_above_default: "doit dépasser le plafond par défaut (%{default_limit}) : une exception ne sert qu'à le relever"
             starts_on:
               overlap: "chevauche une autre exception sur ce plafond"
             ends_on:
               before_start: "doit être postérieure au début"
-              too_far: "doit être à moins de %{count} jours du début : une exception se renouvelle, elle n'est jamais permanente"
+              too_far: "doit tomber moins d'un an après le début : une exception se renouvelle, elle n'est jamais permanente"

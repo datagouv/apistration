@@ -2,7 +2,7 @@
 <% exceptions = authorization_request.daily_cap_exceptions.not_ended.order(:starts_on) %>
 <section id="plafond-journalier" class="fr-mt-6w">
   <h2 class="fr-h4">Plafond journalier</h2>
-  <p>Mesure à blanc : aucun appel n'est encore refusé. Une exception relève un plafond sur une période datée, d'un an au plus. Relever un endpoint relève d'autant le total de l'habilitation.</p>
+  <p>Mesure à blanc : aucun appel n'est encore refusé. Une exception relève un plafond sur une période datée, d'un an au plus. Relever un endpoint relève d'autant le total de l'habilitation, une exception sur le total ne s'applique que si elle va plus haut.</p>
 
   <% if exceptions.any? %>
     <div class="fr-table fr-table--bordered">
@@ -27,7 +27,7 @@
                 <% if exception.comment.present? %><span class="fr-hint-text"><%= exception.comment %></span><% end %>
               </td>
               <td>
-                <%= button_to 'Retirer', admin_authorization_request_daily_cap_exception_path(authorization_request, exception), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary', form: { data: { turbo_confirm: 'Retirer cette exception ? Le plafond par défaut s’applique de nouveau.' } } %>
+                <%= button_to 'Retirer', admin_authorization_request_daily_cap_exception_path(authorization_request, exception), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary', data: { turbo_confirm: 'Retirer cette exception ? Ce plafond revient à son défaut.' } %>
               </td>
             </tr>
           <% end %>
@@ -44,7 +44,7 @@
     <%= editor_profile_field(f, :number_field, :daily_limit, 'Appels par jour', min: 1) %>
     <div class="fr-grid-row fr-grid-row--gutters">
       <div class="fr-col-6"><%= editor_profile_field(f, :date_field, :starts_on, 'Début') %></div>
-      <div class="fr-col-6"><%= editor_profile_field(f, :date_field, :ends_on, 'Fin', hint: 'Incluse, un an au plus après le début.') %></div>
+      <div class="fr-col-6"><%= editor_profile_field(f, :date_field, :ends_on, 'Fin', hint: 'Incluse, moins d’un an après le début.') %></div>
     </div>
     <%= editor_profile_select(f, :reason, 'Raison', DailyCapStore.reasons.map { |key, label| [label, key] }) %>
     <%= editor_profile_field(f, :text_area, :comment, 'Commentaire', hint: 'Obligatoire pour « Autre ». Le contexte : campagne, ticket, contact.', rows: 3) %>

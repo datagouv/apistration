@@ -4,6 +4,10 @@ class Admin::DailyCapExceptions::Create < ApplicationOrganizer
     context.admin_entity_key = :authorization_request
   end
 
+  around do |organizer|
+    ActiveRecord::Base.transaction { organizer.call }
+  end
+
   organize Admin::DailyCapExceptions::CreateModel,
     Admin::TrackActivity
 end

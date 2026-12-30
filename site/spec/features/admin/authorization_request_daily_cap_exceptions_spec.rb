@@ -27,13 +27,15 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
   end
 
   it 'raises the cap of an endpoint over a dated window, for a reason, traced in the admin journal' do
-    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '50000', starts_on: '2027-08-24', ends_on: '2027-11-11', reason: 'Campagne nationale')
+    starts_on = 1.month.from_now.to_date
+    ends_on = 3.months.from_now.to_date
+    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '50000', starts_on: starts_on.iso8601, ends_on: ends_on.iso8601, reason: 'Campagne nationale')
 
     expect { add_exception }.to change(AdminActivity, :count).by(1)
 
     expect(authorization_request.daily_cap_exceptions.sole).to have_attributes(
       scope: 'api_entreprise_v3_insee_etablissements', daily_limit: 50_000,
-      starts_on: Date.new(2027, 8, 24), ends_on: Date.new(2027, 11, 11), reason: 'campagne_nationale'
+      starts_on:, ends_on:, reason: 'campagne_nationale'
     )
     expect(AdminActivity.last).to have_attributes(name: 'daily_cap_exception_granted', admin:, entity: authorization_request)
     within_daily_cap do
@@ -59,6 +61,14 @@ RSpec.describe 'Admin: daily cap exceptions of an habilitation', app: :api_entre
     add_exception
 
     expect(authorization_request.daily_cap_exceptions).to be_empty
+  end
+
+  it 'refuses an exception that does not raise the default cap, keeping the form' do
+    fill_exception(scope: 'v3_insee_etablissements (défaut : 2 000)', limit: '2000', starts_on: '2027-01-04', ends_on: '2027-01-31', reason: 'Campagne nationale')
+    add_exception
+
+    expect(authorization_request.daily_cap_exceptions).to be_empty
+    within_daily_cap { expect(page).to have_text('doit dépasser le plafond par défaut (2000)') }
   end
 
   it 'offers only the endpoints of the API of the habilitation' do
