@@ -1,0 +1,10 @@
+import { Application, Controller } from "<%= asset_path('stimulus.min.js') %>"
+
+window.Stimulus = Application.start()
+window.StimulusController = Controller
+
+document.addEventListener('turbo:frame-missing', (event) => {
+  const { detail: { response, visit } } = event
+  event.preventDefault()
+  visit(response)
+})
