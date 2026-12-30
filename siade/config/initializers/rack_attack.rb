@@ -5,6 +5,7 @@ require_relative '../../app/services/rate_limiting_service'
 require_relative '../../app/services/operation_id_resolver'
 require_relative '../../app/lib/user_resolution_middleware'
 require_relative '../../app/lib/rate_limit_headers_middleware'
+require_relative '../../app/lib/daily_cap_middleware'
 
 Rails.configuration.middleware.insert_before Rack::Attack, UserResolutionMiddleware
 require_relative '../../app/errors/application_error'
@@ -153,6 +154,7 @@ class Rack::Attack
 end
 
 Rails.configuration.middleware.insert_after Rack::Attack, RateLimitHeadersMiddleware
+Rails.configuration.middleware.insert_after RateLimitHeadersMiddleware, DailyCapMiddleware
 
 ActiveSupport::Notifications.subscribe('rack.attack') do |_name, _start, _finish, _request_id, payload|
   request = payload[:request]

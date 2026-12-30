@@ -9,6 +9,7 @@ Rails.application.configure do
   # and recreated between test runs. Don't rely on the data there!
   config.cache_classes = false
 
+  config.daily_cap_namespace = "siade_daily_cap_test_#{Digest::SHA256.hexdigest(Rails.root.to_s).first(8)}"
   config.rack_attack_cache_store = :redis_cache_store, config_for(:cache_redis).merge(
     namespace: "siade_rack_attack_test_#{Digest::SHA256.hexdigest(Rails.root.to_s).first(8)}"
   )

@@ -66,6 +66,7 @@ module Siade
     config.rack_attack_cache_store = :redis_cache_store, config_for(:cache_redis).merge(
       namespace: "siade_rack_attack_#{Rails.env}"
     )
+    config.daily_cap_namespace = "siade_daily_cap_#{Rails.env}"
 
     config.active_record.schema_format = :sql
   end
