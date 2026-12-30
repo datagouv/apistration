@@ -111,7 +111,7 @@ RSpec.describe 'API Particulier: téléchargement d\'attestation PDF', api: :par
 
   context 'when called repeatedly from the same IP' do
     it 'throttles beyond 60 requests per minute — the link is consumed by software, batch-wise' do
-      Timecop.freeze do
+      Timecop.freeze(Time.current.beginning_of_minute) do
         60.times do
           get '/api/attestations/garbage.pdf', env: { 'REMOTE_ADDR' => '203.0.113.7' }
           expect(response).to have_http_status(:not_found)
