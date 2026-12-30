@@ -127,6 +127,10 @@ class MonitoringService
     Rails.logger.public_send(extract_logger_level(level), message)
   end
 
+  def track_once_a_day(key)
+    yield self if Rails.cache.write(key.join(':'), true, expires_in: 1.day, unless_exist: true)
+  end
+
   private
 
   def params_filter
