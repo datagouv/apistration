@@ -1,0 +1,10 @@
+<section id="suivi" class="fr-mb-6w">
+  <h2 class="fr-h4">Suivi</h2>
+  <%= form_with(model: authorization_request, scope: :follow_up, url: admin_authorization_request_follow_up_path(authorization_request), method: :patch) do |f| %>
+    <div class="fr-mb-3w">
+      <%= editor_profile_checkbox(f, :needs_follow_up, 'Habilitation à suivre', hint: "Pour retrouver plus tard une habilitation sur laquelle il reste un doute. Sans effet sur ses appels à l'API.") %>
+    </div>
+    <%= editor_profile_field(f, :text_area, :follow_up_note, 'Note de suivi', hint: "Obligatoire si l'habilitation est à suivre, conservée quand la case est décochée. Visible des administrateurs seulement, y compris dans le journal d'activité. Pas de donnée personnelle.", rows: 3) %>
+    <%= f.submit 'Mettre à jour le suivi', class: 'fr-btn' %>
+  <% end %>
+</section>

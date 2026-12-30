@@ -285,4 +285,82 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
       within_security_tab { expect(page).to have_checked_field('Accepter les appels hors de France') }
     end
   end
+
+  describe 'follow-up' do
+    let(:authorization_request) { create(:authorization_request, :with_demandeur, intitule: 'Portail ESUS') }
+    let(:note) { "IP partagée par plusieurs organismes\nVérifier avec l'éditeur" }
+
+    def save_follow_up
+      within('#suivi') { click_on 'Mettre à jour le suivi' }
+    end
+
+    before { visit admin_authorization_request_path(authorization_request, onglet: 'securite') }
+
+    context 'when an admin flags the habilitation with a note' do
+      before do
+        within('#suivi') do
+          check 'Habilitation à suivre'
+          fill_in 'Note de suivi', with: note
+        end
+      end
+
+      it 'saves both and shows them on the habilitation and in the list, traced in the admin journal' do
+        expect { save_follow_up }.to change(AdminActivity, :count).by(1)
+
+        expect(page).to have_css('#admin_follow_up_notice', text: 'IP partagée par plusieurs organismes')
+        expect(page).to have_css('#admin_follow_up_notice', text: "Dernière modification par #{admin.email}")
+        within('#suivi') do
+          expect(page).to have_checked_field('Habilitation à suivre')
+          expect(page).to have_field('Note de suivi', with: /Vérifier avec l'éditeur/)
+        end
+        expect(AdminActivity.last).to have_attributes(name: 'authorization_request_follow_up_updated', admin:, entity: authorization_request)
+        expect(AdminActivity.last).to have_attributes(before_attributes: { 'needs_follow_up' => false, 'follow_up_note' => nil }, after_attributes: include('needs_follow_up' => true, 'follow_up_note' => /IP partagée/))
+
+        visit admin_authorization_requests_path
+        expect(page).to have_css("##{dom_id(authorization_request)}", text: 'À suivre')
+      end
+
+      it 'keeps the flag and the note when the security settings are saved' do
+        save_follow_up
+        within('#authorization-request-securite-panel') do
+          fill_in 'Appels par minute', with: '30'
+          click_on 'Enregistrer'
+        end
+
+        expect(authorization_request.reload.security_settings.rate_limit_per_minute).to eq(30)
+        expect(authorization_request).to have_attributes(needs_follow_up: true, follow_up_note: /IP partagée/)
+      end
+
+      it 'still names the author of the note once another admin saves it unchanged' do
+        save_follow_up
+        login_as(create(:user, :admin))
+        visit admin_authorization_request_path(authorization_request, onglet: 'securite')
+        save_follow_up
+
+        expect(page).to have_css('.fr-alert--success')
+        expect(page).to have_css('#admin_follow_up_notice', text: "Dernière modification par #{admin.email}")
+      end
+
+      it 'keeps the note once the flag is removed' do
+        save_follow_up
+        within('#suivi') { uncheck 'Habilitation à suivre' }
+        save_follow_up
+
+        expect(page).to have_no_css('#admin_follow_up_notice')
+        within('#suivi') { expect(page).to have_field('Note de suivi', with: /IP partagée/) }
+        expect(authorization_request.reload.needs_follow_up).to be false
+      end
+    end
+
+    it 'refuses to flag the habilitation without saying why' do
+      within('#suivi') { check 'Habilitation à suivre' }
+
+      expect { save_follow_up }.not_to change(AdminActivity, :count)
+
+      expect(authorization_request.reload.needs_follow_up).to be false
+      expect(page).to have_no_css('#admin_follow_up_notice')
+      expect(page).to have_css('.fr-alert--error', text: 'Renseignez la note de suivi')
+      within('#suivi') { expect(page).to have_css('.fr-error-text', text: 'Renseignez la note de suivi') }
+    end
+  end
 end

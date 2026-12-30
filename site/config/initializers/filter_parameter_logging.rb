@@ -11,5 +11,6 @@ Rails.application.config.filter_parameters += [
   :certificate,
   :otp,
   :ssn,
+  :follow_up_note,
   'data.pass'
 ]

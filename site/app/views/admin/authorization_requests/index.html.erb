@@ -21,7 +21,7 @@
     <tbody>
       <% @authorization_requests.each do |authorization_request| %>
         <tr id="<%= dom_id(authorization_request) %>">
-          <td><%= link_to authorization_request.intitule.presence || 'Sans intitulé', admin_authorization_request_path(authorization_request), class: 'fr-link' %></td>
+          <td><%= link_to authorization_request.intitule.presence || 'Sans intitulé', admin_authorization_request_path(authorization_request), class: 'fr-link' %><% if authorization_request.needs_follow_up? %> <span class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon">À suivre</span><% end %></td>
           <td><%= authorization_request.external_id.present? ? "##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %></td>
           <td><%= authorization_request.siret %></td>
           <td><%= authorization_request_raw_status_badge(authorization_request) %></td>

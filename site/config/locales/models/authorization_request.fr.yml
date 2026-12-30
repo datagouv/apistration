@@ -1,0 +1,8 @@
+fr:
+  activerecord:
+    errors:
+      models:
+        authorization_request:
+          attributes:
+            follow_up_note:
+              blank: "Renseignez la note de suivi, obligatoire pour une habilitation à suivre"

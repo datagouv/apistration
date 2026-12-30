@@ -24,6 +24,10 @@
   </div>
 <% end %>
 
+<% if @authorization_request.needs_follow_up_in_database %>
+  <%= render 'admin/authorization_requests/follow_up_notice', authorization_request: @authorization_request %>
+<% end %>
+
 <%= render 'shared/permalink_tabs',
   dom_prefix: 'authorization-request',
   aria_label: 'Fiche habilitation',

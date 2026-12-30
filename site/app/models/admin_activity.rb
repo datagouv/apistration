@@ -30,6 +30,7 @@ class AdminActivity < ApplicationRecord
     authorization_request_security_settings_updated
     authorization_request_suspended
     authorization_request_reactivated
+    authorization_request_follow_up_updated
     editor_delegation_granted
     editor_delegation_revoked
   ].freeze
@@ -40,6 +41,10 @@ class AdminActivity < ApplicationRecord
   validates :name, :namespace, presence: true
 
   scope :recent, -> { reorder(created_at: :desc) }
+
+  def self.last_change(entity, name)
+    where(entity:, name:).where('before_attributes <> after_attributes').recent.first
+  end
 
   def self.ransackable_attributes(_ = nil)
     %w[name entity_type created_at]
