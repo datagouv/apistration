@@ -15,7 +15,9 @@ class CallingIp < ApplicationRecord
   end
 
   def self.countries_known?
-    in_window.where.not(country_code: nil).exists?
+    latest = where(day: in_window.maximum(:day))
+
+    latest.none? || latest.where.not(country_code: nil).exists?
   end
 
   def self.within(term)

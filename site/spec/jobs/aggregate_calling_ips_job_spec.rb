@@ -109,8 +109,11 @@ RSpec.describe AggregateCallingIpsJob do
   it 'keeps the counts without country while the IP database is missing, then fills it in' do
     call_api('198.51.100.20', moment: 10.days.ago)
     allow(GeoipCountries).to receive(:load).and_return(nil)
+    allow(MonitoringService.instance).to receive(:track)
     described_class.new.perform
     expect(aggregates).to eq([[10.days.ago.to_date, '198.51.100.20', 1, nil]])
+    expect(CallingIp.countries_known?).to be(false)
+    expect(MonitoringService.instance).to have_received(:track).with(/GeoLite2/, level: :error)
 
     allow(GeoipCountries).to receive(:load).and_return(countries)
     described_class.new.perform

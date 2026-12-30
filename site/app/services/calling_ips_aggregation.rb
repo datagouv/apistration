@@ -30,7 +30,7 @@ class CallingIpsAggregation
 
   def locate_unknown_ips
     countries = GeoipCountries.load
-    return if countries.nil?
+    return MonitoringService.instance.track('GeoLite2 country database missing', level: :error) if countries.nil?
 
     CallingIp.where(country_code: nil).distinct.pluck(:ip).group_by { |ip| countries.code_for(ip) }.except(nil).each do |country_code, ips|
       execute(LOCATE_IPS, country_code:, ips:)
