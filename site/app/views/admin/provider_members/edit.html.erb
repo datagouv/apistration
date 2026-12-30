@@ -1,0 +1,14 @@
+<% content_for :page_title, "Modifier #{@member.email}" %>
+
+<%= link_to "Retour aux membres du fournisseur #{@provider.name}", admin_provider_dashboard_members_path(@provider.uid), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w">Modifier <%= @member.email %></h1>
+
+<%= form_with model: @member, url: admin_provider_dashboard_member_path(@provider.uid, @member), method: :patch do |f| %>
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-6">
+      <%= render('fields', f: f) %>
+      <%= f.submit 'Enregistrer', class: 'fr-btn fr-mt-3w' %>
+    </div>
+  </div>
+<% end %>

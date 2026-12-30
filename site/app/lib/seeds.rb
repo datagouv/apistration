@@ -159,12 +159,14 @@ class Seeds
   end
 
   def create_provider_user
-    create_user(
+    user = create_user(
       email: 'user10@yopmail.com',
       first_name: 'Michel',
       last_name: 'Paul',
       provider_uids: %w[insee dgfip]
     )
+    user.provider_members.create!(provider_uid: 'insee', kind: 'technical')
+    user.provider_members.create!(provider_uid: 'dgfip', kind: 'other')
   end
 
   def create_api_entreprise_admin

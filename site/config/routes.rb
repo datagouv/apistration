@@ -50,7 +50,15 @@ Rails.application.routes.draw do
         get :consumers_export
         get :habilitations_export
       end
+      resources :members, only: %i[index create edit update destroy], controller: 'provider_members', path: 'membres'
+      resources :incident_notifications, only: %i[new create], controller: 'provider_incident_notifications', path: 'incidents' do
+        collection do
+          get :preview, to: redirect('/admin/providers/%{provider_dashboard_id}/incidents/new')
+          post :preview
+        end
+      end
     end
+    resources :provider_incident_notifications, only: %i[index], path: 'incidents-fournisseurs'
     resources :audit_notifications, only: %i[index new create]
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'

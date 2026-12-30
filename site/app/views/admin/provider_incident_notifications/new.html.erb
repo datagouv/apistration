@@ -1,0 +1,41 @@
+<%= render('admin/provider_dashboards/page_header', title: "Écrire au fournisseur #{@provider.name}") %>
+
+<% if @members.empty? %>
+  <p>Aucun membre à qui écrire.</p>
+
+  <%= link_to 'Ajouter un membre', admin_provider_dashboard_members_path(@provider.uid), class: 'fr-btn' %>
+<% else %>
+  <p>
+    L'email part de <%= t("api_#{namespace}.team_email") %> et arrive à cette même adresse, avec tous les membres du fournisseur en copie :
+  </p>
+
+  <ul>
+    <% @members.each do |member| %>
+      <li class="break-anywhere"><%= member.email %> (<%= member.kind_label %>)</li>
+    <% end %>
+  </ul>
+
+  <p>Tous les champs sont obligatoires.</p>
+
+  <%= form_with model: @notification, url: preview_admin_provider_dashboard_incident_notifications_path(@provider.uid), method: :post, data: { turbo: false } do |f| %>
+    <% if @notification.errors.any? %>
+      <div class="fr-alert fr-alert--error fr-mb-4w" id="incident-errors" tabindex="-1" autofocus>
+        <h2 class="fr-alert__title">Le message n'est pas prêt à être envoyé</h2>
+        <ul>
+          <% @notification.errors.each do |error| %>
+            <li><%= link_to error.message, "##{f.field_id(error.attribute)}" %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="fr-grid-row">
+      <div class="fr-col-12 fr-col-md-8">
+        <%= editor_profile_field(f, :text_field, :subject, 'Objet', required: true) %>
+        <%= editor_profile_field(f, :text_area, :body, 'Message', hint: "Envoyé tel quel, en texte brut : ajoutez vous-même la formule d'appel et la signature", rows: 12, required: true) %>
+
+        <%= f.submit 'Vérifier avant envoi', class: 'fr-btn' %>
+      </div>
+    </div>
+  <% end %>
+<% end %>

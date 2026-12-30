@@ -1,0 +1,16 @@
+fr:
+  activerecord:
+    attributes:
+      provider_incident_notification:
+        provider_uid: "Fournisseur"
+        recipient_emails: "Destinataires"
+        subject: "Objet"
+        body: "Message"
+    errors:
+      models:
+        provider_incident_notification:
+          attributes:
+            subject:
+              blank: "Renseignez l'objet"
+            body:
+              blank: "Renseignez le message"

@@ -227,3 +227,8 @@
   position: relative;
   z-index: 2;
 }
+
+.break-anywhere {
+  min-width: 14rem;
+  overflow-wrap: anywhere;
+}

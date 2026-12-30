@@ -1,0 +1,42 @@
+<%= render('admin/provider_dashboards/page_header', title: 'Emails envoyés aux fournisseurs') %>
+
+<% if @notifications.any? %>
+  <div class="fr-table fr-table--bordered">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content" tabindex="0" role="region" aria-label="Historique des envois">
+          <table>
+            <caption>Historique des envois</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Envoyé par</th>
+                <th scope="col">Fournisseur</th>
+                <th scope="col">Membres en copie</th>
+                <th scope="col">Objet et message</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @notifications.each do |notification| %>
+                <tr>
+                  <td><%= l(notification.created_at, format: :long) %></td>
+                  <td><%= notification.admin.email %></td>
+                  <td><%= notification.provider_name %></td>
+                  <td class="fr-cell--multiline break-anywhere"><%= notification.recipient_emails.to_sentence %></td>
+                  <td class="fr-cell--multiline break-anywhere">
+                    <strong><%= notification.subject %></strong>
+                    <%= simple_format(h(notification.body)) %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%= paginate @notifications %>
+<% else %>
+  <p>Aucun email envoyé.</p>
+<% end %>

@@ -16,6 +16,10 @@ class AdminActivity < ApplicationRecord
     editor_use_case_created
     editor_use_case_updated
     editor_use_case_removed
+    provider_member_added
+    provider_member_updated
+    provider_member_removed
+    provider_incident_notified
     audit_notification_created
     editor_delegation_campaign_created
     editor_delegation_campaign_updated

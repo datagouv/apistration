@@ -233,6 +233,14 @@ RSpec.describe 'Admin: users', app: :api_entreprise do
         end
       end
 
+      it 'keeps the providers of the other API, which the form does not show' do
+        user.update!(provider_uids: %w[insee cnous])
+
+        add_provider_to_user
+
+        expect(user.reload.provider_uids).to contain_exactly('insee', 'dgfip', 'cnous')
+      end
+
       describe 'removing all providers from a user' do
         subject(:remove_all_providers) do
           visit admin_users_path

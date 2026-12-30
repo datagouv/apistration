@@ -7,7 +7,7 @@ class Admin::EditorContactsController < AdminController
 
   def create
     result = Admin::EditorContacts::Create.call(editor: @editor, record_params: contact_params, admin: true_user, namespace:)
-    flash_result(result, 'Contact ajouté')
+    redirect_with(result, 'Contact ajouté')
   end
 
   def update
@@ -15,7 +15,7 @@ class Admin::EditorContactsController < AdminController
     @contact = result.record
 
     if result.success? || @contact.nil?
-      flash_result(result, 'Contact mis à jour')
+      redirect_with(result, 'Contact mis à jour')
     else
       render 'edit', status: :unprocessable_content
     end
@@ -23,7 +23,7 @@ class Admin::EditorContactsController < AdminController
 
   def destroy
     result = Admin::EditorContacts::Destroy.call(editor: @editor, record_id: params.expect(:id), admin: true_user, namespace:)
-    flash_result(result, 'Contact retiré')
+    redirect_with(result, 'Contact retiré')
   end
 
   private
@@ -36,12 +36,8 @@ class Admin::EditorContactsController < AdminController
     params.expect(editor_contact: EditorContact::EDITABLE_ATTRIBUTES)
   end
 
-  def flash_result(result, title)
-    if result.success?
-      success_message(title:)
-    else
-      error_message(title: result.message)
-    end
+  def redirect_with(result, title)
+    flash_result(result, title)
 
     redirect_to admin_editor_path(@editor, onglet: 'contacts')
   end

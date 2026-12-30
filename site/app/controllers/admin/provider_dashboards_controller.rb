@@ -6,7 +6,7 @@ class Admin::ProviderDashboardsController < AdminController
 
   def index
     @providers = provider_klass.all
-    @users_by_provider_uid = provider_klass.users_by_uid(@providers.map(&:uid))
+    @members_by_provider_uid = ProviderMember.by_provider_uid(@providers.map(&:uid))
   end
 
   def show
@@ -33,10 +33,6 @@ class Admin::ProviderDashboardsController < AdminController
 
   def load_provider
     @provider = params[:id] == 'all' ? Provider::All.new(namespace) : provider_klass.find(params.expect(:id))
-  end
-
-  def provider_klass
-    Kernel.const_get("API#{namespace.classify}::Provider")
   end
 
   def current_provider

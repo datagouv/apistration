@@ -3,10 +3,12 @@ fr:
     api: entreprise
     name: API Entreprise
     support_email: support@entreprise.api.gouv.fr
+    team_email: equipe@entreprise.api.gouv.fr
   api_particulier:
     api: particulier
     name: API Particulier
     support_email: support@particulier.api.gouv.fr
+    team_email: equipe@particulier.api.gouv.fr
   datetime: &datetime_format
     formats:
       compact: "%d/%m/%Y"

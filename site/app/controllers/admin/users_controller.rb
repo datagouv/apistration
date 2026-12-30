@@ -50,12 +50,12 @@ class Admin::UsersController < AdminController
 
   def user_update_params
     update_params = user_params
-    update_params[:provider_uids] = [] unless params[:user]&.key?(:provider_uids)
+    update_params[:provider_uids] = [*update_params[:provider_uids]] | other_api_provider_uids
     update_params
   end
 
-  def provider_klass
-    Kernel.const_get("API#{namespace.classify}::Provider")
+  def other_api_provider_uids
+    @user.provider_uids - provider_klass.all.map(&:uid)
   end
 
   def downcase_params
