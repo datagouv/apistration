@@ -6,7 +6,7 @@
       <div class="fr-input-group">
         <%= f.label :search, class: 'fr-label' do %>
           Rechercher par IP autorisée, numéro DataPass, email, SIRET ou intitulé
-          <span class="fr-hint-text">Une IP est cherchée dans les IP autorisées de l'habilitation et de ses jetons actifs, plages comprises, et non dans les IP des appels ni dans celles des éditeurs délégués.</span>
+          <span class="fr-hint-text">Une IP est cherchée dans les IP autorisées de l'habilitation, de ses jetons actifs et de ses éditeurs délégués, plages comprises, et non dans les IP des appels.</span>
         <% end %>
         <%= f.search_field :search, value: @search, class: 'fr-input' %>
       </div>
@@ -17,6 +17,14 @@
   </div>
 <% end %>
 
+<% if @searched_editors.any? %>
+  <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="editor-ip-notice">
+    <p>
+      <%= @search %> est une IP d'éditeur, autorisée pour <%= safe_join(@searched_editors.map { |editor| link_to(editor.name, admin_editor_path(editor)) }, ', ') %>. Les habilitations trouvées par délégation portent le badge « IP d'éditeur ».
+    </p>
+  </div>
+<% end %>
+
 <div class="fr-table fr-table--bordered">
   <table>
     <caption>Habilitations (<%= @authorization_requests.total_count %>)</caption>
@@ -24,7 +32,7 @@
     <tbody>
       <% @authorization_requests.each do |authorization_request| %>
         <tr id="<%= dom_id(authorization_request) %>">
-          <td><%= link_to authorization_request.intitule.presence || 'Sans intitulé', admin_authorization_request_path(authorization_request), class: 'fr-link' %><% if authorization_request.needs_follow_up? %> <span class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon">À suivre</span><% end %></td>
+          <td><%= link_to authorization_request.intitule.presence || 'Sans intitulé', admin_authorization_request_path(authorization_request), class: 'fr-link' %><% if authorization_request.needs_follow_up? %> <span class="fr-badge fr-badge--sm fr-badge--info fr-badge--no-icon">À suivre</span><% end %><% if @ids_delegated_to_searched_editors.include?(authorization_request.id) %> <span class="fr-badge fr-badge--sm fr-badge--no-icon">IP d'éditeur</span><% end %></td>
           <td><%= authorization_request.external_id.present? ? "##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %></td>
           <td><%= authorization_request.siret %></td>
           <td><%= authorization_request_raw_status_badge(authorization_request) %></td>
