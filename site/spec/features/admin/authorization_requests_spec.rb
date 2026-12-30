@@ -308,6 +308,7 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
         expect { save_follow_up }.to change(AdminActivity, :count).by(1)
 
         expect(page).to have_css('#admin_follow_up_notice', text: 'IP partagée par plusieurs organismes')
+        expect(page).to have_css('#admin_follow_up_notice', text: "Dernière modification par #{admin.email}")
         within('#suivi') do
           expect(page).to have_checked_field('Habilitation à suivre')
           expect(page).to have_field('Note de suivi', with: /Vérifier avec l'éditeur/)
@@ -328,6 +329,16 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
         expect(authorization_request.reload.security_settings.rate_limit_per_minute).to eq(30)
         expect(authorization_request).to have_attributes(needs_follow_up: true, follow_up_note: /IP partagée/)
+      end
+
+      it 'still names the author of the note once another admin saves it unchanged' do
+        save_follow_up
+        login_as(create(:user, :admin))
+        visit admin_authorization_request_path(authorization_request, onglet: 'securite')
+        save_follow_up
+
+        expect(page).to have_css('.fr-alert--success')
+        expect(page).to have_css('#admin_follow_up_notice', text: "Dernière modification par #{admin.email}")
       end
 
       it 'keeps the note once the flag is removed' do

@@ -42,6 +42,10 @@ class AdminActivity < ApplicationRecord
 
   scope :recent, -> { reorder(created_at: :desc) }
 
+  def self.last_change(entity, name)
+    where(entity:, name:).where('before_attributes <> after_attributes').recent.first
+  end
+
   def self.ransackable_attributes(_ = nil)
     %w[name entity_type created_at]
   end

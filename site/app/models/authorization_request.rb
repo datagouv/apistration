@@ -137,7 +137,11 @@ class AuthorizationRequest < ApplicationRecord
   end
 
   def last_suspension
-    AdminActivity.where(entity: self, name: 'authorization_request_suspended').recent.first
+    AdminActivity.last_change(self, 'authorization_request_suspended')
+  end
+
+  def last_follow_up_update
+    AdminActivity.last_change(self, 'authorization_request_follow_up_updated')
   end
 
   def reusable_tokens
