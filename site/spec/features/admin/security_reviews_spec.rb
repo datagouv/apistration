@@ -15,6 +15,12 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     "##{dom_id(authorization_request)}"
   end
 
+  def foreign_calls_listed?
+    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE') if CallingIp.in_window.none?
+
+    SecurityReview.new('entreprise').entries.any? { |entry| entry.point('foreign_calls') }
+  end
+
   it 'takes an admin from a problem to its reason, its settings, then sets it aside for 3 months' do
     create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
     create(:calling_ip, authorization_request: habilitation, calls_count: 39)
@@ -47,6 +53,24 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
       expect(page).to have_no_text("Appels depuis l'étranger")
       expect(page).to have_text("Appels acceptés depuis n'importe quelle IP")
     end
+  end
+
+  it 'asks to read again a finding that changed since the form was opened, then brings the point back after 3 months' do
+    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE')
+    visit new_admin_authorization_request_ignored_security_point_path(habilitation, key: 'foreign_calls')
+    create(:calling_ip, authorization_request: habilitation, ip: '203.0.113.30', country_code: 'IE')
+
+    fill_in 'Motif', with: 'Serveurs du client en Allemagne'
+    within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' }
+    expect(page).to have_text('Le constat a changé')
+    expect(page).to have_text('Allemagne et Irlande')
+    expect(IgnoredSecurityPoint.count).to eq(0)
+
+    fill_in 'Motif', with: 'Serveurs du client en Allemagne et en Irlande'
+    within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' }
+    expect(foreign_calls_listed?).to be(false)
+    Timecop.freeze(3.months.from_now - 1.day) { expect(foreign_calls_listed?).to be(false) }
+    Timecop.freeze(3.months.from_now + 1.day) { expect(foreign_calls_listed?).to be(true) }
   end
 
   it 'shows the note of a flagged habilitation with its author, without letting it be ignored' do

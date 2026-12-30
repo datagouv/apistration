@@ -3,6 +3,10 @@ class SecurityReview::NoIpList < SecurityReview::Point
     authorization_request.allowed_ip_ranges.empty? && (unlisted_tokens_count.positive? || editors.any?)
   end
 
+  def facts
+    [*subject.unlisted_tokens, *editors].map(&:id).sort
+  end
+
   def unlisted_tokens_count
     subject.unlisted_tokens.size
   end

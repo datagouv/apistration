@@ -27,7 +27,9 @@ module SecurityReviewsHelper
   POINT_REOPENINGS = {
     'foreign_calls' => ", ou dès qu'un appel viendra d'un autre pays",
     'wide_range' => ", ou dès qu'une autre plage trop large sera saisie",
-    'unlinked_editor' => ", ou dès qu'un autre éditeur sera probable"
+    'silent_token' => ', ou dès que la validité du jeton changera',
+    'unlinked_editor' => ", ou dès qu'un autre éditeur sera probable",
+    'no_ip_list' => ", ou dès qu'un autre jeton ou éditeur pourra appeler sans liste"
   }.freeze
 
   def security_review_filters

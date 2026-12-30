@@ -6,7 +6,7 @@ class Admin::IgnoredSecurityPointsController < AdminController
 
   def create
     result = Admin::AuthorizationRequests::IgnoreSecurityPoint.call(
-      authorization_request: @authorization_request, security_point: @point, reason: params[:reason].to_s.strip, admin: true_user, namespace:
+      authorization_request: @authorization_request, security_point: @point, reviewed_facts: Array(params[:facts]), reason: params[:reason].to_s.strip, admin: true_user, namespace:
     )
     flash_result(result, 'Point ignoré pendant 3 mois')
 

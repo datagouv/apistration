@@ -144,6 +144,21 @@ RSpec.describe SecurityReview do
       expect(points).to eq(%w[no_ip_list])
     end
 
+    it 'comes back once ignored when the token is extended' do
+      ignore('no_ip_list', known_facts: [token.id])
+      ignore('silent_token', known_facts: ["#{token.id} #{token.exp}"])
+      expect(points).to be_empty
+
+      token.update!(exp: token.exp + 1.year.to_i)
+      expect(points).to eq(%w[silent_token])
+    end
+
+    it 'gives the end of a token to be banned, not its later expiration' do
+      token.update!(blacklisted_at: 10.days.from_now)
+
+      expect(described_class.new('entreprise').entries.first.point('silent_token').last_expiration).to eq(10.days.from_now.to_date)
+    end
+
     it 'waits for a recent token to be used' do
       create(:token, authorization_request: habilitation, intitule: habilitation.intitule, created_at: 10.days.ago)
 
@@ -221,11 +236,11 @@ RSpec.describe SecurityReview do
       expect(points).to be_empty
     end
 
-    it 'comes back 3 months after it was ignored' do
-      ignored = ignore('no_ip_list')
+    it 'comes back once ignored when another editor can call without a list' do
+      ignore('no_ip_list', known_facts: [token.id])
       expect(points).to be_empty
 
-      ignored.update!(expires_at: 1.minute.ago)
+      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor_token).editor)
       expect(points).to eq(%w[no_ip_list])
     end
   end

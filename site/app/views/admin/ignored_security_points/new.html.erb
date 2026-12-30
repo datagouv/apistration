@@ -11,6 +11,9 @@
 
 <%= form_with url: admin_authorization_request_ignored_security_points_path(@authorization_request), id: 'ignore-security-point-form' do |form| %>
   <%= hidden_field_tag :key, @point.key, id: nil %>
+  <% @point.facts.each do |fact| %>
+    <%= hidden_field_tag 'facts[]', fact, id: nil %>
+  <% end %>
   <% security_review_filters.each do |name, value| %>
     <%= hidden_field_tag name, value, id: nil %>
   <% end %>
