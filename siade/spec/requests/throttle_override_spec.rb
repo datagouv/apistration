@@ -102,7 +102,7 @@ RSpec.describe 'Throttle override', api: :entreprise do
       end
 
       it 'throttles the 101st request of the minute' do
-        Timecop.freeze do
+        Timecop.freeze(Time.current.beginning_of_minute) do
           get_times(100)
           expect(response).not_to have_http_status(:too_many_requests)
 

@@ -4,7 +4,7 @@ RSpec.describe 'Rack::Attack config for FranceConnect endpoints', api: :particul
   let(:france_connect_check_token_url) { Siade.credentials[:france_connect_v2_check_token_url] }
 
   before do
-    freeze_time
+    travel_to Time.current.beginning_of_minute
     mock_invalid_france_connect_checktoken
   end
 

@@ -32,7 +32,7 @@ RSpec.describe 'Rack::Attack config for API Particulier V2', api: :particulier d
   describe 'API Particulier V2 global limit' do
     include ActiveSupport::Testing::TimeHelpers
 
-    before { freeze_time }
+    before { travel_to Time.current.beginning_of_minute }
 
     it 'throttles a token sent as query param like one sent in X-Api-Key' do
       61.times { get '/api/v2/etudiants', params: { token: yes_jwt } }
