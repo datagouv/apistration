@@ -110,6 +110,7 @@ class JwtTokenService
     jwt_data[:authorization_request_id] = token.authorization_request_model_id
     jwt_data[:authorization_request_suspended] = token.authorization_request&.suspended?
     jwt_data[:datapass_id] = token.authorization_request&.external_id
+    jwt_data[:allow_foreign_ips] = token.authorization_request&.allow_foreign_ips
   end
 
   def enrich_with_security_settings(jwt_data, token)

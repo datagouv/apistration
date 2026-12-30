@@ -91,7 +91,9 @@ class LogStasherFieldsBuilder
     {
       editor_id: user.editor_id,
       delegation_id: request.env[UserResolutionMiddleware::DELEGATION_ENV_KEY]&.id,
-      ip_restricted: user.ip_restricted?
+      ip_restricted: user.ip_restricted?,
+      ip_country: request.env[ForeignIpControl::COUNTRY_ENV_KEY],
+      ip_country_refused: request.env[ForeignIpControl::REFUSED_ENV_KEY]
     }
   end
 

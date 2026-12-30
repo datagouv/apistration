@@ -39,6 +39,10 @@ class RateLimitingService
     !user.ip_allowed?(req.ip)
   end
 
+  def foreign_ip_forbidden_access?(req)
+    ForeignIpControl.new(req).forbidden?
+  end
+
   def custom_rate_limit_for(req)
     resolved_user(req)&.rate_limit_per_minute
   end

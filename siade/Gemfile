@@ -45,6 +45,7 @@ gem 'csv'
 
 gem 'fog-openstack', '1.1.5'
 gem 'aws-sdk-s3'
+gem 'maxmind-db'
 
 gem 'interactor'
 

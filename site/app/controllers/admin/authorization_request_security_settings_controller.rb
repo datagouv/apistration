@@ -22,6 +22,6 @@ class Admin::AuthorizationRequestSecuritySettingsController < AdminController
   end
 
   def security_settings_params
-    params.expect(security_settings: %i[allowed_ips rate_limit_per_minute accept_same_siren_recipients])
+    params.expect(security_settings: %i[allowed_ips rate_limit_per_minute accept_same_siren_recipients allow_foreign_ips])
   end
 end

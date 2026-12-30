@@ -4,6 +4,8 @@
   <h2 class="fr-h4">Plages IP autorisées de l'habilitation</h2>
   <%= editor_profile_field(f, :text_area, :allowed_ips, 'IPs autorisées', hint: 'Une adresse IPv4 ou une plage CIDR IPv4 par ligne, l’API n’étant joignable qu’en IPv4. Vide : appels acceptés depuis toute adresse.', value: Array(security_settings.allowed_ips).join("\n"), rows: 5) %>
 
+  <%= editor_profile_checkbox(f, :allow_foreign_ips, 'Accepter les appels hors de France', hint: "Pour un client dont les serveurs sont à l'étranger. Sans effet si des IP autorisées sont renseignées ci-dessus : elles remplacent le contrôle du pays.") %>
+
   <h2 class="fr-h4 fr-mt-6w">Limites de débit</h2>
   <%= editor_profile_field(f, :number_field, :rate_limit_per_minute, 'Appels par minute', hint: 'Vide : limite par défaut.', min: 1) %>
 
@@ -29,12 +31,8 @@
   <% end %>
 
   <h2 class="fr-h4 fr-mt-6w">Éditeurs délégués</h2>
-  <div class="fr-checkbox-group fr-mb-4w">
-    <%= f.check_box :accept_same_siren_recipients %>
-    <%= f.label :accept_same_siren_recipients, class: 'fr-label' do %>
-      Accepter les destinataires du même SIREN
-      <span class="fr-hint-text">Les éditeurs délégués peuvent appeler avec un destinataire (recipient) d'un autre établissement du même SIREN que l'habilitation.</span>
-    <% end %>
+  <div class="fr-mb-4w">
+    <%= editor_profile_checkbox(f, :accept_same_siren_recipients, 'Accepter les destinataires du même SIREN', hint: "Les éditeurs délégués peuvent appeler avec un destinataire (recipient) d'un autre établissement du même SIREN que l'habilitation.") %>
   </div>
 
   <%= f.submit 'Enregistrer', class: 'fr-btn' %>

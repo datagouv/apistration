@@ -158,6 +158,11 @@ platform_codes:
     detail: 'L''habilitation utilisée pour cet appel est temporairement suspendue
       par mesure de sécurité : tous ses appels sont refusés jusqu''à sa réactivation.
       Contactez le support pour en savoir plus.'
+  - code: '00111'
+    title: Adresse IP hors de France
+    detail: Votre adresse IP est localisée hors de France, et l'habilitation utilisée
+      n'autorise pas les appels depuis l'étranger. Appelez depuis un serveur situé
+      en France, ou contactez le support pour demander une autorisation.
   - code: '00213'
     title: Accès refusé
     detail: Le paramètre recipient ne correspond à aucune habilitation déléguée à

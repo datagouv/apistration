@@ -1,5 +1,5 @@
 class Admin::AuthorizationRequests::UpdateSecuritySettings < ApplicationOrganizer
-  TRACKED_ATTRIBUTES = %w[allowed_ips rate_limit_per_minute accept_same_siren_recipients].freeze
+  TRACKED_ATTRIBUTES = %w[allowed_ips rate_limit_per_minute accept_same_siren_recipients allow_foreign_ips].freeze
 
   before do
     context.admin_activity_name = 'authorization_request_security_settings_updated'

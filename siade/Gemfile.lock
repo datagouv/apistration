@@ -254,6 +254,7 @@ GEM
       nokogiri (>= 1.19.5)
     lumberjack (1.4.2)
     marcel (2.1.0)
+    maxmind-db (1.5.0)
     mcp (1.14.0)
       json_schemer (>= 2.4)
     memory_profiler (1.1.0)
@@ -580,6 +581,7 @@ DEPENDENCIES
   lockbox
   logstasher
   marcel
+  maxmind-db
   mcp
   nokogiri
   oauth2 (~> 2.1)

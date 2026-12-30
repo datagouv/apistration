@@ -60,7 +60,8 @@ class Errors::BaselineErrors
       ProductionTokenOnStagingError.new,
       StagingTokenOnProductionError.new("api_#{api}"),
       ForbiddenIpError.new(api.to_s),
-      SuspendedAuthorizationRequestError.new
+      SuspendedAuthorizationRequestError.new,
+      ForeignIpError.new
     ]
   end
 

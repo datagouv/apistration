@@ -2,7 +2,7 @@ class JwtUser
   attr_reader :id, :jti, :scopes, :iat, :siret, :exp, :mcp,
     :rate_limit_per_minute, :allowed_ips, :token_allowed_ips, :editor_token_allowed_ips, :editor_allowed_ips, :editor_id,
     :editor_name, :editor_siret,
-    :authorization_request_id, :datapass_id, :throttle_overrides
+    :authorization_request_id, :datapass_id, :throttle_overrides, :allow_foreign_ips
 
   def self.debugger_id
     '00000000-0000-0000-0000-000000000000'
@@ -15,7 +15,8 @@ class JwtUser
   def initialize(uid:, scopes:, jti:, iat:, exp: nil, blacklisted_at: nil, siret: nil, mcp: false,
                  rate_limit_per_minute: nil, allowed_ips: nil, token_allowed_ips: nil, editor_token_allowed_ips: nil, editor_allowed_ips: nil,
                  editor_id: nil, editor_name: nil, editor_siret: nil,
-                 authorization_request_id: nil, authorization_request_suspended: false, datapass_id: nil, throttle_overrides: nil)
+                 authorization_request_id: nil, authorization_request_suspended: false, datapass_id: nil, throttle_overrides: nil,
+                 allow_foreign_ips: nil)
     @id = uid
     @scopes = scopes
     @jti = jti
@@ -30,7 +31,7 @@ class JwtUser
     @authorization_request_id = authorization_request_id
     @authorization_request_suspended = authorization_request_suspended
     @datapass_id = datapass_id
-    assign_ip_allowlists(allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
+    assign_ip_restrictions(allow_foreign_ips:, allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
   end
 
   def editor?
@@ -48,7 +49,7 @@ class JwtUser
     nil
   end
 
-  def with_delegation(authorization_request_id:, scopes:, allowed_ips:, rate_limit_per_minute:, throttle_overrides: nil, authorization_request_suspended: false)
+  def with_delegation(authorization_request_id:, scopes:, allowed_ips:, rate_limit_per_minute:, throttle_overrides: nil, authorization_request_suspended: false, allow_foreign_ips: nil)
     self.class.new(
       **token_attributes,
       authorization_request_id:,
@@ -56,7 +57,8 @@ class JwtUser
       scopes:,
       allowed_ips:,
       rate_limit_per_minute:,
-      throttle_overrides:
+      throttle_overrides:,
+      allow_foreign_ips:
     )
   end
 
@@ -69,7 +71,8 @@ class JwtUser
       scopes: authorization_request.scopes,
       allowed_ips: security_settings&.allowed_ips,
       rate_limit_per_minute: security_settings&.rate_limit_per_minute,
-      throttle_overrides: security_settings&.throttle_overrides
+      throttle_overrides: security_settings&.throttle_overrides,
+      allow_foreign_ips: authorization_request.allow_foreign_ips
     )
   end
 
@@ -79,6 +82,10 @@ class JwtUser
 
   def ip_allowed?(request_ip)
     ip_allowlists.all? { |allowlist| IpWhitelist.allowed?(allowlist, request_ip) }
+  end
+
+  def refuses_foreign_ips?
+    allow_foreign_ips == false && allowed_ips.blank?
   end
 
   def has_custom_rate_limit?
@@ -169,7 +176,8 @@ class JwtUser
     @editor_siret = editor_siret
   end
 
-  def assign_ip_allowlists(allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
+  def assign_ip_restrictions(allow_foreign_ips:, allowed_ips:, token_allowed_ips:, editor_token_allowed_ips:, editor_allowed_ips:)
+    @allow_foreign_ips = allow_foreign_ips
     @allowed_ips = allowed_ips
     @token_allowed_ips = token_allowed_ips
     @editor_token_allowed_ips = editor_token_allowed_ips

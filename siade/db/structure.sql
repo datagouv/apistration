@@ -57,6 +57,7 @@ CREATE TABLE public.authorization_request_security_settings (
     allowed_ips jsonb DEFAULT '[]'::jsonb NOT NULL,
     throttle_overrides jsonb DEFAULT '{}'::jsonb NOT NULL,
     accept_same_siren_recipients boolean DEFAULT false NOT NULL,
+    allow_foreign_ips boolean DEFAULT false NOT NULL,
     created_at timestamp without time zone NOT NULL,
     updated_at timestamp without time zone NOT NULL
 );

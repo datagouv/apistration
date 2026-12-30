@@ -20,6 +20,12 @@ class AuthorizationRequest < ApplicationRecord
     has_attribute?(:suspended_at) && self[:suspended_at].present?
   end
 
+  def allow_foreign_ips
+    return false if security_settings.nil?
+
+    security_settings.allow_foreign_ips if security_settings.has_attribute?(:allow_foreign_ips)
+  end
+
   def accepts_recipient?(recipient)
     siret == recipient || (accepts_same_siren_recipients? && Siret.new(recipient).valid? && self.class.siren_of(siret) == self.class.siren_of(recipient))
   end

@@ -53,6 +53,7 @@ module Siade
 
     config.throttle = config_for(:throttle)
     config.jwt_whitelist = config_for(:jwt_whitelist)
+    config.foreign_ips = config_for(:foreign_ips)
     config.requests_debugging = config_for(:requests_debugging)
 
     config.silence_healthcheck_path = HEALTH_CHECK_PATH
