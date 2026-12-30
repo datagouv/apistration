@@ -124,6 +124,23 @@ RSpec.describe SecurityReview do
       expect(points).to eq(%w[wide_range])
     end
 
+    it 'is raised for the range of a delegated editor, unless the habilitation has its own list' do
+      editor = build(:editor, allowed_ips: ['203.0.112.0/20']).tap { |wide| wide.save!(validate: false) }
+      create(:editor_delegation, authorization_request: habilitation, editor:)
+      expect(points).to eq(%w[wide_range])
+
+      allow_ips('203.0.113.10')
+      expect(points).to be_empty
+    end
+
+    it 'is raised for an IPv6 range that holds every IPv4 address' do
+      settings = allow_ips('203.0.113.10')
+      settings.allowed_ips = ['::/48']
+      settings.save!(validate: false)
+
+      expect(points).to eq(%w[wide_range])
+    end
+
     it 'comes back once ignored when the range changes' do
       settings = allow_ips('203.0.112.0/20')
       ignore('wide_range', known_facts: ['203.0.112.0/20'])

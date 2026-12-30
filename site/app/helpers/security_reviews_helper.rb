@@ -38,8 +38,9 @@ module SecurityReviewsHelper
 
   def security_point_action(authorization_request, point)
     label, target = POINT_ACTIONS.fetch(point.key)
+    editor = point.editor if point.key == 'wide_range'
 
-    link_to admin_authorization_request_path(authorization_request, target), class: 'fr-btn fr-btn--sm fr-btn--secondary' do
+    link_to editor ? admin_editor_path(editor) : admin_authorization_request_path(authorization_request, target), class: 'fr-btn fr-btn--sm fr-btn--secondary' do
       editor_profile_action_label(label, security_review_title(authorization_request))
     end
   end
@@ -63,7 +64,9 @@ module SecurityReviewsHelper
   end
 
   def wide_range_facts(point)
-    point.sizes.map { |range, size| "#{range} autorise #{number_with_delimiter(size)} adresses" }
+    point.ranges.map do |range|
+      "#{range.cidr}#{" (éditeur délégué #{range.editor.name})" if range.editor} autorise #{number_with_delimiter(range.size)} adresses"
+    end
   end
 
   def silent_token_facts(point)

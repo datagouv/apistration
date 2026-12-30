@@ -1,19 +1,40 @@
 class SecurityReview::WideRange < SecurityReview::Point
+  MAX_SIZE = 2**(32 - AllowedIpsValidator::MIN_IPV4_PREFIX)
+  IPV4_IN_IPV6 = IPAddr.new('::ffff:0.0.0.0/96')
+
+  Range = Data.define(:cidr, :size, :editor)
+
   def raised?
-    wide_ranges.any?
+    ranges.any?
   end
 
   def facts
-    wide_ranges.map(&:cidr)
+    ranges.map(&:cidr).uniq.sort
   end
 
-  def sizes
-    wide_ranges.to_h { |range| [range.cidr, 2**(32 - range.prefix)] }
+  def editor
+    ranges.first.editor
+  end
+
+  def ranges
+    @ranges ||= applied_entries.filter_map do |entry, editor|
+      address = AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(entry))
+
+      Range.new(cidr: address.cidr, size: size_of(address), editor:) if address && size_of(address) > MAX_SIZE
+    end
   end
 
   private
 
-  def wide_ranges
-    @wide_ranges ||= authorization_request.usable_allowed_ip_ranges.select { |range| range.ipv4? && range.prefix < AllowedIpsValidator::MIN_IPV4_PREFIX }
+  def applied_entries
+    own_entries = authorization_request.allowed_ip_ranges.map { |entry| [entry, nil] }
+
+    own_entries.presence || subject.delegated_editors.flat_map { |editor| editor.allowed_ips.map { |entry| [entry, editor] } }
+  end
+
+  def size_of(address)
+    return 2**(32 - address.prefix) if address.ipv4?
+
+    address.include?(IPV4_IN_IPV6) ? 2**32 : 0
   end
 end
