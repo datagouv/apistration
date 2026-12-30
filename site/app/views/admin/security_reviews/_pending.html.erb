@@ -1,0 +1,30 @@
+<%= form_with url: admin_security_reviews_path, method: :get, id: 'security-review-filters', data: { turbo: false } do |f| %>
+  <%= hidden_field_tag :point, @point, id: nil %>
+  <%= render 'admin/authorization_requests/search_field',
+    form: f,
+    search: @search,
+    label: 'Rechercher par IP, numéro DataPass ou email',
+    hint: 'Une IP est cherchée dans les IP autorisées et dans celles des appels des 90 derniers jours.' %>
+  <ul class="fr-tags-group fr-mt-3w" aria-label="Filtrer par problème">
+    <li><%= button_tag "Tous (#{number_with_delimiter(review.entries.size)})", type: 'submit', name: 'point', value: '', class: 'fr-tag', 'aria-pressed': @point.nil? %></li>
+    <% review.counts.each do |key, count| %>
+      <li><%= button_tag "#{SecurityReviewsHelper::POINT_LABELS.fetch(key)} (#{number_with_delimiter(count)})", type: 'submit', name: 'point', value: key, class: 'fr-tag', 'aria-pressed': @point == key %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% unless CallingIp.covers_window? %>
+  <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w"><p>Les appels des 90 derniers jours ne sont pas encore tous repris : les problèmes liés aux appels sont incomplets.</p></div>
+<% end %>
+<% unless CallingIp.countries_known? %>
+  <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-3w"><p>Pays des IP indisponible : les appels depuis l'étranger ne sont pas signalés.</p></div>
+<% end %>
+
+<h2 class="fr-h5 fr-mt-3w fr-mb-1v"><%= pluralize(entries.total_count, 'habilitation', plural: 'habilitations') %> à traiter</h2>
+<p class="fr-text--sm">Les problèmes les plus graves d'abord, puis les habilitations qui appellent le plus. Appels des 90 derniers jours, recalculés chaque nuit.</p>
+
+<% entries.each do |entry| %>
+  <%= render 'admin/security_reviews/entry', entry: entry %>
+<% end %>
+
+<%= paginate entries, params: { onglet: nil } %>

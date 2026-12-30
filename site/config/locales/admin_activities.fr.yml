@@ -32,6 +32,7 @@ fr:
       authorization_request_suspended: "Suspension d'une habilitation"
       authorization_request_reactivated: "Réactivation d'une habilitation"
       authorization_request_follow_up_updated: "Modification du suivi d'une habilitation"
+      authorization_request_security_point_ignored: "Point de sécurité d'une habilitation ignoré 3 mois"
       editor_delegation_granted: "Délégation d'une habilitation à un éditeur"
       editor_delegation_revoked: "Révocation d'une délégation d'habilitation à un éditeur"
   admin:

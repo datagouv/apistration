@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_30_110100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -380,6 +380,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_110000) do
     t.index ["scheduled_at"], name: "index_good_jobs_on_scheduled_at", where: "(finished_at IS NULL)"
   end
 
+  create_table "ignored_security_points", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "authorization_request_id", null: false
+    t.uuid "admin_id", null: false
+    t.string "point", null: false
+    t.text "reason", null: false
+    t.string "known_facts", default: [], null: false, array: true
+    t.datetime "expires_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_ignored_security_points_on_admin_id"
+    t.index ["authorization_request_id", "point"], name: "idx_on_authorization_request_id_point_bb3dfeebf2", unique: true
+  end
+
   create_table "magic_links", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "access_token", null: false
     t.datetime "created_at", null: false
@@ -547,6 +560,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_110000) do
   add_foreign_key "editor_delegations", "authorization_requests"
   add_foreign_key "editor_delegations", "editors"
   add_foreign_key "editor_use_cases", "editors"
+  add_foreign_key "ignored_security_points", "authorization_requests", on_delete: :cascade
+  add_foreign_key "ignored_security_points", "users", column: "admin_id"
   add_foreign_key "magic_links", "tokens"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_access_grants", "users", column: "resource_owner_id"

@@ -1,0 +1,29 @@
+<p>Suspensions en cours, la plus ancienne d'abord. Les suspensions levées restent dans le <%= link_to 'Journal', admin_admin_activities_path %>.</p>
+<% if suspended.empty? %>
+  <p>Aucune habilitation suspendue.</p>
+<% else %>
+<div class="fr-table fr-table--bordered">
+  <table>
+    <caption>Habilitations suspendues</caption>
+    <%= table_head('Habilitation', 'DataPass', 'Statut', 'Depuis', 'Motif', 'Par', 'Action') %>
+    <tbody>
+      <% suspended.each do |authorization_request| %>
+        <% suspension = suspensions[authorization_request.id] %>
+        <tr>
+          <td><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %></td>
+          <td>#<%= authorization_request.external_id %></td>
+          <td><%= tag.p(authorization_request.status, class: 'fr-badge fr-badge--sm fr-badge--no-icon') %></td>
+          <td><%= l(authorization_request.suspended_at.to_date) %><br><%= pluralize((Date.current - authorization_request.suspended_at.to_date).to_i, 'jour', plural: 'jours') %></td>
+          <td><%= suspension&.after_attributes&.fetch('reason', nil) || '-' %></td>
+          <td><%= suspension&.admin&.email || '-' %></td>
+          <td>
+            <%= link_to admin_authorization_request_path(authorization_request, onglet: 'securite', anchor: 'suspension'), class: 'fr-link fr-link--sm' do %>
+              <%= editor_profile_action_label('Réactiver', security_review_title(authorization_request)) %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% end %>

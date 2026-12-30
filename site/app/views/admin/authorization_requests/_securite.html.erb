@@ -2,7 +2,7 @@
 <%= render('admin/authorization_requests/follow_up', authorization_request:) %>
 
 <%= form_with(model: security_settings, scope: :security_settings, url: admin_authorization_request_security_settings_path(authorization_request), method: :patch) do |f| %>
-  <h2 class="fr-h4">Plages IP autorisées de l'habilitation</h2>
+  <h2 id="ip-autorisees" class="fr-h4">Plages IP autorisées de l'habilitation</h2>
   <%= editor_profile_field(f, :text_area, :allowed_ips, 'IPs autorisées', hint: 'Une adresse IPv4 ou une plage CIDR IPv4 par ligne, l’API n’étant joignable qu’en IPv4. Vide : appels acceptés depuis toute adresse.', value: Array(security_settings.allowed_ips).join("\n"), rows: 5) %>
 
   <%= editor_profile_checkbox(f, :allow_foreign_ips, 'Accepter les appels hors de France', hint: "Pour un client dont les serveurs sont à l'étranger. Sans effet si des IP autorisées sont renseignées ci-dessus : elles remplacent le contrôle du pays.") %>

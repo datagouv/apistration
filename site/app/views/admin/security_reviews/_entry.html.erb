@@ -1,0 +1,36 @@
+<% authorization_request = entry.authorization_request %>
+<article id="<%= dom_id(authorization_request) %>" class="security-review-card">
+  <h3 class="fr-h6 fr-mb-0"><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %></h3>
+  <p class="fr-text--sm fr-mb-1w security-review-card__meta">
+    <%= authorization_request.external_id.present? ? "DataPass ##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %> · <%= security_calls_count(entry.calls_count) %> en 90 jours
+  </p>
+  <table class="security-review-card__points">
+    <caption class="fr-sr-only">Problèmes de <%= security_review_title(authorization_request) %></caption>
+    <%= table_head('Problème', 'Constat', 'Que faire') %>
+    <tbody>
+      <% entry.points.each do |point| %>
+        <tr>
+          <td><strong><%= SecurityReviewsHelper::POINT_PROBLEMS.fetch(point.key) %></strong></td>
+          <td>
+            <% security_point_facts(point).each do |fact| %>
+              <%= simple_format(h(fact), class: 'fr-text--sm fr-mb-0') %>
+            <% end %>
+            <% if point.key == 'follow_up' && (update = @follow_up_updates[authorization_request.id]) %>
+              <p class="fr-text--xs fr-mb-0"><%= update.admin.email %>, le <%= l(update.created_at.to_date) %></p>
+            <% end %>
+          </td>
+          <td>
+            <div class="security-review-card__actions">
+              <%= security_point_action(authorization_request, point) %>
+              <% if point.ignorable? %>
+                <%= link_to new_admin_authorization_request_ignored_security_point_path(authorization_request, key: point.key, **security_review_filters), class: 'fr-btn fr-btn--sm fr-btn--tertiary-no-outline' do %>
+                  <%= editor_profile_action_label('Ignorer 3 mois', "#{SecurityReviewsHelper::POINT_PROBLEMS.fetch(point.key)}, #{security_review_title(authorization_request)}") %>
+                <% end %>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</article>

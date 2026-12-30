@@ -85,7 +85,7 @@
 </div>
 <% end %>
 
-<h2 class="fr-h4">Éditeurs délégués</h2>
+<h2 id="delegations" class="fr-h4">Éditeurs délégués</h2>
 <% delegations = authorization_request.editor_delegations.includes(:editor).order(created_at: :desc) %>
 <% if delegations.any? %>
   <ul class="fr-mb-4w">
