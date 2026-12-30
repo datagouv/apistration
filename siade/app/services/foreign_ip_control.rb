@@ -14,10 +14,14 @@ class ForeignIpControl
   def forbidden?
     return false if mode == 'off'
 
-    env[COUNTRY_ENV_KEY] = GeoipDatabase.current.country_code(@request.ip)
+    env[COUNTRY_ENV_KEY] = country
     env[REFUSED_ENV_KEY] = refused?
 
     mode == 'enforce' && refused?
+  end
+
+  def country
+    GeoipDatabase.current.country_code(@request.ip) unless mode == 'off'
   end
 
   private

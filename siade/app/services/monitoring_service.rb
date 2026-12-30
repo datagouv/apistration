@@ -53,6 +53,16 @@ class MonitoringService
     error.mark_as_tracked!
   end
 
+  def track_blocked_call(message, details, fingerprint:)
+    Sentry.with_scope do |scope|
+      scope.set_rack_env({})
+      scope.set_transaction_name(details[:endpoint])
+      set_context('Blocked call', details)
+
+      track('warning', message, fingerprint:)
+    end
+  end
+
   def track_with_added_context(level, message, extra_context, fingerprint: nil)
     set_context('Extra context', extra_context)
 
