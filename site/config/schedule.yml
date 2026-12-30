@@ -34,17 +34,15 @@ datagouv_sync: &datagouv_sync
     cron: '30 3 * * * Europe/Paris'
     class: 'Datagouv::SyncFichesJob'
 
-geoip_database_sync: &geoip_database_sync
+production:
+  <<: [*deployed, *datagouv_sync]
   geoip_database_sync:
     cron: '45 3 * * * Europe/Paris'
     class: 'GeoipDatabaseSyncJob'
-
-production:
-  <<: [*deployed, *datagouv_sync, *geoip_database_sync]
   insee_password_rotation:
     cron: '5 0 * * * Europe/Paris'
     class: 'INSEEPasswordRotationJob'
 
 staging: *deployed
 sandbox:
-  <<: [*deployed, *datagouv_sync, *geoip_database_sync]
+  <<: [*deployed, *datagouv_sync]
