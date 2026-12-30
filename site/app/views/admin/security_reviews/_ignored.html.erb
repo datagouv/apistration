@@ -1,0 +1,29 @@
+<p>Points mis de côté par un admin, le premier à revenir d'abord. Un point revient seul à cette date, ou plus tôt sur un fait nouveau.</p>
+<% if ignored_points.empty? %>
+  <p>Aucun point ignoré.</p>
+<% else %>
+  <div class="fr-table fr-table--bordered">
+    <table>
+      <caption>Points ignorés</caption>
+      <%= table_head('Habilitation', 'Problème', 'Motif', 'Par', 'Revient le', 'Action') %>
+      <tbody>
+        <% ignored_points.each do |ignored_point| %>
+          <% title = security_review_title(ignored_point.authorization_request) %>
+          <% problem = SecurityReviewsHelper::POINT_PROBLEMS.fetch(ignored_point.point) %>
+          <tr id="<%= dom_id(ignored_point) %>">
+            <td><%= link_to title, admin_authorization_request_path(ignored_point.authorization_request), class: 'fr-link' %></td>
+            <td><%= problem %></td>
+            <td><%= ignored_point.reason %></td>
+            <td><%= ignored_point.admin.email %></td>
+            <td><%= l(ignored_point.expires_at.to_date) %></td>
+            <td>
+              <%= button_to admin_authorization_request_ignored_security_point_path(ignored_point.authorization_request, ignored_point), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
+                <%= editor_profile_action_label('Remettre dans la liste', "#{problem}, #{title}") %>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

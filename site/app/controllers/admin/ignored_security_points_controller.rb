@@ -1,19 +1,32 @@
 class Admin::IgnoredSecurityPointsController < AdminController
   before_action :load_authorization_request
-  before_action :load_point
+  before_action :load_point, only: %i[new create]
 
   def new; end
 
   def create
     result = Admin::AuthorizationRequests::IgnoreSecurityPoint.call(
-      authorization_request: @authorization_request, security_point: @point, reviewed_facts: Array(params[:facts]), reason: params[:reason].to_s.strip, admin: true_user, namespace:
+      authorization_request: @authorization_request, security_point: @point, admin: true_user, namespace:, **answers
     )
     flash_result(result, 'Point ignoré pendant 3 mois')
 
     redirect_to result.success? ? admin_security_reviews_path(filters) : new_admin_authorization_request_ignored_security_point_path(@authorization_request, key: @point.key, **filters)
   end
 
+  def destroy
+    result = Admin::AuthorizationRequests::RestoreSecurityPoint.call(
+      ignored_security_point: IgnoredSecurityPoint.where(authorization_request: @authorization_request).find(params.expect(:id)), admin: true_user, namespace:
+    )
+    flash_result(result, 'Point remis dans la liste')
+
+    redirect_to admin_security_reviews_path(onglet: 'ignores')
+  end
+
   private
+
+  def answers
+    { reason: params[:reason].to_s.strip, reviewed_facts: Array(params[:facts]) }
+  end
 
   def load_authorization_request
     @authorization_request = AuthorizationRequest.for_api(namespace).find(params.expect(:authorization_request_id))

@@ -61,7 +61,7 @@
 </div>
 <% end %>
 
-<h2 class="fr-h4">Jetons</h2>
+<h2 id="jetons" class="fr-h4">Jetons</h2>
 <% tokens = authorization_request.tokens.order(created_at: :desc) %>
 <% if tokens.empty? %>
   <p class="fr-mb-4w">Aucun jeton.</p>

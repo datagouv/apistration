@@ -19,7 +19,7 @@ module SecurityReviewsHelper
     'follow_up' => ['Modifier le suivi', { onglet: 'securite', anchor: 'suivi' }],
     'foreign_calls' => ['Saisir les IP autorisées', { onglet: 'securite', anchor: 'ip-autorisees' }],
     'wide_range' => ["Réduire la plage d'IP", { onglet: 'securite', anchor: 'ip-autorisees' }],
-    'silent_token' => ["Suspendre l'habilitation", { onglet: 'securite', anchor: 'suspension' }],
+    'silent_token' => ['Voir les jetons', { onglet: 'informations', anchor: 'jetons' }],
     'unlinked_editor' => ['Créer la délégation', { onglet: 'informations', anchor: 'delegations' }],
     'no_ip_list' => ['Saisir les IP autorisées', { onglet: 'securite', anchor: 'ip-autorisees' }]
   }.freeze

@@ -2,7 +2,7 @@ class CallingIpsDay < ApplicationRecord
   LATE_LOGS_DAYS = 2
 
   def self.record(day)
-    upsert({ day:, counted_at: Time.current })
+    find_or_initialize_by(day:).update!(counted_at: Time.current)
   end
 
   def self.left_to_count

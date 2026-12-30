@@ -12,6 +12,13 @@ class SecurityReview
     POINTS.map(&:key)
   end
 
+  def self.ignored_points(namespace)
+    ignored = IgnoredSecurityPoint.unexpired.where(authorization_request: AuthorizationRequest.for_api(namespace)).includes(:admin, :authorization_request).order(:expires_at)
+    listed = new(namespace, authorization_requests: AuthorizationRequest.where(id: ignored.map(&:authorization_request_id))).entries.index_by(&:authorization_request)
+
+    ignored.reject { |ignored_point| listed[ignored_point.authorization_request]&.point(ignored_point.point) }
+  end
+
   def initialize(namespace, search: nil, authorization_requests: AuthorizationRequest.all)
     @namespace = namespace
     @search = search.to_s

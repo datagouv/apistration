@@ -39,7 +39,7 @@ Rails.application.routes.draw do
       resource :suspension, only: %i[create destroy], controller: 'authorization_request_suspensions'
       resource :follow_up, only: %i[update], controller: 'authorization_request_follow_ups', path: 'suivi'
       resource :traffic, only: %i[show], controller: 'authorization_request_traffic', path: 'trafic'
-      resources :ignored_security_points, only: %i[new create], path: 'points-ignores'
+      resources :ignored_security_points, only: %i[new create destroy], path: 'points-ignores'
       resources :editor_delegations, only: %i[create destroy], controller: 'authorization_request_editor_delegations', path: 'delegations'
     end
     resources :security_reviews, only: %i[index], path: 'suivi-securisation'

@@ -55,6 +55,29 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     end
   end
 
+  it 'lists the ignored points, which an admin puts back in the list' do
+    ignored = create(:ignored_security_point, authorization_request: habilitation, admin:, known_facts: habilitation.tokens.ids)
+    create(:ignored_security_point, authorization_request: other, known_facts: [])
+    create(:ignored_security_point, authorization_request: create(:authorization_request, :validated, api: 'particulier'))
+
+    visit admin_security_reviews_path(onglet: 'ignores')
+    within('#security-review-ignores-panel') do
+      expect(page).to have_css('tbody tr', count: 1)
+      expect(page).to have_text('Portail des aides')
+      expect(page).to have_text('Vu avec le client')
+      expect(page).to have_text(admin.email)
+      click_on 'Remettre dans la liste'
+    end
+
+    expect(page).to have_text('Point remis dans la liste')
+    expect(page).to have_css(card(habilitation))
+    expect(IgnoredSecurityPoint.exists?(ignored.id)).to be(false)
+    expect(AdminActivity.last).to have_attributes(
+      name: 'authorization_request_security_point_restored', admin:, entity: habilitation,
+      before_attributes: include('point' => 'no_ip_list', 'reason' => 'Vu avec le client')
+    )
+  end
+
   it 'asks to read again a finding that changed since the form was opened, then brings the point back after 3 months' do
     create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE')
     visit new_admin_authorization_request_ignored_security_point_path(habilitation, key: 'foreign_calls')

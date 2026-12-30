@@ -9,6 +9,7 @@ class Admin::AuthorizationRequests::IgnoreSecurityPoint < ApplicationOrganizer
   end
 
   organize Admin::AuthorizationRequests::EnsureReasonGiven,
+    Admin::AuthorizationRequests::EnsureFactsReviewed,
     Admin::AuthorizationRequests::IgnoreSecurityPointModel,
     Admin::TrackActivity
 end
