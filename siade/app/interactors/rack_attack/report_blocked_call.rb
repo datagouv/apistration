@@ -1,7 +1,8 @@
 class RackAttack::ReportBlockedCall < ApplicationInteractor
   MESSAGES = {
     'ip_not_allowed' => 'IP not in the allowed list',
-    'country_not_allowed' => 'IP located abroad'
+    'country_not_allowed' => 'IP located abroad',
+    'authorization_request_suspended' => 'habilitation suspended'
   }.freeze
 
   REPORTING_PERIOD = 1.hour
