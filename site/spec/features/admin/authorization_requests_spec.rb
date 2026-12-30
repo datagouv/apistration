@@ -64,7 +64,10 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
       search('203.0.113.5')
 
-      within('#editor-ip-notice') { expect(page).to have_link('Logiciel Mairie', href: admin_editor_path(editor)) }
+      within('#editor-ip-notice') do
+        expect(page).to have_text("203.0.113.5 est une IP d'éditeur, présente dans les listes de Logiciel Mairie")
+        expect(page).to have_link('Logiciel Mairie', href: admin_editor_path(editor))
+      end
       expect(page).to have_css("##{dom_id(searched)}", text: "IP d'éditeur")
       expect(page).to have_css("##{dom_id(other)}")
       expect(page).to have_no_css("##{dom_id(other)}", text: "IP d'éditeur")

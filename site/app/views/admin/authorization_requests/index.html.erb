@@ -20,7 +20,7 @@
 <% if @searched_editors.any? %>
   <div class="fr-alert fr-alert--info fr-alert--sm fr-mb-4w" id="editor-ip-notice">
     <p>
-      <%= @search %> est une IP d'éditeur, autorisée pour <%= safe_join(@searched_editors.map { |editor| link_to(editor.name, admin_editor_path(editor)) }, ', ') %>. Les habilitations trouvées par délégation portent le badge « IP d'éditeur ».
+      <%= @search %> est une IP d'éditeur, présente dans les listes de <%= safe_join(@searched_editors.map { |editor| link_to(editor.name, admin_editor_path(editor)) }, ', ') %>. Le badge « IP d'éditeur » marque les habilitations déléguées, même si elles autorisent aussi cette IP elles-mêmes.
     </p>
   </div>
 <% end %>
