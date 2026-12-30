@@ -86,10 +86,13 @@ Fichiers : `app/services/foreign_ip_control.rb`, `geoip_database.rb`, `geoip_dat
 Un appel est refusé (403, code 00111) si son IP est localisée hors de France et d'outre-mer. Il passe quand même si l'un de ces cas s'applique :
 
 - un admin a coché « Accepter les appels hors de France » sur l'habilitation (`allow_foreign_ips`) ;
-- un admin a renseigné des IP autorisées sur l'habilitation : elles remplacent le contrôle du pays. Les IP fixées sur le jeton n'en dispensent pas, car celui qui crée le jeton les choisit ;
+- un admin a renseigné des IP autorisées sur l'habilitation : elles remplacent le contrôle du pays ;
+- l'appel est fait avec un jeton éditeur, et un admin a renseigné des IP autorisées sur l'éditeur (`editor_allowed_ips`) : même règle, pour toutes ses délégations. Les jetons propres de ses clients restent contrôlés ;
 - le pays est inconnu, ou aucune base n'a pu être chargée ;
 - aucune habilitation n'est connue : appel sans jeton (pings), FranceConnect, jeton éditeur sans délégation résolue ;
 - le jeton est dans `jwt_whitelist`.
+
+Les IP fixées sur un jeton, d'habilitation (`token_allowed_ips`) ou éditeur (`editor_token_allowed_ips`), ne dispensent de rien : celui qui gère le jeton les choisit.
 
 Pings et liens de téléchargement (`/proxy/...`) s'appellent sans jeton, donc sans contrôle. Appelés avec un jeton, ils sont contrôlés, comme pour les IP autorisées.
 

@@ -110,6 +110,32 @@ RSpec.describe 'Control of the country of the calling IP', api: :entreprise do
       expect(call_api(from: :germany, with: editor_bearer)).to be_accepted
       expect(call_api(from: :germany, with: editor_bearer, recipient: other_client.siret)).to be_refused_as_foreign
     end
+
+    it 'leaves the IPs listed on the editor by an admin decide alone, wherever they are' do
+      editor.update!(allowed_ips: ['203.0.113.128/26'])
+
+      expect(call_api(from: :germany, with: editor_bearer)).to be_accepted
+      expect(call_api(from: :netherlands, with: editor_bearer)).to have_attributes(status: 403, body: a_string_including('"code":"00107"'))
+    end
+
+    it 'requires the IP to be listed on the habilitation too when an admin fixed both lists' do
+      editor.update!(allowed_ips: ['203.0.113.128/26'])
+      set_up_habilitation(allowed_ips: ['203.0.113.0/26'])
+
+      expect(call_api(from: :germany, with: editor_bearer)).to have_attributes(status: 403, body: a_string_including('"code":"00107"'))
+    end
+
+    it 'still refuses calls from abroad with the own token of the client, even from an IP listed on its editor' do
+      editor.update!(allowed_ips: ['203.0.113.128/26'])
+
+      expect(call_api(from: :germany)).to be_refused_as_foreign
+    end
+
+    it 'refuses calls from abroad even from an IP listed on the editor token, a list chosen by the editor' do
+      editor_token.update!(allowed_ips: ['203.0.113.128/26'])
+
+      expect(call_api(from: :germany, with: editor_bearer)).to be_refused_as_foreign
+    end
   end
 
   describe 'while observing, before calls are refused' do
