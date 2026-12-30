@@ -5,7 +5,7 @@
   <% else %>
     <p>À utiliser en cas de jeton volé ou de compte usager compromis. Tous les appels de l'habilitation sont refusés sous 10 secondes (une heure au plus si siade ne joint plus sa base de données), y compris ceux des éditeurs délégués, et plus aucun jeton ne peut être créé, prolongé, affiché ni transmis. Aucun webhook DataPass ne lève la suspension : seul un administrateur réactive l'habilitation. Les contacts ne sont pas prévenus par email, ils voient un bandeau dans leur espace.</p>
     <%= form_with url: admin_authorization_request_suspension_path(authorization_request), method: :post, id: 'suspension-form' do |form| %>
-      <%= render 'admin/authorization_requests/suspension_reason', form: %>
+      <%= render('admin/authorization_requests/reason', form:, hint: "Conservé dans le journal d'activité et transmis au CISRT, jamais montré aux usagers. Pas de donnée personnelle.") %>
       <%= form.submit "Suspendre l'habilitation", class: 'fr-btn', data: { turbo_confirm: "Suspendre cette habilitation ? Tous ses appels à l'API seront refusés." } %>
     <% end %>
   <% end %>
