@@ -76,7 +76,7 @@ module SecurityReviewsHelper
   end
 
   def no_ip_list_facts(point)
-    by_tokens = ("Aucune liste sur l'habilitation, ni sur #{unlisted_tokens_label(point)}" if point.unlisted_tokens_count.positive?)
+    by_tokens = ("Aucune liste sur l'habilitation, ni sur un éditeur délégué, ni sur #{unlisted_tokens_label(point)}" if point.unlisted_tokens_count.positive?)
     by_editors = point.editors.map { |editor| "Aucune liste sur l'éditeur délégué #{editor.name}, ni sur son jeton éditeur" }
 
     [by_tokens, *by_editors].compact
