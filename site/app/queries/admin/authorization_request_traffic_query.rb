@@ -25,7 +25,7 @@ class Admin::AuthorizationRequestTrafficQuery
     raise ArgumentError, "unknown section #{section}" unless SECTIONS.include?(section)
 
     Rails.cache.fetch(['admin_traffic', @authorization_request.id, @window.key, section], expires_in: CACHE_DURATION) do
-      with_timeout { public_send(section) }
+      AccessLog.with_statement_timeout(STATEMENT_TIMEOUT) { public_send(section) }
     end
   end
 
@@ -128,12 +128,5 @@ class Admin::AuthorizationRequestTrafficQuery
 
   def rows(sql, **binds)
     AccessLog.connection.select_all(ActiveRecord::Base.sanitize_sql_array([sql, binds])).to_a
-  end
-
-  def with_timeout(&)
-    AccessLog.transaction do
-      AccessLog.connection.execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
-      yield
-    end
   end
 end
