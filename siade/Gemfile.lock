@@ -578,6 +578,7 @@ DEPENDENCIES
   hexapdf
   interactor
   json-schema
+  json_schemer
   jwe
   jwt (~> 3.5)
   lockbox

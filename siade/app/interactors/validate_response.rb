@@ -1,6 +1,12 @@
 class ValidateResponse < ApplicationInteractor
   include ResourceHelpers
 
+  class_attribute :response_schema, instance_writer: false
+
+  def self.expects_response_schema(name)
+    self.response_schema = name
+  end
+
   def self.inherited(klass)
     klass.class_eval do
       before do
@@ -14,6 +20,7 @@ class ValidateResponse < ApplicationInteractor
 
       after do
         mark_payload_as_cacheable_on_success!
+        track_response_schema_violations
       end
     end
   end
@@ -112,6 +119,34 @@ class ValidateResponse < ApplicationInteractor
 
   def mark_payload_as_cacheable_on_success!
     make_payload_cacheable!
+  end
+
+  def track_response_schema_violations
+    return if response_schema.nil?
+
+    ProviderResponseSchema.new(response_schema).violations(json_body).each do |violation|
+      track_response_schema_violation(violation)
+    end
+  rescue StandardError => e
+    track_response_schema_not_checked(e)
+  end
+
+  def track_response_schema_not_checked(error)
+    MonitoringService.instance.track_once_a_day(['provider-response-schema-not-checked', response_schema, error.class.name]) do |monitoring|
+      monitoring.track('error', "[#{context.provider_name}] Response schema #{response_schema} not checked (#{error.class.name})")
+    end
+  end
+
+  def track_response_schema_violation(violation)
+    fingerprint = ['provider-response-schema', response_schema, violation.path, violation.rule]
+
+    MonitoringService.instance.track_once_a_day(fingerprint) do |monitoring|
+      monitoring.track(
+        'warning',
+        "[#{context.provider_name}] Response does not match schema #{response_schema}: #{violation.rule} at #{violation.path}",
+        fingerprint:
+      )
+    end
   end
 
   def not_found_message(resource)

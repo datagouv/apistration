@@ -68,6 +68,7 @@ gem 'rqrcode_core'
 gem 'gpgme'
 
 gem 'mcp'
+gem 'json_schemer'
 
 gem 'bigdecimal', '~> 3.1'
 
