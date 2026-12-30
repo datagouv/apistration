@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "if": {
+    "required": [
+      "etablissements"
+    ]
+  },
+  "else": {
+    "required": [
+      "etablissement"
+    ]
+  },
+  "properties": {
+    "etablissement": { "$ref": "#/$defs/etablissement" },
+    "etablissements": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": { "$ref": "#/$defs/etablissement" }
+    },
+    "header": true,
+    "facettes": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "date": {
+      "type": ["string", "null"],
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])"
+    },
+    "etablissement": {
+      "type": "object",
+      "required": [
+        "siren",
+        "siret",
+        "statutDiffusionEtablissement",
+        "dateCreationEtablissement",
+        "dateDernierTraitementEtablissement",
+        "trancheEffectifsEtablissement",
+        "anneeEffectifsEtablissement",
+        "etablissementSiege",
+        "uniteLegale",
+        "adresseEtablissement",
+        "periodesEtablissement"
+      ],
+      "properties": {
+        "siren": { "type": "string", "pattern": "^\\d{9}$" },
+        "siret": { "type": "string", "pattern": "^\\d{14}$" },
+        "statutDiffusionEtablissement": { "enum": ["O", "N", "P"] },
+        "dateCreationEtablissement": { "$ref": "#/$defs/date" },
+        "dateDernierTraitementEtablissement": { "$ref": "#/$defs/date" },
+        "trancheEffectifsEtablissement": { "type": ["string", "null"] },
+        "anneeEffectifsEtablissement": { "type": ["string", "null"] },
+        "etablissementSiege": { "type": "boolean" },
+        "uniteLegale": { "$ref": "#/$defs/uniteLegale" },
+        "adresseEtablissement": { "$ref": "#/$defs/adresse" },
+        "periodesEtablissement": {
+          "type": "array",
+          "contains": { "properties": { "dateFin": { "const": null } } },
+          "items": { "$ref": "#/$defs/periode" }
+        },
+        "activitePrincipaleNAF25Etablissement": { "type": ["string", "null"] },
+        "score": true,
+        "nic": true,
+        "activitePrincipaleRegistreMetiersEtablissement": true,
+        "nombrePeriodesEtablissement": true,
+        "adresse2Etablissement": true
+      },
+      "additionalProperties": false
+    },
+    "uniteLegale": {
+      "type": "object",
+      "required": [
+        "statutDiffusionUniteLegale",
+        "etatAdministratifUniteLegale",
+        "categorieJuridiqueUniteLegale",
+        "nicSiegeUniteLegale",
+        "identifiantAssociationUniteLegale",
+        "denominationUniteLegale",
+        "denominationUsuelle1UniteLegale",
+        "sigleUniteLegale",
+        "nomUniteLegale",
+        "nomUsageUniteLegale",
+        "prenom1UniteLegale",
+        "prenom2UniteLegale",
+        "prenom3UniteLegale",
+        "prenom4UniteLegale",
+        "prenomUsuelUniteLegale",
+        "pseudonymeUniteLegale",
+        "sexeUniteLegale",
+        "categorieEntreprise",
+        "activitePrincipaleUniteLegale",
+        "nomenclatureActivitePrincipaleUniteLegale",
+        "trancheEffectifsUniteLegale",
+        "anneeEffectifsUniteLegale",
+        "economieSocialeSolidaireUniteLegale",
+        "dateCreationUniteLegale",
+        "dateDernierTraitementUniteLegale"
+      ],
+      "properties": {
+        "statutDiffusionUniteLegale": { "enum": ["O", "N", "P"] },
+        "etatAdministratifUniteLegale": { "enum": ["A", "C"] },
+        "categorieJuridiqueUniteLegale": { "type": "string", "pattern": "^\\d{4}$" },
+        "nicSiegeUniteLegale": { "type": "string", "pattern": "^\\d{5}$" },
+        "identifiantAssociationUniteLegale": { "type": ["string", "null"] },
+        "denominationUniteLegale": { "type": ["string", "null"] },
+        "denominationUsuelle1UniteLegale": { "type": ["string", "null"] },
+        "sigleUniteLegale": { "type": ["string", "null"] },
+        "nomUniteLegale": { "type": ["string", "null"] },
+        "nomUsageUniteLegale": { "type": ["string", "null"] },
+        "prenom1UniteLegale": { "type": ["string", "null"] },
+        "prenom2UniteLegale": { "type": ["string", "null"] },
+        "prenom3UniteLegale": { "type": ["string", "null"] },
+        "prenom4UniteLegale": { "type": ["string", "null"] },
+        "prenomUsuelUniteLegale": { "type": ["string", "null"] },
+        "pseudonymeUniteLegale": { "type": ["string", "null"] },
+        "sexeUniteLegale": { "type": ["string", "null"] },
+        "categorieEntreprise": { "type": ["string", "null"] },
+        "activitePrincipaleUniteLegale": { "type": ["string", "null"] },
+        "nomenclatureActivitePrincipaleUniteLegale": { "type": ["string", "null"] },
+        "trancheEffectifsUniteLegale": { "type": ["string", "null"] },
+        "anneeEffectifsUniteLegale": { "type": ["string", "null"] },
+        "economieSocialeSolidaireUniteLegale": { "enum": ["O", "N", null] },
+        "dateCreationUniteLegale": { "$ref": "#/$defs/date" },
+        "dateDernierTraitementUniteLegale": { "$ref": "#/$defs/date" },
+        "activitePrincipaleNAF25UniteLegale": { "type": ["string", "null"] },
+        "unitePurgeeUniteLegale": true,
+        "dateNaissanceUniteLegale": true,
+        "codeCommuneNaissanceUniteLegale": true,
+        "codePaysNaissanceUniteLegale": true,
+        "libelleNationaliteUniteLegale": true,
+        "anneeCategorieEntreprise": true,
+        "denominationUsuelle2UniteLegale": true,
+        "denominationUsuelle3UniteLegale": true,
+        "caractereEmployeurUniteLegale": true,
+        "societeMissionUniteLegale": true
+      },
+      "additionalProperties": false
+    },
+    "adresse": {
+      "type": "object",
+      "required": [
+        "complementAdresseEtablissement",
+        "numeroVoieEtablissement",
+        "indiceRepetitionEtablissement",
+        "typeVoieEtablissement",
+        "libelleVoieEtablissement",
+        "codePostalEtablissement",
+        "libelleCommuneEtablissement",
+        "libelleCommuneEtrangerEtablissement",
+        "distributionSpecialeEtablissement",
+        "codeCommuneEtablissement",
+        "codeCedexEtablissement",
+        "libelleCedexEtablissement",
+        "codePaysEtrangerEtablissement",
+        "libellePaysEtrangerEtablissement"
+      ],
+      "properties": {
+        "complementAdresseEtablissement": { "type": ["string", "null"] },
+        "numeroVoieEtablissement": { "type": ["string", "null"] },
+        "indiceRepetitionEtablissement": { "type": ["string", "null"] },
+        "typeVoieEtablissement": { "type": ["string", "null"] },
+        "libelleVoieEtablissement": { "type": ["string", "null"] },
+        "codePostalEtablissement": { "type": ["string", "null"] },
+        "libelleCommuneEtablissement": { "type": ["string", "null"] },
+        "libelleCommuneEtrangerEtablissement": { "type": ["string", "null"] },
+        "distributionSpecialeEtablissement": { "type": ["string", "null"] },
+        "codeCommuneEtablissement": { "type": ["string", "null"] },
+        "codeCedexEtablissement": { "type": ["string", "null"] },
+        "libelleCedexEtablissement": { "type": ["string", "null"] },
+        "codePaysEtrangerEtablissement": { "type": ["string", "null"] },
+        "libellePaysEtrangerEtablissement": { "type": ["string", "null"] },
+        "dernierNumeroVoieEtablissement": true,
+        "indiceRepetitionDernierNumeroVoieEtablissement": true,
+        "identifiantAdresseEtablissement": true,
+        "coordonneeLambertAbscisseEtablissement": true,
+        "coordonneeLambertOrdonneeEtablissement": true
+      },
+      "additionalProperties": false
+    },
+    "periode": {
+      "type": "object",
+      "required": [
+        "dateDebut",
+        "dateFin",
+        "etatAdministratifEtablissement",
+        "changementEtatAdministratifEtablissement",
+        "enseigne1Etablissement",
+        "enseigne2Etablissement",
+        "enseigne3Etablissement",
+        "activitePrincipaleEtablissement",
+        "nomenclatureActivitePrincipaleEtablissement"
+      ],
+      "properties": {
+        "dateDebut": { "$ref": "#/$defs/date" },
+        "dateFin": { "$ref": "#/$defs/date" },
+        "etatAdministratifEtablissement": { "enum": ["A", "F"] },
+        "changementEtatAdministratifEtablissement": { "type": "boolean" },
+        "enseigne1Etablissement": { "type": ["string", "null"] },
+        "enseigne2Etablissement": { "type": ["string", "null"] },
+        "enseigne3Etablissement": { "type": ["string", "null"] },
+        "activitePrincipaleEtablissement": { "type": ["string", "null"] },
+        "nomenclatureActivitePrincipaleEtablissement": { "type": ["string", "null"] },
+        "changementEnseigneEtablissement": true,
+        "denominationUsuelleEtablissement": true,
+        "changementDenominationUsuelleEtablissement": true,
+        "changementActivitePrincipaleEtablissement": true,
+        "caractereEmployeurEtablissement": true,
+        "changementCaractereEmployeurEtablissement": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

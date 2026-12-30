@@ -1,6 +1,8 @@
 class INSEE::Etablissement::ValidateResponse < INSEE::UniteLegale::ValidateResponse
   declares_no_specific_errors!
 
+  expects_response_schema 'insee/etablissement'
+
   private
 
   def unavailable_for_legal_reason_message
