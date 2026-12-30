@@ -81,6 +81,12 @@ class RateLimitingService
     }
   end
 
+  def extract_endpoint_from_url(url)
+    Rails.application.routes.recognize_path(url)
+  rescue ActionController::RoutingError
+    {}
+  end
+
   private
 
   def compute_authorization_request_discriminator(req)
@@ -150,12 +156,6 @@ class RateLimitingService
     remaining = data[:limit] - data[:count]
 
     [remaining, 0].max.to_s
-  end
-
-  def extract_endpoint_from_url(url)
-    Rails.application.routes.recognize_path(url)
-  rescue ActionController::RoutingError
-    {}
   end
 
   def whitelist
