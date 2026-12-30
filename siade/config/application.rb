@@ -52,6 +52,7 @@ module Siade
     config.api_only = true
 
     config.throttle = config_for(:throttle)
+    config.daily_caps = config_for(:daily_caps)
     config.jwt_whitelist = config_for(:jwt_whitelist)
     config.foreign_ips = config_for(:foreign_ips)
     config.requests_debugging = config_for(:requests_debugging)

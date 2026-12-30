@@ -1,0 +1,122 @@
+shared:
+  totals:
+    api_entreprise: 5000
+    api_particulier: 5000
+  tiers:
+    documents:
+      limit: 500
+      endpoints:
+        - api_entreprise_v3_acoss_attestations_sociales
+        - api_entreprise_v3_ademe_certificats_rge
+        - api_entreprise_v3_carif_oref_certifications_qualiopi_france_competences
+        - api_entreprise_v3_cibtp_attestation_cotisations_conges_payes_chomage_intemperies
+        - api_entreprise_v3_cnetp_attestation_cotisations_conges_payes_chomage_intemperies
+        - api_entreprise_v3_data_subvention_subventions
+        - api_entreprise_v3_dgfip_attestations_fiscales
+        - api_entreprise_v3_fntp_carte_professionnelle_travaux_publics
+        - api_entreprise_v3_inpi_rne_actes_bilans
+        - api_entreprise_v3_mi_documents_associations
+        - api_entreprise_v3_mi_siaf_associations_dossiers
+        - api_entreprise_v3_msa_conformites_cotisations
+        - api_entreprise_v3_opqibi_certifications_ingenierie
+        - api_entreprise_v3_probtp_attestations_cotisation_retraite
+        - api_entreprise_v3_probtp_conformites_cotisations_retraite
+        - api_entreprise_v3_qualibat_certifications_batiment
+        - api_entreprise_v3_qualifelec_certificats
+    fiscal_social:
+      limit: 1000
+      endpoints:
+        - api_entreprise_v3_banque_de_france_bilans_entreprise
+        - api_entreprise_v3_dgfip_chiffres_affaires
+        - api_entreprise_v3_dgfip_liasses_fiscales
+        - api_entreprise_v3_dgfip_liens_capitalistiques
+        - api_entreprise_v3_dgfip_tva
+        - api_entreprise_v3_gip_mds_effectifs_annuels_entreprise
+        - api_entreprise_v3_gip_mds_effectifs_mensuels_etablissement
+        - api_entreprise_v3_inpi_rne_beneficiaires_effectifs
+    referentiels:
+      limit: 2000
+      endpoints:
+        - api_entreprise_v3_dgddi_eori
+        - api_entreprise_v3_european_commission_vies
+        - api_entreprise_v3_infogreffe_extraits_rcs
+        - api_entreprise_v3_infogreffe_mandataires_sociaux
+        - api_entreprise_v3_inpi_rne_beneficiaires_effectifs_open_data
+        - api_entreprise_v3_inpi_rne_extrait_rne
+        - api_entreprise_v3_insee_adresses_etablissements
+        - api_entreprise_v3_insee_adresses_etablissements_diffusables
+        - api_entreprise_v3_insee_etablissements
+        - api_entreprise_v3_insee_etablissements_diffusables
+        - api_entreprise_v3_insee_sieges_diffusables_unites_legales
+        - api_entreprise_v3_insee_sieges_unites_legales
+        - api_entreprise_v3_insee_successions
+        - api_entreprise_v3_insee_unites_legales
+        - api_entreprise_v3_insee_unites_legales_diffusables
+        - api_entreprise_v3_mi_associations
+        - api_entreprise_v3_mi_siaf_associations
+        - api_entreprise_v3_mi_siaf_fondations
+        - api_entreprise_v3_mi_unites_legales
+        - api_entreprise_v3_mi_unites_legales_open_data
+        - api_entreprise_v3_rnm_entreprises_artisanales
+    donnees_personnelles:
+      limit: 1000
+      endpoints:
+        - api_particulier_v2_cnav_allocation_adulte_handicape
+        - api_particulier_v2_cnav_allocation_soutien_familial
+        - api_particulier_v2_cnav_complementaire_sante_solidaire
+        - api_particulier_v2_cnav_prime_activite
+        - api_particulier_v2_cnav_revenu_solidarite_active
+        - api_particulier_v2_cnous_student_scholarship
+        - api_particulier_v2_men_scolarites
+        - api_particulier_v2_mesri_student_status
+        - api_particulier_v2_pole_emploi_indemnites
+        - api_particulier_v2_pole_emploi_statut
+        - api_particulier_v3_ants_extrait_immatriculation_vehicule_with_france_connect
+        - api_particulier_v3_cnav_allocation_adulte_handicape_with_civility
+        - api_particulier_v3_cnav_allocation_adulte_handicape_with_france_connect
+        - api_particulier_v3_cnav_allocation_enfant_handicape_with_civility
+        - api_particulier_v3_cnav_allocation_enfant_handicape_with_france_connect
+        - api_particulier_v3_cnav_allocation_rentree_scolaire_with_civility
+        - api_particulier_v3_cnav_allocation_rentree_scolaire_with_france_connect
+        - api_particulier_v3_cnav_allocation_soutien_familial_with_civility
+        - api_particulier_v3_cnav_allocation_soutien_familial_with_france_connect
+        - api_particulier_v3_cnav_complementaire_sante_solidaire_with_civility
+        - api_particulier_v3_cnav_complementaire_sante_solidaire_with_france_connect
+        - api_particulier_v3_cnav_foyer_rsa_with_civility
+        - api_particulier_v3_cnav_foyer_rsa_with_france_connect
+        - api_particulier_v3_cnav_participation_familiale_eaje_with_civility
+        - api_particulier_v3_cnav_participation_familiale_eaje_with_france_connect
+        - api_particulier_v3_cnav_prime_activite_with_civility
+        - api_particulier_v3_cnav_prime_activite_with_france_connect
+        - api_particulier_v3_cnav_ressources_with_civility
+        - api_particulier_v3_cnav_revenu_solidarite_active_with_civility
+        - api_particulier_v3_cnav_revenu_solidarite_active_with_france_connect
+        - api_particulier_v3_cnous_etudiant_boursier_with_civility
+        - api_particulier_v3_cnous_etudiant_boursier_with_france_connect
+        - api_particulier_v3_cnous_etudiant_boursier_with_ine
+        - api_particulier_v3_dgefp_diplomes_certifications_with_civility
+        - api_particulier_v3_dgefp_diplomes_certifications_with_france_connect
+        - api_particulier_v3_dsnj_service_national_with_civility
+        - api_particulier_v3_dsnj_service_national_with_france_connect
+        - api_particulier_v3_france_travail_indemnites_with_identifiant
+        - api_particulier_v3_france_travail_statut_with_identifiant
+        - api_particulier_v3_gip_mds_service_civique_with_civility
+        - api_particulier_v3_gip_mds_service_civique_with_france_connect
+        - api_particulier_v3_men_scolarites_with_civility
+        - api_particulier_v3_mesri_statut_etudiant_with_civility
+        - api_particulier_v3_mesri_statut_etudiant_with_france_connect
+        - api_particulier_v3_mesri_statut_etudiant_with_ine
+        - api_particulier_v3_sdh_statut_sportif_with_identifiant
+    quotient_familial:
+      limit: 5000
+      endpoints:
+        - api_particulier_v2_cnav_quotient_familial_v2
+        - api_particulier_v3_cnav_quotient_familial_with_civility
+        - api_particulier_v3_cnav_quotient_familial_with_france_connect
+
+test:
+  totals:
+    api_entreprise: 3
+  tiers:
+    fiscal_social:
+      limit: 2
