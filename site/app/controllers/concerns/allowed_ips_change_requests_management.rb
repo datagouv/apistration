@@ -6,8 +6,7 @@ module AllowedIpsChangeRequestsManagement
   end
 
   def new
-    @user_request = build_request(nil)
-    @user_request.allowed_ips_text = @user_request.suggested_ips.join("\n")
+    @user_request = build_request(suggested_ips.join("\n"))
 
     render form_template
   end
@@ -23,7 +22,20 @@ module AllowedIpsChangeRequestsManagement
     end
   end
 
+  def destroy
+    UserRequest::AllowedIpsChange.close_pending!(request_target, status: 'withdrawn')
+
+    success_message(title: t('shared.allowed_ips_change_requests.destroy.success.title'))
+    redirect_to return_path
+  end
+
   private
+
+  def suggested_ips
+    pending_request = UserRequest::AllowedIpsChange.pending.find_by(target: request_target)
+
+    pending_request.nil? || pending_request.stale? ? build_request(nil).current_ips : pending_request.requested_ips
+  end
 
   def refuse_impersonated_request
     return if true_user == current_user

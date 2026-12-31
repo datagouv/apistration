@@ -11,7 +11,7 @@ class Admin::UserRequests::Accept < ApplicationOrganizer
   end
 
   organize Admin::UserRequests::LockPending,
-    Admin::UserRequests::EnsureNotStale,
+    Admin::UserRequests::EnsureAcceptable,
     Admin::UserRequests::ReviewModel,
     Admin::UserRequests::ApplyChange,
     Admin::TrackActivity

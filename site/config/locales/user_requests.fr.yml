@@ -11,11 +11,11 @@ fr:
             allowed_ips_text:
               unchanged: "sont déjà celles en vigueur : modifiez la liste avant d'envoyer la demande"
   user_requests:
-    no_ip: "Aucune adresse"
+    no_ip: "Aucune restriction propre"
     statuses:
-      pending: "Demande de modification en attente"
-      accepted: "Demande de modification acceptée"
-      refused: "Demande de modification refusée"
+      pending: "Modification des adresses IP en attente"
+      accepted: "Modification des adresses IP acceptée"
+      refused: "Modification des adresses IP refusée"
     targets:
       editor: "éditeur %{name}"
       authorization_request: "habilitation DataPass %{external_id}, %{name}"
@@ -26,18 +26,26 @@ fr:
         success:
           title: "Demande de modification envoyée"
           description: "Les adresses IP actuelles restent en vigueur tant que notre équipe ne l'a pas acceptée."
+      destroy:
+        success:
+          title: "Demande annulée"
+      pending_notice:
+        description: "Une demande est déjà en attente. Une nouvelle la remplace."
+        withdraw: "Annuler la demande en attente"
       form:
         back: "Retour"
         title: "Demander une modification des adresses IP autorisées"
-        introduction: "Notre équipe vérifie chaque demande avant de l'appliquer. D'ici là, les adresses actuelles restent en vigueur. Une nouvelle demande remplace celle en attente."
+        introduction: "Notre équipe vérifie chaque demande avant de l'appliquer. D'ici là, les adresses actuelles restent en vigueur."
+        no_restriction_html: "Pour supprimer toute restriction, écrivez à %{support_link}."
+        current_ips: "Adresses en vigueur"
         allowed_ips:
           label: "Liste complète des adresses IP souhaitées"
-          hint: "Une adresse IPv4 publique ou une plage CIDR par ligne (10 maximum, préfixe minimum : /24). Gardez les adresses toujours utilisées : celles que vous retirez seront refusées."
+          hint: "Obligatoire. Une adresse IPv4 publique ou une plage CIDR par ligne (10 maximum, préfixe minimum : /24). Gardez celles que vous utilisez toujours : les appels venant de toute autre adresse seront refusés."
         submit: "Envoyer la demande"
         cancel: "Annuler"
       new:
         page_title: "Adresses IP autorisées : %{name}"
-        notice: "Cette liste vaut pour tous les jetons de l'habilitation. Si vous avez délégué l'habilitation à un éditeur, elle remplace les adresses de l'éditeur : incluez-les, sinon ses appels seront refusés."
+        notice: "Cette liste vaut pour tous les appels faits avec cette habilitation. Si vous l'avez déléguée à un éditeur, incluez aussi ses adresses, sinon ses appels seront refusés. Un jeton créé avec ses propres adresses reste en plus limité à celles-ci : pour en changer, créez un nouveau jeton."
       last_request:
         summary_html: "Demandée le %{date} : %{ips}"
         refusal_reason: "Motif : %{reason}"
@@ -45,7 +53,7 @@ fr:
     allowed_ips_change_requests:
       new:
         page_title: "Demande de modification des adresses IP"
-        notice: "Cette liste filtre les appels faits avec vos jetons éditeur et ceux des clients qui vous ont délégué leur habilitation, sauf si leur habilitation a ses propres adresses."
+        notice: "Cette liste filtre les appels faits avec vos jetons éditeur et ceux que vos clients délégants font avec leurs jetons, sauf pour ces derniers si leur habilitation a ses propres adresses."
   admin:
     dashboards:
       show:
@@ -61,15 +69,18 @@ fr:
       errors:
         already_reviewed: "Cette demande a déjà été traitée ou remplacée"
         stale: "Les adresses IP ont changé depuis le dépôt de la demande : elle n'a pas été appliquée"
+        requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : elle n'a pas été appliquée"
+      blockers:
+        stale: "Les adresses IP ont changé depuis le dépôt de la demande, qui ne peut plus être acceptée telle quelle. En vigueur : %{ips}. Refusez-la en demandant à l'usager d'en déposer une nouvelle, ou modifiez les adresses à la main."
+        requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : il n'est plus contact ou membre, ou l'habilitation est suspendue, révoquée ou archivée. Elle ne peut pas être acceptée."
       user_request:
         title: "Modification des adresses IP"
         requested_by: "Demandée par %{email} le %{date}"
-        stale: "Les adresses IP ont changé depuis le dépôt de la demande, qui ne peut plus être acceptée telle quelle. En vigueur : %{ips}. Refusez-la en demandant à l'usager d'en déposer une nouvelle, ou modifiez les adresses à la main."
         accept: "Accepter et appliquer"
-        accept_confirmation: "Appliquer ces adresses IP ? Les appels venant des adresses retirées seront refusés."
+        accept_confirmation: "Appliquer ces adresses IP (%{target}) ? Les appels venant de toute autre adresse seront refusés."
         refusal_reason:
           label: "Motif du refus"
-          hint: "Visible par l'usager dans son espace."
+          hint: "Obligatoire. Visible par tous les contacts de l'habilitation ou membres de l'éditeur."
         refuse: "Refuser"
       diffs:
         allowed_ips_change:
@@ -78,3 +89,4 @@ fr:
           after: "Après"
           removed: "Retirée"
           added: "Ajoutée"
+          editor_replaced: "L'habilitation n'a pas de liste propre : les appels faits avec ses jetons sont aujourd'hui limités aux adresses de l'éditeur délégué %{editor} (%{ips}). La liste demandée les remplacera."

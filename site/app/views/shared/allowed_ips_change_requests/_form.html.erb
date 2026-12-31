@@ -3,9 +3,17 @@
 <h1 class="fr-h2 fr-mt-2w"><%= t('.title') %></h1>
 <p><%= t('.introduction') %></p>
 <p><%= notice %></p>
+<p><%= t('.no_restriction_html', support_link: mail_to(t("api_#{user_request.api}.support_email"))) %></p>
+
+<div class="fr-mb-3w">
+  <p class="fr-text--bold fr-mb-1v"><%= t('.current_ips') %></p>
+  <%= user_request_ip_list(user_request.current_ips) %>
+</div>
+
+<%= render('shared/allowed_ips_change_requests/pending_notice', target: user_request.target, url:) %>
 
 <%= form_with(model: user_request, scope: :user_request, url:, method: :post) do |f| %>
-  <%= editor_profile_field(f, :text_area, :allowed_ips_text, t('.allowed_ips.label'), hint: t('.allowed_ips.hint'), rows: 6, required: true) %>
+  <%= editor_profile_field(f, :text_area, :allowed_ips_text, t('.allowed_ips.label'), hint: t('.allowed_ips.hint'), rows: 6, required: true, autofocus: user_request.errors.any?) %>
 
   <%= render('shared/panel_form_actions', form: f, submit: t('.submit'), cancel: t('.cancel'), cancel_path: return_path, modal: false) %>
 <% end %>

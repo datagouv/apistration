@@ -52,7 +52,7 @@
       <p class="fr-text--sm fr-text-mention--grey">Aucune restriction d'adresse IP configurée.</p>
     <% end %>
     <%= render 'shared/allowed_ips_change_requests/last_request', target: editor %>
-    <p><%= link_to 'Demander une modification des adresses IP', new_editor_allowed_ips_change_request_path, class: 'fr-link' %></p>
+    <p><%= external_link_to 'Demander une modification des adresses IP', new_editor_allowed_ips_change_request_path, class: 'fr-link' %></p>
   <% end %>
 
   <%= f.submit 'Enregistrer', class: 'fr-btn' %>

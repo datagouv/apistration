@@ -20,7 +20,7 @@ RSpec.describe 'Allowed IPs change requests' do
     it 'files the request with its before and after, and leaves the IPs in force until an admin accepts' do
       submit_ips("203.0.0.0/16\n203.0.113.9")
 
-      expect(page).to have_text('Demande de modification en attente')
+      expect(page).to have_text('Modification des adresses IP en attente')
       expect(last_request).to have_attributes(target: authorization_request, requester: user, api:, status: 'pending',
         before: { 'allowed_ips' => ['203.0.113.1', '203.0.0.0/16'] }, after: { 'allowed_ips' => ['203.0.0.0/16', '203.0.113.9'] })
       expect(authorization_request.reload.allowed_ip_ranges).to eq(['203.0.113.1', '203.0.0.0/16'])
@@ -38,12 +38,40 @@ RSpec.describe 'Allowed IPs change requests' do
 
     it 'refuses an empty list, a list of more than 10 entries and an unchanged one' do
       submit_ips('')
+      expect(page).to have_text('doit être rempli(e)')
+      submit_ips(' , ,')
+      expect(page).to have_text('doit être rempli(e)')
       submit_ips((1..11).map { |n| "198.51.100.#{n}" }.join("\n"))
       expect(page).to have_text('ne peut pas contenir plus de 10 entrées')
-      submit_ips("203.0.0.0/16\n203.0.113.1")
+      submit_ips("203.0.0.7/16\n203.0.113.1/32")
       expect(page).to have_text('sont déjà celles en vigueur')
 
       expect(UserRequest.count).to eq(0)
+    end
+
+    it 'withdraws the pending request when the user cancels it' do
+      submit_ips('203.0.113.9')
+      click_on 'Demander une modification des adresses IP'
+      click_on 'Annuler la demande en attente'
+
+      expect(page).to have_text('Demande annulée')
+      expect(last_request.status).to eq('withdrawn')
+      expect(page).to have_no_text('Modification des adresses IP en attente')
+    end
+
+    it 'starts again from the IPs in force when they changed since the pending request' do
+      submit_ips('203.0.113.9')
+      authorization_request.security_settings.update!(allowed_ips: ['203.0.113.50'])
+      click_on 'Demander une modification des adresses IP'
+
+      expect(page).to have_field('Liste complète des adresses IP souhaitées', with: '203.0.113.50')
+    end
+
+    it 'refuses to keep an old IPv6 entry, which an admin could not accept' do
+      authorization_request.security_settings.update_column(:allowed_ips, ['2001:db8::1'])
+      submit_ips("2001:db8::1\n203.0.113.9")
+
+      expect(page).to have_text('contient une adresse IPv6 (2001:db8::1)')
     end
 
     it 'replaces the pending request by the new one' do
@@ -101,14 +129,14 @@ RSpec.describe 'Allowed IPs change requests' do
       click_on 'Demander une modification des adresses IP'
       submit_ips("1.2.3.4\n203.0.113.9")
 
-      expect(page).to have_text('Demande de modification en attente')
+      expect(page).to have_text('Modification des adresses IP en attente')
       expect(last_request).to have_attributes(target: editor, before: { 'allowed_ips' => ['1.2.3.4', '5.6.7.8'] }, after: { 'allowed_ips' => ['1.2.3.4', '203.0.113.9'] })
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
 
       last_request.update!(status: 'refused', refusal_reason: 'Adresse inconnue')
       visit editor_settings_path(onglet: 'security')
 
-      expect(page).to have_text('Demande de modification refusée')
+      expect(page).to have_text('Modification des adresses IP refusée')
       expect(page).to have_text('Motif : Adresse inconnue')
     end
   end

@@ -5,7 +5,19 @@ class UserRequest::AllowedIpsChange::AuthorizationRequestTarget
 
   def current_ips = @authorization_request.allowed_ip_ranges
 
-  def tolerated_ips = current_ips
+  def tolerated_ips
+    current_ips.select { |entry| AllowedIpsValidator.parse(entry)&.ipv4? }
+  end
+
+  def editors_filtering_instead
+    return [] if current_ips.any?
+
+    @authorization_request.editor_delegations.active.includes(:editor).map(&:editor).select { |editor| editor.allowed_ips.any? }
+  end
+
+  def changeable_by?(user, **)
+    AuthorizationRequestPolicy.new(user, @authorization_request).request_allowed_ips_change?
+  end
 
   def lock!
     @authorization_request.lock!

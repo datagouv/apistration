@@ -4,9 +4,15 @@
     <%= table_head(t('.before'), t('.after')) %>
     <tbody>
       <tr>
-        <td class="user-request-before"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, mark: t('.removed'), modifier: 'error') %></td>
-        <td class="user-request-after"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, mark: t('.added'), modifier: 'success') %></td>
+        <td class="user-request-before"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, badge: user_request_mark(t('.removed'), 'error')) %></td>
+        <td class="user-request-after"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, badge: user_request_mark(t('.added'), 'success')) %></td>
       </tr>
     </tbody>
   </table>
 </div>
+
+<% user_request.target_editors_filtering_instead.each do |editor| %>
+  <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
+    <p><%= t('.editor_replaced', editor: editor.name, ips: editor.allowed_ips.join(', ')) %></p>
+  </div>
+<% end %>

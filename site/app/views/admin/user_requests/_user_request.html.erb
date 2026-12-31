@@ -1,25 +1,30 @@
+<% target_name = user_request_target_name(user_request) %>
 <article id="<%= dom_id(user_request) %>" class="fr-mb-4w fr-pb-2w">
   <h3 class="fr-h6 fr-mb-1v"><%= t('.title') %> : <%= user_request_target_link(user_request) %></h3>
   <p class="fr-text--sm"><%= t('.requested_by', email: user_request.requester.email, date: l(user_request.created_at, format: :long)) %></p>
 
   <%= render("admin/user_requests/diffs/#{user_request.class.name.demodulize.underscore}", user_request:) %>
 
-  <% if user_request.stale? %>
+  <% if user_request.acceptance_blocker %>
     <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
-      <p><%= t('.stale', ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip')) %></p>
+      <p><%= t("admin.user_requests.blockers.#{user_request.acceptance_blocker}", ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip')) %></p>
     </div>
   <% else %>
-    <%= button_to t('.accept'), accept_admin_user_request_path(user_request), class: 'fr-btn', form_class: 'fr-mb-2w', data: { turbo_confirm: t('.accept_confirmation') } %>
+    <%= button_to accept_admin_user_request_path(user_request), class: 'fr-btn', form_class: 'fr-mb-2w', data: { turbo_confirm: t('.accept_confirmation', target: target_name) } do %>
+      <%= editor_profile_action_label(t('.accept'), target_name) %>
+    <% end %>
   <% end %>
 
   <%= form_with(url: refuse_admin_user_request_path(user_request), method: :post) do |f| %>
     <div class="fr-input-group">
       <%= f.label :refusal_reason, for: dom_id(user_request, :refusal_reason), class: 'fr-label' do %>
-        <%= t('.refusal_reason.label') %>
+        <%= editor_profile_action_label(t('.refusal_reason.label'), target_name) %>
         <span class="fr-hint-text"><%= t('.refusal_reason.hint') %></span>
       <% end %>
-      <%= f.text_field :refusal_reason, id: dom_id(user_request, :refusal_reason), class: 'fr-input', required: true %>
+      <%= f.text_area :refusal_reason, id: dom_id(user_request, :refusal_reason), class: 'fr-input', rows: 3, required: true %>
     </div>
-    <%= f.submit t('.refuse'), class: 'fr-btn fr-btn--secondary' %>
+    <%= f.button class: 'fr-btn fr-btn--secondary' do %>
+      <%= editor_profile_action_label(t('.refuse'), target_name) %>
+    <% end %>
   <% end %>
 </article>

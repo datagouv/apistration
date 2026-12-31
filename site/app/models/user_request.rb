@@ -1,7 +1,7 @@
 class UserRequest < ApplicationRecord
   self.inheritance_column = :kind
 
-  STATUSES = %w[pending accepted refused replaced].freeze
+  STATUSES = %w[pending accepted refused replaced withdrawn].freeze
 
   belongs_to :target, polymorphic: true
   belongs_to :requester, class_name: 'User'
@@ -18,7 +18,11 @@ class UserRequest < ApplicationRecord
   scope :for_api, ->(api) { where(api:) }
 
   def self.last_for(target)
-    where(target:).where.not(status: 'replaced').order(created_at: :desc).first
+    where(target:).where.not(status: %w[replaced withdrawn]).order(created_at: :desc).first
+  end
+
+  def self.close_pending!(target, status:)
+    pending.where(target:).find_each { |request| request.update!(status:) }
   end
 
   def pending?
@@ -30,6 +34,6 @@ class UserRequest < ApplicationRecord
   end
 
   def replace_pending!
-    self.class.pending.where(target:).find_each { |request| request.update!(status: 'replaced') }
+    self.class.close_pending!(target, status: 'replaced')
   end
 end

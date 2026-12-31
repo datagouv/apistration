@@ -4,12 +4,18 @@ class UserRequest::AllowedIpsChange < UserRequest
     'AuthorizationRequest' => 'UserRequest::AllowedIpsChange::AuthorizationRequestTarget'
   }.freeze
 
-  delegate :current_ips, to: :change_target
-  delegate :lock!, to: :change_target, prefix: :target
+  delegate :lock!, :editors_filtering_instead, to: :change_target, prefix: :target
 
-  validates :allowed_ips_text, presence: true, on: :create
+  validate :entries_given, on: :create
   validate :entries_acceptable, on: :create
   validate :entries_changed, on: :create
+
+  def self.canonical(entry)
+    ip = AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(entry))
+    return entry unless ip&.ipv4?
+
+    ip.prefix == 32 ? ip.to_s : ip.cidr
+  end
 
   def allowed_ips_text
     @allowed_ips_text || requested_ips.join("\n")
@@ -17,7 +23,7 @@ class UserRequest::AllowedIpsChange < UserRequest
 
   def allowed_ips_text=(value)
     @allowed_ips_text = value.to_s
-    self.after = { 'allowed_ips' => @allowed_ips_text.split(/[\s,]+/).compact_blank.map { |entry| AllowedIpsValidator.unmapped(entry) }.uniq }
+    self.after = { 'allowed_ips' => canonical_ips(@allowed_ips_text.split(/[\s,]+/).compact_blank) }
   end
 
   def previous_ips
@@ -36,12 +42,14 @@ class UserRequest::AllowedIpsChange < UserRequest
     previous_ips - requested_ips
   end
 
-  def suggested_ips
-    self.class.pending.find_by(target:)&.requested_ips || current_ips
+  def current_ips
+    canonical_ips(change_target.current_ips)
   end
 
-  def stale?
-    current_ips.sort != previous_ips.sort
+  def acceptance_blocker
+    return :requester_not_allowed unless change_target.changeable_by?(requester, api:)
+
+    :stale if stale?
   end
 
   def capture_before
@@ -52,15 +60,30 @@ class UserRequest::AllowedIpsChange < UserRequest
     change_target.update(requested_ips, admin:, namespace: api)
   end
 
+  def stale?
+    current_ips.sort != previous_ips.sort
+  end
+
   private
 
   def change_target
     @change_target ||= TARGETS.fetch(target_type).constantize.new(target)
   end
 
+  def canonical_ips(entries)
+    entries.map { |entry| self.class.canonical(entry) }.uniq
+  end
+
+  def tolerated_ips
+    @tolerated_ips ||= canonical_ips(change_target.tolerated_ips)
+  end
+
+  def entries_given
+    errors.add(:allowed_ips_text, :blank) if requested_ips.empty?
+  end
+
   def entries_acceptable
-    checked_ips = requested_ips - change_target.tolerated_ips
-    AllowedIpsValidator.new(attributes: [:allowed_ips_text]).validate_each(self, :allowed_ips_text, checked_ips)
+    AllowedIpsValidator.new(attributes: [:allowed_ips_text]).validate_each(self, :allowed_ips_text, requested_ips - tolerated_ips)
 
     return if errors.of_kind?(:allowed_ips_text, :too_many_ips) || requested_ips.size <= max_entries
 
@@ -68,7 +91,7 @@ class UserRequest::AllowedIpsChange < UserRequest
   end
 
   def max_entries
-    [AllowedIpsValidator::MAX_ENTRIES, change_target.tolerated_ips.size].max
+    [AllowedIpsValidator::MAX_ENTRIES, tolerated_ips.size].max
   end
 
   def entries_changed
