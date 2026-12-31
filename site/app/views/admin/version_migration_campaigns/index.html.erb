@@ -1,6 +1,6 @@
 <% content_for :page_title, 'Emails de migration envoyés' %>
 
-<%= link_to 'Retour aux migrations de version', admin_version_migrations_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+<%= link_to 'Retour aux migrations de version', admin_version_migrations_path(endpoint_uid: params[:endpoint_uid].presence), class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
 
 <h1 class="fr-mt-2w">Emails de migration envoyés</h1>
 
