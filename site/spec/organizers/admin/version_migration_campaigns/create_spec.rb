@@ -42,9 +42,9 @@ RSpec.describe Admin::VersionMigrationCampaigns::Create, type: :organizer do
 
   it 'keeps the history of a request deleted afterwards, as the mail showed it' do
     send_campaign(campaign)
-    AuthorizationRequest.find_by!(external_id: '101').destroy!
+    deleted = AuthorizationRequest.find_by!(external_id: '101').destroy!
 
-    expect(campaign.reload.notifications.sole).to have_attributes(authorization_request: nil, reference: 'Habilitation DataPass n° 101')
+    expect(campaign.reload.notifications.sole).to have_attributes(authorization_request: nil, authorization_request_id: deleted.id, reference: 'Habilitation DataPass n° 101')
   end
 
   it 'refuses a second email reviewed before the first one was sent' do

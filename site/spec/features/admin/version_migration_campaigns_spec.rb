@@ -279,6 +279,24 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     expect(find("input[value='editeur-#{other_editor.id}']", visible: :all)).not_to be_checked
   end
 
+  it 'ticks a group again after going back when its only person, set aside elsewhere, is brought back', :js do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    [editor, other_editor].each { |one_editor| create(:editor_contact, editor: one_editor, email: 'integrateur@commun.fr') }
+    calls(habilitation('101', delegated_to: editor, technique: 'dsi@ville.fr'))
+    calls(habilitation('102', delegated_to: other_editor, technique: 'web@bourg.fr'))
+    list_callers
+    click_on 'Voir le détail : Éditeur Alpha'
+    find('label', text: 'integrateur@commun.fr').click
+    click_on "Rédiger l'email"
+    click_on 'Changer les destinataires'
+    expect(page).to have_text('2 personnes sélectionnées')
+    click_on 'Voir le détail : Éditeur Alpha'
+    find('label', text: 'integrateur@commun.fr').click
+
+    expect(page).to have_text('3 personnes sélectionnées')
+    expect(find("input[value='editeur-#{other_editor.id}']", visible: :all)).to be_checked
+  end
+
   it 'refuses calls that a long count left in the cache past 24 hours' do
     calls(habilitation('101', technique: 'dsi@ville.fr'))
     list_callers
