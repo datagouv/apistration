@@ -10,6 +10,18 @@ module AdminReauthentication
   def require_recent_authentication
     return session[:admin_last_seen_at] = Time.current.to_i if admin_access_open?
 
+    ask_for_recent_authentication
+  end
+
+  def require_recent_authentication_to_impersonate
+    return if true_user == current_user || admin_authentication_recent?
+    return ask_for_recent_authentication if true_user.admin?
+
+    stop_impersonating_user
+    redirect_to_root
+  end
+
+  def ask_for_recent_authentication
     warn_action_not_saved unless reading_request?
 
     redirect_to admin_reauthentication_path(return_to: admin_return_location)
@@ -18,8 +30,11 @@ module AdminReauthentication
   def admin_access_open?
     return true if admin_reauthentication_bypassed?
 
-    within?(session[:admin_authenticated_at], ADMIN_ABSOLUTE_TIMEOUT) &&
-      within?(session[:admin_last_seen_at], ADMIN_INACTIVITY_TIMEOUT)
+    admin_authentication_recent? && within?(session[:admin_last_seen_at], ADMIN_INACTIVITY_TIMEOUT)
+  end
+
+  def admin_authentication_recent?
+    admin_reauthentication_bypassed? || within?(session[:admin_authenticated_at], ADMIN_ABSOLUTE_TIMEOUT)
   end
 
   def admin_reauthentication_bypassed?

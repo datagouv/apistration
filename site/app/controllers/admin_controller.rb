@@ -1,7 +1,7 @@
 class AdminController < ApplicationController
   include AuthenticatedUserManagement
-  include AdminReauthentication
 
+  skip_before_action :require_recent_authentication_to_impersonate
   before_action :user_is_admin?
   before_action :require_recent_authentication
 
