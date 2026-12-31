@@ -16,11 +16,12 @@ class SecurityReview::Subjects
 
   def build(authorization_request)
     id = authorization_request.id
+    editors = delegations.fetch(id, []).map(&:editor)
 
     SecurityReview::Subject.new(
       authorization_request:,
-      tokens: tokens.fetch(id, []),
-      delegated_editors: delegations.fetch(id, []).map(&:editor),
+      access: SiadeAccess.new(authorization_request, tokens: tokens.fetch(id, []), delegated_editors: editors),
+      delegated_editors: editors,
       calls: calls.fetch(id, []),
       ignored_problems: ignored_problems.fetch(id, []),
       editor_directory: @editor_directory,

@@ -1,6 +1,6 @@
 class SecurityReview::ForeignCalls < SecurityReview::Problem
   def raised?
-    foreign_calls.any? && !subject.country_control_replaced? && !authorization_request.security_settings&.allow_foreign_ips
+    foreign_calls.any? && subject.access.refuses_calls_from_abroad?
   end
 
   def facts
@@ -18,6 +18,6 @@ class SecurityReview::ForeignCalls < SecurityReview::Problem
   private
 
   def foreign_calls
-    @foreign_calls ||= subject.calls.reject { |call| call.country_code.nil? || DailyCallCount::FRENCH_COUNTRY_CODES.include?(call.country_code) }
+    @foreign_calls ||= subject.calls.select { |call| SiadeAccess.abroad?(call.country_code) }
   end
 end

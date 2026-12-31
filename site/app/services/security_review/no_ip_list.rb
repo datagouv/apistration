@@ -1,21 +1,27 @@
 class SecurityReview::NoIpList < SecurityReview::Problem
   def raised?
-    authorization_request.allowed_ip_ranges.empty? && (unlisted_tokens_count.positive? || editors.any?)
+    unlisted_callers.any?
   end
 
   def facts
-    [*subject.unlisted_tokens, *subject.unlisted_editor_tokens].map(&:id).sort
+    unlisted_callers.map { |unlisted| unlisted.token.id }.sort
   end
 
   def unlisted_tokens_count
-    subject.unlisted_tokens.size
+    unlisted_callers.count { |unlisted| unlisted.editor.nil? }
   end
 
   def tokens_count
-    subject.tokens.size
+    subject.own_callers.size
   end
 
   def editors
-    subject.unlisted_editors
+    unlisted_callers.filter_map(&:editor).uniq
+  end
+
+  private
+
+  def unlisted_callers
+    @unlisted_callers ||= subject.callers.reject(&:ip_filtered?)
   end
 end

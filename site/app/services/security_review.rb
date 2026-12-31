@@ -51,7 +51,7 @@ class SecurityReview
   end
 
   def reviewed
-    searched.and(AuthorizationRequest.eligible_for_token_creation.or(AuthorizationRequest.needing_follow_up))
+    searched.and(SiadeAccess.open_habilitations.or(AuthorizationRequest.needing_follow_up))
   end
 
   def searched

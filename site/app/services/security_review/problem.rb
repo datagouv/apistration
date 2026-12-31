@@ -10,7 +10,7 @@ class SecurityReview::Problem
   end
 
   def pending?
-    subject.callable? && raised? && !ignored?
+    subject.callers.any? && raised? && !ignored?
   end
 
   def ignorable?

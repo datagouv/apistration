@@ -26,14 +26,23 @@ RSpec.describe SecurityReview do
       expect(problems(namespace: 'particulier')).to be_empty
     end
 
-    it 'leaves out the ones that cannot call: suspended, revoked, or without a valid token' do
+    it 'leaves out the ones that cannot call: suspended, revoked with its tokens, or without a valid token' do
       habilitation.update!(suspended_at: Time.current)
       expect(problems).to be_empty
 
-      habilitation.update!(suspended_at: nil, status: 'revoked')
+      habilitation.update!(suspended_at: nil)
+      token.update!(blacklisted_at: 1.day.ago)
       expect(problems).to be_empty
 
-      habilitation.update!(status: 'validated')
+      token.update!(blacklisted_at: nil)
+      habilitation.revoke!
+      expect(problems).to be_empty
+    end
+
+    it 'keeps an archived one whose token still works, as after a new version on DataPass' do
+      called_from('198.51.100.20', country_code: 'DE', calls_count: 9000)
+      expect { habilitation.archive! }.not_to change { problems }.from(%w[foreign_calls no_ip_list])
+
       token.update!(blacklisted_at: 1.day.ago)
       expect(problems).to be_empty
     end
@@ -148,6 +157,14 @@ RSpec.describe SecurityReview do
       settings.save!(validate: false)
 
       expect(problems).to eq(%w[wide_range])
+    end
+
+    it 'is raised for the range of a token without any list set by an admin' do
+      IPAddr.new('203.0.112.0/20').then { |range| token.tap { |wide| wide.allowed_ips = [range] }.save!(validate: false) }
+      expect(problems).to eq(%w[wide_range])
+
+      allow_ips('203.0.113.10')
+      expect(problems).to be_empty
     end
 
     it 'comes back once ignored when the range changes' do

@@ -1,6 +1,5 @@
 class DailyCallCount < ApplicationRecord
   WINDOW_IN_DAYS = 90
-  FRENCH_COUNTRY_CODES = %w[FR RE GP MQ GF YT NC PF PM BL MF WF TF].freeze
 
   belongs_to :authorization_request
 

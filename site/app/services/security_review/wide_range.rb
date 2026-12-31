@@ -17,19 +17,15 @@ class SecurityReview::WideRange < SecurityReview::Problem
   end
 
   def ranges
-    @ranges ||= applied_entries.filter_map do |entry, editor|
-      address = AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(entry))
-
-      Range.new(cidr: address.cidr, size: size_of(address), editor:) if address && size_of(address) > MAX_SIZE
-    end
+    @ranges ||= subject.callers.flat_map(&:applied_ips).uniq.filter_map { |allowed_ip| range_of(allowed_ip) }.select { |range| range.size > MAX_SIZE }.uniq { |range| [range.cidr, range.editor] }
   end
 
   private
 
-  def applied_entries
-    own_entries = authorization_request.allowed_ip_ranges.map { |entry| [entry, nil] }
+  def range_of(allowed_ip)
+    address = AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(allowed_ip.entry))
 
-    own_entries.presence || subject.editors_applied.flat_map { |editor| editor.allowed_ips.map { |entry| [entry, editor] } }
+    Range.new(cidr: address.cidr, size: size_of(address), editor: allowed_ip.editor) if address
   end
 
   def size_of(address)
