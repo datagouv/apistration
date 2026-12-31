@@ -1,4 +1,4 @@
-class CallingIp < ApplicationRecord
+class DailyCallCount < ApplicationRecord
   WINDOW_IN_DAYS = 90
   FRENCH_COUNTRY_CODES = %w[FR RE GP MQ GF YT NC PF PM BL MF WF TF].freeze
 
@@ -11,7 +11,7 @@ class CallingIp < ApplicationRecord
   end
 
   def self.covers_window?
-    CallingIpsDay.cover?(window.begin..window.end.prev_day)
+    CountedDay.cover?(window.begin..window.end.prev_day)
   end
 
   def self.countries_known?

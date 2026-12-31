@@ -1,6 +1,6 @@
-class CreateCallingIps < ActiveRecord::Migration[8.1]
+class CreateDailyCallCounts < ActiveRecord::Migration[8.1]
   def change
-    create_table :calling_ips, id: :uuid do |t|
+    create_table :daily_call_counts, id: :uuid do |t|
       t.references :authorization_request, type: :uuid, null: false, index: false, foreign_key: { on_delete: :cascade }
       t.date :day, null: false
       t.string :ip, null: false
@@ -8,7 +8,7 @@ class CreateCallingIps < ActiveRecord::Migration[8.1]
       t.string :country_code
     end
 
-    add_index :calling_ips, %i[authorization_request_id day ip], unique: true
-    add_index :calling_ips, :day
+    add_index :daily_call_counts, %i[authorization_request_id day ip], unique: true
+    add_index :daily_call_counts, :day
   end
 end

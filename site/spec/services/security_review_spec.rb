@@ -2,62 +2,62 @@ RSpec.describe SecurityReview do
   let!(:habilitation) { create(:authorization_request, :validated, demarche: 'demarche-libre') }
   let(:token) { habilitation.tokens.first }
 
-  before { CallingIp.window.each { |day| CallingIpsDay.record(day) } }
+  before { DailyCallCount.window.each { |day| CountedDay.record(day) } }
 
-  def points(namespace: 'entreprise')
-    described_class.new(namespace).entries.find { |entry| entry.authorization_request == habilitation }&.points.to_a.map(&:key)
+  def problems(namespace: 'entreprise')
+    described_class.new(namespace).entries.find { |entry| entry.authorization_request == habilitation }&.problems.to_a.map(&:key)
   end
 
   def called_from(ip_address, country_code: 'FR', calls_count: 10, day: Date.yesterday)
-    create(:calling_ip, authorization_request: habilitation, ip: ip_address, country_code:, calls_count:, day:)
+    create(:daily_call_count, authorization_request: habilitation, ip: ip_address, country_code:, calls_count:, day:)
   end
 
   def allow_ips(*allowed_ips, **)
     create(:authorization_request_security_settings, authorization_request: habilitation, allowed_ips:, **)
   end
 
-  def ignore(point, **)
-    create(:ignored_security_point, authorization_request: habilitation, point:, **)
+  def ignore(problem, **)
+    create(:ignored_security_problem, authorization_request: habilitation, problem:, **)
   end
 
   describe 'habilitations reviewed' do
     it 'covers the validated ones with a valid token, on their own API only' do
-      expect(points).to eq(%w[no_ip_list])
-      expect(points(namespace: 'particulier')).to be_empty
+      expect(problems).to eq(%w[no_ip_list])
+      expect(problems(namespace: 'particulier')).to be_empty
     end
 
     it 'leaves out the ones that cannot call: suspended, revoked, or without a valid token' do
       habilitation.update!(suspended_at: Time.current)
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       habilitation.update!(suspended_at: nil, status: 'revoked')
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       habilitation.update!(status: 'validated')
       token.update!(blacklisted_at: 1.day.ago)
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'covers one without a token when its editor has a valid editor token' do
       token.update!(blacklisted_at: 1.day.ago)
       delegation = create(:editor_delegation, authorization_request: habilitation)
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       create(:editor_token, editor: delegation.editor)
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       delegation.update!(revoked_at: Time.current)
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
   end
 
   describe 'to follow up' do
-    it 'always shows a flagged habilitation, even suspended and without any other point' do
+    it 'always shows a flagged habilitation, even suspended and without any other problem' do
       habilitation.update!(needs_follow_up: true, follow_up_note: 'Revoir en janvier', suspended_at: Time.current)
-      expect(points).to eq(%w[follow_up])
+      expect(problems).to eq(%w[follow_up])
 
       habilitation.update!(needs_follow_up: false)
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
   end
 
@@ -65,46 +65,46 @@ RSpec.describe SecurityReview do
     before { called_from('198.51.100.20', country_code: 'DE', calls_count: 1) }
 
     it 'is raised from a single call' do
-      expect(points).to eq(%w[foreign_calls no_ip_list])
+      expect(problems).to eq(%w[foreign_calls no_ip_list])
     end
 
     it 'is settled by an IP list on the habilitation' do
       allow_ips('198.51.100.20')
 
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is settled by the IP list of a delegated editor' do
       create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['198.51.100.20']))
 
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is not settled while another delegated editor can call without an IP list' do
       create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['198.51.100.20']))
       create(:editor_delegation, authorization_request: habilitation, editor: create(:editor_token, allowed_ips: ['203.0.113.10']).editor)
 
-      expect(points).to eq(%w[foreign_calls])
+      expect(problems).to eq(%w[foreign_calls])
     end
 
     it 'is settled by accepting calls from abroad, which leaves the missing list' do
       allow_ips(allow_foreign_ips: true)
 
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
 
     it 'is not settled by a list on the token, which siade does not count' do
       token.update!(allowed_ips: ['198.51.100.20'])
 
-      expect(points).to eq(%w[foreign_calls])
+      expect(problems).to eq(%w[foreign_calls])
     end
 
     it 'comes back once ignored when a call comes from another country' do
       ignore('foreign_calls', known_facts: %w[DE])
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       called_from('203.0.113.30', country_code: 'IE')
-      expect(points).to eq(%w[foreign_calls no_ip_list])
+      expect(problems).to eq(%w[foreign_calls no_ip_list])
     end
   end
 
@@ -112,25 +112,25 @@ RSpec.describe SecurityReview do
     called_from('198.51.100.20', country_code: 'RE')
     called_from('198.51.100.21', country_code: nil)
 
-    expect(points).to eq(%w[no_ip_list])
+    expect(problems).to eq(%w[no_ip_list])
   end
 
   describe 'range too wide' do
     it 'is raised beyond /24' do
       settings = allow_ips('203.0.113.0/24')
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       settings.update!(allowed_ips: ['203.0.112.0/20'])
-      expect(points).to eq(%w[wide_range])
+      expect(problems).to eq(%w[wide_range])
     end
 
     it 'is raised for the range of a delegated editor, unless the habilitation has its own list' do
       editor = build(:editor, allowed_ips: ['203.0.112.0/20']).tap { |wide| wide.save!(validate: false) }
       create(:editor_delegation, authorization_request: habilitation, editor:)
-      expect(points).to eq(%w[wide_range])
+      expect(problems).to eq(%w[wide_range])
 
       allow_ips('203.0.113.10')
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is not raised for the range of an editor that cannot call' do
@@ -139,7 +139,7 @@ RSpec.describe SecurityReview do
       calling = create(:editor_token).editor.tap { |editor| editor.update!(allowed_ips: ['203.0.113.10']) }
       [wide, calling].each { |editor| create(:editor_delegation, authorization_request: habilitation, editor:) }
 
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is raised for an IPv6 range that holds every IPv4 address' do
@@ -147,16 +147,16 @@ RSpec.describe SecurityReview do
       settings.allowed_ips = ['::/48']
       settings.save!(validate: false)
 
-      expect(points).to eq(%w[wide_range])
+      expect(problems).to eq(%w[wide_range])
     end
 
     it 'comes back once ignored when the range changes' do
       settings = allow_ips('203.0.112.0/20')
       ignore('wide_range', known_facts: ['203.0.112.0/20'])
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       settings.update!(allowed_ips: ['203.0.0.0/16'])
-      expect(points).to eq(%w[wide_range])
+      expect(problems).to eq(%w[wide_range])
     end
   end
 
@@ -164,37 +164,37 @@ RSpec.describe SecurityReview do
     before { token.update!(created_at: 91.days.ago) }
 
     it 'is raised when nothing called for 90 days' do
-      expect(points).to eq(%w[silent_token no_ip_list])
+      expect(problems).to eq(%w[silent_token no_ip_list])
 
       called_from('192.0.2.10')
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
 
     it 'comes back once ignored when the token is extended' do
       ignore('no_ip_list', known_facts: [token.id])
       ignore('silent_token', known_facts: ["#{token.id} #{token.exp}"])
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       token.update!(exp: token.exp + 1.year.to_i)
-      expect(points).to eq(%w[silent_token])
+      expect(problems).to eq(%w[silent_token])
     end
 
     it 'gives the end of a token to be banned, not its later expiration' do
       token.update!(blacklisted_at: 10.days.from_now)
 
-      expect(described_class.new('entreprise').entries.first.point('silent_token').last_expiration).to eq(10.days.from_now.to_date)
+      expect(described_class.new('entreprise').entries.first.problem('silent_token').last_expiration).to eq(10.days.from_now.to_date)
     end
 
     it 'waits for a recent token to be used' do
       create(:token, authorization_request: habilitation, intitule: habilitation.intitule, created_at: 10.days.ago)
 
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
 
     it 'is not raised while the 90 days are not all counted' do
-      CallingIpsDay.find(40.days.ago.to_date).destroy!
+      CountedDay.find(40.days.ago.to_date).destroy!
 
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
   end
 
@@ -203,31 +203,31 @@ RSpec.describe SecurityReview do
 
     it 'is raised by the demarche of an editor, until it is delegated' do
       habilitation.update!(demarche: 'demarche-editeur')
-      expect(points).to eq(%w[unlinked_editor no_ip_list])
+      expect(problems).to eq(%w[unlinked_editor no_ip_list])
 
       create(:editor_delegation, authorization_request: habilitation, editor:)
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is raised when half of the calls come from the IPs of an editor, until it is delegated' do
       called_from('192.0.2.10', calls_count: 5)
       other_calls = called_from('198.51.100.20', calls_count: 6)
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       other_calls.update!(calls_count: 5)
-      expect(points).to eq(%w[unlinked_editor no_ip_list])
+      expect(problems).to eq(%w[unlinked_editor no_ip_list])
 
       create(:editor_delegation, authorization_request: habilitation, editor:)
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'comes back once ignored when another editor is likely' do
       called_from('192.0.2.10')
       ignore('unlinked_editor', known_facts: [editor.id])
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       create(:editor, allowed_ips: ['192.0.2.10'])
-      expect(points).to eq(%w[unlinked_editor no_ip_list])
+      expect(problems).to eq(%w[unlinked_editor no_ip_list])
     end
   end
 
@@ -235,31 +235,31 @@ RSpec.describe SecurityReview do
     it 'is settled by a list on each valid token, not on some of them' do
       second_token = create(:token, authorization_request: habilitation, intitule: habilitation.intitule)
       token.update!(allowed_ips: ['192.0.2.10'])
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       second_token.update!(allowed_ips: ['192.0.2.11'])
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'is settled for the own tokens of the habilitation by the list of a delegated editor, until the delegation is revoked' do
       create(:editor_delegation, authorization_request: habilitation, editor: create(:editor))
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       delegation = create(:editor_delegation, authorization_request: habilitation, editor: create(:editor, allowed_ips: ['192.0.2.10']))
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       delegation.update!(revoked_at: Time.current)
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
 
     it 'is settled by the list of the editor when only the editor can call' do
       token.update!(blacklisted_at: 1.day.ago)
       editor = create(:editor_token).editor
       create(:editor_delegation, authorization_request: habilitation, editor:)
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
 
       editor.update!(allowed_ips: ['192.0.2.10'])
-      expect(points).to be_empty
+      expect(problems).to be_empty
     end
 
     it 'comes back once ignored when another token of the same editor loses its list' do
@@ -268,28 +268,28 @@ RSpec.describe SecurityReview do
       listed_token = create(:editor_token, editor: open_token.editor, allowed_ips: ['203.0.113.10'])
       create(:editor_delegation, authorization_request: habilitation, editor: open_token.editor)
       ignore('no_ip_list', known_facts: [open_token.id])
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       open_token.update!(allowed_ips: ['203.0.113.10'])
       listed_token.update!(allowed_ips: [])
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
 
     it 'comes back once ignored when another editor can call without a list' do
       ignore('no_ip_list', known_facts: [token.id])
-      expect(points).to be_empty
+      expect(problems).to be_empty
 
       create(:editor_delegation, authorization_request: habilitation, editor: create(:editor_token).editor)
-      expect(points).to eq(%w[no_ip_list])
+      expect(problems).to eq(%w[no_ip_list])
     end
   end
 
-  it 'lists the most serious point first, then the habilitations calling the most' do
+  it 'lists the most serious problem first, then the habilitations calling the most' do
     called_from('192.0.2.10', calls_count: 1)
     busy = create(:authorization_request, :validated)
-    create(:calling_ip, authorization_request: busy, calls_count: 50)
+    create(:daily_call_count, authorization_request: busy, calls_count: 50)
     foreign = create(:authorization_request, :validated)
-    create(:calling_ip, authorization_request: foreign, country_code: 'US', calls_count: 1)
+    create(:daily_call_count, authorization_request: foreign, country_code: 'US', calls_count: 1)
 
     expect(described_class.new('entreprise').entries.map(&:authorization_request)).to eq([foreign, busy, habilitation])
   end

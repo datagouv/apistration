@@ -1,24 +1,24 @@
-<% content_for :page_title, 'Ignorer un point pendant 3 mois' %>
-<h1>Ignorer ce point pendant 3 mois</h1>
+<% content_for :page_title, 'Ignorer un problème pendant 3 mois' %>
+<h1>Ignorer ce problème pendant 3 mois</h1>
 <p><%= link_to security_review_title(@authorization_request), admin_authorization_request_path(@authorization_request), class: 'fr-link' %> · DataPass #<%= @authorization_request.external_id %></p>
 
 <div class="fr-callout">
-  <h2 class="fr-callout__title"><%= SecurityReviewsHelper::POINT_PROBLEMS.fetch(@point.key) %></h2>
-  <% security_point_facts(@point).each do |fact| %>
+  <h2 class="fr-callout__title"><%= SecurityReviewsHelper::PROBLEM_PROBLEMS.fetch(@problem.key) %></h2>
+  <% security_problem_facts(@problem).each do |fact| %>
     <p class="fr-callout__text"><%= fact %></p>
   <% end %>
 </div>
 
-<%= form_with url: admin_authorization_request_ignored_security_points_path(@authorization_request), id: 'ignore-security-point-form' do |form| %>
-  <%= hidden_field_tag :key, @point.key, id: nil %>
-  <% @point.facts.each do |fact| %>
+<%= form_with url: admin_authorization_request_ignored_security_problems_path(@authorization_request), id: 'ignore-security-problem-form' do |form| %>
+  <%= hidden_field_tag :key, @problem.key, id: nil %>
+  <% @problem.facts.each do |fact| %>
     <%= hidden_field_tag 'facts[]', fact, id: nil %>
   <% end %>
   <% security_review_filters.each do |name, value| %>
     <%= hidden_field_tag name, value, id: nil %>
   <% end %>
   <%= render('admin/authorization_requests/reason', form:, hint: "Conservé dans le journal d'activité, jamais montré aux usagers. Pas de donnée personnelle.") %>
-  <p>Ce point reviendra dans la liste le <%= l(IgnoredSecurityPoint::DURATION.from_now.to_date) %><%= SecurityReviewsHelper::POINT_REOPENINGS[@point.key] %>.</p>
+  <p>Ce problème reviendra dans la liste le <%= l(IgnoredSecurityProblem::DURATION.from_now.to_date) %><%= SecurityReviewsHelper::PROBLEM_REOPENINGS[@problem.key] %>.</p>
   <ul class="fr-btns-group fr-btns-group--inline-md">
     <li><%= form.submit 'Ignorer 3 mois', class: 'fr-btn' %></li>
     <li><%= link_to 'Annuler', admin_security_reviews_path(security_review_filters), class: 'fr-btn fr-btn--secondary' %></li>

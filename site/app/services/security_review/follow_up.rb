@@ -1,4 +1,4 @@
-class SecurityReview::FollowUp < SecurityReview::Point
+class SecurityReview::FollowUp < SecurityReview::Problem
   def pending?
     authorization_request.needs_follow_up?
   end

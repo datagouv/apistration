@@ -1,4 +1,4 @@
-class SecurityReview::NoIpList < SecurityReview::Point
+class SecurityReview::NoIpList < SecurityReview::Problem
   def raised?
     authorization_request.allowed_ip_ranges.empty? && (unlisted_tokens_count.positive? || editors.any?)
   end

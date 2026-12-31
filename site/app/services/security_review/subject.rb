@@ -1,4 +1,4 @@
-SecurityReview::Subject = Data.define(:authorization_request, :tokens, :delegated_editors, :calls, :ignored_points, :editor_directory, :calls_complete) do
+SecurityReview::Subject = Data.define(:authorization_request, :tokens, :delegated_editors, :calls, :ignored_problems, :editor_directory, :calls_complete) do
   def callable?
     authorization_request.eligible_for_token_creation? && (tokens.any? || editors_with_token.any?)
   end
@@ -43,7 +43,7 @@ SecurityReview::Subject = Data.define(:authorization_request, :tokens, :delegate
     tokens.any? ? delegated_editors : editors_with_token
   end
 
-  def ignored_point(key)
-    ignored_points.find { |ignored_point| ignored_point.point == key }
+  def ignored_problem(key)
+    ignored_problems.find { |ignored_problem| ignored_problem.problem == key }
   end
 end

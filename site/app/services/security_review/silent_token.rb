@@ -1,6 +1,6 @@
-class SecurityReview::SilentToken < SecurityReview::Point
+class SecurityReview::SilentToken < SecurityReview::Problem
   def raised?
-    subject.calls_complete && subject.calls.empty? && subject.tokens.any? && subject.tokens.all? { |token| token.created_at < CallingIp::WINDOW_IN_DAYS.days.ago }
+    subject.calls_complete && subject.calls.empty? && subject.tokens.any? && subject.tokens.all? { |token| token.created_at < DailyCallCount::WINDOW_IN_DAYS.days.ago }
   end
 
   def facts

@@ -1,4 +1,4 @@
-class SecurityReview::Point
+class SecurityReview::Problem
   def self.key
     name.demodulize.underscore
   end
@@ -30,6 +30,6 @@ class SecurityReview::Point
   end
 
   def ignored?
-    subject.ignored_point(key)&.covers?(facts)
+    subject.ignored_problem(key)&.covers?(facts)
   end
 end

@@ -1,4 +1,4 @@
-RSpec.describe AggregateCallingIpsJob do
+RSpec.describe CountDailyCallsJob do
   let(:authorization_request) { create(:authorization_request, :validated) }
   let(:countries) { instance_double(GeoipCountries) }
 
@@ -12,7 +12,7 @@ RSpec.describe AggregateCallingIpsJob do
   end
 
   def aggregates
-    CallingIp.order(:day, :ip).pluck(:day, :ip, :calls_count, :country_code)
+    DailyCallCount.order(:day, :ip).pluck(:day, :ip, :calls_count, :country_code)
   end
 
   it 'counts the calls of each habilitation by day and IP, with the country of the IP' do
@@ -74,7 +74,7 @@ RSpec.describe AggregateCallingIpsJob do
 
     described_class.new.perform
 
-    expect(CallingIp.pluck(:authorization_request_id, :calls_count)).to contain_exactly([authorization_request.id, 2], [other.id, 1])
+    expect(DailyCallCount.pluck(:authorization_request_id, :calls_count)).to contain_exactly([authorization_request.id, 2], [other.id, 1])
   end
 
   it 'adds the calls logged after the first count of a day, even when a night was missed' do
@@ -89,21 +89,21 @@ RSpec.describe AggregateCallingIpsJob do
 
   it 'covers the 90 days once each of them is counted, and no longer after a missed night' do
     call_api('192.0.2.10')
-    expect(CallingIp.covers_window?).to be(false)
+    expect(DailyCallCount.covers_window?).to be(false)
 
     described_class.new.perform
-    expect(CallingIp.covers_window?).to be(true)
+    expect(DailyCallCount.covers_window?).to be(true)
 
-    Timecop.freeze(2.days.from_now) { expect(CallingIp.covers_window?).to be(false) }
+    Timecop.freeze(2.days.from_now) { expect(DailyCallCount.covers_window?).to be(false) }
   end
 
   it 'purges the counts older than 90 days, not those of the 90th day' do
-    [90, 91].each { |age| create(:calling_ip, day: age.days.ago.to_date) }
-    CallingIpsDay.record(90.days.ago.to_date)
+    [90, 91].each { |age| create(:daily_call_count, day: age.days.ago.to_date) }
+    CountedDay.record(90.days.ago.to_date)
 
     described_class.new.perform
 
-    expect(CallingIp.pluck(:day)).to eq([90.days.ago.to_date])
+    expect(DailyCallCount.pluck(:day)).to eq([90.days.ago.to_date])
   end
 
   it 'keeps the counts without country while the IP database is missing, then fills it in' do
@@ -112,7 +112,7 @@ RSpec.describe AggregateCallingIpsJob do
     allow(MonitoringService.instance).to receive(:track)
     described_class.new.perform
     expect(aggregates).to eq([[10.days.ago.to_date, '198.51.100.20', 1, nil]])
-    expect(CallingIp.countries_known?).to be(false)
+    expect(DailyCallCount.countries_known?).to be(false)
     expect(MonitoringService.instance).to have_received(:track).with(/GeoLite2/, level: :error)
 
     allow(GeoipCountries).to receive(:load).and_return(countries)

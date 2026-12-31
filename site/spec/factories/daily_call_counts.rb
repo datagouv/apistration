@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :calling_ip do
+  factory :daily_call_count do
     authorization_request
     day { Date.yesterday }
     ip { '192.0.2.10' }

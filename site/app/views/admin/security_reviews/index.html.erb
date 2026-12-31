@@ -6,7 +6,7 @@
   aria_label: 'Suivi sécurisation',
   tabs: [
     PermalinkTab.new(key: 'a-traiter', label: "À traiter (#{number_with_delimiter(@review.entries.size)})", partial: 'admin/security_reviews/pending', locals: { review: @review, entries: @entries }, gaps: 0),
-    PermalinkTab.new(key: 'ignores', label: "Ignorés (#{@ignored_points.size})", partial: 'admin/security_reviews/ignored', locals: { ignored_points: @ignored_points }, gaps: 0),
+    PermalinkTab.new(key: 'ignores', label: "Ignorés (#{@ignored_problems.size})", partial: 'admin/security_reviews/ignored', locals: { ignored_problems: @ignored_problems }, gaps: 0),
     PermalinkTab.new(key: 'suspendues', label: "Suspendues (#{@suspended.size})", partial: 'admin/security_reviews/suspended', locals: { suspended: @suspended, suspensions: @suspensions }, gaps: 0)
   ],
   selected_key: @tab %>

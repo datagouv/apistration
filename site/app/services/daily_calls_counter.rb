@@ -1,30 +1,30 @@
-class CallingIpsAggregation
+class DailyCallsCounter
   STATEMENT_TIMEOUT = '10min'.freeze
   MAPPED_IPV4_PREFIX = '^::ffff:(?=[0-9]+[.])'.freeze
   INSERT_DAY = <<~SQL.squish.freeze
-    INSERT INTO calling_ips (authorization_request_id, day, ip, calls_count)
+    INSERT INTO daily_call_counts (authorization_request_id, day, ip, calls_count)
     SELECT access_logs.authorization_request_id, :day, COALESCE(regexp_replace(access_logs.ip, :mapped_ipv4_prefix, '', 'i'), ''), count(*)
     FROM access_logs
     JOIN authorization_requests ON authorization_requests.id = access_logs.authorization_request_id
     WHERE access_logs.timestamp >= :from AND access_logs.timestamp < :until
     GROUP BY 1, 3
   SQL
-  LOCATE_IPS = 'UPDATE calling_ips SET country_code = :country_code WHERE country_code IS NULL AND ip IN (:ips)'.freeze
+  LOCATE_IPS = 'UPDATE daily_call_counts SET country_code = :country_code WHERE country_code IS NULL AND ip IN (:ips)'.freeze
 
   def call
-    CallingIpsDay.left_to_count.each { |day| aggregate(day) }
-    [CallingIp, CallingIpsDay].each { |counts| counts.where(day: ...CallingIp.window.begin).delete_all }
+    CountedDay.left_to_count.each { |day| aggregate(day) }
+    [DailyCallCount, CountedDay].each { |counts| counts.where(day: ...DailyCallCount.window.begin).delete_all }
     locate_unknown_ips
   end
 
   private
 
   def aggregate(day)
-    CallingIp.transaction do
+    DailyCallCount.transaction do
       execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
-      CallingIp.where(day:).delete_all
+      DailyCallCount.where(day:).delete_all
       execute(INSERT_DAY, day:, mapped_ipv4_prefix: MAPPED_IPV4_PREFIX, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
-      CallingIpsDay.record(day)
+      CountedDay.record(day)
     end
   end
 
@@ -32,12 +32,12 @@ class CallingIpsAggregation
     countries = GeoipCountries.load
     return MonitoringService.instance.track('GeoLite2 country database missing', level: :error) if countries.nil?
 
-    CallingIp.where(country_code: nil).distinct.pluck(:ip).group_by { |ip| countries.code_for(ip) }.except(nil).each do |country_code, ips|
+    DailyCallCount.where(country_code: nil).distinct.pluck(:ip).group_by { |ip| countries.code_for(ip) }.except(nil).each do |country_code, ips|
       execute(LOCATE_IPS, country_code:, ips:)
     end
   end
 
   def execute(sql, **binds)
-    CallingIp.connection.execute(CallingIp.sanitize_sql_array([sql, binds]))
+    DailyCallCount.connection.execute(DailyCallCount.sanitize_sql_array([sql, binds]))
   end
 end

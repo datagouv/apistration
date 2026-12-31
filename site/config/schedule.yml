@@ -28,9 +28,9 @@ deployed: &deployed
   purge_unattached_blobs:
     cron: '15 3 * * * Europe/Paris'
     class: 'PurgeUnattachedBlobsJob'
-  aggregate_calling_ips:
+  count_daily_calls:
     cron: '0 4 * * * Europe/Paris'
-    class: 'AggregateCallingIpsJob'
+    class: 'CountDailyCallsJob'
 
 datagouv_sync: &datagouv_sync
   datagouv_sync_fiches:

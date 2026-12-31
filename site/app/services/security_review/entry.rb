@@ -5,15 +5,15 @@ class SecurityReview::Entry
     @subject = subject
   end
 
-  def points
-    @points ||= SecurityReview::POINTS.map { |point| point.new(@subject) }.select(&:pending?)
+  def problems
+    @problems ||= SecurityReview::PROBLEMS.map { |problem| problem.new(@subject) }.select(&:pending?)
   end
 
-  def point(key)
-    points.find { |point| point.key == key }
+  def problem(key)
+    problems.find { |problem| problem.key == key }
   end
 
   def gravity
-    SecurityReview.point_keys.index(points.first.key)
+    SecurityReview.problem_keys.index(problems.first.key)
   end
 end

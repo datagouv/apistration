@@ -1,4 +1,4 @@
-class SecurityReview::UnlinkedEditor < SecurityReview::Point
+class SecurityReview::UnlinkedEditor < SecurityReview::Problem
   MIN_SHARE_OF_CALLS = 0.5
 
   def raised?

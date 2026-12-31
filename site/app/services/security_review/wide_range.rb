@@ -1,4 +1,4 @@
-class SecurityReview::WideRange < SecurityReview::Point
+class SecurityReview::WideRange < SecurityReview::Problem
   MAX_SIZE = 2**(32 - AllowedIpsValidator::MIN_IPV4_PREFIX)
   IPV4_IN_IPV6 = IPAddr.new('::ffff:0.0.0.0/96')
 

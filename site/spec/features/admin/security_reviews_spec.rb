@@ -16,14 +16,14 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
   end
 
   def foreign_calls_listed?
-    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE') if CallingIp.in_window.none?
+    create(:daily_call_count, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE') if DailyCallCount.in_window.none?
 
-    SecurityReview.new('entreprise').entries.any? { |entry| entry.point('foreign_calls') }
+    SecurityReview.new('entreprise').entries.any? { |entry| entry.problem('foreign_calls') }
   end
 
   it 'takes an admin from a problem to its reason, its settings, then sets it aside for 3 months' do
-    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
-    create(:calling_ip, authorization_request: habilitation, calls_count: 39)
+    create(:daily_call_count, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
+    create(:daily_call_count, authorization_request: habilitation, calls_count: 39)
 
     visit admin_security_reviews_path
     click_on "Appels depuis l'étranger (1)"
@@ -36,16 +36,16 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
       click_on "Ignorer 3 mois Appels depuis l'étranger"
     end
 
-    within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' }
+    within('#ignore-security-problem-form') { click_on 'Ignorer 3 mois' }
     expect(page).to have_text('Le motif est obligatoire')
 
     fill_in 'Motif', with: 'Serveurs du client en Allemagne'
-    expect { within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' } }.to change(AdminActivity, :count).by(1)
+    expect { within('#ignore-security-problem-form') { click_on 'Ignorer 3 mois' } }.to change(AdminActivity, :count).by(1)
 
     expect(page).to have_css('button[aria-pressed="true"]', text: "Appels depuis l'étranger (0)")
     expect(AdminActivity.last).to have_attributes(
-      name: 'authorization_request_security_point_ignored', admin:, entity: habilitation,
-      after_attributes: include('point' => 'foreign_calls', 'reason' => 'Serveurs du client en Allemagne', 'known_facts' => ['DE'])
+      name: 'authorization_request_security_problem_ignored', admin:, entity: habilitation,
+      after_attributes: include('problem' => 'foreign_calls', 'reason' => 'Serveurs du client en Allemagne', 'known_facts' => ['DE'])
     )
 
     click_on 'Tous (2)'
@@ -55,10 +55,10 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     end
   end
 
-  it 'lists the ignored points, which an admin puts back in the list' do
-    ignored = create(:ignored_security_point, authorization_request: habilitation, admin:, known_facts: habilitation.tokens.ids)
-    create(:ignored_security_point, authorization_request: other, known_facts: [])
-    create(:ignored_security_point, authorization_request: create(:authorization_request, :validated, api: 'particulier'))
+  it 'lists the ignored problems, which an admin puts back in the list' do
+    ignored = create(:ignored_security_problem, authorization_request: habilitation, admin:, known_facts: habilitation.tokens.ids)
+    create(:ignored_security_problem, authorization_request: other, known_facts: [])
+    create(:ignored_security_problem, authorization_request: create(:authorization_request, :validated, api: 'particulier'))
 
     visit admin_security_reviews_path(onglet: 'ignores', tri: 'appels')
     within('#security-review-ignores-panel') do
@@ -69,29 +69,29 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
       click_on 'Remettre dans la liste'
     end
 
-    expect(page).to have_text("Ce point n'est plus ignoré")
+    expect(page).to have_text("Ce problème n'est plus ignoré")
     expect(page).to have_css(card(habilitation))
     expect(page).to have_css('a[aria-current="true"]', text: "Trier par nombre d'appels")
-    expect(IgnoredSecurityPoint.exists?(ignored.id)).to be(false)
+    expect(IgnoredSecurityProblem.exists?(ignored.id)).to be(false)
     expect(AdminActivity.last).to have_attributes(
-      name: 'authorization_request_security_point_restored', admin:, entity: habilitation,
-      before_attributes: include('point' => 'no_ip_list', 'reason' => 'Vu avec le client')
+      name: 'authorization_request_security_problem_restored', admin:, entity: habilitation,
+      before_attributes: include('problem' => 'no_ip_list', 'reason' => 'Vu avec le client')
     )
   end
 
-  it 'asks to read again a finding that changed since the form was opened, then brings the point back after 3 months' do
-    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE')
-    visit new_admin_authorization_request_ignored_security_point_path(habilitation, key: 'foreign_calls')
-    create(:calling_ip, authorization_request: habilitation, ip: '203.0.113.30', country_code: 'IE')
+  it 'asks to read again a finding that changed since the form was opened, then brings the problem back after 3 months' do
+    create(:daily_call_count, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE')
+    visit new_admin_authorization_request_ignored_security_problem_path(habilitation, key: 'foreign_calls')
+    create(:daily_call_count, authorization_request: habilitation, ip: '203.0.113.30', country_code: 'IE')
 
     fill_in 'Motif', with: 'Serveurs du client en Allemagne'
-    within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' }
+    within('#ignore-security-problem-form') { click_on 'Ignorer 3 mois' }
     expect(page).to have_text('Le constat a changé')
     expect(page).to have_text('Allemagne et Irlande')
-    expect(IgnoredSecurityPoint.count).to eq(0)
+    expect(IgnoredSecurityProblem.count).to eq(0)
 
     fill_in 'Motif', with: 'Serveurs du client en Allemagne et en Irlande'
-    within('#ignore-security-point-form') { click_on 'Ignorer 3 mois' }
+    within('#ignore-security-problem-form') { click_on 'Ignorer 3 mois' }
     expect(foreign_calls_listed?).to be(false)
     Timecop.freeze(3.months.from_now - 1.day) { expect(foreign_calls_listed?).to be(false) }
     Timecop.freeze(3.months.from_now + 1.day) { expect(foreign_calls_listed?).to be(true) }
@@ -110,13 +110,13 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
       expect(page).to have_no_link('Ignorer 3 mois')
     end
 
-    visit new_admin_authorization_request_ignored_security_point_path(other, key: 'follow_up')
-    expect(page).to have_text("Ce point n'est plus à traiter")
+    visit new_admin_authorization_request_ignored_security_problem_path(other, key: 'follow_up')
+    expect(page).to have_text("Ce problème n'est plus à traiter")
   end
 
   it 'searches by DataPass number, email, allowed IP or IP seen in the calls' do
     create(:authorization_request_security_settings, authorization_request: habilitation, allowed_ips: ['203.0.112.0/20'])
-    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20')
+    create(:daily_call_count, authorization_request: habilitation, ip: '198.51.100.20')
 
     ['46238', habilitation.demandeur.email, '203.0.113.5', '198.51.100.20', '198.51.100.0/24'].each do |term|
       search(term)
@@ -140,16 +140,16 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
 
   it 'sorts by number of calls within a problem and a search, from page to page' do
     create_list(:authorization_request, Kaminari.config.default_per_page - 1, :validated, intitule: 'Gestion des stages')
-    create(:calling_ip, authorization_request: other, calls_count: 500)
-    create(:calling_ip, authorization_request: habilitation, calls_count: 9000)
-    create(:calling_ip, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
+    create(:daily_call_count, authorization_request: other, calls_count: 500)
+    create(:daily_call_count, authorization_request: habilitation, calls_count: 9000)
+    create(:daily_call_count, authorization_request: habilitation, ip: '198.51.100.20', country_code: 'DE', calls_count: 1)
     habilitation.update!(intitule: 'Gestion des aides')
     quiet = create(:authorization_request, :validated, intitule: 'Gestion des visas')
-    create(:calling_ip, authorization_request: quiet, country_code: 'DE', calls_count: 2)
+    create(:daily_call_count, authorization_request: quiet, country_code: 'DE', calls_count: 2)
 
     wide = create(:authorization_request, :validated, intitule: 'Gestion des prêts')
     create(:authorization_request_security_settings, authorization_request: wide, allowed_ips: ['203.0.112.0/20'])
-    create(:calling_ip, authorization_request: wide, calls_count: 8000)
+    create(:daily_call_count, authorization_request: wide, calls_count: 8000)
 
     search('Gestion')
     expect(first('.security-review-card')).to have_text('9 001 appels', normalize_ws: true)

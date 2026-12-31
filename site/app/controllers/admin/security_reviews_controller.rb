@@ -11,17 +11,17 @@ class Admin::SecurityReviewsController < AdminController
   private
 
   def load_filters
-    filters = params.permit(:onglet, :search, :point, :tri)
+    filters = params.permit(:onglet, :search, :problem, :tri)
 
     @tab = filters[:onglet].presence_in(TABS) || TABS.first
     @search = filters[:search].to_s
     @sort = filters[:tri].presence_in(SecurityReview::SORTS.keys) || SecurityReview::SORTS.keys.first
-    @point = filters[:point].presence_in(SecurityReview.point_keys)
+    @problem = filters[:problem].presence_in(SecurityReview.problem_keys)
   end
 
   def load_pending
     @review = SecurityReview.new(namespace, search: @search, sort: @sort)
-    @entries = page_of(@review.entries(point: @point))
+    @entries = page_of(@review.entries(problem: @problem))
     @follow_up_updates = AdminActivity.last_changes(@entries.map(&:authorization_request), 'authorization_request_follow_up_updated')
   end
 
@@ -32,7 +32,7 @@ class Admin::SecurityReviewsController < AdminController
   end
 
   def load_set_aside
-    @ignored_points = SecurityReview.ignored_points(namespace)
+    @ignored_problems = SecurityReview.ignored_problems(namespace)
     @suspended = AuthorizationRequest.for_api(namespace).where.not(suspended_at: nil).order(:suspended_at)
     @suspensions = AdminActivity.last_changes(@suspended, 'authorization_request_suspended')
   end

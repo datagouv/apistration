@@ -124,20 +124,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
     t.check_constraint "NOT status::text IS DISTINCT FROM 'draft'::text OR COALESCE(btrim(external_id::text), ''::text) <> ''::text", name: "external_id_required_outside_draft"
   end
 
-  create_table "calling_ips", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
-    t.uuid "authorization_request_id", null: false
-    t.date "day", null: false
-    t.string "ip", null: false
-    t.integer "calls_count", null: false
-    t.string "country_code"
-    t.index ["authorization_request_id", "day", "ip"], name: "index_calling_ips_on_authorization_request_id_and_day_and_ip", unique: true
-    t.index ["day"], name: "index_calling_ips_on_day"
-  end
-
-  create_table "calling_ips_days", primary_key: "day", id: :date, force: :cascade do |t|
-    t.datetime "counted_at", null: false
-  end
-
   create_table "changelog_subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
     t.datetime "disabled_at"
@@ -147,6 +133,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
     t.uuid "user_id", null: false
     t.index ["unsubscribe_token"], name: "index_changelog_subscriptions_on_unsubscribe_token", unique: true
     t.index ["user_id", "scope"], name: "index_changelog_subscriptions_on_user_id_and_scope_active", unique: true, where: "(disabled_at IS NULL)"
+  end
+
+  create_table "counted_days", primary_key: "day", id: :date, force: :cascade do |t|
+    t.datetime "counted_at", null: false
+  end
+
+  create_table "daily_call_counts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "authorization_request_id", null: false
+    t.date "day", null: false
+    t.string "ip", null: false
+    t.integer "calls_count", null: false
+    t.string "country_code"
+    t.index ["authorization_request_id", "day", "ip"], name: "idx_on_authorization_request_id_day_ip_73e78c0d9d", unique: true
+    t.index ["day"], name: "index_daily_call_counts_on_day"
   end
 
   create_table "editor_contacts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -384,17 +384,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
     t.index ["scheduled_at"], name: "index_good_jobs_on_scheduled_at", where: "(finished_at IS NULL)"
   end
 
-  create_table "ignored_security_points", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+  create_table "ignored_security_problems", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "authorization_request_id", null: false
     t.uuid "admin_id", null: false
-    t.string "point", null: false
+    t.string "problem", null: false
     t.text "reason", null: false
     t.string "known_facts", default: [], null: false, array: true
     t.datetime "expires_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["admin_id"], name: "index_ignored_security_points_on_admin_id"
-    t.index ["authorization_request_id", "point"], name: "idx_on_authorization_request_id_point_bb3dfeebf2", unique: true
+    t.index ["admin_id"], name: "index_ignored_security_problems_on_admin_id"
+    t.index ["authorization_request_id", "problem"], name: "idx_on_authorization_request_id_problem_f6e9177284", unique: true
   end
 
   create_table "magic_links", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -555,8 +555,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_activities", "users", column: "admin_id"
   add_foreign_key "authorization_request_security_settings", "authorization_requests"
-  add_foreign_key "calling_ips", "authorization_requests", on_delete: :cascade
   add_foreign_key "changelog_subscriptions", "users", validate: false
+  add_foreign_key "daily_call_counts", "authorization_requests", on_delete: :cascade
   add_foreign_key "editor_contacts", "editors"
   add_foreign_key "editor_delegation_campaigns", "editors"
   add_foreign_key "editor_delegation_requests", "authorization_requests"
@@ -564,8 +564,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
   add_foreign_key "editor_delegations", "authorization_requests"
   add_foreign_key "editor_delegations", "editors"
   add_foreign_key "editor_use_cases", "editors"
-  add_foreign_key "ignored_security_points", "authorization_requests", on_delete: :cascade
-  add_foreign_key "ignored_security_points", "users", column: "admin_id"
+  add_foreign_key "ignored_security_problems", "authorization_requests", on_delete: :cascade
+  add_foreign_key "ignored_security_problems", "users", column: "admin_id"
   add_foreign_key "magic_links", "tokens"
   add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
   add_foreign_key "oauth_access_grants", "users", column: "resource_owner_id"

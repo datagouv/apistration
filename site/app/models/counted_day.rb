@@ -1,4 +1,4 @@
-class CallingIpsDay < ApplicationRecord
+class CountedDay < ApplicationRecord
   LATE_LOGS_DAYS = 2
 
   def self.record(day)
@@ -6,7 +6,7 @@ class CallingIpsDay < ApplicationRecord
   end
 
   def self.left_to_count
-    CallingIp.window.to_a.reverse - all.select(&:settled?).map(&:day)
+    DailyCallCount.window.to_a.reverse - all.select(&:settled?).map(&:day)
   end
 
   def self.cover?(days)
