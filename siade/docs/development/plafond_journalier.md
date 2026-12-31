@@ -8,15 +8,21 @@ pour tous les jetons, safelist compris.
 ## Blocage
 
 Avant l'appel, `DailyCapMiddleware` lit les compteurs de l'endpoint et du
-total de l'API (un `MGET`). Si l'un a atteint son plafond, il répond 429
-sans appeler l'application : code d'erreur `00431` (nomenclature publique,
+total de l'API (un `MGET`). L'endpoint est reconnu avec le verbe de la
+requête (`recognize_path`) : un POST ne consomme pas le plafond du GET. Si
+l'un des compteurs a atteint son plafond, il répond 429 sans appeler
+l'application : code d'erreur `00431` (nomenclature publique,
 `Errors::BaselineErrors#platform`), `meta.limite_journaliere`,
-`meta.reinitialisation` et `Retry-After` jusqu'à minuit, heure de Paris.
-Les en-têtes `RateLimit-*` restent ceux de la limite par minute. Le
-premier refus du jour pour une habilitation et un plafond écrit une ligne
-de log `daily_cap.blocked` et un avertissement Sentry (« Call blocked,
-daily cap of … »). Pas de security event : `commons/security_events.yml`
-est un contrat avec le CISRT.
+`meta.reinitialisation`, `meta.retry_in` et `Retry-After` jusqu'à minuit,
+heure de Paris, calculés sur le jour d'arrivée de l'appel. Le middleware
+est placé avant `RateLimitHeadersMiddleware` : la réponse ne porte pas les
+en-têtes `RateLimit-*` de la limite par minute, que les SDK officiels
+liraient en priorité (ils se rabattent alors sur `meta.retry_in`). Sur API
+Particulier v2 (format `flat`), seul le message est rendu. Le premier refus
+du jour pour une habilitation et un plafond écrit une ligne de log
+`daily_cap.blocked` et un avertissement Sentry (« Call blocked, daily cap
+of … »). Pas de security event : `commons/security_events.yml` est un
+contrat avec le CISRT.
 
 Deux appels simultanés peuvent passer le plafond de quelques unités : la
 lecture précède l'appel, l'incrément le suit.
@@ -77,4 +83,6 @@ Redis en échec.
   habilitation active, endpoint appelé et jour, plus son total).
 - Redis ou base en échec : l'appel est servi sans contrôle ni compte, le
   plafond se met en pause 30 secondes et Sentry reçoit un avertissement
-  (`daily_cap_paused`). L'API ne tombe jamais à cause d'un compteur.
+  (`daily_cap_paused`). Une configuration cassée a le même effet. La lecture
+  des exceptions est bornée à 100 ms (`statement_timeout`). L'API ne tombe
+  jamais à cause d'un compteur.

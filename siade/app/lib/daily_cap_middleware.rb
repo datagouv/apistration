@@ -4,12 +4,12 @@ class DailyCapMiddleware
   end
 
   def call(env)
-    guard = DailyCapGuard.new(env)
-    limit = guard.reached_limit
-    return DailyCapRefusal.new(env, limit).response if limit
+    guard = DailyCapGuard.for(env)
+    refusal = guard&.refusal
+    return refusal if refusal
 
     status, headers, body = @app.call(env)
-    guard.record(status)
+    guard&.record(status)
 
     [status, headers, body]
   rescue StandardError => e

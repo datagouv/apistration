@@ -7,10 +7,6 @@ class DailyCapCounter
     Time.current.in_time_zone(TIME_ZONE).to_date
   end
 
-  def self.next_midnight
-    (today + 1.day).in_time_zone(TIME_ZONE)
-  end
-
   def self.request_pool
     @request_pool ||= ConnectionPool.new(size: Integer(ENV.fetch('RAILS_MAX_THREADS', 5)), timeout: REQUEST_TIMEOUT) do
       Redis.new(

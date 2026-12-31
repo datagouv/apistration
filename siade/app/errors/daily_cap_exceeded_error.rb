@@ -1,7 +1,8 @@
 class DailyCapExceededError < ApplicationError
-  def initialize(limit = nil, reset_at = nil)
+  def initialize(limit = nil, reset_at = nil, retry_in = nil)
     @limit = limit
     @reset_at = reset_at
+    @retry_in = retry_in
   end
 
   def code
@@ -9,7 +10,7 @@ class DailyCapExceededError < ApplicationError
   end
 
   def meta
-    { limite_journaliere: @limit, reinitialisation: @reset_at&.iso8601 }.compact
+    { limite_journaliere: @limit, reinitialisation: @reset_at&.iso8601, retry_in: @retry_in }.compact
   end
 
   def kind

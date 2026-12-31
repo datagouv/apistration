@@ -3,6 +3,16 @@ class DailyCapGuard
   PAUSE_AFTER_FAILURE = 30.seconds
   PAUSE_LOCK = Mutex.new
   UUID_FORMAT = /\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/
+  EXCEPTIONS_STATEMENT_TIMEOUT = '100ms'.freeze
+
+  def self.for(env)
+    return if paused?
+
+    new(env)
+  rescue StandardError => e
+    pause_after(e)
+    nil
+  end
 
   def self.paused?
     @paused_until.present? && Time.current < @paused_until
@@ -21,7 +31,7 @@ class DailyCapGuard
   def self.warn_paused(error)
     MonitoringService.instance.track_with_added_context(
       'warning',
-      'Daily cap paused: counter store failed',
+      'Daily cap paused after a failure',
       { error_class: error.class.name, error_message: error.message, paused_for_seconds: PAUSE_AFTER_FAILURE.to_i },
       fingerprint: ['daily_cap_paused']
     )
@@ -40,13 +50,15 @@ class DailyCapGuard
     @counter = counter
   end
 
-  def reached_limit
+  def refusal
     safely do
       next unless capped?
 
       scope, limit = reached_scope
-      report_first_block(scope, limit) if scope
-      limit
+      next unless scope
+
+      report_first_block(scope, limit)
+      DailyCapRefusal.new(@env, limit, @day).response
     end
   end
 
@@ -91,7 +103,9 @@ class DailyCapGuard
   def exceptions
     return {} unless UUID_FORMAT.match?(discriminator)
 
-    DailyCapException.covering(@day).where(authorization_request_id: discriminator).order(:daily_limit).pluck(:scope, :daily_limit).to_h
+    ApplicationRecord.within_statement_timeout(EXCEPTIONS_STATEMENT_TIMEOUT) do
+      DailyCapException.covering(@day).where(authorization_request_id: discriminator).order(:daily_limit).pluck(:scope, :daily_limit).to_h
+    end
   end
 
   def report_first_block(scope, limit)
@@ -118,8 +132,14 @@ class DailyCapGuard
   def operation_id
     return @operation_id if defined?(@operation_id)
 
-    controller = rate_limiting_service.extract_endpoint_from_url(request.url)[:controller]
+    controller = routed_controller
     @operation_id = controller && OperationIdResolver.controller_to_operation_id(controller)
+  end
+
+  def routed_controller
+    Rails.application.routes.recognize_path(request.url, method: request.request_method)[:controller]
+  rescue ActionController::RoutingError
+    nil
   end
 
   def discriminator

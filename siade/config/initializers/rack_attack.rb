@@ -154,7 +154,7 @@ class Rack::Attack
 end
 
 Rails.configuration.middleware.insert_after Rack::Attack, RateLimitHeadersMiddleware
-Rails.configuration.middleware.insert_after RateLimitHeadersMiddleware, DailyCapMiddleware
+Rails.configuration.middleware.insert_before RateLimitHeadersMiddleware, DailyCapMiddleware
 
 ActiveSupport::Notifications.subscribe('rack.attack') do |_name, _start, _finish, _request_id, payload|
   request = payload[:request]
