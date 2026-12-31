@@ -155,7 +155,7 @@ RSpec.describe 'Allowed IPs change requests' do
       login_as(create(:user, editor: create(:editor, :full)))
       visit new_editor_allowed_ips_change_request_path
 
-      expect(page).to have_text('demandez ici l\'ancienne et la nouvelle ensemble, ajoutez la nouvelle à vos jetons une fois la demande acceptée')
+      expect(all('main ol li').map(&:text)).to match([/l'ancienne adresse et la nouvelle ensemble/, /ajoutez la nouvelle à vos jetons éditeur.*vos clients/, /retirez l'ancienne de vos jetons, puis demandez son retrait/])
     end
 
     it 'lets a member of an editor ask for new IPs, then shows them the refusal and its reason' do

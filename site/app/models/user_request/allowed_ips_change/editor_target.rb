@@ -11,6 +11,8 @@ class UserRequest::AllowedIpsChange::EditorTarget
 
   def editors_filtering_instead = []
 
+  def country_checked? = current_ips.empty?
+
   def changeable_by?(user, api:)
     user.editor_id == @editor.id && @editor.serves_api?(api)
   end

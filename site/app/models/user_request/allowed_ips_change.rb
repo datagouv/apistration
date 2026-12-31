@@ -4,7 +4,7 @@ class UserRequest::AllowedIpsChange < UserRequest
     'AuthorizationRequest' => 'UserRequest::AllowedIpsChange::AuthorizationRequestTarget'
   }.freeze
 
-  delegate :lock!, :editors_filtering_instead, to: :change_target, prefix: :target
+  delegate :lock!, :editors_filtering_instead, :country_checked?, to: :change_target, prefix: :target
 
   validate :entries_given, on: :create
   validate :entries_acceptable, on: :create
@@ -44,10 +44,6 @@ class UserRequest::AllowedIpsChange < UserRequest
 
   def unchanged_ips
     previous_ips & requested_ips
-  end
-
-  def first_list?
-    previous_ips.empty? && target_editors_filtering_instead.empty?
   end
 
   def current_ips
