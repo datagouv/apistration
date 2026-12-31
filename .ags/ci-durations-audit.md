@@ -11,9 +11,10 @@ name it, say so and stop. Do the same when such a pull request was merged
 less than 3 days ago: the median still counts runs from before it.
 
 Otherwise do not run the audit in this session: dispatch it to a
-dedicated worktree and tab named `ci-durations-audit` (suffixed with the
-date when that name is taken), with the measures above and the brief
-below. Once the tab is launched, report done with its name as the
+dedicated worktree and tab named `ci-durations-audit-<YYYY-MM-DD>`,
+always with the date of the day: without it, the worktree could reopen
+the merged branch of a former audit. Give it the measures above and the
+brief below. Once the tab is launched, report done with its name as the
 summary.
 
 Brief of the audit, only for an app above the limit:
