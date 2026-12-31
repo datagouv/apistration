@@ -11,6 +11,9 @@
   <% end %>
 </div>
 
+<% if user_request.first_list? %>
+  <%= user_request_warning(t('.country_check_replaced')) %>
+<% end %>
 <% user_request.target_editors_filtering_instead.each do |editor| %>
   <%= user_request_warning(t('.editor_replaced', editor: editor.name, ips: editor.allowed_ips.join(', '))) %>
 <% end %>

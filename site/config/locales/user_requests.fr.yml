@@ -92,6 +92,7 @@ fr:
           removed: "Retirées :"
           added: "Ajoutées :"
           no_previous_ip: "Aucune restriction propre avant"
+          country_check_replaced: "C'est la première liste : elle remplacera le contrôle du pays, seules ces adresses passeront."
           unchanged:
             one: "%{count} inchangée"
             other: "%{count} inchangées"

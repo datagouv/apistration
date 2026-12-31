@@ -37,6 +37,15 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     within("##{dom_id(delegated)}") { expect(page).to have_text('limités aux adresses de l\'éditeur délégué Delegated (198.51.100.4)') }
   end
 
+  it 'warns that the very first list replaces the country check, and only then' do
+    first = create(:allowed_ips_change_request, :on_authorization_request)
+
+    visit '/admin'
+
+    within("##{dom_id(first)}") { expect(page).to have_text('elle remplacera le contrôle du pays') }
+    within("##{dom_id(user_request)}") { expect(page).to have_no_text('contrôle du pays') }
+  end
+
   it 'is closed to a user who is not an admin' do
     login_as(create(:user))
     page.driver.post(accept_admin_user_request_path(user_request))

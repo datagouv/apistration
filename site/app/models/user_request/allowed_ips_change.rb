@@ -46,6 +46,10 @@ class UserRequest::AllowedIpsChange < UserRequest
     previous_ips & requested_ips
   end
 
+  def first_list?
+    previous_ips.empty? && target_editors_filtering_instead.empty?
+  end
+
   def current_ips
     canonical_ips(change_target.current_ips)
   end
