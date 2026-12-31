@@ -254,16 +254,8 @@ jobs:
           pattern: tests-site-*
           path: site/tmp/coverage
 
-      - name: Merge coverage
-        run: bundle exec ../bin/merge_coverage site 16
-
-      - name: SimpleCov check
-        if: "${{ github.actor != 'dependabot[bot]' }}"
-        uses: joshmfrankel/simplecov-check-action@main
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          minimum_suite_coverage: 90
-          coverage_path: site/coverage/.last_run.json
+      - name: Merge coverage and check its minimum
+        run: bundle exec ../bin/merge_coverage site 16 90
 
   merge-with-main:
     name: Merge develop with main

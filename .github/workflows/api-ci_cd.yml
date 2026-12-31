@@ -238,16 +238,8 @@ jobs:
           pattern: tests-siade-*
           path: siade/tmp/coverage
 
-      - name: Merge coverage
-        run: bundle exec ../bin/merge_coverage siade 12
-
-      - name: SimpleCov check
-        if: "${{ github.actor != 'dependabot[bot]' }}"
-        uses: joshmfrankel/simplecov-check-action@main
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          minimum_suite_coverage: 95
-          coverage_path: siade/coverage/.last_run.json
+      - name: Merge coverage and check its minimum
+        run: bundle exec ../bin/merge_coverage siade 12 95
 
   deploy:
     name: Deploy

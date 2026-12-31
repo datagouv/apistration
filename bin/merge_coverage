@@ -4,7 +4,7 @@
 require 'json'
 require 'simplecov'
 
-app, expected_processes = ARGV
+app, expected_processes, minimum_coverage = ARGV
 resultsets = Dir['tmp/coverage/*/coverage/.resultset.json']
 processes = resultsets.sum { |path| JSON.parse(File.read(path)).size }
 
@@ -15,3 +15,9 @@ end
 SimpleCov.collate(resultsets, app)
 
 abort 'The merged coverage holds no source file' if SimpleCov.result.files.empty?
+
+coverage = SimpleCov.result.covered_percent
+
+if coverage < Float(minimum_coverage)
+  abort "Coverage is #{coverage.floor(2)}%, below the minimum of #{minimum_coverage}%"
+end
