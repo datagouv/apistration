@@ -20,7 +20,7 @@ class VersionMigration::Usage
 
   def result
     stored = read(:result)
-    return unless stored
+    return if stored.nil? || stored[:computed_at] < FRESHNESS.ago
 
     Result.new(computed_at: stored[:computed_at], calls: stored[:calls].transform_values { |by_uid| by_uid.transform_values { |values| Calls.new(*values) } })
   end
