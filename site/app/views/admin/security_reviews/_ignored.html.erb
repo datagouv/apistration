@@ -11,10 +11,10 @@
           <% title = security_review_title(ignored_point.authorization_request) %>
           <% problem = SecurityReviewsHelper::POINT_PROBLEMS.fetch(ignored_point.point) %>
           <tr id="<%= dom_id(ignored_point) %>">
-            <td><%= link_to title, admin_authorization_request_path(ignored_point.authorization_request), class: 'fr-link' %></td>
+            <td class="break-anywhere"><%= link_to title, admin_authorization_request_path(ignored_point.authorization_request), class: 'fr-link' %></td>
             <td><%= problem %></td>
-            <td><%= ignored_point.reason %></td>
-            <td><%= ignored_point.admin.email %></td>
+            <td class="break-anywhere"><%= ignored_point.reason %></td>
+            <td class="break-anywhere"><%= ignored_point.admin.email %></td>
             <td><%= l(ignored_point.expires_at.to_date) %></td>
             <td>
               <%= button_to admin_authorization_request_ignored_security_point_path(ignored_point.authorization_request, ignored_point, **security_review_filters), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
