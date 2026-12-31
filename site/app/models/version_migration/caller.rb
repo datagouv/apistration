@@ -23,11 +23,9 @@ class VersionMigration::Caller
   end
 
   def editors
-    authorization_request.editor_delegations.select { |delegation| delegation.revoked_at.nil? }.map(&:editor).sort_by(&:name)
-  end
+    return delegated_editors if called_with_its_own_token?
 
-  def reachable_editor?
-    editors.any? { |editor| VersionMigration::EditorAddresses.new(editor).any? }
+    delegated_editors.select { |editor| calling_editor_ids.include?(editor.id) }.presence || delegated_editors
   end
 
   def blocked?
@@ -43,6 +41,18 @@ class VersionMigration::Caller
   end
 
   private
+
+  def delegated_editors
+    @delegated_editors ||= authorization_request.editor_delegations.select { |delegation| delegation.revoked_at.nil? }.map(&:editor).sort_by(&:name)
+  end
+
+  def called_with_its_own_token?
+    calling_editor_ids.include?(nil)
+  end
+
+  def calling_editor_ids
+    @calling_editor_ids ||= old_calls.flat_map(&:editor_ids).uniq
+  end
 
   def old_calls
     @calls.values_at(*@old_uids).compact

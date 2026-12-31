@@ -3,22 +3,24 @@
   <p class="visible-width">Cet éditeur n'a ni contact avec email ni membre : seuls les contacts de ses habilitations peuvent être prévenus. <%= link_to "Compléter la fiche de l'éditeur", admin_editor_path(group.editor), class: 'fr-link' %></p>
 <% end %>
 
-<h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
-<%= foldable_table(group.people_by_target.flat_map { |target, people| people.map { |person| [target, person] } }, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |(target, person)| %>
-  <tr>
-    <td class="break-anywhere"><%= render('admin/version_migrations/person', person: person, target: target, selection: selection) %></td>
-    <td><%= person.role %></td>
-    <td>
-      <% if person.callers.one? %>
-        <%= render('admin/version_migrations/habilitation', caller: person.callers.first) %>
-      <% else %>
-        <%= t('admin.version_migrations.callers.habilitations', count: person.callers.size) %>
-        <% if person.blocked_count.positive? %>
-          <%= t('admin.version_migrations.callers.blocked_in_group', count: person.blocked_count) %>
+<% if group.people.any? %>
+  <h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
+  <%= foldable_table(group.people_by_target.flat_map { |target, people| people.map { |person| [target, person] } }, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |(target, person)| %>
+    <tr>
+      <td class="break-anywhere"><%= render('admin/version_migrations/person', person: person, target: target, selection: selection) %></td>
+      <td><%= person.role %></td>
+      <td>
+        <% if person.callers.one? %>
+          <%= render('admin/version_migrations/habilitation', caller: person.callers.first) %>
+        <% else %>
+          <%= t('admin.version_migrations.callers.habilitations', count: person.callers.size) %>
+          <% if person.blocked_count.positive? %>
+            <%= t('admin.version_migrations.callers.blocked_in_group', count: person.blocked_count) %>
+          <% end %>
         <% end %>
-      <% end %>
-    </td>
-  </tr>
+      </td>
+    </tr>
+  <% end %>
 <% end %>
 
 <h3 class="fr-h6 fr-mb-1w" id="habilitations-list-<%= group.id %>">Habilitations : <%= group.name %></h3>
@@ -26,6 +28,9 @@
   <tr>
     <td>
       <%= render('admin/version_migrations/habilitation', caller: caller) %>
+      <% unless group.reach?(caller) %>
+        <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
+      <% end %>
     </td>
     <% [*versions.old, versions.current].each do |version| %>
       <td class="fr-cell--right"><%= number_with_delimiter(caller.total(version.uid)) %></td>
