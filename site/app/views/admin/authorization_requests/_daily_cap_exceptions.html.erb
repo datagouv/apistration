@@ -2,7 +2,7 @@
 <% exceptions = authorization_request.daily_cap_exceptions.not_ended.order(:starts_on) %>
 <section id="plafond-journalier" class="fr-mt-6w">
   <h2 class="fr-h4">Plafond journalier</h2>
-  <p>Mesure à blanc : aucun appel n'est encore refusé. Une exception relève un plafond sur une période datée, d'un an au plus. Relever un endpoint relève d'autant le total de l'habilitation, une exception sur le total ne s'applique que si elle va plus haut.</p>
+  <p>Au-delà de son plafond journalier, une habilitation reçoit une erreur 429 jusqu'à minuit. Une exception relève un plafond sur une période datée, d'un an au plus. Relever un endpoint relève d'autant le total de l'habilitation, une exception sur le total ne s'applique que si elle va plus haut.</p>
 
   <% if exceptions.any? %>
     <div class="fr-table fr-table--bordered">
