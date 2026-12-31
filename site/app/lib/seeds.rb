@@ -509,6 +509,19 @@ class Seeds
       { name: 'audit_notification_created', admin: particulier_admin, namespace: 'particulier', entity: audit,
         after_attributes: audit&.slice('authorization_request_external_id', 'reason', 'approximate_volume') || {}, created_at: 3.hours.ago }
     ])
+
+    create_telex_entries
+  end
+
+  def create_telex_entries
+    token = SecurityEvent::Target.for('token', Token.first)
+    author = { author_role: 'user', author_email: @user.email, namespace: 'entreprise', target: token }
+
+    TelexEntry.create!([
+      { **author, event_name: 'token.api_token.revealed', details: { surface: 'user' }, created_at: 2.days.ago },
+      { **author, event_name: 'token.api_token.shared', details: { recipient_email_domain: 'yopmail.com', recipient_outside_organization: true }, created_at: 1.day.ago },
+      { **author, event_name: 'token.api_token.revoked', author_role: 'admin', author_email: 'api-entreprise@yopmail.com', impersonated_email: @user.email, created_at: 5.hours.ago }
+    ])
   end
 
   # rubocop:disable Lint/UselessConstantScoping

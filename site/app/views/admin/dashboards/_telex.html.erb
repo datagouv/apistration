@@ -1,0 +1,7 @@
+<section id="telex" class="fr-mb-6w" aria-labelledby="telex_title">
+  <h2 id="telex_title" class="fr-h4"><%= t('.title') %></h2>
+
+  <%= render('admin/telex_entries/table', telex_entries: telex_entries) %>
+
+  <%= link_to t('.see_all'), admin_telex_entries_path, class: 'fr-link fr-icon-arrow-right-line fr-link--icon-right' %>
+</section>
