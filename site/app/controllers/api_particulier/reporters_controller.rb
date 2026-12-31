@@ -24,7 +24,8 @@ class APIParticulier::ReportersController < APIParticulier::AuthenticatedUsersCo
   end
 
   def check_if_reporter_or_admin
-    return if current_user.admin? || reporter_emails.include?(current_user.email)
+    return require_recent_authentication if current_user.admin?
+    return if reporter_emails.include?(current_user.email)
 
     redirect_to root_path
   end

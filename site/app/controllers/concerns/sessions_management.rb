@@ -5,6 +5,10 @@ module SessionsManagement
 
   BYPASS_LOGIN_ENVIRONMENTS = %w[development staging].freeze
 
+  included do
+    skip_before_action :require_recent_authentication_to_impersonate
+  end
+
   def new
     redirect_current_user_to_homepage if user_signed_in?
   end

@@ -64,6 +64,35 @@ RSpec.describe 'API Particulier', app: :api_particulier do
     end
   end
 
+  {
+    'an hour without any admin page' => { admin_last_seen_at: 61.minutes },
+    '4 hours' => { admin_authenticated_at: 241.minutes }
+  }.each do |limit, stamps|
+    context "when the last authentication reached #{limit}" do
+      before { page.set_rack_session(stamps.transform_values { |age| age.ago.to_i }) }
+
+      context 'with admin user' do
+        let(:user) { create(:user, email: 'admin@beta.gouv.fr') }
+
+        it 'asks to authenticate again before listing the requests' do
+          visit_dashboard
+
+          expect(page).to have_current_path(admin_reauthentication_path(return_to: api_particulier_dashboard_reporter_path))
+        end
+      end
+
+      context 'with a reporter' do
+        let(:user) { create(:user, email: 'user@yopmail.com') }
+
+        it 'lists the requests of the reporter' do
+          visit_dashboard
+
+          expect(page).to have_css("##{dom_id(quotient_familial_request)}")
+        end
+      end
+    end
+  end
+
   context 'with invalid user' do
     let(:user) { create(:user, email: 'unknown@yopmail.com') }
 

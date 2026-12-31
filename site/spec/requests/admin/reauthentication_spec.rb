@@ -360,6 +360,94 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
     end
   end
 
+  context 'when the admin impersonates an editor outside the admin space' do
+    let(:impersonated_user) { create(:user, editor: create(:editor, :editor_tokens_ready)) }
+    let(:tokens_page) { 'http://entreprise.api.localtest.me/editeur/tokens' }
+
+    before do
+      sign_in
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+    end
+
+    it 'acts for the editor without authenticating again for 4 hours, even without any admin page' do
+      travel 239.minutes
+
+      expect { post '/editeur/tokens' }.to change(EditorToken, :count).by(1)
+      expect(signed_in_account).to include(impersonated_user.email)
+    end
+
+    it 'does nothing for the editor after 4 hours, and returns to the page of the form' do
+      travel 241.minutes
+
+      expect { post '/editeur/tokens', headers: { 'Referer' => tokens_page } }.not_to change(EditorToken, :count)
+      expect_identity_confirmation
+      follow_redirect!
+      expect(response.body).to include('pas été enregistrée')
+
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+      expect(response).to redirect_to(tokens_page)
+    end
+
+    it 'shows no page of the editor after 4 hours, then keeps the impersonation once authenticated' do
+      travel 241.minutes
+      get '/compte'
+      expect_identity_confirmation
+
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+      expect(response).to redirect_to('http://entreprise.api.localtest.me/compte')
+      expect(signed_in_account).to include(impersonated_user.email)
+    end
+
+    it 'ends the impersonation from the verification page, which opens the account of the admin but not the admin space' do
+      travel 241.minutes
+      get '/compte'
+      follow_redirect!
+      post Nokogiri::HTML(response.body).at_css('form:has(#stop_impersonate)')['action']
+      follow_redirect!
+      expect_identity_confirmation
+
+      follow_redirect!
+      expect(response.body).not_to include('connecté en tant que')
+      expect(signed_in_account).to include(admin.email)
+    end
+
+    it 'signs out after 4 hours without authenticating again' do
+      travel 241.minutes
+      get '/compte/deconnexion'
+      expect(response).to redirect_to(%r{/auth/proconnect_api_entreprise/logout})
+
+      get '/compte'
+      expect(response).to redirect_to(login_url)
+    end
+
+    it 'ends the impersonation as soon as the account is no longer an admin' do
+      admin.update!(email: 'former-admin@example.org')
+      get '/compte'
+      expect(response).to redirect_to(root_url)
+
+      expect(signed_in_account).to include('former-admin@example.org')
+    end
+
+    it 'does not resume the impersonation when a former admin signs in again' do
+      admin.update!(email: 'former-admin@example.org')
+      sign_in
+
+      expect { post '/editeur/tokens' }.not_to change(EditorToken, :count)
+      expect(signed_in_account).to include('former-admin@example.org')
+    end
+  end
+
+  context 'when the admin impersonates nobody' do
+    it 'keeps the pages outside the admin space open after 4 hours' do
+      sign_in
+      travel 241.minutes
+
+      expect(signed_in_account).to include(admin.email)
+    end
+  end
+
   context 'when the user is not an admin' do
     let(:user) { create(:user) }
 
@@ -387,6 +475,14 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       get requested_page
 
       expect(response).to have_http_status(:ok)
+    end
+
+    it 'never asks to authenticate again during an impersonation' do
+      impersonated_user = create(:user)
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      travel 5.hours
+
+      expect(signed_in_account).to include(impersonated_user.email)
     end
 
     it 'is not exempt in production' do
