@@ -90,6 +90,30 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(details_of('Sans éditeur').find('tr', text: %r{n° 101.*\d{2}/\d{2}/\d{4}}m, visible: :all).all('td', visible: :all).map { |cell| cell.text(:all).strip }[1..2]).to eq(%w[2 5])
   end
 
+  context 'with a sheet that has several old versions', app: :api_particulier do
+    let(:endpoint_uid) { 'cnav/quotient_familial' }
+
+    def quotient_familial_cells(external_id)
+      details_of('Sans éditeur').find('tr', text: %r{n° #{external_id}.*\d{2}/\d{2}/\d{4}}m, visible: :all).all('td', visible: :all).drop(1).map { |cell| cell.text(:all).strip }
+    end
+
+    it 'counts each version apart, whatever the way it is called, and dates the last call' do
+      on_both = habilitation('201', api: 'particulier')
+      still_on_v3 = habilitation('202', api: 'particulier')
+      calls(on_both, version: 'v2', controller: 'api_particulier/v2/cnav/quotient_familial_v2', called_at: 40.days.ago)
+      calls(on_both, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 10.days.ago)
+      calls(still_on_v3, count: 2, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 50.days.ago)
+      calls(still_on_v3, count: 3, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect', called_at: 5.days.ago)
+
+      show_usage
+
+      expect(page).to have_css('#audience-summary', text: '2 habilitations ont encore appelé v3 et v2')
+      expect(group_row('Sans éditeur').all('td')[2]).to have_text('7', exact: true)
+      expect(quotient_familial_cells('201')).to eq(['1', '1', '0', I18n.l(10.days.ago.to_date)])
+      expect(quotient_familial_cells('202')).to eq(['5', '0', '0', I18n.l(5.days.ago.to_date)])
+    end
+  end
+
   it 'says how many closed or suspended habilitations are set aside' do
     calls(habilitation('101'))
     calls(habilitation('102', suspended_at: 1.day.ago))
@@ -98,7 +122,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     show_usage
 
-    expect(page).to have_css('#audience-summary', text: '1 habilitation')
+    expect(page).to have_css('#audience-summary', text: '1 habilitation a encore appelé v3')
     expect(page).to have_css('#audience-set-aside', text: '2 habilitations archivées, révoquées ou suspendues')
   end
 
@@ -147,6 +171,35 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     expect(group_row('Éditeur Alpha')).to have_text('Injoignable')
     expect(details_of('Éditeur Alpha').text(:all)).to include('maire@ville.fr')
+  end
+
+  it 'lists a habilitation delegated to two editors under both, counting it once' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    create(:editor_contact, editor:, email: 'support@alpha.fr')
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    authorization_request = habilitation('101', delegated_to: editor)
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request, count: 2)
+
+    show_usage
+
+    expect(page).to have_css('#audience-summary', text: /1 habilitation .* 2 personnes/)
+    expect(details_of('Éditeur Alpha').text(:all)).to include('support@alpha.fr', 'n° 101')
+    expect(details_of('Éditeur Bêta').text(:all)).to include('support@beta.fr', 'n° 101')
+  end
+
+  it 'leaves the requester alone when one of the two editors can be reached' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    authorization_request = habilitation('101', delegated_to: editor, demandeur: 'maire@ville.fr')
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request)
+
+    show_usage
+
+    expect(group_row('Éditeur Alpha')).to have_text('Injoignable')
+    expect(page.text(:all)).to include('support@beta.fr')
+    expect(page.text(:all)).not_to include('maire@ville.fr')
   end
 
   it 'counts once a person who is both an editor contact and the technical contact, whatever the case of the email' do

@@ -61,7 +61,7 @@ class VersionMigration::Group
   end
 
   def editor_people
-    @editor_people ||= editor_addresses.uniq { |email, _| email.downcase }.map { |email, role| Person.new(email:, role:, consumptions:) }
+    @editor_people ||= VersionMigration::EditorAddresses.new(editor).uniq { |email, _| email.downcase }.map { |email, role| Person.new(email:, role:, consumptions:) }
   end
 
   def holder_people
@@ -89,21 +89,9 @@ class VersionMigration::Group
   def holder_address(consumption)
     contact = consumption.authorization_request.contact_technique
     return [contact.email, 'Contact technique'] if contact
-    return if editor_people.any?
+    return if consumption.reachable_editor?
 
     demandeur = consumption.authorization_request.demandeur
     [demandeur.email, 'Demandeur'] if demandeur
-  end
-
-  def editor_addresses
-    return [] unless editor
-
-    contacts_addresses('technical').presence || contacts_addresses('business', 'dpo', 'security').presence || editor.users.map { |user| [user.email, "Membre de l'éditeur"] }
-  end
-
-  def contacts_addresses(*roles)
-    editor.contacts
-      .select { |contact| roles.include?(contact.role) && contact.email.present? }
-      .map { |contact| [contact.email, "Contact de l'éditeur : #{contact.role_label}"] }
   end
 end

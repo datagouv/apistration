@@ -6,9 +6,9 @@ module VersionMigrationHelpers
     end
   end
 
-  def calls(authorization_request, count: 1, version: 'v3', called_at: 1.day.ago, status: '200')
+  def calls(authorization_request, count: 1, version: 'v3', called_at: 1.day.ago, **attributes)
     count.times do
-      create(:access_log, token: nil, authorization_request_id: authorization_request.id, api_version: version, timestamp: called_at, status:, controller: 'api_entreprise/v3_and_more/insee/etablissements')
+      create(:access_log, token: nil, authorization_request_id: authorization_request.id, api_version: version, timestamp: called_at, status: '200', controller: 'api_entreprise/v3_and_more/insee/etablissements', **attributes)
     end
   end
 end
