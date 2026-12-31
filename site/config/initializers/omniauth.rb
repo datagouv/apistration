@@ -1,7 +1,6 @@
 OmniAuth.config.logger = Rails.logger
 
 OmniAuth.config.on_failure = proc do |env|
-  env['rack.session']['omniauth.pc.refused_return_to'] = env.dig('omniauth.params', 'return_to')
   OmniAuth::FailureEndpoint.new(env).redirect_to_failure
 end
 
@@ -82,12 +81,18 @@ module OmniAuth
 
       def request_phase
         session['omniauth.pc.reauthentication_requested_at'] = (Time.current.to_i if reauthentication?)
-        session.delete('omniauth.pc.refused_return_to')
+        move_return_page_out_of_session if reauthentication?
 
         super
       end
 
       private
+
+      def move_return_page_out_of_session
+        return_to = request.params['return_to'].to_s
+        session['omniauth.params'] = session['omniauth.params'].except('return_to')
+        ActionDispatch::Request.new(env).cookie_jar.encrypted[:admin_return_to] = { value: return_to, httponly: true, same_site: :lax }
+      end
 
       def reauthentication?
         request.params['reauthenticate'].present?

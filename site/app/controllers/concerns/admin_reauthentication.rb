@@ -3,7 +3,7 @@ module AdminReauthentication
 
   ADMIN_INACTIVITY_TIMEOUT = 1.hour
   ADMIN_ABSOLUTE_TIMEOUT = 4.hours
-  RETURN_LOCATION_MAX_BYTES = 500
+  RETURN_LOCATION_MAX_BYTES = 1_000
 
   private
 
