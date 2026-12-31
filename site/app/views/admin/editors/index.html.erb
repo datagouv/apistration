@@ -9,13 +9,13 @@
 
 <%= form_with url: admin_editors_path, method: :get, data: { turbo: false }, class: 'fr-mb-4w' do |f| %>
   <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
-    <div class="fr-col-8">
+    <div class="fr-col-12 fr-col-md-8">
       <div class="fr-input-group">
         <%= f.label :search, 'Rechercher par nom ou SIRET', class: 'fr-label' %>
         <%= f.text_field :search, value: params[:search], class: 'fr-input' %>
       </div>
     </div>
-    <div class="fr-col-4">
+    <div class="fr-col-12 fr-col-md-4">
       <%= f.submit 'Filtrer', class: 'fr-btn' %>
     </div>
   </div>
