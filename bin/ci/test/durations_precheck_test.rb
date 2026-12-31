@@ -98,9 +98,9 @@ class CIDurationsPrecheckTest < Minitest::Test
   end
 
   def test_measures_only_the_runs_made_since_the_last_audit_was_merged
-    recent = [split_run(tests: [100], created_at: STARTED_AT + 60)] * 5
+    recent = [split_run(tests: [100], created_at: STARTED_AT)] * 5
     former = [split_run(tests: [400], created_at: STARTED_AT - 60)] * 5
-    output, error, status = precheck(audits: [audit(STARTED_AT), audit(STARTED_AT - 9000)], site: runs(recent + former))
+    output, error, status = precheck(audits: [-9000, 0, -5000].map { |delay| audit(STARTED_AT + delay) }, site: runs(recent + former))
 
     assert_equal [1, ''], [status, error]
     assert_includes output, 'site: 110s median over the last 5 successful runs'
