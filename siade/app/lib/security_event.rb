@@ -3,7 +3,7 @@ module SecurityEvent
   CATALOG_PATH = Rails.root.join('config/security_events.yml')
   SERVICE = 'siade'.freeze
   REQUEST_CONTEXT_KEY = :security_event_request
-  CAPABILITY_PATH = %r{\A(/api/attestations|/proxy/files|/proxy/inpi/download)/[^/]+}
+  CAPABILITY_PATH = %r{\A(/api/attestations|/proxy/files|/proxy/(?:inpi|siaf/fondations|siaf/associations)/download)/[^/]+}
   FILTERED = '[FILTERED]'.freeze
 
   class UndeclaredError < StandardError; end
