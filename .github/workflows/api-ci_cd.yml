@@ -138,6 +138,8 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PARALLEL_TEST_PROCESSORS: 4
     services:
       postgres:
         image: postgres:latest
@@ -189,8 +191,13 @@ jobs:
         with:
           timezoneLinux: "Europe/Paris"
 
+      - name: Create one database per process
+        env:
+          RAILS_ENV: test
+        run: bundle exec parallel_test -e 'bundle exec rails db:create db:schema:load'
+
       - name: Run tests
-        run: COVERAGE=true bundle exec rspec
+        run: COVERAGE=true bundle exec parallel_rspec --single qualibat_certifications_batiment_extractor_spec --isolate spec
 
       - name: SimpleCov check
         if: "${{ github.actor != 'dependabot[bot]' }}"

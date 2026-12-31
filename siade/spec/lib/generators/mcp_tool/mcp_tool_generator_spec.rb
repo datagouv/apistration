@@ -2,8 +2,8 @@ RSpec.describe McpToolGenerator, type: :generator do
   let(:resource_name) { 'MODULE::ResourceName' }
 
   before do
-    FileUtils.mkdir_p('tmp/config')
-    FileUtils.cp(Rails.root.join('config/authorizations.yml'), 'tmp/config/authorizations.yml')
+    FileUtils.mkdir_p(file('config'))
+    FileUtils.cp(Rails.root.join('config/authorizations.yml'), file('config/authorizations.yml'))
 
     run_generator [resource_name]
   end

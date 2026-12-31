@@ -48,6 +48,7 @@ class Editor < ApplicationRecord
   scope :editor_tokens_ready, -> { where(editor_tokens_ready: true) }
   scope :for_api, ->(api) { where('ARRAY[:api]::varchar[] <@ apis', api:) }
   scope :for_demarche, ->(demarche) { where(id: EditorUseCase.where(form_uid: demarche).select(:editor_id)) }
+  scope :allowing_ip, ->(term) { where(id: AllowedIpsQuery.new(term).editors.select(:id)) }
   scope :search_by_name_or_siret, lambda { |query|
     where('name ILIKE :q OR siret ILIKE :q', q: "%#{query}%")
   }

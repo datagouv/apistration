@@ -80,6 +80,7 @@ group :test do
   gem 'webmock', '~> 5.1'
 
   gem 'ammeter'
+  gem 'parallel_tests', '~> 5.9', require: false
   gem 'rspec-rails'
   gem 'rspec-retry'
   gem 'rspec-its'

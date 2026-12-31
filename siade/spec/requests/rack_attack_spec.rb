@@ -48,6 +48,18 @@ RSpec.describe Rack::Attack do
       )
     end
 
+    %w[fondations associations].each do |kind|
+      it "hides from the CISRT the identifier of a SIAF #{kind} download link, which gives access to the file" do
+        request = Rack::Attack::Request.new(
+          Rack::MockRequest.env_for("/proxy/siaf/#{kind}/download/reusable-uuid", 'rack.attack.match_type' => :throttle, 'rack.attack.matched' => 'proxy')
+        )
+
+        expect { RackAttack::TrackBlockedRequest.call(request:) }.to emit_security_event('api.request.blocked').with(
+          details: hash_including(path: "/proxy/siaf/#{kind}/download/[FILTERED]")
+        )
+      end
+    end
+
     it 'emits nothing for a safelisted request' do
       request.env['rack.attack.match_type'] = :safelist
 
