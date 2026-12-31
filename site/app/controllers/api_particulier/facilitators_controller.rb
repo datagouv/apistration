@@ -8,6 +8,7 @@ class APIParticulier::FacilitatorsController < APIParticulierController
 
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { render_password_form(:too_many_requests, :too_many_attempts) }
 
+  skip_before_action :require_recent_authentication_to_impersonate, only: :destroy
   before_action :forbid_caching_and_indexing!
 
   def show

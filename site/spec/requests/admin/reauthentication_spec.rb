@@ -453,6 +453,17 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).not_to be_redirect
     end
 
+    it 'closes the access of the facilitators past the limits without authenticating again' do
+      host! 'particulier.api.localtest.me'
+      sign_in
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      travel 61.minutes
+
+      delete '/facilitateurs'
+
+      expect(response).to redirect_to('http://particulier.api.localtest.me/facilitateurs')
+    end
+
     it 'ends the impersonation as soon as the account is no longer an admin' do
       admin.update!(email: 'former-admin@example.org')
       get '/compte'
