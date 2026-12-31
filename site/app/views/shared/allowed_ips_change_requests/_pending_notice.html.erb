@@ -1,6 +1,7 @@
-<% if UserRequest::AllowedIpsChange.pending.exists?(target:) %>
+<% pending_request = UserRequest::AllowedIpsChange.pending.find_by(target:) %>
+<% if pending_request %>
   <div id="pending_request_notice" class="fr-alert fr-alert--info fr-alert--sm fr-mb-3w">
     <p><%= t('.description') %></p>
-    <%= button_to t('.withdraw'), url, method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-mt-1w' %>
+    <%= button_to t('.withdraw'), url, method: :delete, params: { user_request_id: pending_request.id }, class: 'fr-btn fr-btn--sm fr-btn--tertiary fr-mt-1w' %>
   </div>
 <% end %>

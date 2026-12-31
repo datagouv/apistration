@@ -21,8 +21,8 @@ class UserRequest < ApplicationRecord
     where(target:).where.not(status: %w[replaced withdrawn]).order(created_at: :desc).first
   end
 
-  def self.close_pending!(target, status:)
-    pending.where(target:).find_each { |request| request.update!(status:) }
+  def withdraw
+    with_lock { pending? && update!(status: 'withdrawn') }
   end
 
   def pending?
@@ -34,6 +34,6 @@ class UserRequest < ApplicationRecord
   end
 
   def replace_pending!
-    self.class.close_pending!(target, status: 'replaced')
+    self.class.pending.where(target:).find_each { |request| request.update!(status: 'replaced') }
   end
 end

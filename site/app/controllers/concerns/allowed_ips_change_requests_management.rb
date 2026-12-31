@@ -23,9 +23,12 @@ module AllowedIpsChangeRequestsManagement
   end
 
   def destroy
-    UserRequest::AllowedIpsChange.close_pending!(request_target, status: 'withdrawn')
+    if UserRequest::AllowedIpsChange.where(target: request_target).find(params.expect(:user_request_id)).withdraw
+      success_message(title: t('shared.allowed_ips_change_requests.destroy.success.title'))
+    else
+      error_message(title: t('shared.allowed_ips_change_requests.destroy.error.title'))
+    end
 
-    success_message(title: t('shared.allowed_ips_change_requests.destroy.success.title'))
     redirect_to return_path
   end
 

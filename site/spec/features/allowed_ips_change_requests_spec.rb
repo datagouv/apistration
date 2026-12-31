@@ -59,6 +59,17 @@ RSpec.describe 'Allowed IPs change requests' do
       expect(page).to have_no_text('Modification des adresses IP en attente')
     end
 
+    it 'does not cancel the request which replaced the one the user was looking at' do
+      submit_ips('203.0.113.9')
+      click_on 'Demander une modification des adresses IP'
+      UserRequest.sole.update!(status: 'replaced')
+      newer = create(:allowed_ips_change_request, target: authorization_request, requester: user, api:, allowed_ips: ['203.0.113.8'])
+      click_on 'Annuler la demande en attente'
+
+      expect(page).to have_text("Cette demande n'est plus en attente")
+      expect(newer.reload).to be_pending
+    end
+
     it 'starts again from the IPs in force when they changed since the pending request' do
       submit_ips('203.0.113.9')
       authorization_request.security_settings.update!(allowed_ips: ['203.0.113.50'])

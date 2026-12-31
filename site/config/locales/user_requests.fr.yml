@@ -29,6 +29,8 @@ fr:
       destroy:
         success:
           title: "Demande annulée"
+        error:
+          title: "Cette demande n'est plus en attente : elle a déjà été traitée ou remplacée"
       pending_notice:
         description: "Une demande est déjà en attente. Une nouvelle la remplace."
         withdraw: "Annuler la demande en attente"
