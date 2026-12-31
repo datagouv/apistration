@@ -56,15 +56,20 @@ class CIDurationsPrecheck
     runs = comparable_runs(app)
     if runs.size < MINIMUM_RUNS
       puts "#{app.name}: no verdict, #{runs.size} successful runs of #{@branch} with the current jobs, #{MINIMUM_RUNS} needed"
+      puts report(app, runs) unless runs.empty?
       return false
     end
 
-    seconds = median(runs.map(&:seconds))
-    puts report(app, runs, seconds)
-    seconds > LIMIT
+    puts report(app, runs)
+    median_seconds(runs) > LIMIT
   end
 
-  def report(app, runs, seconds)
+  def median_seconds(runs)
+    median(runs.map(&:seconds))
+  end
+
+  def report(app, runs)
+    seconds = median_seconds(runs)
     fastest, slowest = runs.minmax_by(&:seconds)
     [
       "#{app.name}: #{seconds.round}s median over the last #{runs.size} successful runs of #{@branch}, " \

@@ -34,5 +34,10 @@ Brief of the audit, only for an app above the limit:
   nothing before the user has picked the proposals to keep: ask, then
   wait for the answer.
 - Once implemented, measure the branch with
-  `bin/ci/durations-precheck --branch <branch>`: it needs 5 successful
-  runs with the same jobs to give a verdict.
+  `bin/ci/durations-precheck --branch <branch>`. Only a push that touches
+  `<app>/` or `commons/` starts the CI of an app: a change of its workflow
+  alone does not, push it along with the refreshed `spec/durations.txt`.
+  A verdict needs 5 successful runs with the same jobs, and a re-run
+  replaces the previous attempt instead of adding a run: do not push only
+  to reach 5, report the measures printed below that and say on how many
+  runs they stand.
