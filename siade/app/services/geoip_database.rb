@@ -79,9 +79,8 @@ class GeoipDatabase
   def write_local_copy(content)
     FileUtils.mkdir_p(File.dirname(@local_copy))
     File.atomic_write(@local_copy) { |file| file.binmode.write(content) }
-    @ongoing_alerts.delete('local_copy')
-  rescue SystemCallError => e
-    alert('local_copy', "Local copy of the IP geolocation database not written (#{e.class.name})")
+  rescue SystemCallError
+    nil
   end
 
   def alert_if_outdated

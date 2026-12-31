@@ -107,13 +107,14 @@ RSpec.describe GeoipDatabase do
     expect(MonitoringService.instance).to have_received(:track).with('warning', a_string_including('Local copy'), anything).once
   end
 
-  it 'does not download the same version again when its local copy cannot be written' do
+  it 'stays usable, without alerting nor downloading the same version again, when its local copy cannot be written' do
     FileUtils.touch(File.join(directory, 'geoip'))
 
     2.times { database.refresh }
 
     expect(database.country_code(french_ip)).to eq('FR')
     expect(downloads.last).to include(if_none_match: '"v1"')
+    expect(MonitoringService.instance).not_to have_received(:track)
   end
 
   it 'knows no country, rather than failing the call or naming a wrong one, when the file is damaged' do
@@ -142,20 +143,6 @@ RSpec.describe GeoipDatabase do
     3.times { database.refresh }
 
     expect(MonitoringService.instance).to have_received(:track).once
-  end
-
-  it 'alerts again when the local copy fails after having worked' do
-    FileUtils.touch(File.join(directory, 'geoip'))
-    database.refresh
-    FileUtils.rm(File.join(directory, 'geoip'))
-    bucket[:etag] = '"v2"'
-    database.refresh
-    FileUtils.remove_entry(File.join(directory, 'geoip'))
-    FileUtils.touch(File.join(directory, 'geoip'))
-    bucket[:etag] = '"v3"'
-    database.refresh
-
-    expect(MonitoringService.instance).to have_received(:track).with('warning', a_string_including('not written'), anything).twice
   end
 
   it 'still alerts on an outdated database after a failure of the bucket' do

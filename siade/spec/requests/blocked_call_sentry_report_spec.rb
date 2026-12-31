@@ -122,25 +122,35 @@ RSpec.describe 'Report to Sentry of the calls blocked for their IP or a suspende
     expect(sent_reports.map(&:fingerprint).uniq.size).to eq(2)
   end
 
-  it 'reports a client blocked in a loop once per hour and per IP' do
-    3.times { call_api(from: :germany) }
-    expect(sent_reports.size).to eq(1)
+  it 'reports a client blocked in a loop 10 times per hour and per IP, in a single issue' do
+    10.times { call_api(from: :germany) }
+    expect(sent_reports.size).to eq(10)
+
+    call_api(from: :germany)
+    expect(sent_reports.size).to eq(10)
 
     call_api(from: :netherlands)
-    expect(sent_reports.size).to eq(2)
+    expect(sent_reports.size).to eq(11)
+    expect(sent_reports.map(&:fingerprint).uniq.size).to eq(1)
   end
 
-  it 'reports again a client still blocked once the hour is over' do
+  it 'reports again a client still blocked once the hour since its first blocked call is over' do
     call_api(from: :germany)
 
     Rack::Attack.cache.store.redis.with do |redis|
-      marker = redis.scan_each(match: "*blocked-ip-report:*:#{authorization_request.id}:*").to_a.sole
-      expect(redis.ttl(marker)).to be_between(3_500, 3_600)
-      redis.del(marker)
+      counter = redis.scan_each(match: "*blocked-ip-report:*:#{authorization_request.id}:*").to_a.sole
+      expect(redis.ttl(counter)).to be_between(3_500, 3_600)
+
+      redis.expire(counter, 60)
+      10.times { call_api(from: :germany) }
+      expect(sent_reports.size).to eq(10)
+      expect(redis.ttl(counter)).to be_between(1, 60)
+
+      redis.del(counter)
     end
 
     call_api(from: :germany)
-    expect(sent_reports.size).to eq(2)
+    expect(sent_reports.size).to eq(11)
   end
 
   it 'does not report a call that would only be refused, while observing' do
@@ -199,12 +209,15 @@ RSpec.describe 'Report to Sentry of the calls blocked for their IP or a suspende
       expect(sent_reports.map(&:fingerprint).uniq.size).to eq(3)
     end
 
-    it 'is reported once per hour and per IP when it calls in a loop' do
-      3.times { call_api(from: :france) }
-      expect(sent_reports.size).to eq(1)
+    it 'is reported 10 times per hour and per IP when it calls in a loop' do
+      10.times { call_api(from: :france) }
+      expect(sent_reports.size).to eq(10)
+
+      call_api(from: :france)
+      expect(sent_reports.size).to eq(10)
 
       call_api(from: :germany)
-      expect(sent_reports.size).to eq(2)
+      expect(sent_reports.size).to eq(11)
       expect(sent_reports.map(&:fingerprint).uniq.size).to eq(1)
     end
 
@@ -284,10 +297,18 @@ RSpec.describe 'Report to Sentry of the calls blocked for their IP or a suspende
     end
 
     it 'gives the client the same answer and still tells the CISRT when Redis raises' do
-      allow(Rack::Attack.cache.store).to receive(:write).and_raise(Redis::CannotConnectError)
+      allow(Rack::Attack.cache.store).to receive(:increment).and_raise(Redis::CannotConnectError)
 
       expect_same_answer_and_security_event
-      expect(Rack::Attack.cache.store).to have_received(:write).with(a_string_including('blocked-ip-report'), any_args)
+      expect(Rack::Attack.cache.store).to have_received(:increment).with(a_string_including('blocked-ip-report'), any_args)
+      expect(sent_reports).to be_empty
+    end
+
+    it 'gives the client the same answer and still tells the CISRT when Redis is unreachable and the count unknown' do
+      allow(Rack::Attack.cache.store).to receive(:increment).and_return(nil)
+
+      expect_same_answer_and_security_event
+      expect(Rack::Attack.cache.store).to have_received(:increment).with(a_string_including('blocked-ip-report'), any_args)
       expect(sent_reports).to be_empty
     end
   end

@@ -221,6 +221,84 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
 
     before { visit admin_authorization_request_path(authorization_request, onglet: 'securite') }
 
+    describe 'unsaved changes of the other forms of the tab', :js do
+      it 'warns before losing typed IPs when another form is submitted, and keeps them when the admin cancels' do
+        within_security_tab do
+          fill_in 'IPs autorisées', with: '203.0.113.0/24'
+          fill_in 'Motif', with: 'Jeton volé'
+        end
+
+        dismiss_confirm(text: /IPs autorisées.*Suspendre cette habilitation \?/m) { click_on "Suspendre l'habilitation" }
+
+        expect(page).to have_field('IPs autorisées', with: '203.0.113.0/24')
+        expect(page).to have_field('Motif', with: 'Jeton volé')
+        expect(authorization_request.reload).not_to be_suspended
+
+        accept_confirm(text: 'IPs autorisées') { click_on "Suspendre l'habilitation" }
+
+        expect(page).to have_text('Habilitation suspendue')
+        expect(authorization_request.reload).to be_suspended
+      end
+
+      it 'warns before losing IPs typed in a form the server refused for another field' do
+        within_security_tab do
+          fill_in 'IPs autorisées', with: '203.0.113.0/24'
+          fill_in 'Appels par minute', with: '2147483648'
+        end
+        save_security_settings
+        expect(page).to have_text('Erreur lors de la mise à jour des réglages de sécurité')
+
+        within_security_tab { fill_in 'Motif', with: 'Jeton volé' }
+        dismiss_confirm(text: /IPs autorisées.*Appels par minute/) { click_on "Suspendre l'habilitation" }
+
+        expect(page).to have_field('IPs autorisées', with: '203.0.113.0/24')
+      end
+
+      it 'warns before losing a number the browser cannot read' do
+        within_security_tab do
+          fill_in 'Motif', with: 'Jeton volé'
+          fill_in 'Appels par minute', with: '1e'
+        end
+
+        dismiss_confirm(text: 'Appels par minute') { click_on "Suspendre l'habilitation" }
+
+        expect(authorization_request.reload).not_to be_suspended
+      end
+
+      it 'warns with a confirmation of its own when the submitted form has none' do
+        within_security_tab do
+          fill_in 'Motif', with: 'Jeton volé'
+          fill_in 'IPs autorisées', with: '203.0.113.0/24'
+        end
+
+        dismiss_confirm(text: /Motif \(obligatoire\)\.\s+Continuer sans les enregistrer \?/) { save_security_settings }
+
+        expect(page).to have_field('Motif', with: 'Jeton volé')
+        expect(authorization_request.reload.security_settings).to be_nil
+      end
+
+      it 'warns between the follow-up and the security settings, both ways' do
+        within_security_tab { fill_in 'IPs autorisées', with: '203.0.113.0/24' }
+        dismiss_confirm(text: 'IPs autorisées') { click_on 'Mettre à jour le suivi' }
+
+        within_security_tab { fill_in 'Note de suivi', with: 'À vérifier' }
+        dismiss_confirm(text: 'Note de suivi') { save_security_settings }
+
+        expect(page).to have_field('IPs autorisées', with: '203.0.113.0/24')
+        expect(page).to have_field('Note de suivi', with: 'À vérifier')
+      end
+
+      it 'submits without any confirmation when no other form was modified' do
+        within_security_tab { fill_in 'IPs autorisées', with: '203.0.113.0/24' }
+        page.execute_script('window.confirm = () => false')
+
+        save_security_settings
+
+        expect(page).to have_text('Réglages de sécurité mis à jour')
+        expect(authorization_request.reload.security_settings.allowed_ips).to eq(['203.0.113.0/24'])
+      end
+    end
+
     it 'restricts the habilitation to allowed IPs, traced in the admin journal' do
       within_security_tab { fill_in 'IPs autorisées', with: "203.0.113.0/24\n198.51.100.5" }
 
