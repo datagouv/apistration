@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'json'
+require 'simplecov'
+
+app, expected_processes = ARGV
+resultsets = Dir['tmp/coverage/*/coverage/.resultset.json']
+processes = resultsets.sum { |path| JSON.parse(File.read(path)).size }
+
+if processes != expected_processes.to_i
+  abort "Coverage of #{processes} test processes found, #{expected_processes} expected"
+end
+
+SimpleCov.collate(resultsets, app)
+
+abort 'The merged coverage holds no source file' if SimpleCov.result.files.empty?
