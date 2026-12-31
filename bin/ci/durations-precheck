@@ -118,7 +118,10 @@ class CIDurationsPrecheck
   end
 
   def search(query)
-    request("search/issues?q=repo:{owner}/{repo}+#{query}&per_page=100").fetch('items')
+    results = request("search/issues?q=repo:{owner}/{repo}+#{query}&per_page=100")
+    raise UnavailableAPI, 'incomplete search results' if results.fetch('incomplete_results')
+
+    results.fetch('items')
   end
 
   def successful_runs(app)

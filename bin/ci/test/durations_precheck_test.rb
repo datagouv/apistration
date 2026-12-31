@@ -90,22 +90,33 @@ class CIDurationsPrecheckTest < Minitest::Test
   end
 
   def test_ignores_the_runs_made_before_the_jobs_changed
-    before = { definitions: SINGLE_JOB, jobs: [job('Check Swagger generation', 5, 50), job('Tests', 5, 900)] }
+    before = { created_at: STARTED_AT.iso8601, definitions: SINGLE_JOB, jobs: [job('Check Swagger generation', 5, 50), job('Tests', 5, 900)] }
     output, error, status = precheck(site: runs(([split_run(tests: [100])] * 5) + ([before] * 5)))
 
     assert_equal [1, ''], [status, error]
     assert_includes output, 'site: 110s median over the last 5 successful runs'
   end
 
-  def test_ignores_the_runs_made_before_the_last_audit_was_merged
-    slow = runs([split_run(tests: [400])] * 5)
+  def test_measures_only_the_runs_made_since_the_last_audit_was_merged
+    recent = [split_run(tests: [100], created_at: STARTED_AT + 60)] * 5
+    former = [split_run(tests: [400], created_at: STARTED_AT - 60)] * 5
+    output, error, status = precheck(audits: [audit(STARTED_AT), audit(STARTED_AT - 9000)], site: runs(recent + former))
 
-    { -60 => 0, 60 => 1 }.each do |delay, expected|
-      audits = [-9000, delay].map { |seconds| { pull_request: { merged_at: (STARTED_AT + seconds).iso8601 } } }
-      _, error, status = precheck(audits:, site: slow)
+    assert_equal [1, ''], [status, error]
+    assert_includes output, 'site: 110s median over the last 5 successful runs'
+  end
 
-      assert_equal [expected, ''], [status, error]
-    end
+  def test_measures_a_branch_whatever_the_audits_merged_since
+    output, = precheck('--branch', 'faster', branch: 'faster', audits: [audit(STARTED_AT + 60)], site: runs([split_run(tests: [100])] * 5))
+
+    assert_includes output, 'site: 110s median over the last 5 successful runs of faster'
+  end
+
+  def test_reports_an_outage_when_the_search_of_audits_is_incomplete
+    output, error, status = precheck(incomplete_search: true, site: runs([split_run(tests: [400])] * 5))
+
+    assert_equal [75, ''], [status, error]
+    assert_includes output, 'incomplete search results'
   end
 
   def test_measures_without_a_verdict_on_too_few_runs
@@ -183,13 +194,18 @@ class CIDurationsPrecheckTest < Minitest::Test
     { runs: }
   end
 
+  def audit(merged_at)
+    { pull_request: { merged_at: merged_at.iso8601 } }
+  end
+
   def failure(message)
     { error: message }
   end
 
-  def split_run(tests:, coverage: 10, swagger: 50, quality: 20, wait: 5)
+  def split_run(tests:, coverage: 10, swagger: 50, quality: 20, wait: 5, created_at: STARTED_AT)
     shards = tests.each_with_index.map { |duration, index| job("Tests (#{(index * 2) + 1},#{(index * 2) + 2})", wait, duration) }
     {
+      created_at: created_at.iso8601,
       definitions: SPLIT_JOBS,
       jobs: [
         job('Check Swagger generation', wait, swagger),
@@ -204,10 +220,10 @@ class CIDurationsPrecheckTest < Minitest::Test
     { name:, created_at: STARTED_AT.iso8601, started_at: (STARTED_AT + start).iso8601, completed_at: (STARTED_AT + start + duration).iso8601 }
   end
 
-  def precheck(*arguments, branch: 'develop', environment: {}, audits: [], site: runs([]), siade: runs([]))
+  def precheck(*arguments, branch: 'develop', environment: {}, audits: [], incomplete_search: false, site: runs([]), siade: runs([]))
     Dir.mktmpdir do |directory|
       File.write(File.join(directory, 'gh'), FAKE_GH, perm: 0o755)
-      File.write(File.join(directory, 'answers.json'), JSON.generate({ AUDITS_QUERY => { items: audits }, **answers(:site, site, branch), **answers(:siade, siade, branch) }))
+      File.write(File.join(directory, 'answers.json'), JSON.generate({ AUDITS_QUERY => { incomplete_results: incomplete_search, items: audits }, **answers(:site, site, branch), **answers(:siade, siade, branch) }))
       output, errors, status = Open3.capture3({ 'PATH' => "#{directory}:#{ENV.fetch('PATH')}", **environment }, PRECHECK, *arguments)
       [output, errors, status.exitstatus]
     end
@@ -220,7 +236,7 @@ class CIDurationsPrecheckTest < Minitest::Test
     runs = runs.fetch(:runs)
     ids = runs.each_index.map { |index| "#{app}-#{index}" }
     {
-      list => { workflow_runs: ids.map { |id| { id:, created_at: STARTED_AT.iso8601, head_sha: "sha-#{id}", html_url: "https://example.com/#{id}" } } },
+      list => { workflow_runs: ids.zip(runs).map { |id, run| { id:, created_at: run.fetch(:created_at), head_sha: "sha-#{id}", html_url: "https://example.com/#{id}" } } },
       **ids.zip(runs).to_h { |id, run| ["actions/runs/#{id}/jobs?per_page=100", { jobs: run.fetch(:jobs) }] },
       **ids.zip(runs).to_h { |id, run| ["contents/.github/workflows/#{WORKFLOWS.fetch(app)}?ref=sha-#{id}", workflow(app, run)] },
     }
