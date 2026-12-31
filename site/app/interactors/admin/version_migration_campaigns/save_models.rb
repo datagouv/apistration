@@ -9,7 +9,7 @@ class Admin::VersionMigrationCampaigns::SaveModels < ApplicationInteractor
 
   def rows
     context.selection.notifications.map do |notification|
-      notification.slice(:authorization_request_id, :editor_id, :email, :calls).merge(campaign_id: context.campaign.id)
+      notification.attributes.except('id', 'created_at', 'updated_at').merge('campaign_id' => context.campaign.id)
     end
   end
 end

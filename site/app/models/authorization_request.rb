@@ -41,7 +41,7 @@ class AuthorizationRequest < ApplicationRecord
     dependent: :restrict_with_exception
 
   has_many :version_migration_notifications,
-    dependent: :restrict_with_exception
+    dependent: :nullify
 
   def available_editors_for_delegation
     Editor.for_api(api).where.not(id: editor_delegations.active.select(:editor_id))

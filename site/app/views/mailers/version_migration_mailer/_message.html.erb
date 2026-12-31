@@ -7,7 +7,7 @@
 
 <ul>
   <% notifications.each do |notification| %>
-    <li>Habilitation DataPass n° <%= notification.external_id %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)</li>
+    <li><%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)</li>
   <% end %>
 </ul>
 

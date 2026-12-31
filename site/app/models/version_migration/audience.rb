@@ -1,4 +1,6 @@
 class VersionMigration::Audience
+  delegate :title, to: :@versions
+
   def initialize(api, versions, calls)
     @api = api
     @versions = versions

@@ -1,7 +1,7 @@
 class Admin::VersionMigrationCampaigns::SendEmails < ApplicationInteractor
   def call
-    context.selection.recipients.each do |person|
-      mailer.with(campaign: context.campaign, email: person.email).notify.deliver_later || raise(ActiveJob::EnqueueError, "Email de migration non mis en file pour la campagne #{context.campaign.id}")
+    context.campaign.notifications.uniq(&:email).each do |notification|
+      mailer.with(notification:).notify.deliver_later || raise(ActiveJob::EnqueueError, "Email de migration non mis en file pour la campagne #{context.campaign.id}")
     end
   end
 

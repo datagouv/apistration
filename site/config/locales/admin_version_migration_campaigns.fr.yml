@@ -13,5 +13,5 @@ fr:
           one: "L'habilitation concernée sera ensuite bloquée jusqu'au %{date} pour cette fiche, y compris pour ses contacts décochés."
           other: "Les %{count} habilitations concernées seront ensuite bloquées jusqu'au %{date} pour cette fiche, y compris pour leurs contacts décochés."
         left_out:
-          one: "1 habilitation listée ne reçoit rien, faute de contact coché : elle pourra être prévenue plus tard."
-          other: "%{count} habilitations listées ne reçoivent rien, faute de contact coché : elles pourront être prévenues plus tard."
+          one: 1 habilitation ne reçoit rien
+          other: "%{count} habilitations ne reçoivent rien"

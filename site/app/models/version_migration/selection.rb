@@ -1,5 +1,9 @@
 class VersionMigration::Selection
-  attr_reader :audience
+  attr_reader :audience, :excluded
+
+  def self.everyone(audience)
+    new(audience, targets: audience.groups.flat_map { |group| group.people_by_target.keys }, excluded: [])
+  end
 
   def initialize(audience, targets:, excluded:)
     @audience = audience
@@ -11,8 +15,16 @@ class VersionMigration::Selection
     self.class.new(audience.reread, targets: @targets, excluded: @excluded)
   end
 
+  def target?(target)
+    @targets.include?(target)
+  end
+
+  def kept?(person)
+    @excluded.exclude?(person.key)
+  end
+
   def people_of(group)
-    group.people_by_target.slice(*@targets).values.flatten.select { |person| person.reachable? && @excluded.exclude?(person.key) }
+    group.people_by_target.slice(*@targets).values.flatten.select { |person| person.reachable? && kept?(person) }
   end
 
   def recipients
@@ -28,8 +40,8 @@ class VersionMigration::Selection
     @consumptions ||= recipients.flat_map(&:open_consumptions).uniq
   end
 
-  def left_out_count
-    audience.consumptions.count { |consumption| !consumption.blocked? } - consumptions.size
+  def left_out
+    @left_out ||= audience.consumptions.reject(&:blocked?) - consumptions
   end
 
   def notifications
@@ -37,12 +49,14 @@ class VersionMigration::Selection
   end
 
   def notifications_to(person)
-    person.open_consumptions.map do |consumption|
-      VersionMigrationNotification.new(authorization_request: consumption.authorization_request, editor: consumption.editor, email: person.email, calls: audience.old_calls(consumption))
-    end
+    person.open_consumptions
+      .map { |consumption| VersionMigrationNotification.for(consumption, email: person.email, calls: audience.old_calls(consumption)) }
+      .sort_by(&:rank)
   end
 
   def digest
-    Digest::SHA256.hexdigest(notifications.map { |notification| [notification.email, notification.authorization_request_id, notification.organization_name, notification.calls] }.sort_by { |values| values.first(2) }.to_json)
+    contents = notifications.map { |notification| notification.slice(:email, :authorization_request_id, :reference, :organization_name, :calls) }
+
+    Digest::SHA256.hexdigest([audience.title, *contents.sort_by { |content| content.values.first(2) }].to_json)
   end
 end

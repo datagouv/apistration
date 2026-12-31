@@ -4,7 +4,7 @@ Habilitations concernées
 
 Appels aux anciennes versions de « <%= @campaign.endpoint_title %> » sur les 3 derniers mois :
 <% @notifications.each do |notification| -%>
-- Habilitation DataPass n° <%= notification.external_id %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)
+- <%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)
 <% end -%>
 
 L'équipe <%= api_full_name %>

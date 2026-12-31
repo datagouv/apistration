@@ -11,6 +11,9 @@ FactoryBot.define do
   factory :version_migration_notification do
     campaign factory: %i[version_migration_campaign]
     authorization_request
+    reference { "Habilitation DataPass n° #{authorization_request.external_id}" }
+    siret { authorization_request.siret }
+    organization_name { authorization_request.organization_name }
     email { 'dsi@ville.fr' }
     calls { { 'v3' => 12 } }
   end

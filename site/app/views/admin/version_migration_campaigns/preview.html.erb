@@ -1,7 +1,7 @@
 <% content_for :page_title, 'Vérifier avant envoi' %>
 <% example = @selection.recipients.first %>
 
-<h1>Vérifier avant envoi</h1>
+<h1>Vérifier avant envoi : « <%= @versions.title %> »</h1>
 
 <% if @recipients_changed %>
   <div class="fr-alert fr-alert--warning fr-mb-4w" id="recipients-changed" tabindex="-1" autofocus>
@@ -17,8 +17,20 @@
   </p>
 </div>
 
-<% if @selection.left_out_count.positive? %>
-  <p id="left-out"><%= t('.left_out', count: @selection.left_out_count) %></p>
+<% if @selection.left_out.any? %>
+  <section class="fr-accordion fr-mb-4w" id="left-out">
+    <h2 class="fr-accordion__title">
+      <button type="button" class="fr-accordion__btn" aria-expanded="false" aria-controls="left-out-list"><%= t('.left_out', count: @selection.left_out.size) %></button>
+    </h2>
+    <div class="fr-collapse" id="left-out-list">
+      <p>Aucun de leurs contacts n'est coché. Elles pourront être prévenues plus tard.</p>
+      <ul>
+        <% @selection.left_out.each do |consumption| %>
+          <li><%= consumption.reference %>, <%= consumption.organization_name %> (<%= consumption.editor&.name || 'sans éditeur' %>)</li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
 <% end %>
 
 <h2 class="fr-h4">Email reçu par <span class="break-anywhere"><%= example.email %></span></h2>
@@ -26,6 +38,7 @@
 <p>Les autres reçoivent le même texte, avec leurs propres habilitations.</p>
 
 <div class="fr-p-3w fr-mb-4w fr-background-default--grey break-anywhere" id="email-example">
+  <p>De : <%= t("api_#{namespace}.support_email", default: "support@#{namespace}.api.gouv.fr") %>, où arrivent les réponses</p>
   <p><strong>Objet : <%= @campaign.subject %></strong></p>
   <%= render 'mailers/version_migration_mailer/message', campaign: @campaign, notifications: @selection.notifications_to(example), api_name: "API #{namespace.capitalize}" %>
 </div>
@@ -38,15 +51,24 @@
   <% people = @selection.people_of(group) %>
   <% if people.any? %>
     <h3 class="fr-h6 fr-mb-1w"><%= group.name %> : <%= t('admin.version_migrations.audience.people', count: people.size) %></h3>
-    <ul class="fr-mb-3w recipients">
+    <ul class="fr-raw-list fr-mb-3w recipients">
       <% people.each do |person| %>
-        <li class="break-anywhere"><%= person.email %> (<%= person.role %>, <%= t('admin.version_migrations.audience.habilitations', count: person.open_consumptions.size) %>)</li>
+        <li class="break-anywhere">
+          <details>
+            <summary><%= person.email %> (<%= person.role %>, <%= t('admin.version_migrations.audience.habilitations', count: person.open_consumptions.size) %>)</summary>
+            <ul>
+              <% @selection.notifications_to(person).each do |notification| %>
+                <li><%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)</li>
+              <% end %>
+            </ul>
+          </details>
+        </li>
       <% end %>
     </ul>
   <% end %>
 <% end %>
 
-<%= form_with model: @campaign, url: admin_version_migration_campaigns_path, method: :post do |f| %>
+<%= form_with model: @campaign, url: admin_version_migration_campaigns_path, method: :post, data: { turbo: false } do |f| %>
   <%= render 'context_fields', versions: @versions %>
   <%= hidden_field_tag :recipients_digest, @selection.digest, id: nil %>
   <%= f.hidden_field :id %>

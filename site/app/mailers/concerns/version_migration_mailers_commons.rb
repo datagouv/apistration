@@ -8,9 +8,10 @@ module VersionMigrationMailersCommons
   end
 
   def notify
-    @campaign = params[:campaign]
-    @notifications = @campaign.notifications.where(email: params[:email]).preload(authorization_request: :organization).sort_by { |notification| -notification.total }
+    email = params[:notification].email
+    @campaign = params[:notification].campaign
+    @notifications = @campaign.notifications.where(email:).sort_by(&:rank)
 
-    mail(to: params[:email], subject: @campaign.subject)
+    mail(to: email, subject: @campaign.subject)
   end
 end

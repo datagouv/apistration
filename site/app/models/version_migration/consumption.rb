@@ -1,7 +1,7 @@
 class VersionMigration::Consumption
   attr_reader :authorization_request, :notified_at
 
-  delegate :organization_name, to: :authorization_request
+  delegate :organization_name, :external_id, :siret, to: :authorization_request
 
   def initialize(authorization_request, calls, old_uids, notified_at: nil)
     @authorization_request = authorization_request
@@ -32,6 +32,10 @@ class VersionMigration::Consumption
 
   def blocked_until
     (notified_at + VersionMigrationNotification::BLOCKING_PERIOD).to_date
+  end
+
+  def reference
+    external_id.present? ? "Habilitation DataPass n° #{external_id}" : "Demande pas encore déposée sur DataPass (SIRET #{siret})"
   end
 
   private

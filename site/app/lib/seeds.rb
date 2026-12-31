@@ -620,7 +620,7 @@ class Seeds
       created_at: 10.days.ago
     )
 
-    campaign.notifications.create!(authorization_request:, email: authorization_request.demandeur.email, calls: { 'v3' => 120 }, created_at: campaign.created_at)
+    campaign.notifications.create!(authorization_request:, reference: "Habilitation DataPass n° #{authorization_request.external_id}", **authorization_request.slice(:siret, :organization_name), email: authorization_request.demandeur.email, calls: { 'v3' => 120 }, created_at: campaign.created_at)
   end
 
   def seed_calls_to_current_version(authorization_request)
