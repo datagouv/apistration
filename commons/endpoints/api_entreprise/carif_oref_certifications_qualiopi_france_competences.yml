@@ -71,9 +71,9 @@ fiche:
           <p class="fr-callout__text fr-text--md fr-mb-1w">
               Cette API ne délivre pas le nom de l'organisme certificateur, le numéro de certification et les dates d'obtention et de fin du certificat Qualiopi car Carif-Oref n'a pas ces informations. <strong>Si vous en avez besoin, dîtes-le nous :</strong>
           </p>
-          <button data-tf-popup="p8o7oT0F" data-tf-opacity="100" data-tf-size="100" data-tf-iframe-props="title=Infos détaillées Qualiopi" data-tf-transitive-search-params data-tf-medium="snippet" class="fr-btn">
+          <a href="https://form.typeform.com/to/p8o7oT0F" target="_blank" rel="noopener noreferrer" class="fr-btn">
             Oui, j'en ai besoin !
-          </button><script src="//embed.typeform.com/next/embed.js"></script>
+          </a>
         </div>
     opening: protected
     parameters:

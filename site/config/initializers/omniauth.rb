@@ -31,6 +31,10 @@ module ProConnectConfig
     AdminApientreprise.credentials[:proconnect_url]
   end
 
+  def origin
+    URI.join(domain, '/').to_s.chomp('/')
+  end
+
   def redirect_uri(type)
     "#{host(type)}/auth/proconnect_api_#{type}/callback"
   end

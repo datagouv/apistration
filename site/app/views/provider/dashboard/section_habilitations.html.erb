@@ -47,7 +47,7 @@
               Provider::DashboardFilter::STATUSES.map { |s| [t("provider.dashboard.habilitations_table.statuses.#{s}"), s] },
             @filter.statuses.first
           ),
-          class: 'fr-select', id: 'filter_status_select', onchange: 'this.form.requestSubmit()' %>
+          class: 'fr-select', id: 'filter_status_select', data: { controller: 'form-submit', action: 'change->form-submit#submit' } %>
       </div>
     <% end %>
 

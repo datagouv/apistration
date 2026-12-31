@@ -50,6 +50,7 @@ module Siade
     # config.assets.initialize_on_precompile = false
 
     config.api_only = true
+    config.action_dispatch.default_headers['Content-Security-Policy'] = "default-src 'none'; frame-ancestors 'none'"
 
     config.throttle = config_for(:throttle)
     config.jwt_whitelist = config_for(:jwt_whitelist)

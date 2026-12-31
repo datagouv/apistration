@@ -24,6 +24,14 @@ RSpec.describe 'Current status frame' do
         expect(response.body).to include('<turbo-frame id="current_status-mobile">')
       end
 
+      it 'answers the home page card with the status alone, the card already linking to the status page' do
+        get path, headers: { 'Turbo-Frame' => 'current_status-card' }
+
+        expect(response.body).to include('<turbo-frame id="current_status-card">')
+        expect(response.body).to include('circle-success')
+        expect(response.body).not_to include('<a ')
+      end
+
       it 'answers a scanner sending non UTF-8 bytes in the Turbo-Frame header with the default frame' do
         get path, headers: { 'Turbo-Frame' => "\xC3\xA9\xFF".b }
 

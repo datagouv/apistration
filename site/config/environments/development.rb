@@ -3,11 +3,12 @@ require 'active_support/core_ext/integer/time'
 Rails.application.configure do
   config.after_initialize do
     Bullet.enable        = true
-    Bullet.alert         = true
+    Bullet.alert         = false
     Bullet.bullet_logger = true
-    Bullet.console       = true
+    Bullet.console       = false
     Bullet.rails_logger  = true
     Bullet.add_footer    = true
+    Bullet.skip_http_headers = true
   end
 
   config.hosts << /.*\.localtest\.me/

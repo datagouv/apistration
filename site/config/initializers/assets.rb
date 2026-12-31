@@ -19,4 +19,8 @@ Rails.application.config.assets.precompile += %w(
 
   admin.css
   admin.js
+
+  stimulus_application.js
+  matomo.js
+  redoc_init.js
 )

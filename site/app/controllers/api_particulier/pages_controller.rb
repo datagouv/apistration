@@ -1,6 +1,10 @@
 class APIParticulier::PagesController < APIParticulierController
   layout :page_layout
 
+  content_security_policy only: %i[redoc redoc_editor redoc_v2 redoc_v3] do |policy|
+    policy.worker_src :self, :blob
+  end
+
   def current_status
     @current_status = StatusPage.new(namespace).current_status
 

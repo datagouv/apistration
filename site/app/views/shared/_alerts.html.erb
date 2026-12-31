@@ -1,6 +1,6 @@
 <% %i[error info success].each do |kind| %>
   <% if flash[kind].present? %>
-    <div class="fr-alert fr-alert--<%= kind %> fr-mb-8v fr-alert--sm" role="alert" id="<%= flash[kind]['id'] %>">
+    <div class="fr-alert fr-alert--<%= kind %> fr-mb-8v fr-alert--sm" role="alert" id="<%= flash[kind]['id'] %>" data-controller="dismissible">
       <p class="fr-alert__title">
         <%= flash[kind]['title'] %>
       </p>
@@ -9,7 +9,7 @@
         <%= simple_format(flash[kind]['description']) %>
       <% end %>
 
-      <button class="fr-btn--close" title="Masquer le message" onclick="this.parentElement.remove()">
+      <button class="fr-btn--close" title="Masquer le message" data-action="dismissible#dismiss">
         Masquer le message
       </button>
     </div>

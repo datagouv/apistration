@@ -160,10 +160,19 @@ RSpec.describe 'Editor: tokens', app: :api_entreprise do
   describe 'rotate' do
     let!(:editor_token) { create(:editor_token, editor:, allowed_ips: ['203.0.113.0/24']) }
 
-    it 'asks for confirmation before rotating' do
+    it 'keeps the token when the editor declines the confirmation, and rotates it once accepted', :js do
       visit editor_tokens_path
 
-      expect(page).to have_css("form[action='#{rotate_editor_token_path(editor_token)}'][onsubmit*='confirm']")
+      dismiss_confirm(text: 'sera révoqué et remplacé') { click_button 'Renouveler' }
+
+      expect(page).to have_button('Renouveler')
+      expect(editor_token.reload).not_to be_blacklisted
+      expect(editor.tokens.count).to eq(1)
+
+      accept_confirm(text: 'sera révoqué et remplacé') { click_button 'Renouveler' }
+
+      expect(page).to have_text('Copiez ce jeton maintenant')
+      expect(editor_token.reload).to be_blacklisted
     end
 
     it 'revokes the old token and shows the new JWT once, copying IPs' do

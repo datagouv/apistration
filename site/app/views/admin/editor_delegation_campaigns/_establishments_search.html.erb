@@ -9,7 +9,7 @@
     </div>
     <div class="fr-col-12 fr-col-md-auto">
       <div class="fr-checkbox-group">
-        <%= f.check_box :a_completer, { checked: filter.incomplete_only, class: 'fr-checkbox', onchange: 'this.form.requestSubmit()' }, '1', nil %>
+        <%= f.check_box :a_completer, { checked: filter.incomplete_only, class: 'fr-checkbox', data: { controller: 'form-submit', action: 'change->form-submit#submit' } }, '1', nil %>
         <%= f.label :a_completer, 'À compléter seulement', class: 'fr-label' %>
       </div>
     </div>
