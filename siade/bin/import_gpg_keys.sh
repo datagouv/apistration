@@ -7,7 +7,7 @@ gpg_key_passphrase=`ruby -e 'require "yaml" ; print YAML.load_file("config/encry
 
 known_keys=$(gpg2 --list-keys)
 
-if ! grep "$gpg_key_email" <<< "$known_keys" &> /dev/null ; then
+if [[ "$known_keys" != *"$gpg_key_email"* ]] ; then
   echo "Key not found for $gpg_key_email, generate one"
 
   echo "Key-Type: DSA
