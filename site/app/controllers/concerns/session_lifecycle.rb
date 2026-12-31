@@ -30,7 +30,7 @@ module SessionLifecycle
   end
 
   def start_user_session(user)
-    rotate_session
+    rotate_session_of(user)
 
     session[:current_user_id] = user.id
     session[:last_seen_at] = Time.current.to_i
@@ -41,6 +41,13 @@ module SessionLifecycle
     session[:current_user_id] = nil
     session[:last_seen_at] = nil
     session[:absolute_expires_at] = nil
+    session[:return_to] = nil
+  end
+
+  def rotate_session_of(user)
+    impersonated_user_id = session[:impersonated_user_id] if session[:current_user_id] == user.id
+    rotate_session
+    session[:impersonated_user_id] = impersonated_user_id if impersonated_user_id
   end
 
   def rotate_session

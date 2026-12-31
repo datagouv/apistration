@@ -1,0 +1,324 @@
+require 'rails_helper'
+
+RSpec.describe 'Admin reauthentication with ProConnect' do
+  include ActiveSupport::Testing::TimeHelpers
+
+  after { travel_back }
+
+  let(:admin) { create(:user, :admin) }
+  let(:user) { admin }
+  let(:acr) { 'eidas1-mfa' }
+  let(:requested_page) { '/admin/users?page=2' }
+  let(:authorization_params) { Rack::Utils.parse_query(URI(response.location).query) }
+
+  before do
+    host! 'entreprise.api.localtest.me'
+
+    stub_request(:get, %r{/.well-known/openid-configuration}).and_return(
+      status: 200,
+      headers: { 'Content-Type' => 'application/json' },
+      body: {
+        authorization_endpoint: 'https://proconnect.test/authorize',
+        token_endpoint: 'https://proconnect.test/token',
+        userinfo_endpoint: 'https://proconnect.test/userinfo'
+      }.to_json
+    )
+    stub_request(:get, 'https://proconnect.test/userinfo').and_return do
+      {
+        status: 200,
+        headers: { 'Content-Type' => 'application/jwt' },
+        body: JSON::JWT.new(sub: user.oauth_api_gouv_id, email: user.email, given_name: user.first_name, usual_name: user.last_name).to_s
+      }
+    end
+  end
+
+  def return_from_proconnect(authenticated_at:, acr: 'eidas1-mfa')
+    stub_request(:post, 'https://proconnect.test/token').and_return(
+      status: 200,
+      headers: { 'Content-Type' => 'application/json' },
+      body: { access_token: 'access-token', id_token: JSON::JWT.new({ acr:, auth_time: authenticated_at&.to_i }.compact).to_s }.to_json
+    )
+
+    get '/auth/proconnect_api_entreprise/callback', params: { code: 'authorization-code', state: Rack::Utils.parse_query(URI(response.location).query)['state'] }
+  end
+
+  def sign_in(authenticated_at: Time.current)
+    post '/auth/proconnect_api_entreprise'
+    return_from_proconnect(authenticated_at:)
+  end
+
+  def signed_in_account
+    get '/compte'
+    Nokogiri::HTML(response.body).at_css('#user_details').text
+  end
+
+  def confirm_identity
+    follow_redirect! while response.redirect?
+    post Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')['action']
+  end
+
+  def expect_identity_confirmation
+    expect(response).to redirect_to(%r{/admin/verification\?return_to=})
+  end
+
+  context 'when the admin has just signed in with ProConnect' do
+    before { sign_in }
+
+    it 'opens the admin space without asking to authenticate again' do
+      get requested_page
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'keeps the admin space open while the admin is active, up to 4 hours' do
+      4.times do
+        travel 50.minutes
+        get requested_page
+        expect(response).to have_http_status(:ok)
+      end
+
+      travel 41.minutes
+      get requested_page
+
+      expect_identity_confirmation
+    end
+
+    it 'asks to authenticate again after an hour without any admin page, even if active elsewhere' do
+      travel 50.minutes
+      get '/compte/demandes'
+      travel 11.minutes
+      get requested_page
+
+      expect_identity_confirmation
+    end
+  end
+
+  context 'when ProConnect signed the admin in from an authentication older than an hour' do
+    before { sign_in(authenticated_at: 2.hours.ago) }
+
+    it 'sends the admin to ProConnect with a forced authentication and the same acr' do
+      get requested_page
+      confirm_identity
+
+      expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
+      expect(authorization_params['max_age']).to eq('0')
+      expect(JSON.parse(authorization_params['claims'])['id_token']['acr']).to eq('essential' => true, 'values' => %w[eidas1-mfa eidas2 eidas3])
+    end
+
+    it 'opens the requested admin page after a fresh authentication' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+      follow_redirect!
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'refuses the admin space when ProConnect reuses the old authentication' do
+      get requested_page
+      confirm_identity
+      expect { return_from_proconnect(authenticated_at: 10.minutes.ago) }.to emit_security_event('auth.login.attempted').with(
+        actor: { email: admin.email, role: 'anonymous' },
+        target: { type: 'user', id: nil },
+        details: { method: 'proconnect', mfa: true, acr:, reason: 'stale_authentication', outcome: 'denied' }
+      )
+
+      follow_redirect!
+      expect(request.path).to eq('/admin/verification')
+      expect(response.body).to include('pas confirmé une nouvelle authentification', CGI.escape(requested_page))
+
+      get requested_page
+      expect_identity_confirmation
+    end
+
+    it 'refuses the admin space when ProConnect does not tell when the authentication happened' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: nil)
+      expect_identity_confirmation
+
+      get requested_page
+      expect_identity_confirmation
+    end
+
+    it 'refuses the admin space when the acr is insufficient' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current, acr: 'eidas1')
+      expect_identity_confirmation
+
+      get requested_page
+      expect_identity_confirmation
+    end
+
+    it 'does not perform a submitted action, and returns to the page of the form' do
+      other_user = create(:user)
+
+      expect {
+        post "/admin/users/#{other_user.id}/impersonate", headers: { 'Referer' => 'http://entreprise.api.localtest.me/admin/users?page=1' }
+      }.not_to change(AdminActivity, :count)
+
+      follow_redirect!
+      expect(response.body).to include('pas été enregistrée')
+
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+      expect(response).to redirect_to('http://entreprise.api.localtest.me/admin/users?page=1')
+    end
+
+    it 'returns to the page asked in this tab when another tab asked for another one' do
+      get requested_page
+      first_tab = response.location
+      get '/admin/editors'
+
+      get first_tab
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    {
+      '/admin/editors/1/delegation_campaigns/2/import' => '/admin/editors/1/delegation_campaigns/2',
+      '/admin/providers/insee/incidents' => '/admin/providers/insee/incidents/new'
+    }.each do |submission, form|
+      it "returns to #{form} when a preview is confirmed too late" do
+        post submission, headers: { 'Referer' => "http://entreprise.api.localtest.me#{submission}/preview" }
+        confirm_identity
+        return_from_proconnect(authenticated_at: Time.current)
+        follow_redirect!
+
+        expect(response).to redirect_to("http://entreprise.api.localtest.me#{form}")
+      end
+    end
+
+    it 'returns to the page without its filters when they are too long for the session' do
+      get '/admin/users', params: { q: 'x' * 4_000 }
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      expect(response).to redirect_to(admin_users_url)
+    end
+
+    ['//evil.example.com', '/\\evil.example.com', 'https://evil.example.com', ['/admin/editors'], { a: '1' }].each do |return_to|
+      it "returns to the users list instead of #{return_to}" do
+        get '/admin/verification', params: { return_to: }
+        confirm_identity
+        return_from_proconnect(authenticated_at: Time.current)
+
+        expect(response).to redirect_to(admin_users_url)
+      end
+    end
+
+    it 'closes the admin space after an hour even if ProConnect dates the authentication in the future' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: 1.year.from_now)
+      travel 61.minutes
+
+      get requested_page
+      expect_identity_confirmation
+    end
+
+    it 'comes back to the verification page when ProConnect refuses, then to the requested page' do
+      get requested_page
+      confirm_identity
+      get '/auth/proconnect_api_entreprise/callback', params: { error: 'access_denied', state: Rack::Utils.parse_query(URI(response.location).query)['state'] }
+      follow_redirect! while response.redirect?
+
+      expect(request.path).to eq('/admin/verification')
+      expect(response.body).to include('La connexion avec ProConnect n')
+
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    it 'returns to the whole page when a section of it asked to authenticate again' do
+      get '/admin/providers/insee/global_section', headers: { 'Turbo-Frame' => 'dashboard_global', 'Referer' => 'http://entreprise.api.localtest.me/admin/providers/insee' }
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      expect(response).to redirect_to('http://entreprise.api.localtest.me/admin/providers/insee')
+    end
+  end
+
+  context 'when the admin impersonates a user' do
+    let(:impersonated_user) { create(:user) }
+
+    before do
+      sign_in
+      post "/admin/users/#{impersonated_user.id}/impersonate"
+      travel 61.minutes
+    end
+
+    it 'asks the admin to authenticate again, then keeps the impersonation' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+      follow_redirect!
+      expect(response).to have_http_status(:ok)
+
+      get '/compte/demandes'
+      expect(response.body).to include("êtes connecté en tant que #{impersonated_user.email}")
+    end
+
+    it 'ends the impersonation without authenticating again' do
+      expect { post '/admin/users/stop_impersonating' }.to change { AdminActivity.where(name: 'impersonation_stopped').count }.by(1)
+      expect(signed_in_account).to include(admin.email)
+    end
+
+    it 'drops the impersonation when another account authenticates' do
+      get requested_page
+      confirm_identity
+      other_admin = create(:user, :admin)
+      stub_request(:get, 'https://proconnect.test/userinfo').and_return(
+        status: 200,
+        headers: { 'Content-Type' => 'application/jwt' },
+        body: JSON::JWT.new(sub: other_admin.oauth_api_gouv_id, email: other_admin.email, given_name: 'A', usual_name: 'B').to_s
+      )
+      return_from_proconnect(authenticated_at: Time.current)
+
+      expect(signed_in_account).to include(other_admin.email)
+      expect(response.body).not_to include('connecté en tant que')
+    end
+  end
+
+  context 'when the user is not an admin' do
+    let(:user) { create(:user) }
+
+    before { sign_in(authenticated_at: 2.hours.ago) }
+
+    it 'signs in as before, whatever the age of the authentication' do
+      expect(response).to redirect_to(authorization_requests_url)
+    end
+
+    it 'is sent back to the home page from the admin space, without ProConnect' do
+      get requested_page
+
+      expect(response).to redirect_to(root_url)
+    end
+  end
+
+  context 'when the admin signed in with the development login' do
+    before do
+      allow(Rails.env).to receive(:to_s).and_return('staging')
+      get '/compte/dev-login', params: { email: admin.email }
+      travel 5.hours
+    end
+
+    it 'never asks to authenticate again' do
+      get requested_page
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'is not exempt in production' do
+      allow(Rails.env).to receive(:to_s).and_return('production')
+      get requested_page
+
+      expect_identity_confirmation
+    end
+  end
+end

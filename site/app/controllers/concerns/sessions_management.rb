@@ -1,6 +1,8 @@
 module SessionsManagement
   extend ActiveSupport::Concern
 
+  include AdminReauthenticationCallback
+
   BYPASS_LOGIN_ENVIRONMENTS = %w[development staging].freeze
 
   def new
@@ -15,7 +17,9 @@ module SessionsManagement
     )
 
     if sign_in.success?
+      restore_reauthentication_return_to
       sign_in_and_redirect(sign_in.user)
+      open_admin_access(sign_in.auth_time)
     else
       reject_oauth_sign_in(sign_in)
     end
@@ -28,7 +32,7 @@ module SessionsManagement
       error_message(title: t(".#{failure_message}", default: t('.unknown')))
     end
 
-    redirect_to login_path
+    redirect_to refused_sign_in_path
   end
 
   def destroy
@@ -57,6 +61,7 @@ module SessionsManagement
 
     if sign_in.success?
       sign_in_and_redirect(sign_in.user)
+      bypass_admin_reauthentication
     else
       error_message(title: 'Compte introuvable')
       redirect_to root_path
@@ -75,7 +80,10 @@ module SessionsManagement
       redirect_to login_path
     when 'mfa_missing'
       proconnect_level_error_message
-      redirect_to login_path
+      redirect_to refused_sign_in_path
+    when 'stale_authentication'
+      stale_authentication_error_message
+      redirect_to refused_sign_in_path
     else
       reject_proconnect_login(sign_in)
     end

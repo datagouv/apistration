@@ -44,7 +44,7 @@ events:
   auth.login.attempted:
     criticality: notable
     services: [site]
-    description: Tentative de connexion à l'espace usagers ou admin. details.outcome denied si provider invalide, données ProConnect absentes ou MFA manquante, reason unexpected_error si une erreur inattendue interrompt la connexion
+    description: Tentative de connexion à l'espace usagers ou admin. details.outcome denied si provider invalide, données ProConnect absentes, MFA manquante ou, quand un admin doit se réauthentifier pour l'espace admin, authentification ProConnect trop ancienne (reason stale_authentication), reason unexpected_error si une erreur inattendue interrompt la connexion
     actor_types: [user, editor, admin, anonymous]
     target_type: user
     details: [method, idp, mfa, acr, reason]

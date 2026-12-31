@@ -13,6 +13,7 @@ Rails.application.routes.draw do
   get '/admin', to: redirect('/admin/users')
 
   namespace :admin do
+    resource :reauthentication, only: %i[show], path: 'verification'
     resources :users, only: %i[index edit update] do
       post :impersonate, on: :member
       post :stop_impersonating, on: :collection
@@ -28,6 +29,7 @@ Rails.application.routes.draw do
       resources :delegation_campaigns, only: %i[new create show edit update destroy], controller: 'editor_delegation_campaigns' do
         get :preview, on: :collection
         resource :import, only: %i[create show], controller: 'editor_delegation_imports' do
+          get :preview, to: redirect('/admin/editors/%{editor_id}/delegation_campaigns/%{delegation_campaign_id}')
           post :preview
         end
         resources :documents, only: %i[create show], controller: 'editor_delegation_documents'

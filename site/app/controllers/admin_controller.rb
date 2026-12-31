@@ -1,7 +1,9 @@
 class AdminController < ApplicationController
   include AuthenticatedUserManagement
+  include AdminReauthentication
 
   before_action :user_is_admin?
+  before_action :require_recent_authentication
 
   layout 'admin'
 

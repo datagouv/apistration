@@ -1,0 +1,12 @@
+<% content_for(:page_title, t('.title')) %>
+<% turbo_page_requires_reload %>
+
+<div class="fr-grid-row">
+  <div class="fr-col-md-6 fr-col-offset-md-3 fr-col-12 center">
+    <h1 class="fr-h3"><%= t('.title') %></h1>
+
+    <p><%= t('.description') %></p>
+
+    <%= render('shared/sessions/proconnect_button', oauth_url: @oauth_url, note: t('.return')) %>
+  </div>
+</div>

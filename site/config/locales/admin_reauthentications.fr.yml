@@ -1,0 +1,7 @@
+fr:
+  admin:
+    reauthentications:
+      show:
+        title: Confirmez votre identité
+        description: L'espace admin demande une authentification ProConnect de moins d'une heure. Elle y reste ensuite valable 4 heures, sauf après une heure d'inactivité.
+        return: Vous reviendrez ensuite à la page que vous consultiez.

@@ -1,6 +1,7 @@
 OmniAuth.config.logger = Rails.logger
 
 OmniAuth.config.on_failure = proc do |env|
+  env['rack.session']['omniauth.pc.refused_return_to'] = env.dig('omniauth.params', 'return_to')
   OmniAuth::FailureEndpoint.new(env).redirect_to_failure
 end
 
@@ -76,15 +77,37 @@ module OmniAuth
       end
     end
 
+    module ProconnectReauthentication
+      def request_phase
+        session['omniauth.pc.reauthentication_requested_at'] = (Time.current.to_i if reauthentication?)
+        session.delete('omniauth.pc.refused_return_to')
+
+        super
+      end
+
+      private
+
+      def reauthentication?
+        request.params['reauthenticate'].present?
+      end
+
+      def reauthentication_params
+        reauthentication? ? { max_age: 0 } : {}
+      end
+    end
+
     class Proconnect
       prepend ProconnectAuthorizationErrors
+      prepend ProconnectReauthentication
 
       REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do
         {
           raw_info: @userinfo,
-          acr: id_token_claims['acr']
+          acr: id_token_claims['acr'],
+          auth_time: id_token_claims['auth_time'],
+          reauthentication_requested_at: session['omniauth.pc.reauthentication_requested_at']
         }
       end
 
@@ -99,7 +122,8 @@ module OmniAuth
             scope: options[:scope],
             state: store_new_state!,
             nonce: store_new_nonce!,
-            claims: required_acr_claims.to_json
+            claims: required_claims.to_json,
+            **reauthentication_params
           )
         end
       end
@@ -108,10 +132,11 @@ module OmniAuth
         JSON::JWT.decode(session['omniauth.pc.id_token'], :skip_verification)
       end
 
-      def required_acr_claims
+      def required_claims
         {
           id_token: {
-            acr: { essential: true, values: REQUIRED_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES },
+            auth_time: { essential: true }
           }
         }
       end

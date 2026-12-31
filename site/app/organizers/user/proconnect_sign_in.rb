@@ -13,6 +13,7 @@ class User::ProconnectSignIn < ApplicationOrganizer
     User::Login::ValidateOmniauthData,
     User::Login::ExtractProconnectIdentity,
     User::Login::EnsureRequiredAcr,
+    User::Login::EnsureFreshReauthentication,
     User::ProconnectLogin,
     SecurityEvent::Track
 

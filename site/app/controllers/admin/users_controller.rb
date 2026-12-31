@@ -1,4 +1,6 @@
 class Admin::UsersController < AdminController
+  skip_before_action :require_recent_authentication, only: :stop_impersonating
+
   def index
     downcase_params if params[:q].present?
     @q = User.includes(:editor).ransack(params[:q])
