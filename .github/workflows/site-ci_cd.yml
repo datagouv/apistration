@@ -170,6 +170,16 @@ jobs:
           cache-version: 322
           working-directory: site
 
+      - name: Read the runner image version
+        id: runner
+        run: echo "image=$ImageVersion" >> "$GITHUB_OUTPUT"
+
+      - name: Restore compiled assets and bootsnap cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: site/tmp/cache
+          key: site-test-cache-${{ steps.runner.outputs.image }}-${{ hashFiles('site/Gemfile.lock', 'site/config/initializers/assets.rb', 'site/app/assets/**') }}
+
       - name: Create database users
         env:
           POSTGRES_USER: admin_apientreprise
@@ -182,6 +192,11 @@ jobs:
         env:
           RAILS_ENV: test
         run: bundle exec parallel_test -e 'bundle exec rails db:create db:schema:load'
+
+      - name: Compile assets
+        env:
+          RAILS_ENV: test
+        run: bundle exec rails runner 'Rails.application.assets_manifest.find(Rails.application.config.assets.precompile).to_a'
 
       - name: Run tests
         run: bundle exec parallel_rspec spec
