@@ -20,7 +20,9 @@ module SessionLifecycle
   def enforce_session_timeouts
     return if session[:current_user_id].blank?
 
-    if session_inactive?
+    if session_revoked?
+      forget_session
+    elsif session_inactive?
       expire_session('idle')
     elsif session_absolute_timeout_reached?
       expire_session('absolute')
@@ -38,15 +40,26 @@ module SessionLifecycle
   end
 
   def clear_user_session
+    revoke_session
+
     session[:current_user_id] = nil
     session[:last_seen_at] = nil
     session[:absolute_expires_at] = nil
   end
 
   def rotate_session
+    revoke_session if session[:current_user_id]
     preserved = ROTATION_PRESERVED_KEYS.index_with { |key| session[key] }.compact
     reset_session
     preserved.each { |key, value| session[key] = value }
+  end
+
+  def revoke_session
+    RevokedSessionsStore.add(session.id, expires_in: SESSION_ABSOLUTE_TIMEOUT)
+  end
+
+  def session_revoked?
+    RevokedSessionsStore.include?(session.id)
   end
 
   def session_inactive?
@@ -63,13 +76,13 @@ module SessionLifecycle
 
   def expire_session(reason)
     User::CloseSession.call(user: current_user, reason: "#{reason}_timeout")
-    reset_session
-    forget_expired_user
+    forget_session
+    @session_expired = true
     info_message(title: t("concerns.sessions_management.session_expired.#{reason}", hours: timeout_hours(reason)))
   end
 
-  def forget_expired_user
-    @session_expired = true
+  def forget_session
+    reset_session
     @current_user = nil
     stop_impersonating_user
     SecurityEvent.set_request_context(user: nil, true_user: nil)
