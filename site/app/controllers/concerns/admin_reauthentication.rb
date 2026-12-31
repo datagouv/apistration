@@ -3,7 +3,7 @@ module AdminReauthentication
 
   ADMIN_INACTIVITY_TIMEOUT = 1.hour
   ADMIN_ABSOLUTE_TIMEOUT = 4.hours
-  RETURN_LOCATION_MAX_BYTES = 1_000
+  RETURN_LOCATION_MAX_BYTES = 500
 
   private
 
@@ -22,9 +22,7 @@ module AdminReauthentication
   end
 
   def ask_for_recent_authentication
-    warn_action_not_saved unless reading_request?
-
-    redirect_to admin_reauthentication_path(return_to: admin_return_location)
+    redirect_to admin_reauthentication_path(return_to: admin_return_location, unsaved: (true unless reading_request?))
   end
 
   def admin_access_open?
@@ -59,12 +57,5 @@ module AdminReauthentication
 
   def reading_request?
     request.get? || request.head?
-  end
-
-  def warn_action_not_saved
-    info_message(
-      title: t('concerns.admin_reauthentication.action_not_saved.title'),
-      description: t('concerns.admin_reauthentication.action_not_saved.description')
-    )
   end
 end

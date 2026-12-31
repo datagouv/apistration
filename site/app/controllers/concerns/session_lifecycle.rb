@@ -41,7 +41,6 @@ module SessionLifecycle
     session[:current_user_id] = nil
     session[:last_seen_at] = nil
     session[:absolute_expires_at] = nil
-    session[:return_to] = nil
   end
 
   def rotate_session_of(user)

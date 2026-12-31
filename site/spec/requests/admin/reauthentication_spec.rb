@@ -32,11 +32,11 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
     end
   end
 
-  def return_from_proconnect(authenticated_at:, acr: 'eidas1-mfa')
+  def return_from_proconnect(authenticated_at:, acr: 'eidas1-mfa', id_token_padding: nil)
     stub_request(:post, 'https://proconnect.test/token').and_return(
       status: 200,
       headers: { 'Content-Type' => 'application/json' },
-      body: { access_token: 'access-token', id_token: JSON::JWT.new({ acr:, auth_time: authenticated_at&.to_i }.compact).to_s }.to_json
+      body: { access_token: 'access-token', id_token: JSON::JWT.new({ acr:, auth_time: authenticated_at&.to_i, id_token_padding: }.compact).to_s }.to_json
     )
 
     get '/auth/proconnect_api_entreprise/callback', params: { code: 'authorization-code', state: Rack::Utils.parse_query(URI(response.location).query)['state'] }
@@ -45,6 +45,11 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
   def sign_in(authenticated_at: Time.current)
     post '/auth/proconnect_api_entreprise'
     return_from_proconnect(authenticated_at:)
+  end
+
+  def sign_in_with_real_size_token
+    post '/auth/proconnect_api_entreprise'
+    return_from_proconnect(authenticated_at: 2.hours.ago, id_token_padding: 'x' * 800)
   end
 
   def signed_in_account
@@ -101,7 +106,7 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       confirm_identity
 
       expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
-      expect(authorization_params['max_age']).to eq('0')
+      expect(authorization_params['max_age']).to eq('1')
       expect(JSON.parse(authorization_params['claims'])['id_token']['acr']).to eq('essential' => true, 'values' => %w[eidas1-mfa eidas2 eidas3])
     end
 
@@ -167,6 +172,42 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to('http://entreprise.api.localtest.me/admin/users?page=1')
     end
 
+    it 'accepts an authentication dated within a minute of the request, the clocks being apart' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: 50.seconds.ago)
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    it 'goes straight to the requested page when the identity was confirmed in another tab' do
+      get requested_page
+      verification_page = response.location
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      get verification_page
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    it 'signs in as usual after an abandoned confirmation' do
+      get requested_page
+      confirm_identity
+      get '/compte/deconnexion'
+      sign_in(authenticated_at: 2.hours.ago)
+
+      expect(response).to redirect_to(authorization_requests_url)
+      expect(signed_in_account).to include(admin.email)
+    end
+
+    it 'shows no unsaved warning when nothing was submitted' do
+      get requested_page
+      follow_redirect!
+
+      expect(response.body).not_to include('pas été enregistrée')
+    end
+
     it 'returns to the page asked in this tab when another tab asked for another one' do
       get requested_page
       first_tab = response.location
@@ -199,6 +240,18 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       return_from_proconnect(authenticated_at: Time.current)
 
       expect(response).to redirect_to(admin_users_url)
+    end
+
+    { 'short' => 450, 'long' => 2_000 }.each do |size, length|
+      it "reaches ProConnect from a page with #{size} filters when the session already holds real size tokens" do
+        sign_in_with_real_size_token
+        get '/admin/users', params: { q: 'x' * length }
+        follow_redirect!
+        form = Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')
+        post form['action'], headers: { 'Referer' => request.url }
+
+        expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
+      end
     end
 
     ['//evil.example.com', '/\\evil.example.com', 'https://evil.example.com', ['/admin/editors'], { a: '1' }].each do |return_to|

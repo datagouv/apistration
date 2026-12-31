@@ -78,6 +78,8 @@ module OmniAuth
     end
 
     module ProconnectReauthentication
+      FRESH_AUTHENTICATION_MAX_AGE = 1
+
       def request_phase
         session['omniauth.pc.reauthentication_requested_at'] = (Time.current.to_i if reauthentication?)
         session.delete('omniauth.pc.refused_return_to')
@@ -92,13 +94,15 @@ module OmniAuth
       end
 
       def reauthentication_params
-        reauthentication? ? { max_age: 0 } : {}
+        reauthentication? ? { max_age: FRESH_AUTHENTICATION_MAX_AGE } : {}
       end
     end
 
     class Proconnect
       prepend ProconnectAuthorizationErrors
       prepend ProconnectReauthentication
+
+      option :origin_param, false
 
       REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
