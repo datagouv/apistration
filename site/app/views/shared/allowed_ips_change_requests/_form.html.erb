@@ -3,6 +3,7 @@
 <h1 class="fr-h2 fr-mt-2w"><%= t('.title') %></h1>
 <p><%= t('.introduction') %></p>
 <p><%= notice %></p>
+<%= local_assigns[:steps] %>
 <p><%= t('.no_restriction_html', support_link: mail_to(t("api_#{user_request.api}.support_email"))) %></p>
 
 <div class="fr-mb-3w">
