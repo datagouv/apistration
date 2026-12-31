@@ -110,9 +110,6 @@ jobs:
           cache-version: 322
           working-directory: site
 
-      - name: Install postgres client
-        run: sudo apt-get install libpq-dev
-
       - name: Create database users
         env:
           POSTGRES_USER: admin_apientreprise
@@ -172,9 +169,6 @@ jobs:
           bundler-cache: true
           cache-version: 322
           working-directory: site
-
-      - name: Install postgres client
-        run: sudo apt-get install libpq-dev
 
       - name: Create database users
         env:
