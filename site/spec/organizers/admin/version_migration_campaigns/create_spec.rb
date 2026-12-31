@@ -7,7 +7,7 @@ RSpec.describe Admin::VersionMigrationCampaigns::Create, type: :organizer do
     authorization_request = habilitation('101', technique: 'dsi@ville.fr')
     calls = { authorization_request.id => { 'insee/etablissements_v3' => VersionMigration::Usage::Calls.new(total: 3, last_at: 1.day.ago) } }
 
-    VersionMigration::Selection.new(VersionMigration::Audience.new('entreprise', versions, calls), targets: ['habilitations-sans-editeur'], excluded: [])
+    VersionMigration::Selection.new(VersionMigration::Callers.new('entreprise', versions, calls), targets: ['habilitations-sans-editeur'], excluded: [])
   end
 
   def send_campaign(campaign)

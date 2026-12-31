@@ -1,4 +1,4 @@
-<%# locals: (consumption:) -%>
-<%= link_to consumption.authorization_request.external_id ? "n° #{consumption.authorization_request.external_id}" : 'Demande pas encore déposée', admin_authorization_request_path(consumption.authorization_request), class: 'fr-link fr-link--sm' %><br>
-<%= consumption.organization_name %>
-<%= render('admin/version_migrations/blocking', consumption: consumption) %>
+<%# locals: (caller:) -%>
+<%= link_to caller.authorization_request.external_id ? "n° #{caller.authorization_request.external_id}" : 'Demande pas encore déposée', admin_authorization_request_path(caller.authorization_request), class: 'fr-link fr-link--sm' %><br>
+<%= caller.organization_name %>
+<%= render('admin/version_migrations/blocking', caller: caller) %>

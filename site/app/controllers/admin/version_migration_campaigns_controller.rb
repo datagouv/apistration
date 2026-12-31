@@ -74,7 +74,7 @@ class Admin::VersionMigrationCampaignsController < AdminController
   end
 
   def set_selection
-    @selection = VersionMigration::Selection.new(@audience, targets: Array(params[:targets]), excluded: Array(params[:excluded]))
+    @selection = VersionMigration::Selection.new(@callers, targets: Array(params[:targets]), excluded: Array(params[:excluded]))
   end
 
   def require_recipients
@@ -97,7 +97,7 @@ class Admin::VersionMigrationCampaignsController < AdminController
   end
 
   def redirect_sent(selection)
-    success_message(title: "Envoi en cours à #{helpers.t('admin.version_migrations.audience.people', count: selection.recipients.size)}")
+    success_message(title: "Envoi en cours à #{helpers.t('admin.version_migrations.callers.people', count: selection.recipients.size)}")
     redirect_to admin_version_migration_campaigns_path(endpoint_uid: @versions.uid)
   end
 

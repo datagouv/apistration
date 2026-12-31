@@ -1,18 +1,18 @@
 class VersionMigration::Selection
-  attr_reader :audience, :excluded
+  attr_reader :callers, :excluded
 
-  def self.everyone(audience)
-    new(audience, targets: audience.groups.flat_map { |group| group.people_by_target.keys }, excluded: [])
+  def self.everyone(callers)
+    new(callers, targets: callers.groups.flat_map { |group| group.people_by_target.keys }, excluded: [])
   end
 
-  def initialize(audience, targets:, excluded:)
-    @audience = audience
+  def initialize(callers, targets:, excluded:)
+    @callers = callers
     @targets = targets
     @excluded = excluded
   end
 
   def reread
-    self.class.new(audience.reread, targets: @targets, excluded: @excluded)
+    self.class.new(callers.reread, targets: @targets, excluded: @excluded)
   end
 
   def target?(target)
@@ -28,20 +28,20 @@ class VersionMigration::Selection
   end
 
   def recipients
-    @recipients ||= audience.groups
+    @recipients ||= callers.groups
       .flat_map { |group| people_of(group) }
       .group_by(&:key)
       .values
       .map { |same_person| same_person.reduce(:+) }
-      .sort_by { |person| [-person.open_consumptions.size, person.key] }
+      .sort_by { |person| [-person.open_callers.size, person.key] }
   end
 
-  def consumptions
-    @consumptions ||= recipients.flat_map(&:open_consumptions).uniq
+  def callers_to_warn
+    @callers_to_warn ||= recipients.flat_map(&:open_callers).uniq
   end
 
   def left_out
-    @left_out ||= audience.consumptions.reject(&:blocked?) - consumptions
+    @left_out ||= callers.all.reject(&:blocked?) - callers_to_warn
   end
 
   def notifications
@@ -49,23 +49,23 @@ class VersionMigration::Selection
   end
 
   def notifications_to(person)
-    person.open_consumptions
-      .map { |consumption| VersionMigrationNotification.for(consumption, editor: editor_reached_through[[person.key, consumption]], email: person.email, calls: audience.old_calls(consumption)) }
+    person.open_callers
+      .map { |caller| VersionMigrationNotification.for(caller, editor: editor_reached_through[[person.key, caller]], email: person.email, calls: callers.old_calls(caller)) }
       .sort_by(&:rank)
   end
 
   def digest
     contents = notifications.map { |notification| notification.slice(:email, :authorization_request_id, :reference, :organization_name, :calls) }
 
-    Digest::SHA256.hexdigest([audience.title, *contents.sort_by { |content| content.values.first(2) }].to_json)
+    Digest::SHA256.hexdigest([callers.title, *contents.sort_by { |content| content.values.first(2) }].to_json)
   end
 
   private
 
   def editor_reached_through
-    @editor_reached_through ||= audience.groups.reverse.each_with_object({}) do |group, editors|
+    @editor_reached_through ||= callers.groups.reverse.each_with_object({}) do |group, editors|
       people_of(group).each do |person|
-        person.open_consumptions.each { |consumption| editors[[person.key, consumption]] = group.editor }
+        person.open_callers.each { |caller| editors[[person.key, caller]] = group.editor }
       end
     end
   end

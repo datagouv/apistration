@@ -16,6 +16,6 @@
     <% end %>
   </table>
   <% if folded.any? %>
-    <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line fr-mt-1w" aria-expanded="false" aria-controls="<%= labelledby %>-more" data-disclosure-target="button" data-action="disclosure#toggle"><%= t("admin.version_migrations.audience.#{more}", count: folded.size) %></button>
+    <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line fr-mt-1w" aria-expanded="false" aria-controls="<%= labelledby %>-more" data-disclosure-target="button" data-action="disclosure#toggle"><%= t("admin.version_migrations.callers.#{more}", count: folded.size) %></button>
   <% end %>
 </div>

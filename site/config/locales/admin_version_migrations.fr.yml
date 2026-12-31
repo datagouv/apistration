@@ -5,7 +5,7 @@ fr:
         done: Calcul terminé, les usagers sont affichés.
         failed: Le calcul n'a pas abouti.
     version_migrations:
-      audience:
+      callers:
         habilitations:
           zero: Aucune habilitation
           one: 1 habilitation

@@ -3,10 +3,10 @@
 <% if reachable.positive? %>
   <div class="fr-checkbox-group fr-checkbox-group--sm">
     <input type="checkbox" name="targets[]" value="<%= target %>" id="<%= target %>"<%= ' checked' if selection.target?(target) %> data-recipient-selection-target="group" data-action="recipient-selection#toggleGroup">
-    <label class="fr-label" for="<%= target %>"><%= t('admin.version_migrations.audience.people', count: reachable) %><span class="fr-sr-only"> : <%= label %>, <%= group.name %></span></label>
+    <label class="fr-label" for="<%= target %>"><%= t('admin.version_migrations.callers.people', count: reachable) %><span class="fr-sr-only"> : <%= label %>, <%= group.name %></span></label>
   </div>
 <% elsif people.any? %>
   Bloqués
 <% else %>
-  <%= t('admin.version_migrations.audience.people', count: 0) %>
+  <%= t('admin.version_migrations.callers.people', count: 0) %>
 <% end %>

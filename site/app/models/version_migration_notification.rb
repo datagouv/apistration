@@ -20,10 +20,10 @@ class VersionMigrationNotification < ApplicationRecord
       .to_h { |campaign_id, *counts| [campaign_id, counts] }
   end
 
-  def self.for(consumption, editor:, email:, calls:)
-    authorization_request = consumption.authorization_request
+  def self.for(caller, editor:, email:, calls:)
+    authorization_request = caller.authorization_request
 
-    new(authorization_request:, editor:, email:, calls:, reference: consumption.reference, **authorization_request.slice(:siret, :organization_name))
+    new(authorization_request:, editor:, email:, calls:, reference: caller.reference, **authorization_request.slice(:siret, :organization_name))
   end
 
   def total

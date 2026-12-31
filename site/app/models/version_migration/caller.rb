@@ -1,4 +1,4 @@
-class VersionMigration::Consumption
+class VersionMigration::Caller
   attr_reader :authorization_request, :notified_at
 
   delegate :organization_name, :external_id, :siret, to: :authorization_request

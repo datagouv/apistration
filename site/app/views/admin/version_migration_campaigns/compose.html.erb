@@ -9,7 +9,7 @@
   </div>
 <% else %>
   <p id="recipients-summary">
-    <strong><%= t('.emails', count: @selection.recipients.size) %></strong> pour <%= t('admin.version_migrations.audience.habilitations', count: @selection.consumptions.size) %>. Chaque personne reçoit un seul email, avec la liste de ses propres habilitations.
+    <strong><%= t('.emails', count: @selection.recipients.size) %></strong> pour <%= t('admin.version_migrations.callers.habilitations', count: @selection.callers_to_warn.size) %>. Chaque personne reçoit un seul email, avec la liste de ses propres habilitations.
   </p>
 <% end %>
 

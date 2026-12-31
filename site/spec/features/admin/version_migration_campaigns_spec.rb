@@ -136,7 +136,7 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     notification = create(:version_migration_notification, authorization_request:, email: 'support@alpha.fr', created_at: 29.days.ago)
     list_callers
 
-    expect(page).to have_css('#audience-blocked', text: '1 habilitation')
+    expect(page).to have_css('#callers-blocked', text: '1 habilitation')
     expect(page).to have_text(:all, "bloquée jusqu'au #{I18n.l((notification.created_at + 30.days).to_date)}")
     expect(page).to have_no_button("Rédiger l'email")
 
@@ -167,7 +167,7 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     create(:version_migration_notification, authorization_request:, campaign: create(:version_migration_campaign, endpoint_uid: 'insee/unites_legales'))
     list_callers
 
-    expect(page).to have_no_css('#audience-blocked')
+    expect(page).to have_no_css('#callers-blocked')
   end
 
   it 'asks for a new review when the recipients changed since the recap' do

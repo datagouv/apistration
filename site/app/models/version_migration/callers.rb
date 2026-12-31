@@ -1,4 +1,4 @@
-class VersionMigration::Audience
+class VersionMigration::Callers
   delegate :title, to: :@versions
 
   def initialize(api, versions, calls)
@@ -13,14 +13,14 @@ class VersionMigration::Audience
   end
 
   def groups
-    @groups ||= consumptions_by_editor
-      .map { |editor, consumptions| VersionMigration::Group.new(editor, consumptions) }
+    @groups ||= callers_by_editor
+      .map { |editor, callers| VersionMigration::Group.new(editor, callers) }
       .sort_by { |group| [group.editor ? 0 : 1, -group.old_total] }
   end
 
-  def consumptions
-    @consumptions ||= authorization_requests.reject { |authorization_request| set_aside?(authorization_request) }.map do |authorization_request|
-      VersionMigration::Consumption.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids, notified_at: notified_at[authorization_request.id])
+  def all
+    @all ||= authorization_requests.reject { |authorization_request| set_aside?(authorization_request) }.map do |authorization_request|
+      VersionMigration::Caller.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids, notified_at: notified_at[authorization_request.id])
     end
   end
 
@@ -29,11 +29,11 @@ class VersionMigration::Audience
   end
 
   def blocked_count
-    consumptions.count(&:blocked?)
+    all.count(&:blocked?)
   end
 
-  def old_calls(consumption)
-    @versions.old.to_h { |version| [@versions.label(version), consumption.total(version.uid)] }.select { |_, total| total.positive? }
+  def old_calls(caller)
+    @versions.old.to_h { |version| [@versions.label(version), caller.total(version.uid)] }.select { |_, total| total.positive? }
   end
 
   def set_aside_count
@@ -42,9 +42,9 @@ class VersionMigration::Audience
 
   private
 
-  def consumptions_by_editor
-    consumptions.each_with_object(Hash.new { |groups, editor| groups[editor] = [] }) do |consumption, groups|
-      (consumption.editors.presence || [nil]).each { |editor| groups[editor] << consumption }
+  def callers_by_editor
+    all.each_with_object(Hash.new { |groups, editor| groups[editor] = [] }) do |caller, groups|
+      (caller.editors.presence || [nil]).each { |editor| groups[editor] << caller }
     end
   end
 

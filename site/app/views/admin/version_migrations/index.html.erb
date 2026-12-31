@@ -30,5 +30,5 @@
 
 <% if @versions %>
   <p class="fr-sr-only" role="status" id="usage-status"></p>
-  <%= render 'admin/version_usages/frame', versions: @versions, usage: @usage, result: @result, audience: @audience, selection: @selection, campaign: @campaign, src: admin_version_usage_path(endpoint_uid: @versions.uid) %>
+  <%= render 'admin/version_usages/frame', versions: @versions, usage: @usage, result: @result, callers: @callers, selection: @selection, campaign: @campaign, src: admin_version_usage_path(endpoint_uid: @versions.uid) %>
 <% end %>

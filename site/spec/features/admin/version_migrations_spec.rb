@@ -20,7 +20,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
   end
 
   def group_row(name)
-    find('#audience > tbody > tr:first-child', text: name)
+    find('#callers > tbody > tr:first-child', text: name)
   end
 
   def details_of(name)
@@ -40,9 +40,9 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(page).to have_css('turbo-frame#version-usage[complete] #usage-running', text: 'Calcul en cours')
     perform_enqueued_jobs(only: VersionUsageJob)
 
-    expect(page).to have_css('#audience-summary', text: /2 habilitations .* 3 personnes/, wait: 10)
+    expect(page).to have_css('#callers-summary', text: /2 habilitations .* 3 personnes/, wait: 10)
     expect(page).to have_css('#usage-status', text: 'Calcul terminé')
-    expect(all('#audience > tbody > tr:first-child').map { |row| row.all('td').map(&:text) }).to match([
+    expect(all('#callers > tbody > tr:first-child').map { |row| row.all('td').map(&:text) }).to match([
       [/Éditeur Alpha/, '1', '3', /\A1 personne/, /\A1 personne/],
       [/Sans éditeur/, '1', '2', 'Sans objet', /\A1 personne/]
     ])
@@ -108,7 +108,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
       show_usage
 
-      expect(page).to have_css('#audience-summary', text: '3 habilitations ont encore appelé v3 et v2')
+      expect(page).to have_css('#callers-summary', text: '3 habilitations ont encore appelé v3 et v2')
       expect(group_row('Sans éditeur').all('td')[2]).to have_text('8', exact: true)
       expect(quotient_familial_cells('201')).to eq(['1', '1', '0', I18n.l(10.days.ago.to_date)])
       expect(quotient_familial_cells('202')).to eq(['5', '0', '0', I18n.l(5.days.ago.to_date)])
@@ -123,8 +123,8 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     show_usage
 
-    expect(page).to have_css('#audience-summary', text: '1 habilitation a encore appelé v3')
-    expect(page).to have_css('#audience-set-aside', text: '2 habilitations archivées, révoquées ou suspendues')
+    expect(page).to have_css('#callers-summary', text: '1 habilitation a encore appelé v3')
+    expect(page).to have_css('#callers-set-aside', text: '2 habilitations archivées, révoquées ou suspendues')
   end
 
   it 'puts back under its own contacts a habilitation whose delegation was revoked' do
@@ -184,7 +184,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     show_usage
 
-    expect(page).to have_css('#audience-summary', text: /1 habilitation .* 3 personnes/)
+    expect(page).to have_css('#callers-summary', text: /1 habilitation .* 3 personnes/)
     expect(details_of('Éditeur Alpha').text(:all)).to include('support@alpha.fr', 'dsi@ville.fr', 'n° 101')
     expect(details_of('Éditeur Bêta').text(:all)).to include('support@beta.fr', 'dsi@ville.fr', 'n° 101')
   end
@@ -209,7 +209,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     show_usage
 
-    expect(page).to have_css('#audience-summary', text: '1 personne')
+    expect(page).to have_css('#callers-summary', text: '1 personne')
     expect(group_row('Éditeur Alpha')).to have_text(/1 personne : contacts de l'éditeur, Éditeur Alpha Aucune personne/, normalize_ws: true)
   end
 
@@ -252,7 +252,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     perform_enqueued_jobs(only: VersionUsageJob)
 
-    expect(page).to have_css('#audience-summary', wait: 10)
+    expect(page).to have_css('#callers-summary', wait: 10)
     expect(page).to have_css('#endpoint_uid-value', text: 'Extrait RCS (v4)')
   end
 
@@ -265,7 +265,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     visit admin_version_migrations_path(endpoint_uid:)
 
-    expect(page).to have_css('#audience-summary')
+    expect(page).to have_css('#callers-summary')
     expect(find_by_id('usage-status', visible: :all).text(:all)).to be_empty
   end
 
@@ -280,7 +280,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     visit admin_version_migrations_path(endpoint_uid: 'insee/etablissements_v3')
 
     expect(page).to have_text(I18n.t('application_controller.error.record_not_found'))
-    expect(page).to have_no_css('#audience, turbo-frame#version-usage')
+    expect(page).to have_no_css('#callers, turbo-frame#version-usage')
   end
 
   it 'is closed to users who are not admins' do

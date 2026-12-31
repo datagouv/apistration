@@ -13,7 +13,7 @@
 <div class="fr-callout" id="sending-summary">
   <h2 class="fr-callout__title"><%= t('admin.version_migration_campaigns.compose.emails', count: @selection.recipients.size) %> à envoyer</h2>
   <p class="fr-callout__text">
-    Rien n'est encore envoyé. Un envoi ne peut pas être annulé. <%= t('.blocking', count: @selection.consumptions.size, date: l(VersionMigrationNotification::BLOCKING_PERIOD.from_now.to_date)) %>
+    Rien n'est encore envoyé. Un envoi ne peut pas être annulé. <%= t('.blocking', count: @selection.callers_to_warn.size, date: l(VersionMigrationNotification::BLOCKING_PERIOD.from_now.to_date)) %>
   </p>
 </div>
 
@@ -25,8 +25,8 @@
     <div class="fr-collapse" id="left-out-list">
       <p>Aucun de leurs contacts n'est coché. Elles pourront être prévenues plus tard.</p>
       <ul>
-        <% @selection.left_out.each do |consumption| %>
-          <li><%= consumption.reference %>, <%= consumption.organization_name %> (<%= consumption.editors.map(&:name).to_sentence.presence || 'sans éditeur' %>)</li>
+        <% @selection.left_out.each do |caller| %>
+          <li><%= caller.reference %>, <%= caller.organization_name %> (<%= caller.editors.map(&:name).to_sentence.presence || 'sans éditeur' %>)</li>
         <% end %>
       </ul>
     </div>
@@ -47,15 +47,15 @@
 
 <p>Une personne liée à plusieurs éditeurs apparaît sous chacun d'eux, mais ne reçoit qu'un email.</p>
 
-<% @selection.audience.groups.each do |group| %>
+<% @selection.callers.groups.each do |group| %>
   <% people = @selection.people_of(group) %>
   <% if people.any? %>
-    <h3 class="fr-h6 fr-mb-1w"><%= group.name %> : <%= t('admin.version_migrations.audience.people', count: people.size) %></h3>
+    <h3 class="fr-h6 fr-mb-1w"><%= group.name %> : <%= t('admin.version_migrations.callers.people', count: people.size) %></h3>
     <ul class="fr-raw-list fr-mb-3w recipients">
       <% people.each do |person| %>
         <li class="break-anywhere">
           <details>
-            <summary><%= person.email %> (<%= person.role %>, <%= t('admin.version_migrations.audience.habilitations', count: person.open_consumptions.size) %>)</summary>
+            <summary><%= person.email %> (<%= person.role %>, <%= t('admin.version_migrations.callers.habilitations', count: person.open_callers.size) %>)</summary>
             <ul>
               <% @selection.notifications_to(person).each do |notification| %>
                 <li><%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)</li>
