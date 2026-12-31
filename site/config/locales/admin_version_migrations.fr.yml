@@ -14,6 +14,12 @@ fr:
           zero: Aucune personne
           one: 1 personne
           other: "%{count} personnes"
+        more_people:
+          one: Voir 1 autre personne
+          other: "Voir les %{count} autres personnes"
+        more_habilitations:
+          one: Voir 1 autre habilitation
+          other: "Voir les %{count} autres habilitations"
         set_aside:
           one: 1 habilitation archivée, révoquée ou suspendue a aussi appelé une ancienne version, elle n'est pas listée.
           other: "%{count} habilitations archivées, révoquées ou suspendues ont aussi appelé une ancienne version, elles ne sont pas listées."

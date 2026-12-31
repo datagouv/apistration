@@ -4,39 +4,29 @@
 <% end %>
 
 <h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
-<table class="fr-mb-3w" aria-labelledby="people-<%= group.id %>">
-  <%= table_head('Personne', 'Rôle', 'Ses habilitations') %>
-  <tbody>
-    <% group.people.each do |person| %>
-      <tr>
-        <td class="break-anywhere"><%= person.email %></td>
-        <td><%= person.role %></td>
-        <td>
-          <% if person.consumptions.one? %>
-            <%= render('admin/version_migrations/habilitation', consumption: person.consumptions.first) %>
-          <% else %>
-            <%= t('admin.version_migrations.audience.habilitations', count: person.consumptions.size) %>
-          <% end %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<%= foldable_table(group.people, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |person| %>
+  <tr>
+    <td class="break-anywhere"><%= person.email %></td>
+    <td><%= person.role %></td>
+    <td>
+      <% if person.consumptions.one? %>
+        <%= render('admin/version_migrations/habilitation', consumption: person.consumptions.first) %>
+      <% else %>
+        <%= t('admin.version_migrations.audience.habilitations', count: person.consumptions.size) %>
+      <% end %>
+    </td>
+  </tr>
+<% end %>
 
-<h3 class="fr-h6 fr-mb-1w" id="habilitations-<%= group.id %>">Habilitations : <%= group.name %></h3>
-<table aria-labelledby="habilitations-<%= group.id %>">
-  <%= table_head('Habilitation', *versions.old.map { |version| "Appels #{versions.label(version)}" }, "Appels #{versions.label(versions.current)} (version cible)", 'Dernier appel à une ancienne version') %>
-  <tbody>
-    <% group.consumptions.each do |consumption| %>
-      <tr>
-        <td>
-          <%= render('admin/version_migrations/habilitation', consumption: consumption) %>
-        </td>
-        <% [*versions.old, versions.current].each do |version| %>
-          <td><%= number_with_delimiter(consumption.total(version.uid)) %></td>
-        <% end %>
-        <td><%= l(consumption.last_old_call_on) %></td>
-      </tr>
+<h3 class="fr-h6 fr-mb-1w" id="habilitations-list-<%= group.id %>">Habilitations : <%= group.name %></h3>
+<%= foldable_table(group.consumptions, more: :more_habilitations, labelledby: "habilitations-list-#{group.id}", head: table_head('Habilitation', *versions.old.map { |version| "Appels #{versions.label(version)}" }, "Appels #{versions.label(versions.current)} (version cible)", 'Dernier appel à une ancienne version')) do |consumption| %>
+  <tr>
+    <td>
+      <%= render('admin/version_migrations/habilitation', consumption: consumption) %>
+    </td>
+    <% [*versions.old, versions.current].each do |version| %>
+      <td class="fr-cell--right"><%= number_with_delimiter(consumption.total(version.uid)) %></td>
     <% end %>
-  </tbody>
-</table>
+    <td><%= l(consumption.last_old_call_on) %></td>
+  </tr>
+<% end %>

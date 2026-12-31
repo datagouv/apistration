@@ -1,0 +1,21 @@
+<%# locals: (shown:, folded:, more:, labelledby:, head:, row:) -%>
+<div data-controller="disclosure" class="fr-mb-3w">
+  <table aria-labelledby="<%= labelledby %>">
+    <%= head %>
+    <tbody>
+      <% shown.each do |item| %>
+        <%= capture(item, &row) %>
+      <% end %>
+    </tbody>
+    <% if folded.any? %>
+      <tbody id="<%= labelledby %>-more" data-disclosure-target="content" hidden>
+        <% folded.each do |item| %>
+          <%= capture(item, &row) %>
+        <% end %>
+      </tbody>
+    <% end %>
+  </table>
+  <% if folded.any? %>
+    <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line fr-mt-1w" aria-expanded="false" aria-controls="<%= labelledby %>-more" data-disclosure-target="button" data-action="disclosure#toggle"><%= t("admin.version_migrations.audience.#{more}", count: folded.size) %></button>
+  <% end %>
+</div>
