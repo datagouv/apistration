@@ -5,4 +5,8 @@ class GeoipCountries < GeoipDatabase
   def code_for(ip_address)
     record_of(ip_address).dig('country', 'iso_code')&.slice(COUNTRY_CODE_FORMAT)
   end
+
+  def in_european_union?(ip_address)
+    record_of(ip_address).dig('country', 'is_in_european_union') == true
+  end
 end

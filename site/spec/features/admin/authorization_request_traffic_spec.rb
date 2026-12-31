@@ -51,6 +51,65 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
     expect(page).to have_no_text('192.0.2.99')
   end
 
+  describe 'origin of the IPs' do
+    let(:storage) { ActiveStorage::Blob.service }
+
+    before do
+      GeoipCountries.forget
+      store('geoip/GeoLite2-Country.mmdb', 'geolite2_country_test.mmdb')
+    end
+
+    after do
+      storage.delete('geoip/GeoLite2-Country.mmdb')
+      GeoipCountries.forget
+    end
+
+    def store(key, fixture)
+      storage.upload(key, StringIO.new(file_fixture("geoip/#{fixture}").binread))
+    end
+
+    def row_of(address)
+      find('tr', text: address)
+    end
+
+    it 'flags an IP of another country of the European Union as outside France, with its country' do
+      log_call(address: '203.0.113.129')
+
+      traffic('ips')
+
+      expect(row_of('203.0.113.129')).to have_css('.fr-badge', exact_text: 'hors France : Allemagne')
+      expect(page).to have_no_text('hors UE')
+    end
+
+    it 'flags an IP of a country outside the European Union as such, with its country' do
+      log_call(address: '198.51.100.7')
+
+      traffic('ips')
+
+      expect(row_of('198.51.100.7')).to have_css('.fr-badge', exact_text: 'hors UE : États-Unis')
+      expect(page).to have_no_text('hors France')
+    end
+
+    it 'flags neither France, nor its overseas territories, nor an IP whose country is unknown' do
+      ['203.0.113.1', '203.0.113.65', '192.0.2.1', nil].each { |address| log_call(address:) }
+
+      traffic('ips')
+
+      expect(page).to have_css('tbody tr', count: 4)
+      expect(page).to have_no_text(/hors France|hors UE|indisponibles/)
+    end
+
+    it 'still lists the IPs, saying their country is not known, while no database was stored' do
+      storage.delete('geoip/GeoLite2-Country.mmdb')
+      log_call(address: '198.51.100.7')
+
+      traffic('ips')
+
+      expect(row_of('198.51.100.7')).to have_text('hors liste autorisée')
+      expect(page).to have_text('Pays des adresses IP indisponibles')
+    end
+  end
+
   it 'leaves out calls older than the chosen window' do
     log_call(address: '198.51.100.7', logged_at: 10.days.ago)
 

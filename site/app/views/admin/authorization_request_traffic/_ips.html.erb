@@ -1,10 +1,14 @@
 <% allowed_ips = Array(authorization_request.security_settings&.allowed_ips) %>
+<% countries = GeoipCountries.current %>
 <h2 class="fr-h4">Adresses IP (<%= window.label %>)</h2>
 <% if rows.empty? %>
   <p>Aucune requête sur cette période.</p>
 <% else %>
   <% if rows.first['distinct_total'].to_i > rows.size %>
     <p class="fr-text--sm"><%= rows.size %> adresses les plus actives affichées sur <%= number_with_delimiter(rows.first['distinct_total']) %>.</p>
+  <% end %>
+  <% if countries.nil? %>
+    <p class="fr-text--sm">Pays des adresses IP indisponibles pour le moment.</p>
   <% end %>
   <div class="fr-table fr-table--bordered">
     <table>
@@ -19,7 +23,7 @@
             <td><%= row['first_seen'] %></td>
             <td><%= row['last_seen'] %></td>
             <td>
-              <% traffic_ip_signals(row, allowed_ips:, window:).each do |signal| %>
+              <% traffic_ip_signals(row, allowed_ips:, window:, countries:).each do |signal| %>
                 <p class="fr-badge fr-badge--sm fr-badge--warning fr-mb-1v"><%= signal %></p>
               <% end %>
             </td>
