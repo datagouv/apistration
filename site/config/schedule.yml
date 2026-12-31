@@ -31,6 +31,9 @@ deployed: &deployed
   count_daily_calls:
     cron: '0 4 * * * Europe/Paris'
     class: 'CountDailyCallsJob'
+  purge_telex_entries:
+    cron: '0 4 * * * Europe/Paris'
+    class: 'PurgeTelexEntriesJob'
 
 datagouv_sync: &datagouv_sync
   datagouv_sync_fiches:

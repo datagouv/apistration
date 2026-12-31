@@ -18,6 +18,8 @@ class EditorDelegationImportJob < ApplicationJob
     campaign = EditorDelegationCampaign.find(campaign_id)
     return unless campaign.import_token == import_token
 
+    SecurityEvent.assign_namespace(namespace)
+
     blob = ActiveStorage::Blob.find(blob_id)
     result = Admin::EditorDelegationCampaigns::Import.call(editor_delegation_campaign: campaign, rows: EditorDelegationImport::CsvFile.parse(StorageUnavailable.guard { blob.download }), admin: User.find(admin_id), namespace:)
 

@@ -13,17 +13,11 @@
     </div>
 
     <div class="fr-col-12 fr-col-md-6">
-      <div class="fr-input-group">
-        <%= f.label :admin_email_i_cont, t('.filters.admin_email'), class: 'fr-label' %>
-        <%= f.search_field :admin_email_i_cont, class: 'fr-input' %>
-      </div>
+      <%= render('shared/admin/filter_email', f: f, attribute: :admin_email_i_cont, label: t('.filters.admin_email')) %>
     </div>
   </div>
 
-  <div class="fr-btns-group fr-btns-group--inline-md">
-    <%= f.submit t('.filters.submit'), class: 'fr-btn' %>
-    <%= link_to t('.filters.reset'), admin_admin_activities_path, class: 'fr-btn fr-btn--secondary' %>
-  </div>
+  <%= render('shared/admin/filter_actions', f: f, submit: t('.filters.submit'), reset: t('.filters.reset'), reset_path: admin_admin_activities_path) %>
 <% end %>
 
 <% if @activities.any? %>

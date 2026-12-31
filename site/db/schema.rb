@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -500,6 +500,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
     t.datetime "updated_at", null: false
     t.index ["provider_uid"], name: "index_provider_members_on_provider_uid"
     t.index ["user_id", "provider_uid"], name: "index_provider_members_on_user_id_and_provider_uid", unique: true
+  end
+
+  create_table "telex_entries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "author_email", null: false
+    t.string "author_role", null: false
+    t.datetime "created_at", null: false
+    t.jsonb "details", default: {}, null: false
+    t.string "event_name", null: false
+    t.string "impersonated_email"
+    t.string "namespace"
+    t.jsonb "target", default: {}, null: false
+    t.index ["created_at"], name: "index_telex_entries_on_created_at"
   end
 
   create_table "tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|

@@ -6,8 +6,10 @@ Rails.application.config.middleware.insert_after ActionDispatch::ShowExceptions,
 LogStasher::ActiveSupport::LogSubscriber.prepend(SecurityEventRequestLine)
 
 Rails.application.config.after_initialize do
-  Rails.event.subscribe(SecurityEvent::LogSubscriber.new) do |event|
-    event[:name] == SecurityEvent::NOTIFICATION_NAME
+  [SecurityEvent::LogSubscriber, SecurityEvent::TelexSubscriber].each do |subscriber|
+    Rails.event.subscribe(subscriber.new) do |event|
+      event[:name] == SecurityEvent::NOTIFICATION_NAME
+    end
   end
 
   if LogStasher.enabled

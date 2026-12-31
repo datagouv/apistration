@@ -15,6 +15,8 @@ class ForeignIpsAllowance
   private
 
   def update_settings(authorization_request)
+    SecurityEvent.assign_namespace(authorization_request.api)
+
     Admin::AuthorizationRequests::UpdateSecuritySettings.call(
       authorization_request:,
       security_settings_params: params_allowing_foreign_ips(authorization_request.security_settings),

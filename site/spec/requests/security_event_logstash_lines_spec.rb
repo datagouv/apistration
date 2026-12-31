@@ -60,6 +60,13 @@ RSpec.describe 'Security event logstash lines' do
       ))
     end
 
+    it 'keeps none of these automatic events in the telex of the admins' do
+      allow(Sentry).to receive(:capture_exception)
+
+      expect { post_webhook }.not_to change(TelexEntry, :count)
+      expect(Sentry).not_to have_received(:capture_exception)
+    end
+
     it 'writes no separate security_event line, the request lines carrying every event' do
       post_webhook
 
