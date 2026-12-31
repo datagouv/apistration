@@ -1,0 +1,48 @@
+fr:
+  activerecord:
+    attributes:
+      user_request:
+        refusal_reason: "Motif du refus"
+        allowed_ips_text: "Adresses IP autorisées"
+    errors:
+      models:
+        user_request:
+          attributes:
+            allowed_ips_text:
+              unchanged: "sont déjà celles en vigueur : modifiez la liste avant d'envoyer la demande"
+  user_requests:
+    no_ip: "Aucune adresse"
+    statuses:
+      pending: "Demande de modification en attente"
+      accepted: "Demande de modification acceptée"
+      refused: "Demande de modification refusée"
+    targets:
+      editor: "éditeur %{name}"
+      authorization_request: "habilitation DataPass %{external_id}, %{name}"
+  shared:
+    allowed_ips_change_requests:
+      impersonated: "Une demande ne peut pas être déposée au nom d'un usager : modifiez les adresses IP depuis l'espace admin"
+      create:
+        success:
+          title: "Demande de modification envoyée"
+          description: "Les adresses IP actuelles restent en vigueur tant que notre équipe ne l'a pas acceptée."
+      form:
+        back: "Retour"
+        title: "Demander une modification des adresses IP autorisées"
+        introduction: "Notre équipe vérifie chaque demande avant de l'appliquer. D'ici là, les adresses actuelles restent en vigueur. Une nouvelle demande remplace celle en attente."
+        allowed_ips:
+          label: "Liste complète des adresses IP souhaitées"
+          hint: "Une adresse IPv4 publique ou une plage CIDR par ligne (10 maximum, préfixe minimum : /24). Gardez les adresses toujours utilisées : celles que vous retirez seront refusées."
+        submit: "Envoyer la demande"
+        cancel: "Annuler"
+      new:
+        page_title: "Adresses IP autorisées : %{name}"
+        notice: "Cette liste vaut pour tous les jetons de l'habilitation. Si vous avez délégué l'habilitation à un éditeur, elle remplace les adresses de l'éditeur : incluez-les, sinon ses appels seront refusés."
+      last_request:
+        summary_html: "Demandée le %{date} : %{ips}"
+        refusal_reason: "Motif : %{reason}"
+  editor:
+    allowed_ips_change_requests:
+      new:
+        page_title: "Demande de modification des adresses IP"
+        notice: "Cette liste filtre les appels faits avec vos jetons éditeur et ceux des clients qui vous ont délégué leur habilitation, sauf si leur habilitation a ses propres adresses."

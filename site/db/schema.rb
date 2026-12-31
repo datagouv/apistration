@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -508,6 +508,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
     t.index ["user_id", "authorization_request_id", "role"], name: "index_authorization_id_user_id_role", unique: true
   end
 
+  create_table "user_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "kind", null: false
+    t.string "status", default: "pending", null: false
+    t.string "api", null: false
+    t.string "target_type", null: false
+    t.uuid "target_id", null: false
+    t.uuid "requester_id", null: false
+    t.jsonb "before", default: {}, null: false
+    t.jsonb "after", default: {}, null: false
+    t.uuid "reviewer_id"
+    t.datetime "reviewed_at"
+    t.text "refusal_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["api", "status", "created_at"], name: "index_user_requests_on_api_and_status_and_created_at"
+    t.index ["kind", "target_type", "target_id"], name: "index_user_requests_on_pending_target", unique: true, where: "((status)::text = 'pending'::text)"
+    t.index ["requester_id"], name: "index_user_requests_on_requester_id"
+    t.index ["reviewer_id"], name: "index_user_requests_on_reviewer_id"
+    t.index ["target_type", "target_id"], name: "index_user_requests_on_target"
+  end
+
   create_table "users", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", precision: nil, null: false
     t.uuid "editor_id"
@@ -545,6 +566,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_100000) do
   add_foreign_key "provider_members", "users"
   add_foreign_key "user_authorization_request_roles", "authorization_requests"
   add_foreign_key "user_authorization_request_roles", "users"
+  add_foreign_key "user_requests", "users", column: "requester_id"
+  add_foreign_key "user_requests", "users", column: "reviewer_id"
 
   create_view "admin_apientreprise_#{Rails.env}_access_logs_consumption_summary", sql_definition: <<-SQL
       SELECT date(al."timestamp") AS date,

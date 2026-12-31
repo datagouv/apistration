@@ -1,0 +1,10 @@
+<% last_request = UserRequest::AllowedIpsChange.last_for(target) %>
+<% if last_request %>
+  <div id="last_allowed_ips_change_request" class="fr-text--sm fr-my-1w">
+    <p class="fr-badge fr-badge--sm fr-badge--<%= user_request_badge_modifier(last_request) %> fr-mb-1v"><%= t("user_requests.statuses.#{last_request.status}") %></p>
+    <p class="fr-text--sm fr-mb-0"><%= t('.summary_html', date: l(last_request.created_at.to_date), ips: safe_join(last_request.requested_ips.map { |ip| tag.code(ip) }, ' ')) %></p>
+    <% if last_request.refused? %>
+      <p class="fr-text--sm fr-mb-0"><%= t('.refusal_reason', reason: last_request.refusal_reason) %></p>
+    <% end %>
+  </div>
+<% end %>

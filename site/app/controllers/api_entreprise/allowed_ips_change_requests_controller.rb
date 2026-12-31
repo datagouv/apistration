@@ -1,0 +1,3 @@
+class APIEntreprise::AllowedIpsChangeRequestsController < APIEntreprise::AuthenticatedUsersController
+  include AuthorizationRequestAllowedIpsChangeRequests
+end

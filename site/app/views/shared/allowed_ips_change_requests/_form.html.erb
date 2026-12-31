@@ -1,0 +1,11 @@
+<%= link_to t('.back'), return_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-h2 fr-mt-2w"><%= t('.title') %></h1>
+<p><%= t('.introduction') %></p>
+<p><%= notice %></p>
+
+<%= form_with(model: user_request, scope: :user_request, url:, method: :post) do |f| %>
+  <%= editor_profile_field(f, :text_area, :allowed_ips_text, t('.allowed_ips.label'), hint: t('.allowed_ips.hint'), rows: 6, required: true) %>
+
+  <%= render('shared/panel_form_actions', form: f, submit: t('.submit'), cancel: t('.cancel'), cancel_path: return_path, modal: false) %>
+<% end %>

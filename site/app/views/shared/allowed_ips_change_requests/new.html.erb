@@ -1,0 +1,10 @@
+<% content_for :page_title, t('.page_title', name: @authorization_request.intitule) %>
+<div class="fr-container fr-mb-6w">
+  <%= render partial: 'shared/authorization_requests/breadcrumb', locals: { authorization_request: @authorization_request } %>
+
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-8">
+      <%= render 'shared/allowed_ips_change_requests/form', user_request: @user_request, url: authorization_request_allowed_ips_change_request_path(authorization_request_id: @authorization_request.id), return_path: authorization_request_path(id: @authorization_request.id), notice: t('.notice') %>
+    </div>
+  </div>
+</div>

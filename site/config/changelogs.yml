@@ -1,3 +1,9 @@
+- date: 2026-12-31
+  scope: both
+  title: "Adresses IP autorisées : demandez leur modification depuis votre espace"
+  description: |
+    Vos serveurs changent d'adresse ? La page de [votre habilitation](<%= authorization_requests_path %>) et, pour les éditeurs, l'onglet sécurité de [vos informations éditeur](<%= editor_settings_path(onglet: 'security') %>) permettent désormais de demander la modification des adresses IP autorisées, sans écrire au support. Les adresses actuelles restent en vigueur tant que notre équipe n'a pas accepté la demande, dont l'état s'affiche au même endroit.
+
 - date: 2026-12-30
   scope: both
   title: "Habilitations déléguées : appels limités aux IP de l'éditeur"

@@ -70,6 +70,7 @@ Rails.application.routes.draw do
 
   namespace :editor, path: 'editeur' do
     resource :settings, only: %i[show update], path: 'parametres'
+    resource :allowed_ips_change_request, only: %i[new create], path: 'parametres/adresses-ip', path_names: { new: 'modifier' }
     resources :contacts, only: %i[create edit update destroy], path: 'parametres/contacts', path_names: { edit: 'modifier' }
     resources :use_cases, only: %i[new create edit update destroy], path: 'parametres/cas-usage', path_names: { new: 'nouveau', edit: 'modifier' }
     resources :authorization_requests, only: %i[index], path: 'habilitations' do
