@@ -1,0 +1,17 @@
+<tr id="<%= dom_id(telex_entry) %>" class="telex-entry">
+  <td><%= telex_entry.created_at.strftime('%d/%m/%Y à %Hh%M') %></td>
+  <td class="fr-cell--multiline">
+    <p class="fr-text--sm fr-mb-1v"><%= telex_event_label(telex_entry.event_name) %></p>
+    <%= telex_criticality_badge(telex_entry) %>
+    <%= telex_denied_badge(telex_entry) %>
+  </td>
+  <td class="fr-cell--multiline break-anywhere">
+    <%= telex_entry.author_email %>
+    <br><%= t("telex_entries.roles.#{telex_entry.author_role}") %>
+    <% if telex_entry.impersonated_email %>
+      <br><%= t('.impersonating', email: telex_entry.impersonated_email) %>
+    <% end %>
+  </td>
+  <td class="fr-cell--multiline break-anywhere"><%= telex_target(telex_entry) %></td>
+  <td class="fr-cell--multiline"><%= telex_details(telex_entry) %></td>
+</tr>

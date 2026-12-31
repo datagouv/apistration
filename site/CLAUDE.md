@@ -117,6 +117,16 @@ depuis un contrôleur ni un modèle.
   pose `SecurityEventRequestContext` quand il y a une requête
   (`request_id`, `ip`, `method`, `path`, `user_agent_raw`), les autres
   à null, et `security_event_index` 0.
+- Les events dont l'acteur est une personne (`user`, `editor`, `admin`)
+  sont aussi stockés en base par `SecurityEvent::TelexSubscriber`
+  (`TelexEntry`, 90 jours), pour le telex du tableau de bord admin, sauf
+  connexions, fermetures de session et brouillons importés remplacés
+  automatiquement. Un nouvel event y arrive sans code ; son libellé et
+  ceux de ses details vont dans `config/locales/telex_entries.fr.yml`,
+  à défaut le telex affiche leur nom. Hors requête (job, tâche rake),
+  poser l'API avec `SecurityEvent.assign_namespace`, sinon l'entrée est
+  visible des admins des deux API, comme toute action sur un éditeur ou
+  un jeton éditeur, communs aux deux.
 - Garde-fou : `spec/lib/security_event/catalog_spec.rb` échoue si un event
   tracké est absent du catalogue (et inversement), si un organizer ne
   termine pas par `SecurityEvent::Track`, ou si `SecurityEvent.emit` est

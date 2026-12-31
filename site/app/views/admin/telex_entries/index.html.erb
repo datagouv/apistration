@@ -1,0 +1,26 @@
+<% content_for :page_title, t('.title') %>
+<h1 class="fr-h3"><%= t('.title') %></h1>
+<p><%= t('.intro', days: TelexEntry::RETENTION.in_days.to_i) %></p>
+
+<%= search_form_for(@q, url: admin_telex_entries_path, html: { method: :get, data: { turbo: false } }) do |f| %>
+  <div class="fr-grid-row fr-grid-row--gutters fr-mb-2w">
+    <% {
+      event_name_eq: TelexEntry.event_names.map { |name| [telex_event_label(name), name] }.sort,
+      author_role_eq: TelexEntry::AUTHOR_ROLES.map { |role| [t("telex_entries.roles.#{role}"), role] }
+    }.each do |filter, choices| %>
+      <div class="fr-col-12 fr-col-md-4 fr-select-group fr-mb-0">
+        <%= f.label filter, t(".filters.#{filter}"), class: 'fr-label' %>
+        <%= f.select filter, choices, { include_blank: t(".filters.all.#{filter}") }, class: 'fr-select' %>
+      </div>
+    <% end %>
+
+    <div class="fr-col-12 fr-col-md-4">
+      <%= render('shared/admin/filter_email', f: f, attribute: :author_email_i_cont, label: t('.filters.author_email_i_cont')) %>
+    </div>
+  </div>
+
+  <%= render('shared/admin/filter_actions', f: f, submit: t('.filters.submit'), reset: t('.filters.reset'), reset_path: admin_telex_entries_path) %>
+<% end %>
+
+<%= render('admin/telex_entries/table', telex_entries: @telex_entries, filtered: @q.conditions.any?) %>
+<%= paginate @telex_entries %>

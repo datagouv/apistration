@@ -502,6 +502,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_110000) do
     t.index ["user_id", "provider_uid"], name: "index_provider_members_on_user_id_and_provider_uid", unique: true
   end
 
+  create_table "telex_entries", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "author_email", null: false
+    t.string "author_role", null: false
+    t.datetime "created_at", null: false
+    t.jsonb "details", default: {}, null: false
+    t.string "event_name", null: false
+    t.string "impersonated_email"
+    t.string "namespace"
+    t.jsonb "target", default: {}, null: false
+    t.index ["created_at"], name: "index_telex_entries_on_created_at"
+  end
+
   create_table "tokens", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.cidr "allowed_ips", default: [], null: false, array: true
     t.string "authorization_request_id"
