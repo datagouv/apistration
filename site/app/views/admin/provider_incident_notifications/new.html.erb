@@ -18,16 +18,7 @@
   <p>Tous les champs sont obligatoires.</p>
 
   <%= form_with model: @notification, url: preview_admin_provider_dashboard_incident_notifications_path(@provider.uid), method: :post, data: { turbo: false } do |f| %>
-    <% if @notification.errors.any? %>
-      <div class="fr-alert fr-alert--error fr-mb-4w" id="incident-errors" tabindex="-1" autofocus>
-        <h2 class="fr-alert__title">Le message n'est pas prêt à être envoyé</h2>
-        <ul>
-          <% @notification.errors.each do |error| %>
-            <li><%= link_to error.message, "##{f.field_id(error.attribute)}" %></li>
-          <% end %>
-        </ul>
-      </div>
-    <% end %>
+    <%= render('admin/shared/message_errors', form: f, id: 'incident-errors') %>
 
     <div class="fr-grid-row">
       <div class="fr-col-12 fr-col-md-8">
