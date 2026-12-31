@@ -17,18 +17,9 @@ class ForeignIpsAllowance
   def update_settings(authorization_request)
     Admin::AuthorizationRequests::UpdateSecuritySettings.call(
       authorization_request:,
-      security_settings_params: params_allowing_foreign_ips(authorization_request.security_settings),
+      security_settings_params: Admin::AuthorizationRequests::SecuritySettingsParams.keeping(authorization_request.security_settings, allow_foreign_ips: '1'),
       admin: @admin,
       namespace: authorization_request.api
     )
-  end
-
-  def params_allowing_foreign_ips(settings)
-    {
-      allowed_ips: Array(settings&.allowed_ips).join(' '),
-      rate_limit_per_minute: settings&.rate_limit_per_minute,
-      accept_same_siren_recipients: settings&.accept_same_siren_recipients ? '1' : '0',
-      allow_foreign_ips: '1'
-    }
   end
 end
