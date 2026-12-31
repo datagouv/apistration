@@ -102,6 +102,8 @@ module OmniAuth
       prepend ProconnectAuthorizationErrors
       prepend ProconnectReauthentication
 
+      option :origin_param, false
+
       REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do

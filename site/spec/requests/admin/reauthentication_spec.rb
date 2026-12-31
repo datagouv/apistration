@@ -32,11 +32,11 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
     end
   end
 
-  def return_from_proconnect(authenticated_at:, acr: 'eidas1-mfa')
+  def return_from_proconnect(authenticated_at:, acr: 'eidas1-mfa', id_token_padding: nil)
     stub_request(:post, 'https://proconnect.test/token').and_return(
       status: 200,
       headers: { 'Content-Type' => 'application/json' },
-      body: { access_token: 'access-token', id_token: JSON::JWT.new({ acr:, auth_time: authenticated_at&.to_i }.compact).to_s }.to_json
+      body: { access_token: 'access-token', id_token: JSON::JWT.new({ acr:, auth_time: authenticated_at&.to_i, id_token_padding: }.compact).to_s }.to_json
     )
 
     get '/auth/proconnect_api_entreprise/callback', params: { code: 'authorization-code', state: Rack::Utils.parse_query(URI(response.location).query)['state'] }
@@ -45,6 +45,11 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
   def sign_in(authenticated_at: Time.current)
     post '/auth/proconnect_api_entreprise'
     return_from_proconnect(authenticated_at:)
+  end
+
+  def sign_in_with_real_size_token
+    post '/auth/proconnect_api_entreprise'
+    return_from_proconnect(authenticated_at: 2.hours.ago, id_token_padding: 'x' * 800)
   end
 
   def signed_in_account
@@ -199,6 +204,18 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       return_from_proconnect(authenticated_at: Time.current)
 
       expect(response).to redirect_to(admin_users_url)
+    end
+
+    { 'short' => 450, 'long' => 2_000 }.each do |size, length|
+      it "reaches ProConnect from a page with #{size} filters when the session already holds real size tokens" do
+        sign_in_with_real_size_token
+        get '/admin/users', params: { q: 'x' * length }
+        follow_redirect!
+        form = Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')
+        post form['action'], headers: { 'Referer' => request.url }
+
+        expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
+      end
     end
 
     ['//evil.example.com', '/\\evil.example.com', 'https://evil.example.com', ['/admin/editors'], { a: '1' }].each do |return_to|
