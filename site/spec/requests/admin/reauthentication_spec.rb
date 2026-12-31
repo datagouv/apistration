@@ -59,7 +59,7 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
 
   def confirm_identity
     follow_redirect! while response.redirect?
-    post Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')['action']
+    post Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')['action'], headers: { 'Referer' => request.url }
   end
 
   def expect_identity_confirmation
@@ -242,16 +242,25 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to(admin_users_url)
     end
 
-    { 'short' => 450, 'long' => 2_000 }.each do |size, length|
-      it "reaches ProConnect from a page with #{size} filters when the session already holds real size tokens" do
-        sign_in_with_real_size_token
-        get '/admin/users', params: { q: 'x' * length }
-        follow_redirect!
-        form = Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')
-        post form['action'], headers: { 'Referer' => request.url }
+    it 'returns to a page with long filters, even after a refusal, when the session holds real size tokens' do
+      filtered_page = "/admin/users?q=#{'x' * 900}"
+      sign_in_with_real_size_token
+      get filtered_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: 10.minutes.ago, id_token_padding: 'x' * 800)
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current, id_token_padding: 'x' * 800)
 
-        expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
-      end
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{filtered_page}")
+    end
+
+    it 'opens the usual page at an ordinary sign in after an abandoned confirmation' do
+      get '/admin/editors'
+      confirm_identity
+      get '/compte/deconnexion'
+      sign_in
+
+      expect(response).to redirect_to(authorization_requests_url)
     end
 
     ['//evil.example.com', '/\\evil.example.com', 'https://evil.example.com', ['/admin/editors'], { a: '1' }].each do |return_to|

@@ -13,16 +13,21 @@ module AdminReauthenticationCallback
 
   def restore_reauthentication_return_to
     session[:return_to] = reauthentication_return_to if reauthentication_return_to
+    cookies.delete(:admin_return_to)
   end
 
   def refused_sign_in_path
-    return login_path unless user_signed_in? && session['omniauth.pc.reauthentication_requested_at']
+    return login_path unless user_signed_in? && reauthentication_requested?
 
     admin_reauthentication_path(return_to: reauthentication_return_to)
   end
 
   def reauthentication_return_to
-    request.env.dig('omniauth.params', 'return_to') || session['omniauth.pc.refused_return_to']
+    cookies.encrypted[:admin_return_to] if reauthentication_requested?
+  end
+
+  def reauthentication_requested?
+    session['omniauth.pc.reauthentication_requested_at'].present?
   end
 
   def stale_authentication_error_message
