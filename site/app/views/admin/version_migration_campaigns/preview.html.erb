@@ -26,7 +26,7 @@
       <p>Aucun de leurs contacts n'est coché. Elles pourront être prévenues plus tard.</p>
       <ul>
         <% @selection.left_out.each do |consumption| %>
-          <li><%= consumption.reference %>, <%= consumption.organization_name %> (<%= consumption.editor&.name || 'sans éditeur' %>)</li>
+          <li><%= consumption.reference %>, <%= consumption.organization_name %> (<%= consumption.editors.map(&:name).to_sentence.presence || 'sans éditeur' %>)</li>
         <% end %>
       </ul>
     </div>

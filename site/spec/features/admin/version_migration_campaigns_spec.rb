@@ -112,6 +112,23 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     expect(mails['dsi@ville.fr']).to match(/v3\p{Space}:\p{Space}3/)
   end
 
+  it 'writes once to each person of the two editors of a habilitation, and files them under their own editor' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    create(:editor_contact, editor:, email: 'support@alpha.fr')
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    authorization_request = habilitation('101', delegated_to: editor, technique: 'dsi@ville.fr')
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request)
+    list_callers
+    write
+    send_all
+
+    expect(mails.keys).to contain_exactly('support@alpha.fr', 'support@beta.fr', 'dsi@ville.fr')
+    expect(mails.values.map { |text| text.scan('n° 101').size }).to eq([1, 1, 1])
+    expect(VersionMigrationNotification.find_by!(email: 'support@alpha.fr').editor).to eq(editor)
+    expect(VersionMigrationNotification.find_by!(email: 'support@beta.fr').editor).to eq(other_editor)
+  end
+
   it 'blocks a habilitation for 30 days once one of its contacts was written to' do
     create(:editor_contact, editor:, email: 'support@alpha.fr')
     authorization_request = habilitation('101', delegated_to: editor, technique: 'dsi@ville.fr')

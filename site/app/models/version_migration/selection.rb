@@ -50,7 +50,7 @@ class VersionMigration::Selection
 
   def notifications_to(person)
     person.open_consumptions
-      .map { |consumption| VersionMigrationNotification.for(consumption, email: person.email, calls: audience.old_calls(consumption)) }
+      .map { |consumption| VersionMigrationNotification.for(consumption, editor: editor_reached_through[[person.key, consumption]], email: person.email, calls: audience.old_calls(consumption)) }
       .sort_by(&:rank)
   end
 
@@ -58,5 +58,15 @@ class VersionMigration::Selection
     contents = notifications.map { |notification| notification.slice(:email, :authorization_request_id, :reference, :organization_name, :calls) }
 
     Digest::SHA256.hexdigest([audience.title, *contents.sort_by { |content| content.values.first(2) }].to_json)
+  end
+
+  private
+
+  def editor_reached_through
+    @editor_reached_through ||= audience.groups.reverse.each_with_object({}) do |group, editors|
+      people_of(group).each do |person|
+        person.open_consumptions.each { |consumption| editors[[person.key, consumption]] = group.editor }
+      end
+    end
   end
 end
