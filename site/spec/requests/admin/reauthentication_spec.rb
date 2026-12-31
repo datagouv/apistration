@@ -369,15 +369,31 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       post "/admin/users/#{impersonated_user.id}/impersonate"
     end
 
-    it 'acts for the editor without authenticating again for 4 hours, even without any admin page' do
-      travel 239.minutes
+    it 'acts for the editor without authenticating again while the admin is active on those pages, up to 4 hours' do
+      4.times do
+        travel 50.minutes
+        expect(signed_in_account).to include(impersonated_user.email)
+      end
 
+      travel 39.minutes
       expect { post '/editeur/tokens' }.to change(EditorToken, :count).by(1)
-      expect(signed_in_account).to include(impersonated_user.email)
+
+      travel 2.minutes
+      expect { post '/editeur/tokens' }.not_to change(EditorToken, :count)
+      expect_identity_confirmation
     end
 
-    it 'does nothing for the editor after 4 hours, and returns to the page of the form' do
-      travel 241.minutes
+    it 'keeps the admin space open while the admin is active on the pages of the editor' do
+      travel 50.minutes
+      get '/compte'
+      travel 50.minutes
+      get requested_page
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it 'does nothing for the editor after an hour of inactivity, and returns to the page of the form' do
+      travel 61.minutes
 
       expect { post '/editeur/tokens', headers: { 'Referer' => tokens_page } }.not_to change(EditorToken, :count)
       expect_identity_confirmation
@@ -389,8 +405,8 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to(tokens_page)
     end
 
-    it 'shows no page of the editor after 4 hours, then keeps the impersonation once authenticated' do
-      travel 241.minutes
+    it 'shows no page of the editor after an hour of inactivity, then keeps the impersonation once authenticated' do
+      travel 61.minutes
       get '/compte'
       expect_identity_confirmation
 
@@ -413,7 +429,7 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(signed_in_account).to include(admin.email)
     end
 
-    it 'signs out after 4 hours without authenticating again' do
+    it 'signs out past the limits without authenticating again' do
       travel 241.minutes
       get '/compte/deconnexion'
       expect(response).to redirect_to(%r{/auth/proconnect_api_entreprise/logout})
