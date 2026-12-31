@@ -13,7 +13,7 @@ La DINUM est responsable de traitement des données à caractère personnel réa
 </h2>
 
 <p class="fr-mt-2w fr-mb-2w">
-    Ne sont traitées que les données strictement nécessaires au fonctionnement du service. Ces données ne pourront en aucun cas servir au contrôle et à la surveillance de l’activité des Utilisateurs et Utilisatrices, à l’exception de l’analyse des journaux de sécurité décrits ci-dessous, réservée à la sécurité du service. Les données à caractère personnel concernées sont les suivantes&nbsp;:
+    Ne sont traitées que les données strictement nécessaires au fonctionnement du service. Ces données ne pourront en aucun cas servir au contrôle et à la surveillance de l’activité des Utilisateurs et Utilisatrices, à l’exception de l’analyse des journaux de sécurité et du suivi des actions sensibles décrits ci-dessous, réservés à la sécurité du service. Les données à caractère personnel concernées sont les suivantes&nbsp;:
 </p>
 
 <ul class="fr-mb-5w">
@@ -31,6 +31,9 @@ La DINUM est responsable de traitement des données à caractère personnel réa
   </li>
   <li>
     <strong>Journaux de sécurité</strong> : traces des connexions et déconnexions à l’espace en ligne, des actions sensibles qui y sont réalisées (création, prolongation, révocation, consultation et partage d’un jeton, modification de ses droits ou de ses adresses IP autorisées, attribution et retrait d’un rôle, rattachement à un éditeur, délégation d’habilitation), de la première utilisation de chaque jeton et des appels à l’API refusés ou bloqués. Ces traces comprennent l’adresse IP, le navigateur utilisé (user agent), la date et l’heure, l’adresse e-mail, le rôle et l’identifiant du compte à l’origine de l’action, la ressource concernée et sa demande d’habilitation, l’issue de l’action et le motif d’un éventuel refus. Pour une connexion s’y ajoutent le fournisseur d’identité, la méthode et le niveau d’authentification ProConnect (dont l’usage d’une double authentification) ; pour le partage d’un jeton, le domaine de l’adresse e-mail du destinataire ; lorsqu’un membre de l’équipe d’API Entreprise se connecte à un compte pour l’assister, l’adresse e-mail de ce membre ;
+  </li>
+  <li>
+    <strong>Suivi des actions sensibles</strong> : extrait des journaux de sécurité que les administrateurs du service consultent dans leur espace. Il liste les actions sensibles réalisées par une personne, hors connexions et déconnexions, avec la date et l’heure, l’adresse e-mail et le rôle de leur auteur, la ressource concernée (demande d’habilitation, jeton, adresse e-mail du compte modifié, nom et SIRET de l’éditeur), l’issue de l’action et son motif éventuel, ainsi que les réglages modifiés, dont les adresses IP autorisées avant et après. S’y ajoutent, pour le partage d’un jeton, le domaine de l’adresse e-mail du destinataire et, lorsqu’un administrateur agit depuis le compte d’un utilisateur, l’adresse e-mail de cet utilisateur. Il ne contient ni l’adresse IP ni le navigateur de l’auteur ;
   </li>
 </ul>
 
@@ -52,7 +55,7 @@ Pourquoi traitons-nous des données à caractère personnel&nbsp;?
 </ul>
 
 <p class="fr-mt-2w fr-mb-5w">
-    Les journaux de sécurité sont traités afin d’assurer la sécurité du service : détecter les incidents de sécurité et les attaques, notamment les tentatives d’accès frauduleux aux comptes et l’usage détourné des jetons, et y répondre.
+    Les journaux de sécurité sont traités afin d’assurer la sécurité du service : détecter les incidents de sécurité et les attaques, notamment les tentatives d’accès frauduleux aux comptes et l’usage détourné des jetons, et y répondre. Le suivi des actions sensibles sert à cette seule finalité.
 </p>
 
 <h2 class="fr-mt-4w">
@@ -85,6 +88,9 @@ Pourquoi traitons-nous des données à caractère personnel&nbsp;?
   <li>
     Journaux de sécurité : Les données sont conservées pendant 90 jours sur les serveurs du service, puis dans une archive chiffrée jusqu’à 6 mois après leur collecte. Le CISRT les conserve pendant 90 jours.
   </li>
+  <li>
+    Suivi des actions sensibles : Les données sont conservées pendant 90 jours, puis supprimées.
+  </li>
 </ul>
 
 <h2 class="fr-mt-4w">
@@ -99,7 +105,7 @@ Pourquoi traitons-nous des données à caractère personnel&nbsp;?
     Les agents habilités qui traitent les démarches administratives des usagers finaux ;
   </li>
   <li>
-    Les membres de l’équipe d’API Entreprise ;
+    Les membres de l’équipe d’API Entreprise, dont les administrateurs du service pour le suivi des actions sensibles ;
   </li>
   <li>
     Le CISRT, service de la DINUM chargé de la détection et du traitement des incidents de sécurité, pour les seuls journaux de sécurité et aux seules fins de sécurité du service.
