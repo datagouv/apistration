@@ -71,6 +71,15 @@ Il faut lancer:
 bin/rspec
 ```
 
+Toute la suite sur plusieurs processus, comme la CI (une base par processus, à
+recréer quand le schéma change) :
+
+```sh
+export PARALLEL_TEST_PROCESSORS=4
+RAILS_ENV=test bundle exec parallel_test -e 'bundle exec rails db:create db:schema:load'
+bundle exec parallel_rspec spec
+```
+
 [Guard](https://github.com/guard/guard) est aussi installé:
 
 ```sh

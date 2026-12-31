@@ -115,6 +115,7 @@ class JwtTokenService
 
   def enrich_with_security_settings(jwt_data, token)
     jwt_data[:token_allowed_ips] = token.allowed_ips_as_strings
+    jwt_data[:editor_allowed_ips] = token.authorization_request&.editor_ips_for_own_tokens
 
     security_settings = token.authorization_request&.security_settings
     return unless security_settings

@@ -1,2 +1,5 @@
 shared:
   url: <%= ENV.fetch('REDIS_URL') { 'redis://localhost:6379/0' } %>
+
+test:
+  url: <%= ENV.fetch('REDIS_URL') { "redis://localhost:6379/#{ENV['TEST_ENV_NUMBER'].to_i}" } %>

@@ -1,3 +1,9 @@
+- date: 2026-12-30
+  scope: both
+  title: "Habilitations déléguées : appels limités aux IP de l'éditeur"
+  description: |
+    Quand une habilitation est déléguée à un éditeur dont nous connaissons les adresses IP, les appels faits avec les jetons de cette habilitation ne sont plus acceptés que depuis ces adresses, comme ceux faits avec un jeton éditeur. Un appel venu d'ailleurs est refusé avec une erreur `403` (code `00107`, sauf sur les versions d'API Particulier dont les erreurs n'ont pas de code). Si l'habilitation a ses propres IP autorisées, elles remplacent celles de l'éditeur. Vous appelez depuis votre propre serveur ? Écrivez-nous pour faire enregistrer son adresse sur [votre habilitation](<%= authorization_requests_path %>). Éditeurs : vérifiez vos adresses dans [vos informations éditeur](<%= editor_settings_path %>).
+
 - date: 2026-12-29
   scope: both
   title: "Connexion au compte : une identité vérifiée est exigée"

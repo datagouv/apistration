@@ -35,6 +35,16 @@ Avec le coverage:
 COVERAGE=true rspec
 ```
 
+Toute la suite sur plusieurs processus, comme la CI (une base par processus, à
+recréer quand le schéma change ; 5 processus au plus,
+chacun ayant ses bases Redis) :
+
+```sh
+export PARALLEL_TEST_PROCESSORS=4
+RAILS_ENV=test bundle exec parallel_test -e 'bundle exec rails db:create db:schema:load'
+bundle exec parallel_rspec spec
+```
+
 Si vous rencontrez des problèmes de matching sur les cassettes VCR, vous pouvez
 obtenir plus de logs de la manière suivante:
 

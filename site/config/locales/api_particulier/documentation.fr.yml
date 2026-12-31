@@ -722,7 +722,7 @@ fr:
                   - visualiser les **habilitations** rattachées aux formulaires portés par l'éditeur.
 
                   <div class="fr-highlight" markdown="1">
-                  ⚠️ Les **plages d'IP autorisées** ne sont pas paramétrables depuis l'espace éditeur&nbsp;: elles sont configurées par l'équipe API&nbsp;Particulier. Leur transmission est un **prérequis à l'obtention d'un jeton éditeur**&nbsp;: contactez l'équipe depuis [votre espace éditeur](<%= editor_settings_path %>){:target="_blank"} pour les transmettre ou les faire modifier.
+                  ⚠️ Les **plages d'IP autorisées** ne sont pas paramétrables depuis l'espace éditeur&nbsp;: elles sont configurées par l'équipe API&nbsp;Particulier. Leur transmission est un **prérequis à l'obtention d'un jeton éditeur**&nbsp;: contactez l'équipe depuis [votre espace éditeur](<%= editor_settings_path %>){:target="_blank"} pour les transmettre ou les faire modifier. Elles s'appliquent à vos jetons éditeur, mais aussi aux **jetons des clients qui vous ont délégué leur habilitation**, sauf si cette habilitation a ses propres plages&nbsp;: signalez-nous toute nouvelle adresse avant de l'utiliser.
                   </div>
 
                   <div class="fr-highlight" markdown="1">

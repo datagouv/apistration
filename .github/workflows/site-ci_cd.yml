@@ -131,6 +131,8 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      PARALLEL_TEST_PROCESSORS: 4
     services:
       postgres:
         image: postgres:latest
@@ -182,11 +184,13 @@ jobs:
         run: |
           psql -h localhost -U ${{ env.POSTGRES_USER }} -d ${{ env.POSTGRES_DB }} -f `pwd`/postgresql_setup.txt
 
-      - name: Create database
-        run: bundle exec rails db:create db:schema:load RAILS_ENV=test
+      - name: Create one database per process
+        env:
+          RAILS_ENV: test
+        run: bundle exec parallel_test -e 'bundle exec rails db:create db:schema:load'
 
       - name: Run tests
-        run: bundle exec rspec
+        run: bundle exec parallel_rspec spec
 
       - name: Replay new migrations
         shell: bash

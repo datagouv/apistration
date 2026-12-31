@@ -19,7 +19,7 @@ La résolution est effectuée par `UserResolutionMiddleware` via `EditorDelegati
 
 1. Le middleware décode le JWT et détecte un jeton éditeur (`editor` claim).
 2. Si `recipient` est présent, `EditorDelegationResolver` cherche les délégations actives de l'éditeur dont l'`authorization_request.siret` correspond. À défaut, il cherche celles dont l'habilitation accepte les recipients du même SIREN (voir [Recipient du même SIREN](#recipient-du-même-siren)).
-3. Le user est enrichi avec les scopes, `allowed_ips` et `rate_limit_per_minute` de l'habilitation résolue. Les `allowed_ips` du jeton éditeur (`editor_token_allowed_ips`) et la plage déclarée de l'éditeur (`editor_allowed_ips`) sont conservées à côté : une requête doit satisfaire chacune des trois listes non vides, sinon 403 (code 00107), délégation résolue ou non. La plage de l'éditeur, fixée par un admin, dispense aussi ses appels du [contrôle du pays](chaine_de_resolution_utilisateur.md#pays-de-lip-appelante) ; les IP du jeton éditeur, choisies par l'éditeur, non.
+3. Le user est enrichi avec les scopes, `allowed_ips` et `rate_limit_per_minute` de l'habilitation résolue. Les `allowed_ips` du jeton éditeur (`editor_token_allowed_ips`) et la plage déclarée de l'éditeur (`editor_allowed_ips`) sont conservées à côté : une requête doit satisfaire chacune des trois listes non vides, sinon 403 (code 00107), délégation résolue ou non. La plage de l'éditeur, fixée par un admin, dispense aussi ses appels du [contrôle du pays](chaine_de_resolution_utilisateur.md#pays-de-lip-appelante) ; les IP du jeton éditeur, choisies par l'éditeur, non. Cette plage s'applique aussi aux jetons propres des clients délégués, avec une règle différente : voir [IP de l'éditeur délégué](chaine_de_resolution_utilisateur.md#ip-de-léditeur-délégué).
 4. Le controller (`HandleEditorDelegation`) valide que la délégation existe et gère les erreurs.
 
 ### Réponses possibles
@@ -79,7 +79,7 @@ Une délégation est exclue dès lors que `revoked_at` est renseigné (scope `Ed
 
 ## Non-régression
 
-Les jetons classiques (`Token` non-éditeur) ne passent pas par la logique de délégation. Le middleware leur applique directement les settings de leur `AuthorizationRequest`.
+Les jetons classiques (`Token` non-éditeur) ne passent pas par la logique de délégation. Le middleware leur applique directement les settings de leur `AuthorizationRequest`. Une délégation active a un seul effet sur eux : sans liste d'IP sur l'habilitation, celle de l'éditeur s'applique (voir [IP de l'éditeur délégué](chaine_de_resolution_utilisateur.md#ip-de-léditeur-délégué)).
 
 ## Fichiers clés
 
