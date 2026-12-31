@@ -6,12 +6,13 @@ class RackAttack::ReportBlockedCall < ApplicationInteractor
   }.freeze
 
   REPORTING_PERIOD = 1.hour
+  MAX_REPORTS_PER_PERIOD = 10
 
   REPORTED_DETAILS = %i[reason jti credential_type datapass_id editor_id delegation_id ip].freeze
 
   def call
     return unless MESSAGES.key?(reason)
-    return unless first_report_of_period?
+    return unless reportable_in_period?
 
     MonitoringService.instance.track_blocked_call(
       "Call blocked, #{MESSAGES.fetch(reason)}: #{caller_name}",
@@ -24,13 +25,16 @@ class RackAttack::ReportBlockedCall < ApplicationInteractor
 
   private
 
-  def first_report_of_period?
-    Rack::Attack.cache.store.write(
+  def reportable_in_period?
+    blocked_calls_in_period.between?(1, MAX_REPORTS_PER_PERIOD)
+  end
+
+  def blocked_calls_in_period
+    Rack::Attack.cache.store.increment(
       [Rack::Attack.cache.prefix, 'blocked-ip-report', reason, habilitation_key, request.ip].join(':'),
-      '1',
-      expires_in: REPORTING_PERIOD,
-      unless_exist: true
-    )
+      1,
+      expires_in: REPORTING_PERIOD
+    ).to_i
   end
 
   def caller_name
