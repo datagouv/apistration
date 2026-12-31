@@ -2,7 +2,7 @@ fr:
   mailers:
     user_request_mailer:
       submitted:
-        subject: "%{api_name} : nouvelle demande d'un usager à traiter"
+        subject: "%{api_name} : demande à traiter, %{target}"
     authorization_request_mailer:
       demande_recue:
         subject: 📬 Votre demande d'accès à l'%{api_name} a bien été reçue par nos services.

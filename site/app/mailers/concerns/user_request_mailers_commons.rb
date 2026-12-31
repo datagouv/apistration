@@ -3,6 +3,7 @@ module UserRequestMailersCommons
 
   included do
     helper :user_requests
+    helper ActionView::RecordIdentifier
 
     before_action :attach_logos
     before_deliver :ensure_still_relevant
@@ -11,7 +12,7 @@ module UserRequestMailersCommons
   def submitted
     @user_request = params[:user_request]
 
-    mail(to: params[:admin].email, subject: t('mailers.user_request_mailer.submitted.subject', api_name: api_full_name))
+    mail(to: params[:admin].email, subject: t('mailers.user_request_mailer.submitted.subject', api_name: api_full_name, target: view_context.user_request_target_name(@user_request).squish))
   end
 
   private

@@ -32,7 +32,7 @@ RSpec.describe 'Admin: notifications of the user requests' do
       expect(recipients_by_email).to be_empty
     end
 
-    it 'emails the admins who checked the box, and only them, with a link to the admin main page' do
+    it 'emails the admins who checked the box, and only them, with a link to the request on the admin main page' do
       create(:user, :admin)
       other_subscriber = create(:user, :admin)
       set_notifications(other_subscriber, enabled: true)
@@ -42,7 +42,7 @@ RSpec.describe 'Admin: notifications of the user requests' do
       perform_enqueued_jobs { file_request(api) }
 
       expect(recipients_by_email).to contain_exactly([admin.email], [other_subscriber.email])
-      expect(ActionMailer::Base.deliveries.last.text_part.decoded).to include(editor.name).and match(%r{http://#{api}\.api\.localtest\.me(:\d+)?/admin/accueil$})
+      expect(ActionMailer::Base.deliveries.last.text_part.decoded).to include(editor.name).and match(%r{http://#{api}\.api\.localtest\.me(:\d+)?/admin/accueil##{ActionView::RecordIdentifier.dom_id(UserRequest.sole)}$})
     end
 
     it 'does not email an admin for the requests of the other API' do
