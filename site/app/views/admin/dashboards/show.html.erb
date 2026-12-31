@@ -1,5 +1,7 @@
 <% content_for :page_title, t('.title') %>
 <h1 class="fr-h3"><%= t('.title') %></h1>
 
-<%= render 'admin/dashboards/user_requests', user_requests: @user_requests %>
-<%= render 'admin/dashboards/user_request_subscription', subscribed: @subscribed, email: true_user.email, api_name: "API #{namespace.capitalize}" %>
+<div data-controller="unsaved-forms" data-action="submit->unsaved-forms#warn">
+  <%= render 'admin/dashboards/user_requests', user_requests: @user_requests %>
+  <%= render 'admin/dashboards/user_request_subscription', subscribed: @subscribed, email: true_user.email, api_name: "API #{namespace.capitalize}" %>
+</div>

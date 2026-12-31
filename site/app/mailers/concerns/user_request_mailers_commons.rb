@@ -5,14 +5,18 @@ module UserRequestMailersCommons
     helper :user_requests
 
     before_action :attach_logos
+    before_deliver :ensure_recipient_still_notified
   end
 
   def submitted
     @user_request = params[:user_request]
-    admin = params[:admin]
 
-    return unless UserRequestSubscription.notifies?(admin, api: namespace)
+    mail(to: params[:admin].email, subject: t('mailers.user_request_mailer.submitted.subject', api_name: api_full_name))
+  end
 
-    mail(to: admin.email, subject: t('mailers.user_request_mailer.submitted.subject', api_name: api_full_name))
+  private
+
+  def ensure_recipient_still_notified
+    throw :abort unless UserRequestSubscription.notifies?(params[:admin], api: namespace)
   end
 end

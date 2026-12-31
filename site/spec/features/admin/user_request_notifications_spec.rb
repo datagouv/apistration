@@ -34,12 +34,14 @@ RSpec.describe 'Admin: notifications of the user requests' do
 
     it 'emails the admins who checked the box, and only them, with a link to the admin main page' do
       create(:user, :admin)
+      other_subscriber = create(:user, :admin)
+      set_notifications(other_subscriber, enabled: true)
       set_notifications(admin, enabled: true)
       expect(page).to have_checked_field('user_request_subscribed')
 
       perform_enqueued_jobs { file_request(api) }
 
-      expect(notified_emails).to eq([admin.email])
+      expect(notified_emails).to contain_exactly(admin.email, other_subscriber.email)
       expect(ActionMailer::Base.deliveries.last.text_part.decoded).to include(editor.name).and match(%r{http://#{api}\.api\.localtest\.me(:\d+)?/admin/accueil$})
     end
 
@@ -91,6 +93,7 @@ RSpec.describe 'Admin: notifications of the user requests' do
       check 'user_request_subscribed'
       within('section', text: 'Notifications') { click_on 'Enregistrer' }
 
+      expect(page).to have_checked_field('user_request_subscribed')
       expect(UserRequestSubscription.pluck(:user_id)).to eq([admin.id])
     end
 
