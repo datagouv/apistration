@@ -1,10 +1,10 @@
 class Admin::VersionMigrationCampaignsController < AdminController
   include Admin::VersionMigrationScoped
 
-  before_action :set_versions, :build_campaign, only: %i[compose preview create]
+  before_action :set_versions, :build_campaign, only: %i[compose recipients preview create]
   before_action :skip_already_sent, only: :create
-  before_action :require_usage, only: %i[compose preview create]
-  before_action :set_selection, only: %i[compose preview create]
+  before_action :require_usage, :set_selection, only: %i[compose recipients preview create]
+  before_action :require_recipients, only: %i[compose preview create]
   before_action :return_to_form, only: :create
 
   def index
@@ -14,7 +14,11 @@ class Admin::VersionMigrationCampaignsController < AdminController
 
   def show
     @campaign = VersionMigrationCampaign.where(api: namespace).find(params.expect(:id))
-    @notifications = @campaign.notifications.preload(:editor, authorization_request: :organization)
+    @notifications = @campaign.notifications.preload(:editor)
+  end
+
+  def recipients
+    render_callers(status: :ok)
   end
 
   def compose
@@ -60,8 +64,9 @@ class Admin::VersionMigrationCampaignsController < AdminController
 
   def require_usage
     return if @result
-    return redirect_to admin_version_migrations_path(endpoint_uid: @versions.uid) unless params.key?(:version_migration_campaign)
+    return redirect_to admin_version_migrations_path(endpoint_uid: @versions.uid) if @campaign.body.nil?
 
+    @usage_failed = @usage.failed?
     @usage.forget_failure!
     VersionUsageJob.perform_later(namespace, @versions.uid)
     @usage_expired = true
@@ -70,13 +75,21 @@ class Admin::VersionMigrationCampaignsController < AdminController
 
   def set_selection
     @selection = VersionMigration::Selection.new(@audience, targets: Array(params[:targets]), excluded: Array(params[:excluded]))
-
-    redirect_without_recipient if @selection.recipients.empty?
   end
 
-  def redirect_without_recipient
-    error_message(title: 'Personne à qui écrire', description: 'Cochez au moins un groupe de contacts qui ne soit pas bloqué.')
-    redirect_to admin_version_migrations_path(endpoint_uid: @versions.uid)
+  def require_recipients
+    render_without_recipient if @selection.recipients.empty?
+  end
+
+  def render_without_recipient
+    @without_recipient = true
+    render_callers(status: :unprocessable_content)
+  end
+
+  def render_callers(status:)
+    @endpoint_options = endpoint_options
+    @endpoint_errors = []
+    render 'admin/version_migrations/index', status:
   end
 
   def return_to_form
@@ -85,14 +98,15 @@ class Admin::VersionMigrationCampaignsController < AdminController
 
   def redirect_sent(selection)
     success_message(title: "Envoi en cours à #{helpers.t('admin.version_migrations.audience.people', count: selection.recipients.size)}")
-    redirect_to admin_version_migration_campaigns_path
+    redirect_to admin_version_migration_campaigns_path(endpoint_uid: @versions.uid)
   end
 
   def review_again(selection)
     return redirect_already_sent if already_sent?
-    return redirect_without_recipient if selection.recipients.empty?
 
     @selection = selection
+    return render_without_recipient if selection.recipients.empty?
+
     @recipients_changed = true
     render_preview(status: :unprocessable_content)
   end

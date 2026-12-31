@@ -1,12 +1,12 @@
-<%# locals: (group:, target:, people:, label:) -%>
+<%# locals: (group:, target:, people:, label:, selection:) -%>
 <% reachable = people.count(&:reachable?) %>
 <% if reachable.positive? %>
   <div class="fr-checkbox-group fr-checkbox-group--sm">
-    <input type="checkbox" name="targets[]" value="<%= target %>" id="<%= target %>" checked data-recipient-selection-target="group" data-action="recipient-selection#toggleGroup">
+    <input type="checkbox" name="targets[]" value="<%= target %>" id="<%= target %>"<%= ' checked' if selection.target?(target) %> data-recipient-selection-target="group" data-action="recipient-selection#toggleGroup">
     <label class="fr-label" for="<%= target %>"><%= t('admin.version_migrations.audience.people', count: reachable) %><span class="fr-sr-only"> : <%= label %>, <%= group.name %></span></label>
   </div>
 <% elsif people.any? %>
-  Déjà prévenus
+  Bloqués
 <% else %>
   <%= t('admin.version_migrations.audience.people', count: 0) %>
 <% end %>

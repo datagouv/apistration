@@ -1,4 +1,4 @@
-<%# locals: (group:, versions:) -%>
+<%# locals: (group:, versions:, selection:) -%>
 <% if group.unreachable_editor? %>
   <p class="visible-width">Cet éditeur n'a ni contact avec email ni membre : seuls les contacts de ses habilitations peuvent être prévenus. <%= link_to "Compléter la fiche de l'éditeur", admin_editor_path(group.editor), class: 'fr-link' %></p>
 <% end %>
@@ -6,7 +6,7 @@
 <h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
 <%= foldable_table(group.people_by_target.flat_map { |target, people| people.map { |person| [target, person] } }, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |(target, person)| %>
   <tr>
-    <td class="break-anywhere"><%= render('admin/version_migrations/person', person: person, target: target) %></td>
+    <td class="break-anywhere"><%= render('admin/version_migrations/person', person: person, target: target, selection: selection) %></td>
     <td><%= person.role %></td>
     <td>
       <% if person.consumptions.one? %>

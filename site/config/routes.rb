@@ -63,10 +63,10 @@ Rails.application.routes.draw do
     resources :version_migrations, only: %i[index], path: 'migrations-de-version'
     resources :version_migration_campaigns, only: %i[index show create], path: 'emails-de-migration' do
       collection do
-        get :compose, to: redirect('/admin/migrations-de-version')
-        post :compose
-        get :preview, to: redirect('/admin/migrations-de-version')
-        post :preview
+        %i[recipients compose preview].each do |step|
+          get step, to: redirect('/admin/migrations-de-version')
+          post step
+        end
       end
     end
     resource :version_usage, only: %i[show create], path: 'consommation-par-version'

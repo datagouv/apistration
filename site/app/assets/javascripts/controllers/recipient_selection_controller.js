@@ -5,19 +5,22 @@ document.addEventListener("turbo:load", function () {
       static targets = ["group", "person", "excluded", "count"];
 
       connect() {
-        this.unchecked = new Set(this.groupTargets.filter((group) => !group.checked).map((group) => group.value));
-        this.excludedKeys = new Set(
-          this.personTargets
-            .filter((person) => !person.checked && !this.unchecked.has(person.dataset.group))
-            .map((person) => person.dataset.key)
+        this.excludedKeys = new Set([...this.excludedTarget.querySelectorAll("input")].map((field) => field.value));
+        this.unchecked = new Set(
+          this.groupTargets.filter((group) => !group.checked && !this.everyoneExcluded(group)).map((group) => group.value)
         );
+        this.personTargets
+          .filter((person) => !person.checked && !this.unchecked.has(person.dataset.group))
+          .forEach((person) => this.excludedKeys.add(person.dataset.key));
         this.refresh();
       }
 
       toggleGroup({ currentTarget: group }) {
         if (group.checked) {
           this.unchecked.delete(group.value);
-          this.peopleOf(group).forEach((person) => this.excludedKeys.delete(person.dataset.key));
+          if (this.everyoneExcluded(group)) {
+            this.peopleOf(group).forEach((person) => this.excludedKeys.delete(person.dataset.key));
+          }
         } else {
           this.unchecked.add(group.value);
         }
@@ -65,6 +68,10 @@ document.addEventListener("turbo:load", function () {
 
       peopleOf(group) {
         return this.personTargets.filter((person) => person.dataset.group === group.value);
+      }
+
+      everyoneExcluded(group) {
+        return this.peopleOf(group).every((person) => this.excludedKeys.has(person.dataset.key));
       }
 
       excludedField(key) {

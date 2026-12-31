@@ -32,7 +32,10 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
   end
 
   def mails
-    ActionMailer::Base.deliveries.to_h { |mail| [mail.to.sole, mail.text_part.decoded.force_encoding('UTF-8')] }
+    deliveries = ActionMailer::Base.deliveries
+    expect(deliveries.flat_map(&:to)).to match_array(deliveries.flat_map(&:to).uniq)
+
+    deliveries.to_h { |mail| [mail.to.sole, mail.text_part.decoded.force_encoding('UTF-8')] }
   end
 
   def confirmation_fields
@@ -106,7 +109,7 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     send_all
 
     expect(mails.transform_values { |text| text.scan(/n° (\d+)/).flatten }).to eq('Support@Alpha.fr' => %w[101 103 102], 'dsi@ville.fr' => %w[101])
-    expect(mails['dsi@ville.fr']).to include('v3 : 3')
+    expect(mails['dsi@ville.fr']).to match(/v3\p{Space}:\p{Space}3/)
   end
 
   it 'blocks a habilitation for 30 days once one of its contacts was written to' do
@@ -214,8 +217,59 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     uncheck(option: 'habilitations-sans-editeur')
     click_on "Rédiger l'email"
 
-    expect(page).to have_text('Personne à qui écrire')
-    expect(page).to have_no_field('Message')
+    expect(page).to have_css('#without-recipient')
+    expect(page).to have_field(type: 'checkbox', name: 'targets[]', with: 'habilitations-sans-editeur', checked: false, visible: :all)
+  end
+
+  it 'keeps the ticks and the message when going back to change the recipients', :js do
+    create(:editor_contact, editor:, email: 'support@alpha.fr')
+    create(:editor_contact, editor:, email: 'integration@alpha.fr')
+    calls(habilitation('101', delegated_to: editor, technique: 'dsi@ville.fr'))
+    calls(habilitation('102', technique: 'web@commune.fr'))
+    list_callers
+    find('label', text: 'contacts des habilitations, Éditeur Alpha').click
+    click_on 'Voir le détail : Éditeur Alpha'
+    find('label', text: 'integration@alpha.fr').click
+    write
+    click_on 'Modifier le message'
+    click_on 'Changer les destinataires'
+
+    expect(page).to have_text('2 personnes sélectionnées')
+    find('label', text: 'contacts des habilitations, Éditeur Alpha').click
+    expect(page).to have_text('3 personnes sélectionnées')
+    click_on "Rédiger l'email"
+    expect(page).to have_field('Message', with: 'Passez à la version 4.')
+    click_on 'Vérifier avant envoi'
+    expect(find_by_id('sending-summary')).to have_text('3 emails à envoyer')
+    expect(page).to have_no_text('integration@alpha.fr')
+  end
+
+  it 'keeps a person set aside when a group they also belong to is ticked again', :js do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    [editor, other_editor].each { |one_editor| create(:editor_contact, editor: one_editor, email: 'integrateur@commun.fr') }
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    calls(habilitation('101', delegated_to: editor, technique: 'dsi@ville.fr'))
+    calls(habilitation('102', delegated_to: other_editor, technique: 'web@bourg.fr'))
+    list_callers
+    find('label', text: "contacts de l'éditeur, Éditeur Bêta").click
+    click_on 'Voir le détail : Éditeur Alpha'
+    find('label', text: 'integrateur@commun.fr').click
+    find('label', text: "contacts de l'éditeur, Éditeur Bêta").click
+    write
+
+    expect(page).to have_text('support@beta.fr').and have_no_text('integrateur@commun.fr')
+  end
+
+  it 'refuses calls that a long count left in the cache past 24 hours' do
+    calls(habilitation('101', technique: 'dsi@ville.fr'))
+    list_callers
+    write
+    allow_any_instance_of(VersionMigration::Usage).to receive(:read).and_wrap_original do |original, kind| # rubocop:disable RSpec/AnyInstance
+      original.call(kind).then { |stored| kind == :result ? stored.merge(computed_at: 25.hours.ago) : stored }
+    end
+
+    expect { click_on "Envoyer l'email" }.not_to change(VersionMigrationCampaign, :count)
+    expect(page).to have_css('#usage-expired')
   end
 
   it 'refuses an empty message' do
@@ -240,7 +294,9 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
   it 'is closed to users who are not admins' do
     login_as(create(:user))
 
-    expect { page.driver.submit(:post, admin_version_migration_campaigns_path, { endpoint_uid: }) }.not_to change(VersionMigrationCampaign, :count)
-    expect(page).to have_current_path(root_path)
+    [admin_version_migration_campaigns_path, admin_version_migration_campaign_path(create(:version_migration_campaign))].each do |path|
+      visit path
+      expect(page).to have_current_path(root_path)
+    end
   end
 end

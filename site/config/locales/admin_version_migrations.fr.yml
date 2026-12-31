@@ -20,6 +20,9 @@ fr:
         blocked_in_group:
           one: dont 1 bloquée
           other: "dont %{count} bloquées"
+        more_rows:
+          one: Voir 1 autre ligne
+          other: "Voir les %{count} autres lignes"
         more_people:
           one: Voir 1 autre personne
           other: "Voir les %{count} autres personnes"
@@ -27,6 +30,7 @@ fr:
           one: Voir 1 autre habilitation
           other: "Voir les %{count} autres habilitations"
         selected:
+          zero: Aucune personne sélectionnée
           one: 1 personne sélectionnée
           other: "%{count} personnes sélectionnées"
         set_aside:

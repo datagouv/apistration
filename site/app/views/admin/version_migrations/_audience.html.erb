@@ -1,4 +1,4 @@
-<%# locals: (versions:, result:, audience:) -%>
+<%# locals: (versions:, result:, audience:, selection:, campaign:) -%>
 <h2>Usagers des anciennes versions de « <%= versions.title %> »</h2>
 
 <% if audience.groups.any? %>
@@ -22,7 +22,15 @@
 <% if audience.groups.any? %>
   <%= form_with url: compose_admin_version_migration_campaigns_path, method: :post, data: { turbo: false, controller: 'recipient-selection' } do %>
     <%= hidden_field_tag :endpoint_uid, versions.uid, id: nil %>
-    <div data-recipient-selection-target="excluded"></div>
+    <% if campaign %>
+      <%= hidden_field_tag 'version_migration_campaign[subject]', campaign.subject, id: nil %>
+      <%= hidden_field_tag 'version_migration_campaign[body]', campaign.body, id: nil %>
+    <% end %>
+    <div data-recipient-selection-target="excluded">
+      <% selection.excluded.each do |key| %>
+        <%= hidden_field_tag 'excluded[]', key, id: nil %>
+      <% end %>
+    </div>
 
     <div class="fr-table fr-table--bordered fr-table--multiline">
       <div class="fr-table__wrapper">
@@ -51,16 +59,16 @@
                       <% if group.unreachable_editor? %>
                         <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
                       <% elsif group.editor %>
-                        <%= render('admin/version_migrations/target', group: group, target: group.editor_target, people: group.editor_people, label: "contacts de l'éditeur") %>
+                        <%= render('admin/version_migrations/target', group: group, target: group.editor_target, people: group.editor_people, label: "contacts de l'éditeur", selection: selection) %>
                       <% else %>
                         Sans objet
                       <% end %>
                     </td>
-                    <td><%= render('admin/version_migrations/target', group: group, target: group.holder_target, people: group.holder_people, label: 'contacts des habilitations') %></td>
+                    <td><%= render('admin/version_migrations/target', group: group, target: group.holder_target, people: group.holder_people, label: 'contacts des habilitations', selection: selection) %></td>
                   </tr>
                   <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
                     <td colspan="5" class="fr-p-2w">
-                      <%= render('admin/version_migrations/group', group: group, versions: versions) %>
+                      <%= render('admin/version_migrations/group', group: group, versions: versions, selection: selection) %>
                     </td>
                   </tr>
                 </tbody>
@@ -72,7 +80,7 @@
     </div>
 
     <% if audience.people_count.positive? %>
-      <p role="status" data-recipient-selection-target="count"><%= t('.selected', count: audience.people_count) %></p>
+      <p role="status" data-recipient-selection-target="count"><%= t('.selected', count: selection.recipients.size) %></p>
       <button type="submit" class="fr-btn">Rédiger l'email</button>
     <% end %>
   <% end %>
