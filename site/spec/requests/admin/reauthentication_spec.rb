@@ -172,6 +172,35 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to('http://entreprise.api.localtest.me/admin/users?page=1')
     end
 
+    it 'accepts an authentication dated within a minute of the request, the clocks being apart' do
+      get requested_page
+      confirm_identity
+      return_from_proconnect(authenticated_at: 50.seconds.ago)
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    it 'goes straight to the requested page when the identity was confirmed in another tab' do
+      get requested_page
+      verification_page = response.location
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      get verification_page
+
+      expect(response).to redirect_to("http://entreprise.api.localtest.me#{requested_page}")
+    end
+
+    it 'signs in as usual after an abandoned confirmation' do
+      get requested_page
+      confirm_identity
+      get '/compte/deconnexion'
+      sign_in(authenticated_at: 2.hours.ago)
+
+      expect(response).to redirect_to(authorization_requests_url)
+      expect(signed_in_account).to include(admin.email)
+    end
+
     it 'shows no unsaved warning when nothing was submitted' do
       get requested_page
       follow_redirect!
