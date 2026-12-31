@@ -106,17 +106,15 @@ RSpec.describe CountDailyCallsJob do
     expect(aggregates.map(&:second)).to eq(%w[192.0.2.10 198.51.100.20])
   end
 
-  it 'counts the other days when one fails, and reports it' do
+  it 'counts the other days when one fails, then fails to be run again' do
     call_api('192.0.2.10', moment: 2.days.ago)
     call_api('198.51.100.20')
     allow(CountedDay).to receive(:record).and_call_original
     allow(CountedDay).to receive(:record).with(Date.yesterday).and_raise(ActiveRecord::QueryCanceled)
-    allow(MonitoringService.instance).to receive(:track)
 
-    described_class.new.perform
+    expect { described_class.new.perform }.to raise_error(ActiveRecord::QueryCanceled)
 
     expect(aggregates).to eq([[2.days.ago.to_date, '192.0.2.10', 1, 'FR']])
-    expect(MonitoringService.instance).to have_received(:track).with('Daily calls not counted', level: :error, context: { days: [Date.yesterday.iso8601] })
   end
 
   it 'covers the 90 days once each of them is counted, and no longer after a missed night' do
