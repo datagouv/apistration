@@ -4,15 +4,18 @@
 <% end %>
 
 <h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
-<%= foldable_table(group.people, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |person| %>
+<%= foldable_table(group.people_by_target.flat_map { |target, people| people.map { |person| [target, person] } }, more: :more_people, labelledby: "people-#{group.id}", head: table_head('Personne', 'Rôle', 'Ses habilitations')) do |(target, person)| %>
   <tr>
-    <td class="break-anywhere"><%= person.email %></td>
+    <td class="break-anywhere"><%= render('admin/version_migrations/person', person: person, target: target) %></td>
     <td><%= person.role %></td>
     <td>
       <% if person.consumptions.one? %>
         <%= render('admin/version_migrations/habilitation', consumption: person.consumptions.first) %>
       <% else %>
         <%= t('admin.version_migrations.audience.habilitations', count: person.consumptions.size) %>
+        <% if person.blocked_count.positive? %>
+          <%= t('admin.version_migrations.audience.blocked_in_group', count: person.blocked_count) %>
+        <% end %>
       <% end %>
     </td>
   </tr>

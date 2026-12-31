@@ -1,8 +1,13 @@
 class VersionMigration::Audience
   def initialize(api, versions, calls)
     @api = api
+    @versions = versions
     @old_uids = versions.old.map(&:uid)
     @calls = calls.select { |_, by_uid| by_uid.keys.intersect?(@old_uids) }
+  end
+
+  def reread
+    self.class.new(@api, @versions, @calls)
   end
 
   def groups
@@ -14,12 +19,20 @@ class VersionMigration::Audience
 
   def consumptions
     @consumptions ||= authorization_requests.reject { |authorization_request| set_aside?(authorization_request) }.map do |authorization_request|
-      VersionMigration::Consumption.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids)
+      VersionMigration::Consumption.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids, notified_at: notified_at[authorization_request.id])
     end
   end
 
   def people_count
-    groups.flat_map(&:people).uniq(&:key).size
+    groups.flat_map(&:people).select(&:reachable?).uniq(&:key).size
+  end
+
+  def blocked_count
+    consumptions.count(&:blocked?)
+  end
+
+  def old_calls(consumption)
+    @versions.old.to_h { |version| [@versions.label(version), consumption.total(version.uid)] }.select { |_, total| total.positive? }
   end
 
   def set_aside_count
@@ -30,6 +43,10 @@ class VersionMigration::Audience
 
   def set_aside?(authorization_request)
     authorization_request.closed? || authorization_request.suspended?
+  end
+
+  def notified_at
+    @notified_at ||= VersionMigrationNotification.blocking_since(@api, @versions.uid)
   end
 
   def authorization_requests

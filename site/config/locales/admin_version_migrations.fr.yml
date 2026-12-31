@@ -14,12 +14,21 @@ fr:
           zero: Aucune personne
           one: 1 personne
           other: "%{count} personnes"
+        blocked:
+          one: "1 habilitation déjà prévenue depuis moins de 30 jours est bloquée : personne n'est prévenu pour elle."
+          other: "%{count} habilitations déjà prévenues depuis moins de 30 jours sont bloquées : personne n'est prévenu pour elles."
+        blocked_in_group:
+          one: dont 1 bloquée
+          other: "dont %{count} bloquées"
         more_people:
           one: Voir 1 autre personne
           other: "Voir les %{count} autres personnes"
         more_habilitations:
           one: Voir 1 autre habilitation
           other: "Voir les %{count} autres habilitations"
+        selected:
+          one: 1 personne sélectionnée
+          other: "%{count} personnes sélectionnées"
         set_aside:
           one: 1 habilitation archivée, révoquée ou suspendue a aussi appelé une ancienne version, elle n'est pas listée.
           other: "%{count} habilitations archivées, révoquées ou suspendues ont aussi appelé une ancienne version, elles ne sont pas listées."

@@ -15,50 +15,67 @@
   <p class="fr-text--sm" id="audience-set-aside"><%= t('.set_aside', count: audience.set_aside_count) %></p>
 <% end %>
 
+<% if audience.blocked_count.positive? %>
+  <p class="fr-text--sm" id="audience-blocked"><%= t('.blocked', count: audience.blocked_count) %></p>
+<% end %>
+
 <% if audience.groups.any? %>
-  <div class="fr-table fr-table--bordered fr-table--multiline">
-    <div class="fr-table__wrapper">
-      <div class="fr-table__container">
-        <div class="fr-table__content">
-          <table id="audience">
-            <caption>Usagers par éditeur</caption>
-            <%= table_head('Éditeur', 'Habilitations', 'Appels aux anciennes versions', "Contacts de l'éditeur", 'Contacts des habilitations') %>
-            <% audience.groups.each do |group| %>
-              <tbody data-controller="disclosure">
-                <tr>
-                  <td>
-                    <strong><%= group.name %></strong><br>
-                    <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="group-<%= group.id %>" data-disclosure-target="button" data-action="disclosure#toggle">
-                      Voir le détail<span class="fr-sr-only"> : <%= group.name %></span>
-                    </button>
-                  </td>
-                  <td class="fr-cell--right">
-                    <%= number_with_delimiter(group.consumptions.size) %>
-                  </td>
-                  <td class="fr-cell--right"><%= number_with_delimiter(group.old_total) %></td>
-                  <td>
-                    <% if group.unreachable_editor? %>
-                      <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
-                    <% elsif group.editor %>
-                      <%= t('.people', count: group.editor_people.size) %>
-                    <% else %>
-                      Sans objet
-                    <% end %>
-                  </td>
-                  <td><%= t('.people', count: group.holder_people.size) %></td>
-                </tr>
-                <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
-                  <td colspan="5" class="fr-p-2w">
-                    <%= render('admin/version_migrations/group', group: group, versions: versions) %>
-                  </td>
-                </tr>
-              </tbody>
-            <% end %>
-          </table>
+  <%= form_with url: compose_admin_version_migration_campaigns_path, method: :post, data: { turbo: false, controller: 'recipient-selection' } do %>
+    <%= hidden_field_tag :endpoint_uid, versions.uid, id: nil %>
+    <div data-recipient-selection-target="excluded"></div>
+
+    <div class="fr-table fr-table--bordered fr-table--multiline">
+      <div class="fr-table__wrapper">
+        <div class="fr-table__container">
+          <div class="fr-table__content">
+            <table id="audience">
+              <caption>Usagers par éditeur</caption>
+              <%= table_head('Éditeur', 'Habilitations', 'Appels aux anciennes versions', "Contacts de l'éditeur", 'Contacts des habilitations') %>
+              <% audience.groups.each do |group| %>
+                <tbody data-controller="disclosure">
+                  <tr>
+                    <td>
+                      <strong><%= group.name %></strong><br>
+                      <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="group-<%= group.id %>" data-disclosure-target="button" data-action="disclosure#toggle">
+                        Voir le détail<span class="fr-sr-only"> : <%= group.name %></span>
+                      </button>
+                    </td>
+                    <td class="fr-cell--right">
+                      <%= number_with_delimiter(group.consumptions.size) %>
+                      <% if group.blocked_count.positive? %>
+                        <br><%= t('.blocked_in_group', count: group.blocked_count) %>
+                      <% end %>
+                    </td>
+                    <td class="fr-cell--right"><%= number_with_delimiter(group.old_total) %></td>
+                    <td>
+                      <% if group.unreachable_editor? %>
+                        <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
+                      <% elsif group.editor %>
+                        <%= render('admin/version_migrations/target', group: group, target: group.editor_target, people: group.editor_people, label: "contacts de l'éditeur") %>
+                      <% else %>
+                        Sans objet
+                      <% end %>
+                    </td>
+                    <td><%= render('admin/version_migrations/target', group: group, target: group.holder_target, people: group.holder_people, label: 'contacts des habilitations') %></td>
+                  </tr>
+                  <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
+                    <td colspan="5" class="fr-p-2w">
+                      <%= render('admin/version_migrations/group', group: group, versions: versions) %>
+                    </td>
+                  </tr>
+                </tbody>
+              <% end %>
+            </table>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+
+    <% if audience.people_count.positive? %>
+      <p role="status" data-recipient-selection-target="count"><%= t('.selected', count: audience.people_count) %></p>
+      <button type="submit" class="fr-btn">Rédiger l'email</button>
+    <% end %>
+  <% end %>
 <% else %>
   <p>Aucune habilitation active n'a appelé une ancienne version sur cette période.</p>
 <% end %>

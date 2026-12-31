@@ -43,8 +43,8 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(page).to have_css('#audience-summary', text: /2 habilitations .* 3 personnes/, wait: 10)
     expect(page).to have_css('#usage-status', text: 'Calcul terminé')
     expect(all('#audience > tbody > tr:first-child').map { |row| row.all('td').map(&:text) }).to match([
-      [/Éditeur Alpha/, '1', '3', '1 personne', '1 personne'],
-      [/Sans éditeur/, '1', '2', 'Sans objet', '1 personne']
+      [/Éditeur Alpha/, '1', '3', /\A1 personne/, /\A1 personne/],
+      [/Sans éditeur/, '1', '2', 'Sans objet', /\A1 personne/]
     ])
     expect(page).to have_no_text('dsi@ville.fr')
 
@@ -156,7 +156,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     show_usage
 
     expect(page).to have_css('#audience-summary', text: '1 personne')
-    expect(group_row('Éditeur Alpha')).to have_text('1 personne Aucune personne', normalize_ws: true)
+    expect(group_row('Éditeur Alpha')).to have_text(/1 personne : contacts de l'éditeur, Éditeur Alpha Aucune personne/, normalize_ws: true)
   end
 
   it 'shows no figure when a period could not be read, and lets the admin start again' do

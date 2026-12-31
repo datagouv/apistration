@@ -1,0 +1,60 @@
+<% content_for :page_title, 'Vérifier avant envoi' %>
+<% example = @selection.recipients.first %>
+
+<h1>Vérifier avant envoi</h1>
+
+<% if @recipients_changed %>
+  <div class="fr-alert fr-alert--warning fr-mb-4w" id="recipients-changed" tabindex="-1" autofocus>
+    <h2 class="fr-alert__title">Les destinataires ont changé</h2>
+    <p>Les contacts, les habilitations ou les appels comptés ont changé depuis votre relecture. Vérifiez la liste, puis envoyez.</p>
+  </div>
+<% end %>
+
+<div class="fr-callout" id="sending-summary">
+  <h2 class="fr-callout__title"><%= t('admin.version_migration_campaigns.compose.emails', count: @selection.recipients.size) %> à envoyer</h2>
+  <p class="fr-callout__text">
+    Rien n'est encore envoyé. Un envoi ne peut pas être annulé. <%= t('.blocking', count: @selection.consumptions.size, date: l(VersionMigrationNotification::BLOCKING_PERIOD.from_now.to_date)) %>
+  </p>
+</div>
+
+<% if @selection.left_out_count.positive? %>
+  <p id="left-out"><%= t('.left_out', count: @selection.left_out_count) %></p>
+<% end %>
+
+<h2 class="fr-h4">Email reçu par <span class="break-anywhere"><%= example.email %></span></h2>
+
+<p>Les autres reçoivent le même texte, avec leurs propres habilitations.</p>
+
+<div class="fr-p-3w fr-mb-4w fr-background-default--grey break-anywhere" id="email-example">
+  <p><strong>Objet : <%= @campaign.subject %></strong></p>
+  <%= render 'mailers/version_migration_mailer/message', campaign: @campaign, notifications: @selection.notifications_to(example), api_name: "API #{namespace.capitalize}" %>
+</div>
+
+<h2 class="fr-h4">Destinataires</h2>
+
+<p>Une personne liée à plusieurs éditeurs apparaît sous chacun d'eux, mais ne reçoit qu'un email.</p>
+
+<% @selection.audience.groups.each do |group| %>
+  <% people = @selection.people_of(group) %>
+  <% if people.any? %>
+    <h3 class="fr-h6 fr-mb-1w"><%= group.name %> : <%= t('admin.version_migrations.audience.people', count: people.size) %></h3>
+    <ul class="fr-mb-3w recipients">
+      <% people.each do |person| %>
+        <li class="break-anywhere"><%= person.email %> (<%= person.role %>, <%= t('admin.version_migrations.audience.habilitations', count: person.open_consumptions.size) %>)</li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
+
+<%= form_with model: @campaign, url: admin_version_migration_campaigns_path, method: :post do |f| %>
+  <%= render 'context_fields', versions: @versions %>
+  <%= hidden_field_tag :recipients_digest, @selection.digest, id: nil %>
+  <%= f.hidden_field :id %>
+  <%= f.hidden_field :subject %>
+  <%= f.hidden_field :body %>
+
+  <div class="fr-btns-group fr-btns-group--inline">
+    <%= f.submit t('.send', count: @selection.recipients.size), class: 'fr-btn' %>
+    <%= f.submit 'Modifier le message', name: 'modify', class: 'fr-btn fr-btn--secondary' %>
+  </div>
+<% end %>

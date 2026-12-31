@@ -3,6 +3,22 @@ class VersionMigration::Group
     def key
       email.downcase
     end
+
+    def +(other)
+      with(role: [role, other.role].uniq.to_sentence, consumptions: consumptions | other.consumptions)
+    end
+
+    def open_consumptions
+      consumptions.reject(&:blocked?)
+    end
+
+    def reachable?
+      open_consumptions.any?
+    end
+
+    def blocked_count
+      consumptions.count(&:blocked?)
+    end
   end
 
   attr_reader :editor, :consumptions
@@ -18,6 +34,22 @@ class VersionMigration::Group
 
   def name
     editor&.name || 'Sans éditeur'
+  end
+
+  def editor_target
+    "editeur-#{id}"
+  end
+
+  def holder_target
+    "habilitations-#{id}"
+  end
+
+  def people_by_target
+    { editor_target => editor_people, holder_target => holder_people }
+  end
+
+  def blocked_count
+    consumptions.count(&:blocked?)
   end
 
   def old_total

@@ -1,3 +1,4 @@
 <%# locals: (consumption:) -%>
 <%= link_to "n° #{consumption.authorization_request.external_id}", admin_authorization_request_path(consumption.authorization_request), class: 'fr-link fr-link--sm' %><br>
 <%= consumption.organization_name %>
+<%= render('admin/version_migrations/blocking', consumption: consumption) %>

@@ -5,6 +5,8 @@
 
 <p>Qui appelle encore les anciennes versions d'une API, regroupé par éditeur d'après les délégations.</p>
 
+<p><%= link_to 'Emails de migration envoyés', admin_version_migration_campaigns_path, class: 'fr-link' %></p>
+
 <%= form_with url: admin_version_migrations_path, method: :get, class: 'fr-mb-4w' do %>
   <%= render 'shared/dsfr_searchable_select',
       name: :endpoint_uid,

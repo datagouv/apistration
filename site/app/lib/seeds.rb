@@ -605,6 +605,22 @@ class Seeds
     delegated.each { |authorization_request| EditorDelegation.create!(editor: @editor, authorization_request:) }
     create_user_authorization_request_role(user: @contact, authorization_request: delegated.first, role: 'contact_technique')
     seed_calls_to_current_version(delegated.last)
+    seed_version_migration_campaign
+  end
+
+  def seed_version_migration_campaign
+    authorization_request = AuthorizationRequest.find_by!(external_id: '50003')
+    campaign = VersionMigrationCampaign.create!(
+      admin: User.find_by!(email: 'api-entreprise@yopmail.com'),
+      api: 'entreprise',
+      endpoint_uid: 'insee/etablissements',
+      endpoint_title: EndpointVersions.find('entreprise', 'insee/etablissements').title,
+      subject: 'Fin de la version 3 : passez à la version 4',
+      body: "Bonjour,\n\nLa version 3 sera arrêtée prochainement. Passez à la version 4.",
+      created_at: 10.days.ago
+    )
+
+    campaign.notifications.create!(authorization_request:, email: authorization_request.demandeur.email, calls: { 'v3' => 120 }, created_at: campaign.created_at)
   end
 
   def seed_calls_to_current_version(authorization_request)

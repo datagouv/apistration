@@ -1,10 +1,13 @@
 class VersionMigration::Consumption
-  attr_reader :authorization_request
+  attr_reader :authorization_request, :notified_at
 
-  def initialize(authorization_request, calls, old_uids)
+  delegate :organization_name, to: :authorization_request
+
+  def initialize(authorization_request, calls, old_uids, notified_at: nil)
     @authorization_request = authorization_request
     @calls = calls
     @old_uids = old_uids
+    @notified_at = notified_at
   end
 
   def total(uid)
@@ -23,8 +26,12 @@ class VersionMigration::Consumption
     authorization_request.editor_delegations.find { |delegation| delegation.revoked_at.nil? }&.editor
   end
 
-  def organization_name
-    authorization_request.organization&.display_name || "SIRET #{authorization_request.siret}"
+  def blocked?
+    notified_at.present?
+  end
+
+  def blocked_until
+    (notified_at + VersionMigrationNotification::BLOCKING_PERIOD).to_date
   end
 
   private

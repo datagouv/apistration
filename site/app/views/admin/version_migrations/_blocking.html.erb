@@ -1,0 +1,4 @@
+<%# locals: (consumption:) -%>
+<% if consumption.blocked? %>
+  <br><span class="fr-text--sm">Prévenue le <%= l(consumption.notified_at.to_date) %>, bloquée jusqu'au <%= l(consumption.blocked_until) %></span>
+<% end %>

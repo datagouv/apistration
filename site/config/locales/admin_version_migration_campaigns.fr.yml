@@ -1,0 +1,17 @@
+fr:
+  admin:
+    version_migration_campaigns:
+      compose:
+        emails:
+          one: 1 email
+          other: "%{count} emails"
+      preview:
+        send:
+          one: "Envoyer l'email"
+          other: "Envoyer les %{count} emails"
+        blocking:
+          one: "L'habilitation concernée sera ensuite bloquée jusqu'au %{date} pour cette fiche, y compris pour ses contacts décochés."
+          other: "Les %{count} habilitations concernées seront ensuite bloquées jusqu'au %{date} pour cette fiche, y compris pour leurs contacts décochés."
+        left_out:
+          one: "1 habilitation listée ne reçoit rien, faute de contact coché : elle pourra être prévenue plus tard."
+          other: "%{count} habilitations listées ne reçoivent rien, faute de contact coché : elles pourront être prévenues plus tard."

@@ -1,0 +1,25 @@
+<% content_for :page_title, @campaign.subject %>
+
+<%= link_to 'Retour aux emails envoyés', admin_version_migration_campaigns_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w break-anywhere"><%= @campaign.subject %></h1>
+
+<p>Envoyé le <%= l(@campaign.created_at, format: :long) %> par <%= @campaign.admin.email %>, pour « <%= @campaign.endpoint_title %> ».</p>
+
+<div class="fr-p-3w fr-mb-4w fr-background-alt--grey break-anywhere">
+  <%= typed_text_to_html(@campaign.body) %>
+</div>
+
+<h2 class="fr-h4">Destinataires</h2>
+
+<% @notifications.group_by { |notification| notification.editor&.name || 'Sans éditeur' }.sort.each do |editor_name, notifications| %>
+  <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered fr-table--multiline', caption: editor_name, headers: ['Personne', 'Habilitation', 'Appels aux anciennes versions, sur 3 mois'] } do %>
+    <% notifications.sort_by { |notification| [notification.email, -notification.total] }.each do |notification| %>
+      <tr>
+        <td class="break-anywhere"><%= notification.email %></td>
+        <td><%= link_to "n° #{notification.external_id}", admin_authorization_request_path(notification.authorization_request), class: 'fr-link fr-link--sm' %><br><%= notification.organization_name %></td>
+        <td><%= version_calls(notification.calls) %></td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>

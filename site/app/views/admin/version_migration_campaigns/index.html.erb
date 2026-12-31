@@ -1,0 +1,25 @@
+<% content_for :page_title, 'Emails de migration envoyés' %>
+
+<%= link_to 'Retour aux migrations de version', admin_version_migrations_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w">Emails de migration envoyés</h1>
+
+<% if @campaigns.any? %>
+  <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered fr-table--multiline', caption: 'Historique des envois', headers: ['Date', 'Fiche', 'Objet', 'Envoyé par', 'Personnes', 'Habilitations'] } do %>
+    <% @campaigns.each do |campaign| %>
+      <% people_count, habilitations_count = @counts.fetch(campaign.id) %>
+      <tr>
+        <td><%= l(campaign.created_at, format: :long) %></td>
+        <td><%= campaign.endpoint_title %></td>
+        <td class="break-anywhere"><%= link_to campaign.subject, admin_version_migration_campaign_path(campaign), class: 'fr-link' %></td>
+        <td><%= campaign.admin.email %></td>
+        <td class="fr-cell--right"><%= number_with_delimiter(people_count) %></td>
+        <td class="fr-cell--right"><%= number_with_delimiter(habilitations_count) %></td>
+      </tr>
+    <% end %>
+  <% end %>
+
+  <%= paginate @campaigns %>
+<% else %>
+  <p>Aucun email envoyé.</p>
+<% end %>
