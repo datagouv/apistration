@@ -1,14 +1,16 @@
-<% removed_mark = user_request_mark(t('.removed'), 'error') %>
-<% added_mark = user_request_mark(t('.added'), 'success') %>
-<%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered', caption: t('.caption'), caption_classes: 'fr-sr-only', headers: [t('.before'), t('.after')] } do %>
-  <tr>
-    <td class="user-request-before fr-cell--multiline"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, badge: removed_mark) %></td>
-    <td class="user-request-after fr-cell--multiline"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, badge: added_mark) %></td>
-  </tr>
-<% end %>
+<div class="ip-changes">
+  <%= user_request_ip_change(user_request.removed_ips, kind: 'removed', sign: '−', label: t('.removed')) %>
+  <%= user_request_ip_change(user_request.added_ips, kind: 'added', sign: '+', label: t('.added')) %>
+  <% if user_request.previous_ips.empty? %>
+    <span class="user-request__meta"><%= t('.no_previous_ip') %></span>
+  <% elsif user_request.unchanged_ips.any? %>
+    <details class="ip-changes__unchanged">
+      <summary><%= t('.unchanged', count: user_request.unchanged_ips.size) %></summary>
+      <%= user_request_ip_codes(user_request.unchanged_ips) %>
+    </details>
+  <% end %>
+</div>
 
 <% user_request.target_editors_filtering_instead.each do |editor| %>
-  <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
-    <p><%= t('.editor_replaced', editor: editor.name, ips: editor.allowed_ips.join(', ')) %></p>
-  </div>
+  <%= user_request_warning(t('.editor_replaced', editor: editor.name, ips: editor.allowed_ips.join(', '))) %>
 <% end %>
