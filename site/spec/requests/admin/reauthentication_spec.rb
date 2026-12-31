@@ -101,7 +101,7 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       confirm_identity
 
       expect(response.location.to_s).to start_with('https://proconnect.test/authorize?')
-      expect(authorization_params['max_age']).to eq('0')
+      expect(authorization_params['max_age']).to eq('1')
       expect(JSON.parse(authorization_params['claims'])['id_token']['acr']).to eq('essential' => true, 'values' => %w[eidas1-mfa eidas2 eidas3])
     end
 
