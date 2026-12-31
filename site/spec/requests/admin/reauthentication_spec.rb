@@ -201,6 +201,19 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(signed_in_account).to include(admin.email)
     end
 
+    it 'does not repeat the unsaved warning once the identity is confirmed' do
+      post '/admin/api_requests', headers: { 'Referer' => 'http://entreprise.api.localtest.me/admin/editors/new' }
+      verification_page = response.location
+      confirm_identity
+      return_from_proconnect(authenticated_at: Time.current)
+
+      get verification_page
+      follow_redirect!
+
+      expect(request.path).to eq('/admin/editors/new')
+      expect(response.body).not_to include('pas été enregistrée')
+    end
+
     it 'shows no unsaved warning when nothing was submitted' do
       get requested_page
       follow_redirect!
