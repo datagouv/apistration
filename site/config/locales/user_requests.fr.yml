@@ -12,6 +12,7 @@ fr:
               unchanged: "sont déjà celles en vigueur : modifiez la liste avant d'envoyer la demande"
   user_requests:
     no_ip: "Aucune restriction propre"
+    untitled: "sans intitulé"
     statuses:
       pending: "Modification des adresses IP en attente"
       accepted: "Modification des adresses IP acceptée"

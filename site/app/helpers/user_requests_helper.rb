@@ -12,7 +12,7 @@ module UserRequestsHelper
     when 'Editor'
       t('user_requests.targets.editor', name: target.name)
     when 'AuthorizationRequest'
-      t('user_requests.targets.authorization_request', external_id: target.external_id, name: target.intitule)
+      t('user_requests.targets.authorization_request', external_id: target.external_id, name: target.intitule.presence || t('user_requests.untitled'))
     end
   end
 
