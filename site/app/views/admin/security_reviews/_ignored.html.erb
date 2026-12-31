@@ -1,0 +1,23 @@
+<p>Problèmes mis de côté par un admin, le premier à revenir d'abord. Un problème revient seul à cette date, ou plus tôt sur un fait nouveau.</p>
+<% if ignored_problems.empty? %>
+  <p>Aucun problème ignoré.</p>
+<% else %>
+  <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered', caption: 'Problèmes ignorés', headers: ['Habilitation', 'Problème', 'Motif', 'Par', 'Revient le', 'Action'] } do %>
+    <% ignored_problems.each do |ignored_problem| %>
+      <% title = security_review_title(ignored_problem.authorization_request) %>
+      <% problem = security_problem_text(ignored_problem.problem, :title) %>
+      <tr id="<%= dom_id(ignored_problem) %>">
+        <td class="fr-cell--multiline break-anywhere"><%= link_to title, admin_authorization_request_path(ignored_problem.authorization_request), class: 'fr-link' %></td>
+        <td class="fr-cell--multiline"><%= problem %></td>
+        <td class="fr-cell--multiline break-anywhere"><%= ignored_problem.reason %></td>
+        <td class="fr-cell--multiline break-anywhere"><%= ignored_problem.admin.email %></td>
+        <td><%= l(ignored_problem.expires_at.to_date) %></td>
+        <td>
+          <%= button_to admin_authorization_request_ignored_security_problem_path(ignored_problem.authorization_request, ignored_problem, **security_review_filters), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
+            <%= editor_profile_action_label('Remettre dans la liste', "#{problem}, #{title}") %>
+          <% end %>
+        </td>
+      </tr>
+    <% end %>
+  <% end %>
+<% end %>

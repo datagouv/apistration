@@ -1,0 +1,8 @@
+<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'securite', anchor: 'ip-autorisees') } do %>
+  <% if problem.unlisted_tokens_count.positive? %>
+    <p><%= security_problem_text(problem.key, problem.unlisted_tokens_text, count: problem.unlisted_tokens_count, total: problem.tokens_count) %></p>
+  <% end %>
+  <% problem.editors.each do |editor| %>
+    <p><%= security_problem_text(problem.key, :editor_finding, editor: editor.name) %></p>
+  <% end %>
+<% end %>

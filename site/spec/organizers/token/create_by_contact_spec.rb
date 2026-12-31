@@ -1,4 +1,6 @@
 RSpec.describe Token::CreateByContact do
+  include ActiveSupport::Testing::TimeHelpers
+
   subject(:create_token) { described_class.call(authorization_request:, user: demandeur, name: 'Production', lifetime_in_months: 18, allowed_ips_text: '203.0.113.10') }
 
   let(:demandeur) { create(:user) }
@@ -7,16 +9,18 @@ RSpec.describe Token::CreateByContact do
   end
 
   it 'emits the creation of the token by a contact' do
-    expect { create_token }.to emit_security_event('token.api_token.created').with(
-      target: { type: 'token', id: kind_of(String), datapass_id: authorization_request.external_id },
-      details: {
-        source: 'contact',
-        datapass_id: authorization_request.external_id,
-        expires_at: Time.zone.at(18.months.from_now.to_i),
-        scopes: authorization_request.scopes,
-        allowed_ips: ['203.0.113.10/32']
-      }
-    )
+    freeze_time do
+      expect { create_token }.to emit_security_event('token.api_token.created').with(
+        target: { type: 'token', id: kind_of(String), datapass_id: authorization_request.external_id },
+        details: {
+          source: 'contact',
+          datapass_id: authorization_request.external_id,
+          expires_at: Time.zone.at(18.months.from_now.to_i),
+          scopes: authorization_request.scopes,
+          allowed_ips: ['203.0.113.10/32']
+        }
+      )
+    end
   end
 
   it 'emits the IPs the token is restricted to with its creation' do
