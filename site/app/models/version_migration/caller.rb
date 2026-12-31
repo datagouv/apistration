@@ -23,10 +23,6 @@ class VersionMigration::Caller
     authorization_request.editor_delegations.select { |delegation| delegation.revoked_at.nil? }.map(&:editor).sort_by(&:name)
   end
 
-  def reachable_editor?
-    editors.any? { |editor| VersionMigration::EditorAddresses.new(editor).any? }
-  end
-
   def organization_name
     authorization_request.organization&.display_name || "SIRET #{authorization_request.siret}"
   end

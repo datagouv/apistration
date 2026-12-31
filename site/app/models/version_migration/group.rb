@@ -1,11 +1,7 @@
 class VersionMigration::Group
-  Person = Data.define(:email, :role, :callers) do
-    def key
-      email.downcase
-    end
-  end
-
   attr_reader :editor, :callers
+
+  delegate :editor_contacts, :habilitation_contacts, :reach?, to: :recipients
 
   def initialize(editor, callers)
     @editor = editor
@@ -28,38 +24,13 @@ class VersionMigration::Group
     editor.present? && editor_contacts.empty?
   end
 
-  def editor_contacts
-    @editor_contacts ||= VersionMigration::EditorAddresses.new(editor).uniq { |email, _| email.downcase }.map { |email, role| Person.new(email:, role:, callers:) }
-  end
-
-  def habilitation_contacts
-    @habilitation_contacts ||= callers
-      .group_by { |caller| habilitation_address(caller) }
-      .except(nil)
-      .group_by { |(email, _), _| email.downcase }
-      .except(*editor_contacts.map(&:key))
-      .values
-      .map { |entries| habilitation_contact(entries) }
-  end
-
   def people
-    editor_contacts + habilitation_contacts
+    recipients.all
   end
 
   private
 
-  def habilitation_contact(entries)
-    email = entries.first.first.first
-
-    Person.new(email:, role: entries.map { |(_, role), _| role }.uniq.to_sentence, callers: entries.flat_map(&:last))
-  end
-
-  def habilitation_address(caller)
-    contact = caller.authorization_request.contact_technique
-    return [contact.email, 'Contact technique'] if contact
-    return if caller.reachable_editor?
-
-    demandeur = caller.authorization_request.demandeur
-    [demandeur.email, 'Demandeur'] if demandeur
+  def recipients
+    @recipients ||= VersionMigration::Recipients.new(editor, callers)
   end
 end
