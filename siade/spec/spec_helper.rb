@@ -65,7 +65,7 @@ RSpec.configure do |config|
     Siade.credentials[:men_scolarites_client_id] = 'api-particuliers-tests'
   end
 
-  config.before(:all) do
+  config.before(:suite) do
     Token.delete_all
     Seeds.new.perform
   end
