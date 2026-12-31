@@ -1,15 +1,11 @@
-<div class="fr-table fr-table--bordered">
-  <table>
-    <caption class="fr-sr-only"><%= t('.caption') %></caption>
-    <%= table_head(t('.before'), t('.after')) %>
-    <tbody>
-      <tr>
-        <td class="user-request-before"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, badge: user_request_mark(t('.removed'), 'error')) %></td>
-        <td class="user-request-after"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, badge: user_request_mark(t('.added'), 'success')) %></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+<% removed_mark = user_request_mark(t('.removed'), 'error') %>
+<% added_mark = user_request_mark(t('.added'), 'success') %>
+<%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered', caption: t('.caption'), caption_classes: 'fr-sr-only', headers: [t('.before'), t('.after')] } do %>
+  <tr>
+    <td class="user-request-before fr-cell--multiline"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, badge: removed_mark) %></td>
+    <td class="user-request-after fr-cell--multiline"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, badge: added_mark) %></td>
+  </tr>
+<% end %>
 
 <% user_request.target_editors_filtering_instead.each do |editor| %>
   <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
