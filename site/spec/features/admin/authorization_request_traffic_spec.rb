@@ -55,13 +55,14 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
     let(:storage) { ActiveStorage::Blob.service }
 
     before do
-      GeoipCountries.forget
+      [GeoipCountries, GeoipOperators].each(&:forget)
       store('geoip/GeoLite2-Country.mmdb', 'geolite2_country_test.mmdb')
+      store('geoip/GeoLite2-ASN.mmdb', 'geolite2_asn_test.mmdb')
     end
 
     after do
-      storage.delete('geoip/GeoLite2-Country.mmdb')
-      GeoipCountries.forget
+      %w[geoip/GeoLite2-Country.mmdb geoip/GeoLite2-ASN.mmdb].each { |key| storage.delete(key) }
+      [GeoipCountries, GeoipOperators].each(&:forget)
     end
 
     def store(key, fixture)
@@ -99,14 +100,26 @@ RSpec.describe 'Admin: habilitation traffic', app: :api_entreprise do
       expect(page).to have_no_text(/hors France|hors UE|indisponibles/)
     end
 
-    it 'still lists the IPs, saying their country is not known, while no database was stored' do
-      storage.delete('geoip/GeoLite2-Country.mmdb')
+    it 'names the network operator of each IP, for information, and says when it is unknown' do
+      ['203.0.113.1', '198.51.100.7', '192.0.2.1'].each { |address| log_call(address:) }
+
+      traffic('ips')
+
+      expect(row_of('203.0.113.1')).to have_css('td', exact_text: 'Exemple Télécom SA')
+      expect(row_of('198.51.100.7')).to have_css('td', exact_text: 'EXAMPLE-CLOUD-02')
+      expect(row_of('192.0.2.1')).to have_css('td', exact_text: 'inconnu')
+      expect(page).to have_no_css('.fr-badge', text: /EXAMPLE|Exemple/i)
+    end
+
+    it 'still lists the IPs, saying their origin is not known, while no database was stored' do
+      %w[geoip/GeoLite2-Country.mmdb geoip/GeoLite2-ASN.mmdb].each { |key| storage.delete(key) }
       log_call(address: '198.51.100.7')
 
       traffic('ips')
 
       expect(row_of('198.51.100.7')).to have_text('hors liste autorisée')
       expect(page).to have_text('Pays des adresses IP indisponibles')
+      expect(page).to have_text('Opérateurs des adresses IP indisponibles')
     end
   end
 
