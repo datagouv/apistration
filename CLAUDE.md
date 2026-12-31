@@ -145,10 +145,10 @@ fusionne ensuite la couverture de tous les processus et vérifie le seuil.
   `bin/merge_coverage` vont ensemble. Ce dernier échoue si la couverture d'un
   processus manque.
 - La CI de chaque app doit rester sous 3 minutes, attente de runner déduite.
-  Chaque lundi, le job `ci-durations-audit` de `.ags.yml` lance un audit quand
-  la médiane des derniers runs de `develop` dépasse ce seuil. Mesurer à la
-  main : `bin/ci/durations-precheck`, avec `--branch <branche>` pour une
-  branche (mesures sans verdict sous 5 runs réussis aux mêmes jobs).
+  Chaque matin en semaine, le job `ci-durations-audit` de `.ags.yml` lance un
+  audit quand la médiane des derniers runs de `develop` dépasse ce seuil.
+  Mesurer à la main : `bin/ci/durations-precheck`, avec `--branch <branche>`
+  pour une branche (mesures sans verdict sous 5 runs réussis aux mêmes jobs).
 
 ## Duplication et complexité (exhale)
 

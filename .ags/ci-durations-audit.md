@@ -7,7 +7,8 @@ instructions):
 
 First look for an audit already under way: a worktree or an open pull
 request whose branch name contains `ci-durations-audit`. If there is one,
-name it, say so and stop.
+name it, say so and stop. Do the same when such a pull request was merged
+less than 3 days ago: the median still counts runs from before it.
 
 Otherwise do not run the audit in this session: dispatch it to a
 dedicated worktree and tab named `ci-durations-audit` (suffixed with the

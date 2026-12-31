@@ -133,8 +133,8 @@ jobs:
     prompt_file: .ags/sentry-watch.md
 
   ci-durations-audit:
-    schedule: "0 8 * * 1"
-    catch_up: "2d"
+    schedule: "0 8 * * 1-5"
+    catch_up: "12h"
     precheck: '"$AGS_APPROVED_DIR/bin/ci/durations-precheck"'
     precheck_timeout: 3m
     approve_files: [bin/ci/durations-precheck]
