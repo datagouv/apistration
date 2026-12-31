@@ -1,12 +1,13 @@
 #!/bin/bash
+set -euo pipefail
 
 find config/gpg_public_keys_for_data_encryption -type f -name "*.asc" -print0 | xargs -0 gpg2 --import
 gpg_key_email=`ruby -e 'require "yaml" ; print YAML.load_file("config/encrypt_data_signer_data.yml")["shared"]["signer_email"]'`
 gpg_key_passphrase=`ruby -e 'require "yaml" ; print YAML.load_file("config/encrypt_data_signer_data.yml")["shared"]["signer_passphrase"]'`
 
-gpg2 --list-keys | grep "$gpg_key_email" &> /dev/null
+known_keys=$(gpg2 --list-keys)
 
-if [ $? -ne 0 ] ; then
+if [[ "$known_keys" != *"$gpg_key_email"* ]] ; then
   echo "Key not found for $gpg_key_email, generate one"
 
   echo "Key-Type: DSA
