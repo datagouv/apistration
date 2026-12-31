@@ -393,12 +393,19 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to(login_url)
     end
 
-    it 'ends the impersonation after 4 hours when the account is no longer an admin' do
-      travel 241.minutes
+    it 'ends the impersonation as soon as the account is no longer an admin' do
       admin.update!(email: 'former-admin@example.org')
       get '/compte'
       expect(response).to redirect_to(root_url)
 
+      expect(signed_in_account).to include('former-admin@example.org')
+    end
+
+    it 'does not resume the impersonation when a former admin signs in again' do
+      admin.update!(email: 'former-admin@example.org')
+      sign_in
+
+      expect { post '/editeur/tokens' }.not_to change(EditorToken, :count)
       expect(signed_in_account).to include('former-admin@example.org')
     end
   end

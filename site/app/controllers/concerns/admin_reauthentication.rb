@@ -14,9 +14,13 @@ module AdminReauthentication
   end
 
   def require_recent_authentication_to_impersonate
-    return if true_user == current_user || admin_authentication_recent?
-    return ask_for_recent_authentication if true_user.admin?
+    return if true_user == current_user
+    return end_impersonation_of_former_admin unless true_user.admin?
 
+    ask_for_recent_authentication unless admin_authentication_recent?
+  end
+
+  def end_impersonation_of_former_admin
     stop_impersonating_user
     redirect_to_root
   end
