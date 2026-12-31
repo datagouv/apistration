@@ -12,7 +12,7 @@ class Admin::UserRequestsController < AdminController
   def review(organizer, title, **)
     flash_result(organizer.call(user_request:, admin: true_user, namespace:, **), title)
 
-    redirect_to admin_path
+    redirect_to admin_dashboard_path
   end
 
   def user_request

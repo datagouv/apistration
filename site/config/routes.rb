@@ -10,9 +10,10 @@ Rails.application.routes.draw do
   end
   mount GoodJob::Engine => '/workers'
 
-  get '/admin', to: 'admin/dashboards#show'
+  get '/admin', to: redirect('/admin/accueil', status: 302)
 
   namespace :admin do
+    resource :dashboard, only: %i[show], path: 'accueil'
     resources :users, only: %i[index edit update] do
       post :impersonate, on: :member
       post :stop_impersonating, on: :collection
