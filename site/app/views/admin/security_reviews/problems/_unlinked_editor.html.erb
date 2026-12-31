@@ -1,4 +1,5 @@
-<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'informations', anchor: 'delegations') } do %>
+<% closed = problem.authorization_request.closed? %>
+<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'informations', anchor: closed ? 'jetons' : 'delegations'), action: closed ? :closed_action : :action } do %>
   <% problem.shares_by_editor.each do |editor, share| %>
     <p><%= security_problem_text(problem.key, :ip_finding, share: security_share(share), editor: editor.name) %></p>
   <% end %>

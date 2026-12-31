@@ -15,6 +15,12 @@ class SecurityReview::NoIpList < SecurityReview::Problem
     subject.own_callers.size
   end
 
+  def unlisted_tokens_text
+    return :only_token if tokens_count == 1
+
+    unlisted_tokens_count == tokens_count ? :all_tokens : :several_tokens
+  end
+
   def editors
     unlisted_callers.filter_map(&:editor).uniq
   end

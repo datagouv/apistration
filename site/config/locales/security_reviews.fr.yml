@@ -35,14 +35,13 @@ fr:
           label: Jeton sans appel
           title: Jeton valide sans appel depuis 90 jours
           action: Voir les jetons
-          only_token: "Aucun appel de son jeton actif depuis 90 jours, valide jusqu'au %{date}"
-          all_tokens: "Aucun appel de ses %{total} jetons actifs depuis 90 jours, le dernier valide jusqu'au %{date}"
-          several_tokens: "Aucun appel de %{count} de ses %{total} jetons actifs depuis 90 jours, le dernier valide jusqu'au %{date}"
+          finding: "Jeton %{id} : aucun appel depuis 90 jours, valide jusqu'au %{date}"
           reopening: ", ou dès que le jeton sera prolongé"
         unlinked_editor:
           label: Éditeur probable
           title: Éditeur probable, sans délégation
           action: Créer la délégation
+          closed_action: Voir les jetons
           ip_finding: "%{share} des appels depuis les IP de %{editor}, sans délégation"
           demarche_finding: "Démarche rattachée à %{editor}, sans délégation"
           reopening: ", ou dès qu'un autre éditeur sera probable"

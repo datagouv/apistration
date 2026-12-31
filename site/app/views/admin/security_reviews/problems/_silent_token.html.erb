@@ -1,3 +1,5 @@
 <%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'informations', anchor: 'jetons') } do %>
-  <p><%= security_tokens_text(problem, problem.silent_tokens_count, date: l(problem.last_expiration)) %></p>
+  <% problem.silent_tokens.each do |token| %>
+    <p><%= security_problem_text(problem.key, :finding, id: token.id, date: l(problem.end_of_validity(token))) %></p>
+  <% end %>
 <% end %>

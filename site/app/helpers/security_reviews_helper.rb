@@ -11,13 +11,6 @@ module SecurityReviewsHelper
     t("admin.security_reviews.problems.#{key}.#{text}", **)
   end
 
-  def security_tokens_text(problem, count, **)
-    total = problem.tokens_count
-    text = count == total ? :all_tokens : :several_tokens
-
-    security_problem_text(problem.key, total == 1 ? :only_token : text, count:, total:, **)
-  end
-
   def security_calls_count(count)
     t('admin.security_reviews.calls', count:, number: number_with_delimiter(count))
   end

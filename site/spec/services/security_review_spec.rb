@@ -167,6 +167,23 @@ RSpec.describe SecurityReview do
       expect(problems).to be_empty
     end
 
+    it 'is not raised for a range that a narrower list of the token restricts' do
+      allow_ips('203.0.112.0/20')
+      token.update!(allowed_ips: ['203.0.113.10'])
+
+      expect(problems).to be_empty
+    end
+
+    it 'comes back once ignored when an editor can call from the same range' do
+      token.tap { |wide| wide.allowed_ips = [IPAddr.new('203.0.112.0/20')] }.save!(validate: false)
+      ignore('wide_range', known_facts: ['203.0.112.0/20'])
+      expect(problems).to be_empty
+
+      editor_token = build(:editor_token, allowed_ips: ['203.0.112.0/20']).tap { |wide| wide.save!(validate: false) }
+      create(:editor_delegation, authorization_request: habilitation, editor: editor_token.editor)
+      expect(problems).to eq(%w[wide_range])
+    end
+
     it 'comes back once ignored when the range changes' do
       settings = allow_ips('203.0.112.0/20')
       ignore('wide_range', known_facts: ['203.0.112.0/20'])
@@ -192,7 +209,7 @@ RSpec.describe SecurityReview do
       called_from('192.0.2.10', token_id: used.id)
 
       expect(problems).to eq(%w[silent_token no_ip_list])
-      expect(described_class.new('entreprise').entries.first.problem('silent_token')).to have_attributes(silent_tokens_count: 1, tokens_count: 2, facts: ["#{token.id} #{token.exp}"])
+      expect(described_class.new('entreprise').entries.first.problem('silent_token')).to have_attributes(silent_tokens: [token], facts: ["#{token.id} #{token.exp}"])
     end
 
     it 'is raised for the old token of a client whose editor now makes the calls' do
@@ -215,7 +232,7 @@ RSpec.describe SecurityReview do
     it 'gives the end of a token to be banned, not its later expiration' do
       token.update!(blacklisted_at: 10.days.from_now)
 
-      expect(described_class.new('entreprise').entries.first.problem('silent_token').last_expiration).to eq(10.days.from_now.to_date)
+      expect(described_class.new('entreprise').entries.first.problem('silent_token').end_of_validity(token.reload)).to eq(10.days.from_now.to_date)
     end
 
     it 'waits for a recent token to be used' do

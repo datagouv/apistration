@@ -5,7 +5,7 @@
   <td>
     <div class="security-review-card__actions">
       <%= link_to settings_path, class: 'fr-btn fr-btn--sm fr-btn--secondary' do %>
-        <%= editor_profile_action_label(security_problem_text(problem.key, :action), title) %>
+        <%= editor_profile_action_label(security_problem_text(problem.key, local_assigns.fetch(:action, :action)), title) %>
       <% end %>
       <% if problem.ignorable? %>
         <%= link_to new_admin_authorization_request_ignored_security_problem_path(problem.authorization_request, key: problem.key, **security_review_filters), class: 'fr-btn fr-btn--sm fr-btn--tertiary-no-outline' do %>
