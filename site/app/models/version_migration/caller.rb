@@ -1,4 +1,4 @@
-class VersionMigration::Consumption
+class VersionMigration::Caller
   attr_reader :authorization_request
 
   def initialize(authorization_request, calls, old_uids)

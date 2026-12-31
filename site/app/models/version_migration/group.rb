@@ -1,15 +1,15 @@
 class VersionMigration::Group
-  Person = Data.define(:email, :role, :consumptions) do
+  Person = Data.define(:email, :role, :callers) do
     def key
       email.downcase
     end
   end
 
-  attr_reader :editor, :consumptions
+  attr_reader :editor, :callers
 
-  def initialize(editor, consumptions)
+  def initialize(editor, callers)
     @editor = editor
-    @consumptions = consumptions.sort_by { |consumption| -consumption.old_total }
+    @callers = callers.sort_by { |caller| -caller.old_total }
   end
 
   def id
@@ -21,45 +21,45 @@ class VersionMigration::Group
   end
 
   def old_total
-    consumptions.sum(&:old_total)
+    callers.sum(&:old_total)
   end
 
   def unreachable_editor?
-    editor.present? && editor_people.empty?
+    editor.present? && editor_contacts.empty?
   end
 
-  def editor_people
-    @editor_people ||= VersionMigration::EditorAddresses.new(editor).uniq { |email, _| email.downcase }.map { |email, role| Person.new(email:, role:, consumptions:) }
+  def editor_contacts
+    @editor_contacts ||= VersionMigration::EditorAddresses.new(editor).uniq { |email, _| email.downcase }.map { |email, role| Person.new(email:, role:, callers:) }
   end
 
-  def holder_people
-    @holder_people ||= consumptions
-      .group_by { |consumption| holder_address(consumption) }
+  def habilitation_contacts
+    @habilitation_contacts ||= callers
+      .group_by { |caller| habilitation_address(caller) }
       .except(nil)
       .group_by { |(email, _), _| email.downcase }
-      .except(*editor_people.map(&:key))
+      .except(*editor_contacts.map(&:key))
       .values
-      .map { |entries| holder_person(entries) }
+      .map { |entries| habilitation_contact(entries) }
   end
 
   def people
-    editor_people + holder_people
+    editor_contacts + habilitation_contacts
   end
 
   private
 
-  def holder_person(entries)
+  def habilitation_contact(entries)
     email = entries.first.first.first
 
-    Person.new(email:, role: entries.map { |(_, role), _| role }.uniq.to_sentence, consumptions: entries.flat_map(&:last))
+    Person.new(email:, role: entries.map { |(_, role), _| role }.uniq.to_sentence, callers: entries.flat_map(&:last))
   end
 
-  def holder_address(consumption)
-    contact = consumption.authorization_request.contact_technique
+  def habilitation_address(caller)
+    contact = caller.authorization_request.contact_technique
     return [contact.email, 'Contact technique'] if contact
-    return if consumption.reachable_editor?
+    return if caller.reachable_editor?
 
-    demandeur = consumption.authorization_request.demandeur
+    demandeur = caller.authorization_request.demandeur
     [demandeur.email, 'Demandeur'] if demandeur
   end
 end

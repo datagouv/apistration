@@ -1,4 +1,4 @@
-class VersionMigration::Audience
+class VersionMigration::Callers
   def initialize(api, versions, calls)
     @api = api
     @old_uids = versions.old.map(&:uid)
@@ -6,14 +6,14 @@ class VersionMigration::Audience
   end
 
   def groups
-    @groups ||= consumptions_by_editor
-      .map { |editor, consumptions| VersionMigration::Group.new(editor, consumptions) }
+    @groups ||= callers_by_editor
+      .map { |editor, callers| VersionMigration::Group.new(editor, callers) }
       .sort_by { |group| [group.editor ? 0 : 1, -group.old_total] }
   end
 
-  def consumptions
-    @consumptions ||= authorization_requests.reject { |authorization_request| set_aside?(authorization_request) }.map do |authorization_request|
-      VersionMigration::Consumption.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids)
+  def all
+    @all ||= authorization_requests.reject { |authorization_request| set_aside?(authorization_request) }.map do |authorization_request|
+      VersionMigration::Caller.new(authorization_request, @calls.fetch(authorization_request.id), @old_uids)
     end
   end
 
@@ -27,9 +27,9 @@ class VersionMigration::Audience
 
   private
 
-  def consumptions_by_editor
-    consumptions.each_with_object(Hash.new { |groups, editor| groups[editor] = [] }) do |consumption, groups|
-      (consumption.editors.presence || [nil]).each { |editor| groups[editor] << consumption }
+  def callers_by_editor
+    all.each_with_object(Hash.new { |groups, editor| groups[editor] = [] }) do |caller, groups|
+      (caller.editors.presence || [nil]).each { |editor| groups[editor] << caller }
     end
   end
 

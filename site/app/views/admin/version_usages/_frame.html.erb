@@ -1,11 +1,11 @@
-<%# locals: (versions:, usage:, result:, audience:, src: nil) -%>
+<%# locals: (versions:, usage:, result:, callers:, src: nil) -%>
 <% pending = result.nil? && !usage.failed? %>
 <%= turbo_frame_tag 'version-usage', target: '_top', src: (src if pending) do %>
   <% unless pending || src %>
     <%= turbo_stream.update('usage-status', result ? t('.done') : t('.failed')) %>
   <% end %>
   <% if result %>
-    <%= render 'admin/version_migrations/audience', versions: versions, result: result, audience: audience %>
+    <%= render 'admin/version_migrations/callers', versions: versions, result: result, callers: callers %>
   <% elsif usage.failed? %>
     <div class="fr-alert fr-alert--error" id="usage-failed">
       <h2 class="fr-alert__title">Le calcul n'a pas abouti</h2>

@@ -8,11 +8,11 @@ module Admin::VersionMigrationScoped
     raise EndpointVersions.endpoint_class(namespace).not_found(@versions.uid) if @versions.old.empty?
 
     @usage = VersionMigration::Usage.new(namespace, @versions)
-    set_audience
+    set_callers
   end
 
-  def set_audience
+  def set_callers
     @result = @usage.result
-    @audience = VersionMigration::Audience.new(namespace, @versions, @result.calls) if @result
+    @callers = VersionMigration::Callers.new(namespace, @versions, @result.calls) if @result
   end
 end
