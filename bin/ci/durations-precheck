@@ -15,7 +15,7 @@ class CIDurationsPrecheck
   RUN_BUDGET = 150
   DEADLINE_MARGIN = 5
   OUTAGE_EXIT_CODE = 75
-  OUTAGE = /HTTP (5\d\d|429)|rate limit|error connecting to|timeout|timed out|connection re(set|fused)|unexpected EOF|no such host/i
+  OUTAGE = /HTTP (5\d\d|429)|rate limit|error connecting to|timeout|timed out|connection re(set|fused)|unexpected EOF|stream error|no such host/i
 
   App = Struct.new(:name, :workflow, :deployment_job)
   Run = Struct.new(:url, :durations, :critical_path) do
