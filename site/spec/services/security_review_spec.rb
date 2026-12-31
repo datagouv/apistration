@@ -175,12 +175,11 @@ RSpec.describe SecurityReview do
     end
 
     it 'comes back once ignored when an editor can call from the same range' do
-      token.tap { |wide| wide.allowed_ips = [IPAddr.new('203.0.112.0/20')] }.save!(validate: false)
+      allow_ips('203.0.112.0/20')
       ignore('wide_range', known_facts: ['203.0.112.0/20'])
       expect(problems).to be_empty
 
-      editor_token = build(:editor_token, allowed_ips: ['203.0.112.0/20']).tap { |wide| wide.save!(validate: false) }
-      create(:editor_delegation, authorization_request: habilitation, editor: editor_token.editor)
+      create(:editor_delegation, authorization_request: habilitation, editor: create(:editor_token).editor)
       expect(problems).to eq(%w[wide_range])
     end
 
