@@ -15,6 +15,10 @@ class UserRequest::AllowedIpsChange::AuthorizationRequestTarget
     @authorization_request.editor_delegations.active.includes(:editor).map(&:editor).select { |editor| editor.allowed_ips.any? }
   end
 
+  def country_checked?
+    current_ips.empty? && editors_filtering_instead.empty? && !@authorization_request.security_settings&.allow_foreign_ips
+  end
+
   def changeable_by?(user, **)
     AuthorizationRequestPolicy.new(user, @authorization_request).request_allowed_ips_change?
   end

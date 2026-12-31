@@ -44,6 +44,11 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
 
     within("##{dom_id(first)}") { expect(page).to have_text('elle remplacera le contrôle du pays') }
     within("##{dom_id(user_request)}") { expect(page).to have_no_text('contrôle du pays') }
+
+    create(:authorization_request_security_settings, authorization_request: first.target, allowed_ips: [], allow_foreign_ips: true)
+    visit '/admin'
+
+    within("##{dom_id(first)}") { expect(page).to have_no_text('contrôle du pays') }
   end
 
   it 'is closed to a user who is not an admin' do
@@ -120,7 +125,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
       user_request.update_column(:after, { 'allowed_ips' => ['10.0.0.1'] })
       accept
 
-      expect(page).to have_text('10.0.0.1')
+      expect(page).to have_css('.fr-alert--error', text: '10.0.0.1')
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
       expect(user_request.reload).to have_attributes(status: 'pending', reviewer: nil)
       expect(AdminActivity.count).to eq(0)
