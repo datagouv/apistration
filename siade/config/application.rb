@@ -52,6 +52,7 @@ module Siade
     config.api_only = true
 
     config.throttle = config_for(:throttle)
+    config.daily_caps = config_for(:daily_caps)
     config.jwt_whitelist = config_for(:jwt_whitelist)
     config.foreign_ips = config_for(:foreign_ips)
     config.requests_debugging = config_for(:requests_debugging)
@@ -65,6 +66,7 @@ module Siade
     config.rack_attack_cache_store = :redis_cache_store, config_for(:cache_redis).merge(
       namespace: "siade_rack_attack_#{Rails.env}"
     )
+    config.daily_cap_namespace = "siade_daily_cap_#{Rails.env}"
 
     config.active_record.schema_format = :sql
   end

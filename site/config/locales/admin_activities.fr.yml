@@ -34,6 +34,8 @@ fr:
       authorization_request_follow_up_updated: "Modification du suivi d'une habilitation"
       editor_delegation_granted: "Délégation d'une habilitation à un éditeur"
       editor_delegation_revoked: "Révocation d'une délégation d'habilitation à un éditeur"
+      daily_cap_exception_granted: "Ajout d'une exception au plafond journalier d'une habilitation"
+      daily_cap_exception_withdrawn: "Retrait d'une exception au plafond journalier d'une habilitation"
   admin:
     admin_activities:
       index:

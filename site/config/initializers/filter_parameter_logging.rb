@@ -12,5 +12,6 @@ Rails.application.config.filter_parameters += [
   :otp,
   :ssn,
   :follow_up_note,
+  'daily_cap_exception.comment',
   'data.pass'
 ]

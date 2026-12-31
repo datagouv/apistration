@@ -1,0 +1,53 @@
+<% scopes = DailyCapStore.scopes_for(authorization_request.api) %>
+<% exceptions = authorization_request.daily_cap_exceptions.not_ended.order(:starts_on) %>
+<section id="plafond-journalier" class="fr-mt-6w">
+  <h2 class="fr-h4">Plafond journalier</h2>
+  <p>Au-delà de son plafond journalier, une habilitation reçoit une erreur 429 jusqu'à minuit. Une exception relève un plafond sur une période datée, d'un an au plus. Relever un endpoint relève d'autant le total de l'habilitation, une exception sur le total ne s'applique que si elle va plus haut.</p>
+
+  <% if exceptions.any? %>
+    <div class="fr-table fr-table--bordered">
+      <table id="daily_cap_exceptions">
+        <caption class="fr-sr-only">Exceptions au plafond journalier en cours ou à venir</caption>
+        <%= table_head('Plafond relevé', 'Appels par jour', 'Période', 'Raison', 'Action') %>
+        <tbody>
+          <% exceptions.each do |exception| %>
+            <% cap_scope = exception.cap_scope %>
+            <tr id="<%= dom_id(exception) %>">
+              <td>
+                <code><%= cap_scope&.label || exception.scope %></code>
+                <% if cap_scope %><span class="fr-hint-text">défaut : <%= number_with_delimiter(cap_scope.default_limit) %></span><% end %>
+              </td>
+              <td><%= number_with_delimiter(exception.daily_limit) %></td>
+              <td>
+                du <%= l(exception.starts_on) %> au <%= l(exception.ends_on) %>
+                <% if exception.state == :upcoming %><p class="fr-badge fr-badge--sm fr-badge--info fr-mt-1v">à venir</p><% end %>
+              </td>
+              <td>
+                <%= DailyCapStore.reasons.fetch(exception.reason, exception.reason) %>
+                <% if exception.comment.present? %><span class="fr-hint-text"><%= exception.comment %></span><% end %>
+              </td>
+              <td>
+                <%= button_to 'Retirer', admin_authorization_request_daily_cap_exception_path(authorization_request, exception), method: :delete, class: 'fr-btn fr-btn--sm fr-btn--tertiary', data: { turbo_confirm: 'Retirer cette exception ? Ce plafond revient à son défaut.' } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p>Aucune exception en cours ni à venir : les plafonds par défaut s'appliquent.</p>
+  <% end %>
+
+  <h3 class="fr-h6 fr-mt-4w">Ajouter une exception</h3>
+  <%= form_with(model: daily_cap_exception, scope: :daily_cap_exception, url: admin_authorization_request_daily_cap_exceptions_path(authorization_request), method: :post, id: 'daily-cap-exception-form') do |f| %>
+    <%= editor_profile_select(f, :scope, 'Plafond relevé', scopes.map { |scope| ["#{scope.label} (défaut : #{number_with_delimiter(scope.default_limit)})", scope.key] }) %>
+    <%= editor_profile_field(f, :number_field, :daily_limit, 'Appels par jour', min: 1) %>
+    <div class="fr-grid-row fr-grid-row--gutters">
+      <div class="fr-col-6"><%= editor_profile_field(f, :date_field, :starts_on, 'Début') %></div>
+      <div class="fr-col-6"><%= editor_profile_field(f, :date_field, :ends_on, 'Fin', hint: 'Incluse, moins d’un an après le début.') %></div>
+    </div>
+    <%= editor_profile_select(f, :reason, 'Raison', DailyCapStore.reasons.map { |key, label| [label, key] }) %>
+    <%= editor_profile_field(f, :text_area, :comment, 'Commentaire', hint: 'Obligatoire pour « Autre ». Le contexte : campagne, ticket, contact.', rows: 3) %>
+    <%= f.submit "Ajouter l'exception", class: 'fr-btn' %>
+  <% end %>
+</section>

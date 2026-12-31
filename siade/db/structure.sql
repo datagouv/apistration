@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS public.editor_tokens;
 DROP TABLE IF EXISTS public.editor_delegations;
 DROP TABLE IF EXISTS public.editors;
+DROP TABLE IF EXISTS public.daily_cap_exceptions;
 DROP TABLE IF EXISTS public.authorization_request_security_settings;
 DROP TABLE IF EXISTS public.tokens;
 DROP TABLE IF EXISTS public.authorization_requests;
@@ -65,6 +66,23 @@ CREATE TABLE public.authorization_request_security_settings (
 ALTER TABLE ONLY public.authorization_request_security_settings ADD CONSTRAINT authorization_request_security_settings_pkey PRIMARY KEY (id);
 ALTER TABLE ONLY public.authorization_request_security_settings ADD CONSTRAINT fk_authorization_request FOREIGN KEY (authorization_request_id) REFERENCES public.authorization_requests(id);
 CREATE UNIQUE INDEX index_arss_on_authorization_request_id ON public.authorization_request_security_settings USING btree (authorization_request_id);
+
+CREATE TABLE public.daily_cap_exceptions (
+    id uuid DEFAULT public.gen_random_uuid() NOT NULL,
+    authorization_request_id uuid NOT NULL,
+    scope character varying NOT NULL,
+    daily_limit integer NOT NULL,
+    starts_on date NOT NULL,
+    ends_on date NOT NULL,
+    reason character varying NOT NULL,
+    comment text,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+ALTER TABLE ONLY public.daily_cap_exceptions ADD CONSTRAINT daily_cap_exceptions_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY public.daily_cap_exceptions ADD CONSTRAINT fk_daily_cap_exceptions_authorization_request FOREIGN KEY (authorization_request_id) REFERENCES public.authorization_requests(id);
+CREATE INDEX index_daily_cap_exceptions_on_authorization_request_id ON public.daily_cap_exceptions USING btree (authorization_request_id);
 
 CREATE TABLE public.editors (
     id uuid DEFAULT public.gen_random_uuid() NOT NULL,

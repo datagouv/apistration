@@ -1,3 +1,9 @@
+- date: 2026-12-31
+  scope: both
+  title: "Plafond journalier d'appels par habilitation"
+  description: |
+    En plus des limites par minute, chaque habilitation a désormais un plafond d'appels par jour, pour chaque endpoint et pour l'ensemble de l'API, remis à zéro à minuit (heure de Paris). Il est fixé bien au-dessus d'un usage ordinaire et vise les jetons volés et les intégrations qui bouclent. Au-delà, les appels sont refusés jusqu'à minuit avec une erreur `429` (code `00431`, sauf sur les versions d'API Particulier dont les erreurs n'ont pas de code) et un en-tête `Retry-After`. Votre cas d'usage demande davantage (campagne, service à fort volume) ? Écrivez au support avec l'endpoint, le volume et la période : une hausse datée peut être accordée à [votre habilitation](<%= authorization_requests_path %>).
+
 - date: 2026-12-30
   scope: both
   title: "Habilitations déléguées : appels limités aux IP de l'éditeur"

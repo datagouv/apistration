@@ -164,6 +164,12 @@ platform_codes:
   - code: '00429'
     title: Trop de requêtes
     detail: Vous avez effectué trop de requêtes
+  - code: '00431'
+    title: Plafond journalier d'appels atteint
+    detail: Votre habilitation a atteint son plafond journalier d'appels, pour cet
+      endpoint ou pour l'ensemble de l'API. Le compteur repart de zéro à minuit, heure
+      de Paris. Si votre cas d'usage demande davantage (campagne, service à fort volume),
+      écrivez au support en précisant le volume et la période.
 endpoints:
   api_particulier_v3_ants_extrait_immatriculation_vehicule_with_france_connect:
     provider: ANTS

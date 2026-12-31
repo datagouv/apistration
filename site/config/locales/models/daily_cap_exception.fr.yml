@@ -1,0 +1,25 @@
+fr:
+  activerecord:
+    models:
+      daily_cap_exception:
+        one: "Exception au plafond journalier"
+        other: "Exceptions au plafond journalier"
+    attributes:
+      daily_cap_exception:
+        scope: "Plafond relevé"
+        daily_limit: "Appels par jour"
+        starts_on: "Début"
+        ends_on: "Fin"
+        reason: "Raison"
+        comment: "Commentaire"
+    errors:
+      models:
+        daily_cap_exception:
+          attributes:
+            daily_limit:
+              not_above_default: "doit dépasser le plafond par défaut (%{default_limit}) : une exception ne sert qu'à le relever"
+            starts_on:
+              overlap: "chevauche une autre exception sur ce plafond"
+            ends_on:
+              before_start: "doit être postérieure au début"
+              too_far: "doit tomber moins d'un an après le début : une exception se renouvelle, elle n'est jamais permanente"
