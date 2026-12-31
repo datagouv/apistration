@@ -10,9 +10,10 @@ class PDFExtractor
     @pdf_content = pdf_content
   end
 
-  def self.initialize_with_reader(pdf_reader)
+  def self.initialize_with_reader(pdf_reader, page_texts: {})
     instance = new(nil)
     instance.instance_variable_set(:@pdf_reader, pdf_reader)
+    instance.instance_variable_set(:@page_texts, page_texts)
     instance
   end
 
@@ -45,7 +46,11 @@ class PDFExtractor
   end
 
   def page_text(page)
-    page.text(unicode_scripts: false)
+    page_texts[page.number] ||= page.text(unicode_scripts: false)
+  end
+
+  def page_texts
+    @page_texts ||= {}
   end
 
   def page_lines(page)
