@@ -1,4 +1,6 @@
 RSpec.describe Token::CreateByEditor do
+  include ActiveSupport::Testing::TimeHelpers
+
   subject(:generate_token) { described_class.call(authorization_request:, editor:, user: editor_user) }
 
   let(:editor) { create(:editor, copy_token: true, form_uids: ['logiciel-mairie']) }
@@ -8,15 +10,17 @@ RSpec.describe Token::CreateByEditor do
   end
 
   it 'emits the creation of the token by the editor' do
-    expect { generate_token }.to emit_security_event('token.api_token.created').with(
-      target: { type: 'token', id: kind_of(String), datapass_id: authorization_request.external_id },
-      details: {
-        source: 'editor',
-        datapass_id: authorization_request.external_id,
-        expires_at: Time.zone.at(18.months.from_now.to_i),
-        scopes: authorization_request.scopes
-      }
-    )
+    freeze_time do
+      expect { generate_token }.to emit_security_event('token.api_token.created').with(
+        target: { type: 'token', id: kind_of(String), datapass_id: authorization_request.external_id },
+        details: {
+          source: 'editor',
+          datapass_id: authorization_request.external_id,
+          expires_at: Time.zone.at(18.months.from_now.to_i),
+          scopes: authorization_request.scopes
+        }
+      )
+    end
   end
 
   it 'emits no creation when the editor may not generate a token' do

@@ -7,6 +7,7 @@ commons/swagger/openapi-entreprise.yaml:config/api-entreprise-v3-openapi.yml
 commons/swagger/openapi-particulier.yaml:config/api-particulier-openapi-v3.yml
 commons/swagger/api_particulier_open_api_static/v2.yaml:config/api-particulier-openapi.yml
 commons/data/throttle.yml:config/throttle.yml
+commons/data/french_country_codes.yml:config/french_country_codes.yml
 commons/data/errors_entreprise.yml:config/errors_entreprise.yml
 commons/data/errors_particulier.yml:config/errors_particulier.yml
 commons/data/authorizations.yml:config/route_scopes.yml

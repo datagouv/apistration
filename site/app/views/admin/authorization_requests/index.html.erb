@@ -1,20 +1,11 @@
 <h1>Habilitations</h1>
 
 <%= form_with url: admin_authorization_requests_path, method: :get, data: { turbo: false }, class: 'fr-mb-4w' do |f| %>
-  <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
-    <div class="fr-col-12 fr-col-md-8">
-      <div class="fr-input-group">
-        <%= f.label :search, class: 'fr-label' do %>
-          Rechercher par IP autorisée, numéro DataPass, email, SIRET ou intitulé
-          <span class="fr-hint-text">Une IP est cherchée dans les IP autorisées de l'habilitation, de ses jetons actifs et de ses éditeurs délégués, plages comprises, et non dans les IP des appels.</span>
-        <% end %>
-        <%= f.search_field :search, value: @search, class: 'fr-input' %>
-      </div>
-    </div>
-    <div class="fr-col-12 fr-col-md-4">
-      <%= f.submit 'Rechercher', name: nil, class: 'fr-btn' %>
-    </div>
-  </div>
+  <%= render 'admin/authorization_requests/search_field',
+    form: f,
+    search: @search,
+    label: 'Rechercher par IP autorisée, numéro DataPass, email, SIRET ou intitulé',
+    hint: "Une IP est cherchée dans les IP autorisées de l'habilitation, de ses jetons actifs et de ses éditeurs délégués, plages comprises, et non dans les IP des appels." %>
 <% end %>
 
 <% if @searched_editors.any? %>
