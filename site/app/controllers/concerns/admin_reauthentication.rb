@@ -10,9 +10,7 @@ module AdminReauthentication
   def require_recent_authentication
     return session[:admin_last_seen_at] = Time.current.to_i if admin_access_open?
 
-    warn_action_not_saved unless reading_request?
-
-    redirect_to admin_reauthentication_path(return_to: admin_return_location)
+    redirect_to admin_reauthentication_path(return_to: admin_return_location, unsaved: (true unless reading_request?))
   end
 
   def admin_access_open?
@@ -44,12 +42,5 @@ module AdminReauthentication
 
   def reading_request?
     request.get? || request.head?
-  end
-
-  def warn_action_not_saved
-    info_message(
-      title: t('concerns.admin_reauthentication.action_not_saved.title'),
-      description: t('concerns.admin_reauthentication.action_not_saved.description')
-    )
   end
 end

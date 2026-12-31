@@ -172,6 +172,13 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
       expect(response).to redirect_to('http://entreprise.api.localtest.me/admin/users?page=1')
     end
 
+    it 'shows no unsaved warning when nothing was submitted' do
+      get requested_page
+      follow_redirect!
+
+      expect(response.body).not_to include('pas été enregistrée')
+    end
+
     it 'returns to the page asked in this tab when another tab asked for another one' do
       get requested_page
       first_tab = response.location
