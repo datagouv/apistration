@@ -15,11 +15,11 @@ RSpec.describe Admin::VersionMigrationCampaigns::Create, type: :organizer do
   end
 
   def with_queue_in_database
-    previous = ActionMailer::MailDeliveryJob.queue_adapter
-    ActionMailer::MailDeliveryJob.queue_adapter = :good_job
+    previous = ActiveJob::Base.queue_adapter
+    ActiveJob::Base.queue_adapter = :good_job
     yield
   ensure
-    ActionMailer::MailDeliveryJob.queue_adapter = previous
+    ActiveJob::Base.queue_adapter = previous
   end
 
   it 'keeps no trace of a sending that could not be queued' do
