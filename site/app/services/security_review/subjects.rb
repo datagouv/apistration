@@ -40,8 +40,8 @@ class SecurityReview::Subjects
   def calls
     @calls ||= DailyCallCount.in_window
       .where(authorization_request_id: ids)
-      .group(:authorization_request_id, :ip, :country_code)
-      .select(:authorization_request_id, :ip, :country_code, 'sum(calls_count) AS calls_count')
+      .group(:authorization_request_id, :token_id, :ip, :country_code)
+      .select(:authorization_request_id, :token_id, :ip, :country_code, 'sum(calls_count) AS calls_count')
       .group_by(&:authorization_request_id)
   end
 

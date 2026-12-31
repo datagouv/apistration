@@ -8,8 +8,8 @@ RSpec.describe SecurityReview do
     described_class.new(namespace).entries.find { |entry| entry.authorization_request == habilitation }&.problems.to_a.map(&:key)
   end
 
-  def called_from(ip_address, country_code: 'FR', calls_count: 10, day: Date.yesterday)
-    create(:daily_call_count, authorization_request: habilitation, ip: ip_address, country_code:, calls_count:, day:)
+  def called_from(ip_address, country_code: 'FR', calls_count: 10, **)
+    create(:daily_call_count, authorization_request: habilitation, token_id: token.id, ip: ip_address, country_code:, calls_count:, **)
   end
 
   def allow_ips(*allowed_ips, **)
@@ -187,6 +187,22 @@ RSpec.describe SecurityReview do
       expect(problems).to eq(%w[no_ip_list])
     end
 
+    it 'is raised next to a token that is used' do
+      used = create(:token, authorization_request: habilitation, intitule: habilitation.intitule, created_at: 91.days.ago)
+      called_from('192.0.2.10', token_id: used.id)
+
+      expect(problems).to eq(%w[silent_token no_ip_list])
+      expect(described_class.new('entreprise').entries.first.problem('silent_token')).to have_attributes(silent_tokens_count: 1, tokens_count: 2, facts: ["#{token.id} #{token.exp}"])
+    end
+
+    it 'is raised for the old token of a client whose editor now makes the calls' do
+      editor_token = create(:editor_token)
+      create(:editor_delegation, authorization_request: habilitation, editor: editor_token.editor)
+      called_from('192.0.2.10', token_id: editor_token.id)
+
+      expect(problems).to include('silent_token')
+    end
+
     it 'comes back once ignored when the token is extended' do
       ignore('no_ip_list', known_facts: [token.id])
       ignore('silent_token', known_facts: ["#{token.id} #{token.exp}"])
@@ -203,7 +219,7 @@ RSpec.describe SecurityReview do
     end
 
     it 'waits for a recent token to be used' do
-      create(:token, authorization_request: habilitation, intitule: habilitation.intitule, created_at: 10.days.ago)
+      token.update!(created_at: 10.days.ago)
 
       expect(problems).to eq(%w[no_ip_list])
     end

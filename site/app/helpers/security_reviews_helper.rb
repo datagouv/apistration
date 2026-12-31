@@ -71,7 +71,7 @@ module SecurityReviewsHelper
   end
 
   def silent_token_facts(problem)
-    ["Aucun appel depuis 90 jours, #{pluralize(problem.tokens_count, 'jeton valide', plural: 'jetons valides')} jusqu'au #{l(problem.last_expiration)}"]
+    ["#{problem.silent_tokens_count} de ses #{pluralize(problem.tokens_count, 'jeton actif', plural: 'jetons actifs')} sans appel depuis 90 jours, valide jusqu'au #{l(problem.last_expiration)}"]
   end
 
   def unlinked_editor_facts(problem)
