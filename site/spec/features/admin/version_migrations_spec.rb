@@ -19,9 +19,9 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     end
   end
 
-  def calls(authorization_request, count: 1, version: 'v3', called_at: 1.day.ago, status: '200')
+  def calls(authorization_request, count: 1, version: 'v3', called_at: 1.day.ago, **attributes)
     count.times do
-      create(:access_log, token: nil, authorization_request_id: authorization_request.id, api_version: version, timestamp: called_at, status:, controller: 'api_entreprise/v3_and_more/insee/etablissements')
+      create(:access_log, token: nil, authorization_request_id: authorization_request.id, api_version: version, timestamp: called_at, status: '200', controller: 'api_entreprise/v3_and_more/insee/etablissements', **attributes)
     end
   end
 
@@ -100,6 +100,30 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     show_usage
 
     expect(details_of('Sans éditeur').find('tr', text: %r{n° 101.*\d{2}/\d{2}/\d{4}}m, visible: :all).all('td', visible: :all).map { |cell| cell.text(:all).strip }[1..2]).to eq(%w[2 5])
+  end
+
+  context 'with a sheet that has several old versions', app: :api_particulier do
+    let(:endpoint_uid) { 'cnav/quotient_familial' }
+
+    def quotient_familial_cells(external_id)
+      details_of('Sans éditeur').find('tr', text: %r{n° #{external_id}.*\d{2}/\d{2}/\d{4}}m, visible: :all).all('td', visible: :all).drop(1).map { |cell| cell.text(:all).strip }
+    end
+
+    it 'counts each version apart, whatever the way it is called, and dates the last call' do
+      on_both = habilitation('201', api: 'particulier')
+      still_on_v3 = habilitation('202', api: 'particulier')
+      calls(on_both, version: 'v2', controller: 'api_particulier/v2/cnav/quotient_familial_v2', called_at: 40.days.ago)
+      calls(on_both, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 10.days.ago)
+      calls(still_on_v3, count: 2, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 50.days.ago)
+      calls(still_on_v3, count: 3, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect', called_at: 5.days.ago)
+
+      show_usage
+
+      expect(page).to have_css('#audience-summary', text: '2 habilitations ont encore appelé v3 et v2')
+      expect(group_row('Sans éditeur').all('td')[2]).to have_text('7', exact: true)
+      expect(quotient_familial_cells('201')).to eq(['1', '1', '0', I18n.l(10.days.ago.to_date)])
+      expect(quotient_familial_cells('202')).to eq(['5', '0', '0', I18n.l(5.days.ago.to_date)])
+    end
   end
 
   it 'says how many closed or suspended habilitations are set aside' do
