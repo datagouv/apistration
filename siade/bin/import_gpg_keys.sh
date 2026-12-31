@@ -5,7 +5,9 @@ find config/gpg_public_keys_for_data_encryption -type f -name "*.asc" -print0 | 
 gpg_key_email=`ruby -e 'require "yaml" ; print YAML.load_file("config/encrypt_data_signer_data.yml")["shared"]["signer_email"]'`
 gpg_key_passphrase=`ruby -e 'require "yaml" ; print YAML.load_file("config/encrypt_data_signer_data.yml")["shared"]["signer_passphrase"]'`
 
-if ! gpg2 --list-keys | grep "$gpg_key_email" &> /dev/null ; then
+known_keys=$(gpg2 --list-keys)
+
+if ! grep "$gpg_key_email" <<< "$known_keys" &> /dev/null ; then
   echo "Key not found for $gpg_key_email, generate one"
 
   echo "Key-Type: DSA

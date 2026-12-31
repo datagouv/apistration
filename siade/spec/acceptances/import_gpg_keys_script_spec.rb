@@ -9,7 +9,7 @@ RSpec.describe 'bin/import_gpg_keys.sh' do
       'gpg2' => <<~BASH,
         case "$*" in
           *--import*) exit #{import_status} ;;
-          *--list-keys*) echo "#{listed_key}" ;;
+          *--list-keys*) echo "#{listed_key}"; exit #{listing_status} ;;
           *--gen-key*) echo "key generated"; exit #{generation_status} ;;
         esac
       BASH
@@ -22,6 +22,7 @@ RSpec.describe 'bin/import_gpg_keys.sh' do
 
   let(:signer_email) { YAML.load_file(Rails.root.join('config/encrypt_data_signer_data.yml'))['shared']['signer_email'] }
   let(:import_status) { 0 }
+  let(:listing_status) { 0 }
   let(:generation_status) { 0 }
   let(:listed_key) { signer_email }
 
@@ -44,6 +45,15 @@ RSpec.describe 'bin/import_gpg_keys.sh' do
 
     it 'fails' do
       expect(status).not_to be_success
+    end
+  end
+
+  context 'when the known keys cannot be listed' do
+    let(:listing_status) { 2 }
+
+    it 'fails without generating a key' do
+      expect(status).not_to be_success
+      expect(output).not_to include('key generated')
     end
   end
 
