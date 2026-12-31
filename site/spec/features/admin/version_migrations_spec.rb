@@ -161,6 +161,35 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(details_of('Éditeur Alpha').text(:all)).to include('maire@ville.fr')
   end
 
+  it 'lists a habilitation delegated to two editors under both, counting it once' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    create(:editor_contact, editor:, email: 'support@alpha.fr')
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    authorization_request = habilitation('101', delegated_to: editor)
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request, count: 2)
+
+    show_usage
+
+    expect(page).to have_css('#audience-summary', text: /1 habilitation .* 2 personnes/)
+    expect(details_of('Éditeur Alpha').text(:all)).to include('support@alpha.fr', 'n° 101')
+    expect(details_of('Éditeur Bêta').text(:all)).to include('support@beta.fr', 'n° 101')
+  end
+
+  it 'leaves the requester alone when one of the two editors can be reached' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    create(:editor_contact, editor: other_editor, email: 'support@beta.fr')
+    authorization_request = habilitation('101', delegated_to: editor, demandeur: 'maire@ville.fr')
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request)
+
+    show_usage
+
+    expect(group_row('Éditeur Alpha')).to have_text('Injoignable')
+    expect(page.text(:all)).to include('support@beta.fr')
+    expect(page.text(:all)).not_to include('maire@ville.fr')
+  end
+
   it 'counts once a person who is both an editor contact and the technical contact, whatever the case of the email' do
     create(:editor_contact, editor:, email: 'Support@Alpha.fr')
     calls(habilitation('101', delegated_to: editor, technique: 'support@alpha.fr'))

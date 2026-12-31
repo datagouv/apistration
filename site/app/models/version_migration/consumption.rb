@@ -19,8 +19,12 @@ class VersionMigration::Consumption
     old_calls.map(&:last_at).max.in_time_zone.to_date
   end
 
-  def editor
-    authorization_request.editor_delegations.find { |delegation| delegation.revoked_at.nil? }&.editor
+  def editors
+    authorization_request.editor_delegations.select { |delegation| delegation.revoked_at.nil? }.map(&:editor).sort_by(&:name)
+  end
+
+  def reachable_editor?
+    editors.any? { |editor| VersionMigration::EditorAddresses.new(editor).any? }
   end
 
   def organization_name

@@ -6,8 +6,7 @@ class VersionMigration::Audience
   end
 
   def groups
-    @groups ||= consumptions
-      .group_by(&:editor)
+    @groups ||= consumptions_by_editor
       .map { |editor, consumptions| VersionMigration::Group.new(editor, consumptions) }
       .sort_by { |group| [group.editor ? 0 : 1, -group.old_total] }
   end
@@ -27,6 +26,12 @@ class VersionMigration::Audience
   end
 
   private
+
+  def consumptions_by_editor
+    consumptions.each_with_object(Hash.new { |groups, editor| groups[editor] = [] }) do |consumption, groups|
+      (consumption.editors.presence || [nil]).each { |editor| groups[editor] << consumption }
+    end
+  end
 
   def set_aside?(authorization_request)
     authorization_request.closed? || authorization_request.suspended?
