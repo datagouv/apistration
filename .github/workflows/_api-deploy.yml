@@ -7,6 +7,10 @@ on:
         description: "Skip production deploy (mocks-only changes still merge to main and deploy staging)"
         type: boolean
         default: false
+      keep_newer_main:
+        description: "Never move main back: keep it if it is ahead with the same API code, fail if that code differs"
+        type: boolean
+        default: false
 
 jobs:
   merge-with-main:
@@ -18,10 +22,25 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Force push develop to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP_NEWER_MAIN: ${{ inputs.keep_newer_main }}
         run: |
           if [ "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA" ]; then
             echo "main already at $GITHUB_SHA, nothing to push"
             exit 0
+          fi
+          if [ "$KEEP_NEWER_MAIN" = true ]; then
+            main_status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...main" --jq .status)
+            if [ "$main_status" = ahead ]; then
+              git fetch --quiet --depth=1 origin main
+              if git diff --quiet HEAD FETCH_HEAD -- siade commons mocks; then
+                echo "main already contains $GITHUB_SHA with the same API code, nothing to push"
+                exit 0
+              fi
+              echo "::error::main already holds newer API code than $GITHUB_SHA, left to the workflow that checks it"
+              exit 1
+            fi
           fi
           git push --force origin develop:main
 
