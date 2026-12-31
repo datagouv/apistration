@@ -64,8 +64,8 @@ fr:
         steps:
           introduction: "Un appel doit venir d'une adresse présente dans toutes les listes qui s'y appliquent : celle-ci, celle du jeton éditeur s'il en a une, celle de l'habilitation délégante si elle en a une. Pour changer d'adresse sans coupure :"
           request_both: "demandez ici l'ancienne adresse et la nouvelle ensemble ;"
-          add_everywhere: "une fois la demande acceptée, ajoutez la nouvelle à vos jetons éditeur qui ont leur propre liste, et faites-la ajouter par vos clients dont l'habilitation a la sienne ;"
-          remove_old: "passez à la nouvelle adresse, retirez l'ancienne de vos jetons, puis demandez son retrait ici."
+          add_everywhere: "une fois la demande acceptée, ajoutez la nouvelle à vos jetons éditeur qui ont leur propre liste, et prévenez vos clients dont l'habilitation ou les jetons ont la leur, pour qu'ils l'autorisent aussi ;"
+          remove_old: "vérifiez un appel depuis la nouvelle adresse, passez-y, retirez l'ancienne de vos jetons, puis demandez son retrait ici."
   admin:
     dashboards:
       show:
@@ -107,7 +107,7 @@ fr:
           removed: "Retirées :"
           added: "Ajoutées :"
           no_previous_ip: "Aucune restriction propre avant"
-          country_check_replaced: "C'est la première liste : elle remplacera le contrôle du pays, seules ces adresses passeront."
+          country_check_replaced: "C'est la première liste : là où le contrôle du pays s'applique, elle le remplacera. Seules ces adresses passeront."
           unchanged:
             one: "%{count} inchangée"
             other: "%{count} inchangées"

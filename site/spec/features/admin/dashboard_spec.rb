@@ -42,7 +42,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
 
     visit '/admin'
 
-    within("##{dom_id(first)}") { expect(page).to have_text('elle remplacera le contrôle du pays') }
+    within("##{dom_id(first)}") { expect(page).to have_text('là où le contrôle du pays s\'applique, elle le remplacera') }
     within("##{dom_id(user_request)}") { expect(page).to have_no_text('contrôle du pays') }
 
     create(:authorization_request_security_settings, authorization_request: first.target, allowed_ips: [], allow_foreign_ips: true)
