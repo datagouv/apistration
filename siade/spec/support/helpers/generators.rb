@@ -1,7 +1,7 @@
 RSpec.shared_context 'with generator' do
-  destination File.expand_path('../../../tmp', __dir__)
+  destination Rails.root.join("tmp/generators/#{Process.pid}").to_s
 
   before { prepare_destination }
 
-  after { prepare_destination }
+  after { FileUtils.rm_rf(destination_root) }
 end
