@@ -185,6 +185,17 @@ RSpec.describe 'Admin: email to the callers of old versions', app: :api_entrepri
     expect(page).to have_text('dsi@ville.fr').and have_no_text('web@commune.fr')
   end
 
+  it 'asks for a new review when an address changed since the recap, for as many recipients' do
+    contact = create(:editor_contact, editor:, email: 'support@alpha.fr')
+    calls(habilitation('101', delegated_to: editor))
+    list_callers
+    write
+    contact.update!(email: 'inconnu@alpha.fr')
+
+    expect { click_on "Envoyer l'email" }.not_to have_enqueued_mail
+    expect(page).to have_text('Les destinataires ont changé').and have_text('inconnu@alpha.fr')
+  end
+
   it 'asks for a new review when another admin wrote to some of them meanwhile' do
     written_meanwhile = habilitation('101', technique: 'dsi@ville.fr')
     calls(written_meanwhile)
