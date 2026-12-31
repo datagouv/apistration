@@ -529,6 +529,7 @@ fr:
       allowed_ip_ranges:
         restricted_html: "<strong>IP autorisées :</strong> %{ranges}"
         unusable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. Écrivez à %{support_link}."
+        unusable_correctable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. Demandez leur modification avec le lien ci-dessous."
         support_subject: "Plages d'adresses IP de l'habilitation DataPass %{external_id}"
       expired_token_alert:
         title: Votre jeton est périmé
