@@ -1,0 +1,15 @@
+<div class="fr-connect-group">
+  <%= form_with(url: oauth_url, method: :post, data: { turbo: false }) do |f| %>
+    <%= f.button class: %w(fr-connect fr-connect-proconnect fr-m-auto), id: 'login_pro_connect' do %>
+      <span class="fr-connect__login">S’identifier avec</span>
+      <span class="fr-connect__brand">ProConnect</span>
+    <% end %>
+    <p>
+      <a href="https://www.proconnect.gouv.fr/" target="_blank" rel="noopener">
+        Qu’est-ce que ProConnect ?
+        <span class="fr-sr-only">(nouvelle fenêtre)</span>
+      </a>
+    </p>
+  <% end %>
+  <p class="fr-text--sm"><%= note %></p>
+</div>
