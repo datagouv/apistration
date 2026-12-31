@@ -20,3 +20,9 @@ fr:
         set_aside:
           one: 1 habilitation archivée, révoquée ou suspendue a aussi appelé une ancienne version, elle n'est pas listée.
           other: "%{count} habilitations archivées, révoquées ou suspendues ont aussi appelé une ancienne version, elles ne sont pas listées."
+        france_connect_services:
+          one: 1 service appelle une ancienne version par FranceConnect
+          other: "%{count} services appellent une ancienne version par FranceConnect"
+        calls:
+          one: 1 appel
+          other: "%{formatted} appels"

@@ -109,14 +109,14 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
       details_of('Sans éditeur').find('tr', text: %r{n° #{external_id}.*\d{2}/\d{2}/\d{4}}m, visible: :all).all('td', visible: :all).drop(1).map { |cell| cell.text(:all).strip }
     end
 
-    it 'counts each version apart, whatever the way it is called, and dates the last call' do
+    it 'counts each version apart and dates the last call' do
       on_both = habilitation('201', api: 'particulier')
       still_on_v3 = habilitation('202', api: 'particulier')
       calls(on_both, version: 'v2', controller: 'api_particulier/v2/cnav/quotient_familial_v2', called_at: 10.days.ago)
       calls(on_both, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 40.days.ago)
       calls(habilitation('203', api: 'particulier'), version: 'v2', controller: 'api_particulier/v2/cnav/quotient_familial_v2')
       calls(still_on_v3, count: 2, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 50.days.ago)
-      calls(still_on_v3, count: 3, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect', called_at: 5.days.ago)
+      calls(still_on_v3, count: 3, controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_civility', called_at: 5.days.ago)
 
       show_usage
 
@@ -124,6 +124,23 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
       expect(group_row('Sans éditeur').all('td')[2]).to have_text('8', exact: true)
       expect(quotient_familial_cells('201')).to eq(['1', '1', '0', I18n.l(10.days.ago.to_date)])
       expect(quotient_familial_cells('202')).to eq(['5', '0', '0', I18n.l(5.days.ago.to_date)])
+    end
+
+    def france_connect_calls(service, version:, count: 1, called_at: 1.day.ago)
+      count.times do
+        create(:access_log, token: nil, api_version: version, timestamp: called_at, status: '200', controller: 'api_particulier/v3_and_more/cnav/quotient_familial_with_france_connect', params: { france_connect_client: { id: service.parameterize, name: service } })
+      end
+    end
+
+    it 'names the services calling an old version through FranceConnect, which no habilitation stands for' do
+      france_connect_calls('Portail famille', version: 'v3', count: 2, called_at: 40.days.ago)
+      france_connect_calls('Portail famille', version: 'v3', count: 1)
+      france_connect_calls('Cantine en ligne', version: 'v4')
+
+      show_usage
+
+      expect(find_by_id('france-connect-services')).to have_text('1 service appelle une ancienne version par FranceConnect').and have_text('Portail famille : 3 appels')
+      expect(page).to have_no_text('Cantine en ligne')
     end
   end
 
@@ -199,6 +216,32 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(page).to have_css('#callers-summary', text: /1 habilitation .* 3 personnes/)
     expect(details_of('Éditeur Alpha').text(:all)).to include('support@alpha.fr', 'dsi@ville.fr', 'n° 101')
     expect(details_of('Éditeur Bêta').text(:all)).to include('support@beta.fr', 'dsi@ville.fr', 'n° 101')
+  end
+
+  it 'lists a habilitation under the only one of its two editors that calls for it' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    authorization_request = habilitation('101', delegated_to: editor)
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request, token_id: create(:editor_token, editor: other_editor).id)
+    calls(authorization_request, version: 'v4')
+
+    show_usage
+
+    expect(group_row('Éditeur Bêta')).to be_present
+    expect(page).to have_no_text('Éditeur Alpha')
+  end
+
+  it 'lists a habilitation under its two editors when it also calls with its own token' do
+    other_editor = create(:editor, name: 'Éditeur Bêta')
+    authorization_request = habilitation('101', delegated_to: editor)
+    create(:editor_delegation, editor: other_editor, authorization_request:)
+    calls(authorization_request, token_id: create(:editor_token, editor: other_editor).id)
+    calls(authorization_request)
+
+    show_usage
+
+    expect(group_row('Éditeur Bêta')).to be_present
+    expect(group_row('Éditeur Alpha')).to be_present
   end
 
   it 'leaves the requester alone when one of the two editors can be reached' do
