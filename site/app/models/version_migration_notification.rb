@@ -9,7 +9,6 @@ class VersionMigrationNotification < ApplicationRecord
     joins(:campaign)
       .where(campaign: { api:, endpoint_uid: })
       .where(created_at: BLOCKING_PERIOD.ago..)
-      .where.not(authorization_request_id: nil)
       .group(:authorization_request_id)
       .maximum(:created_at)
   end
@@ -17,7 +16,7 @@ class VersionMigrationNotification < ApplicationRecord
   def self.reach_by_campaign(campaigns)
     where(campaign: campaigns)
       .group(:campaign_id)
-      .pluck(:campaign_id, Arel.sql('COUNT(DISTINCT email)'), Arel.sql('COUNT(DISTINCT COALESCE(authorization_request_id::text, siret))'))
+      .pluck(:campaign_id, Arel.sql('COUNT(DISTINCT email)'), Arel.sql('COUNT(DISTINCT authorization_request_id)'))
       .to_h { |campaign_id, *counts| [campaign_id, counts] }
   end
 

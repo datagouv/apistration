@@ -5,10 +5,8 @@ document.addEventListener("turbo:load", function () {
       static targets = ["group", "person", "excluded", "count"];
 
       connect() {
-        this.excludedKeys = new Set([...this.excludedTarget.querySelectorAll("input")].map((field) => field.value));
-        this.unchecked = new Set(
-          this.groupTargets.filter((group) => !group.checked && !this.everyoneExcluded(group)).map((group) => group.value)
-        );
+        this.excludedKeys = new Set([...this.excludedTarget.querySelectorAll('input[name="excluded[]"]')].map((field) => field.value));
+        this.unchecked = new Set(this.groupTargets.filter((group) => !group.checked).map((group) => group.value));
         this.personTargets
           .filter((person) => !person.checked && !this.unchecked.has(person.dataset.group))
           .forEach((person) => this.excludedKeys.add(person.dataset.key));
@@ -44,7 +42,10 @@ document.addEventListener("turbo:load", function () {
           person.checked = !groupUnchecked && !this.excludedKeys.has(person.dataset.key);
         });
         this.groupTargets.forEach((group) => this.refreshGroup(group));
-        this.excludedTarget.replaceChildren(...[...this.excludedKeys].map((key) => this.excludedField(key)));
+        this.excludedTarget.replaceChildren(
+          ...[...this.excludedKeys].map((key) => this.hiddenField("excluded[]", key)),
+          ...this.emptiedGroups().map((group) => this.hiddenField("targets[]", group.value))
+        );
         this.refreshCount();
       }
 
@@ -74,12 +75,16 @@ document.addEventListener("turbo:load", function () {
         return this.peopleOf(group).every((person) => this.excludedKeys.has(person.dataset.key));
       }
 
-      excludedField(key) {
+      emptiedGroups() {
+        return this.groupTargets.filter((group) => !group.checked && !this.unchecked.has(group.value));
+      }
+
+      hiddenField(name, value) {
         const field = document.createElement("input");
 
         field.type = "hidden";
-        field.name = "excluded[]";
-        field.value = key;
+        field.name = name;
+        field.value = value;
         return field;
       }
     }

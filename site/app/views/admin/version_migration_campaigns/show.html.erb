@@ -22,7 +22,7 @@
           <%= foldable_table(notifications.sort_by { |notification| [notification.email, *notification.rank] }, more: :more_rows, labelledby: title_id, head: table_head('Personne', 'Habilitation', 'Appels aux anciennes versions, sur 3 mois')) do |notification| %>
             <tr>
               <td class="break-anywhere"><%= notification.email %></td>
-              <td><%= notification.authorization_request_id ? link_to(notification.reference, admin_authorization_request_path(notification.authorization_request_id), class: 'fr-link fr-link--sm') : notification.reference %><br><%= notification.organization_name %></td>
+              <td><%= notification.authorization_request ? link_to(notification.reference, admin_authorization_request_path(notification.authorization_request_id), class: 'fr-link fr-link--sm') : notification.reference %><br><%= notification.organization_name %></td>
               <td><%= version_calls(notification.calls) %></td>
             </tr>
           <% end %>

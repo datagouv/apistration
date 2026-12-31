@@ -14,7 +14,7 @@ class Admin::VersionMigrationCampaignsController < AdminController
 
   def show
     @campaign = VersionMigrationCampaign.where(api: namespace).find(params.expect(:id))
-    @notifications = @campaign.notifications.preload(:editor)
+    @notifications = @campaign.notifications.preload(:editor, :authorization_request)
   end
 
   def recipients

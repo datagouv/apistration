@@ -23,6 +23,14 @@ RSpec.describe Admin::VersionMigrationCampaigns::Create, type: :organizer do
   end
 
   it 'keeps no trace of a sending that could not be queued' do
+    allow_any_instance_of(ActionMailer::MessageDelivery).to receive(:deliver_later).and_return(false) # rubocop:disable RSpec/AnyInstance
+
+    expect { send_campaign(campaign) }.to raise_error(ActiveJob::EnqueueError)
+
+    expect(VersionMigrationCampaign.count).to eq(0)
+  end
+
+  it 'takes the queued emails back when the sending fails afterwards' do
     allow(AdminActivity).to receive(:create!).and_raise(ActiveRecord::RecordInvalid)
 
     with_queue_in_database do
@@ -36,7 +44,7 @@ RSpec.describe Admin::VersionMigrationCampaigns::Create, type: :organizer do
     send_campaign(campaign)
     AuthorizationRequest.find_by!(external_id: '101').destroy!
 
-    expect(campaign.reload.notifications.sole).to have_attributes(authorization_request_id: nil, reference: 'Habilitation DataPass n° 101')
+    expect(campaign.reload.notifications.sole).to have_attributes(authorization_request: nil, reference: 'Habilitation DataPass n° 101')
   end
 
   it 'refuses a second email reviewed before the first one was sent' do
