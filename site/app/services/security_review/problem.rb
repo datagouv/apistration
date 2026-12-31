@@ -21,13 +21,11 @@ class SecurityReview::Problem
     []
   end
 
+  delegate :authorization_request, to: :subject
+
   private
 
   attr_reader :subject
-
-  def authorization_request
-    subject.authorization_request
-  end
 
   def ignored?
     subject.ignored_problem(key)&.covers?(facts)

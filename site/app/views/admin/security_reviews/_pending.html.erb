@@ -9,7 +9,7 @@
   <ul class="fr-tags-group fr-mt-3w" aria-label="Filtrer par problème">
     <li><%= button_tag "Tous (#{number_with_delimiter(review.entries.size)})", type: 'submit', name: 'problem', value: '', class: 'fr-tag', 'aria-pressed': @problem.nil? %></li>
     <% review.counts.each do |key, count| %>
-      <li><%= button_tag "#{SecurityReviewsHelper::PROBLEM_LABELS.fetch(key)} (#{number_with_delimiter(count)})", type: 'submit', name: 'problem', value: key, class: 'fr-tag', 'aria-pressed': @problem == key %></li>
+      <li><%= button_tag "#{security_problem_text(key, :label)} (#{number_with_delimiter(count)})", type: 'submit', name: 'problem', value: key, class: 'fr-tag', 'aria-pressed': @problem == key %></li>
     <% end %>
   </ul>
 <% end %>
@@ -25,9 +25,9 @@
 <p class="fr-text--sm fr-mb-1w">Appels des 90 derniers jours, recalculés chaque nuit.</p>
 <nav aria-label="Trier les habilitations" class="fr-mb-3w">
   <ul class="fr-btns-group fr-btns-group--inline fr-btns-group--sm">
-    <% SecurityReviewsHelper::SORT_LABELS.each do |key, label| %>
+    <% SecurityReview::SORTS.each_key do |key| %>
       <li>
-        <%= link_to "Trier par #{label.downcase_first}", admin_security_reviews_path(security_review_filters.except(:page).merge(tri: key)),
+        <%= link_to t("admin.security_reviews.sorts.#{key}"), admin_security_reviews_path(security_review_filters.except(:page).merge(tri: key)),
           class: ['fr-btn', 'fr-btn--sm', ('fr-btn--secondary' unless key == @sort)],
           aria: { current: (key == @sort ? 'true' : nil) } %>
       </li>

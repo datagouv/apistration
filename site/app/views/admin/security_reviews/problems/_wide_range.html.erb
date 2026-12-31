@@ -1,0 +1,5 @@
+<%= render layout: frame, locals: { problem:, settings_path: wide_range_settings_path(problem) } do %>
+  <% problem.ranges.each do |range| %>
+    <p><%= security_problem_text(problem.key, range.editor ? :editor_finding : :finding, cidr: range.cidr, editor: range.editor&.name, size: number_with_delimiter(range.size)) %></p>
+  <% end %>
+<% end %>

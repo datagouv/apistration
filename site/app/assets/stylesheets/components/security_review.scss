@@ -8,7 +8,7 @@
   color: var(--text-mention-grey);
 }
 
-.security-review-card__points {
+.security-review-card__problems {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
@@ -42,6 +42,16 @@
   }
 }
 
+.security-review-card__findings p {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+
+  &.fr-text--xs {
+    font-size: 0.75rem;
+  }
+}
+
 .security-review-card__actions {
   display: flex;
   flex-direction: column;
@@ -54,7 +64,7 @@
     padding: 1rem;
   }
 
-  .security-review-card__points {
+  .security-review-card__problems {
     thead {
       position: absolute;
       width: 1px;

@@ -55,6 +55,15 @@ RSpec.describe 'Admin: security review', app: :api_entreprise do
     end
   end
 
+  it 'marks the archived habilitation whose token still works' do
+    habilitation.archive!
+
+    visit admin_security_reviews_path
+
+    expect(find(card(habilitation))).to have_css('.fr-badge', text: 'Archivée')
+    expect(find(card(other))).to have_no_css('.fr-badge')
+  end
+
   it 'lists the ignored problems, which an admin puts back in the list' do
     ignored = create(:ignored_security_problem, authorization_request: habilitation, admin:, known_facts: habilitation.tokens.ids)
     create(:ignored_security_problem, authorization_request: other, known_facts: [])

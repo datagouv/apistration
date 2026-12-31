@@ -7,6 +7,8 @@ class SecurityReview::ForeignCalls < SecurityReview::Problem
     foreign_calls.map(&:country_code).uniq.sort
   end
 
+  alias countries facts
+
   def calls_count
     foreign_calls.sum(&:calls_count)
   end

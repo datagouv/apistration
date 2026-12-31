@@ -1,6 +1,6 @@
 <% authorization_request = entry.authorization_request %>
 <article id="<%= dom_id(authorization_request) %>" class="security-review-card">
-  <h3 class="fr-h6 fr-mb-0"><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %></h3>
+  <h3 class="fr-h6 fr-mb-0"><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %><% if authorization_request.closed? %> <span class="fr-badge fr-badge--sm fr-badge--no-icon"><%= t("admin.security_reviews.closed_statuses.#{authorization_request.status}") %></span><% end %></h3>
   <p class="fr-text--sm fr-mb-1w security-review-card__meta">
     <%= authorization_request.external_id.present? ? "DataPass ##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %> · <strong><%= security_calls_count(entry.calls_count) %></strong> en 90 jours
   </p>
@@ -9,27 +9,7 @@
     <%= table_head('Problème', 'Constat', 'Que faire') %>
     <tbody>
       <% entry.problems.each do |problem| %>
-        <tr>
-          <td><strong><%= SecurityReviewsHelper::PROBLEM_PROBLEMS.fetch(problem.key) %></strong></td>
-          <td>
-            <% security_problem_facts(problem).each do |fact| %>
-              <%= simple_format(h(fact), class: 'fr-text--sm fr-mb-0') %>
-            <% end %>
-            <% if problem.key == 'follow_up' && (update = @follow_up_updates[authorization_request.id]) %>
-              <p class="fr-text--xs fr-mb-0"><%= update.admin.email %>, le <%= l(update.created_at.to_date) %></p>
-            <% end %>
-          </td>
-          <td>
-            <div class="security-review-card__actions">
-              <%= security_problem_action(authorization_request, problem) %>
-              <% if problem.ignorable? %>
-                <%= link_to new_admin_authorization_request_ignored_security_problem_path(authorization_request, key: problem.key, **security_review_filters), class: 'fr-btn fr-btn--sm fr-btn--tertiary-no-outline' do %>
-                  <%= editor_profile_action_label('Ignorer 3 mois', "#{SecurityReviewsHelper::PROBLEM_PROBLEMS.fetch(problem.key)}, #{security_review_title(authorization_request)}") %>
-                <% end %>
-              <% end %>
-            </div>
-          </td>
-        </tr>
+        <%= render "admin/security_reviews/problems/#{problem.key}", problem:, frame: 'admin/security_reviews/problem_row' %>
       <% end %>
     </tbody>
   </table>

@@ -1,0 +1,3 @@
+<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'informations', anchor: 'jetons') } do %>
+  <p><%= security_tokens_text(problem, problem.silent_tokens_count, date: l(problem.last_expiration)) %></p>
+<% end %>

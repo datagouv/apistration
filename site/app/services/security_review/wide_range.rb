@@ -2,7 +2,7 @@ class SecurityReview::WideRange < SecurityReview::Problem
   MAX_SIZE = 2**(32 - AllowedIpsValidator::MIN_IPV4_PREFIX)
   IPV4_IN_IPV6 = IPAddr.new('::ffff:0.0.0.0/96')
 
-  Range = Data.define(:cidr, :size, :editor)
+  Range = Data.define(:cidr, :size, :editor, :token)
 
   def raised?
     ranges.any?
@@ -10,10 +10,6 @@ class SecurityReview::WideRange < SecurityReview::Problem
 
   def facts
     ranges.map(&:cidr).uniq.sort
-  end
-
-  def editor
-    ranges.first.editor
   end
 
   def ranges
@@ -25,7 +21,7 @@ class SecurityReview::WideRange < SecurityReview::Problem
   def range_of(allowed_ip)
     address = AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(allowed_ip.entry))
 
-    Range.new(cidr: address.cidr, size: size_of(address), editor: allowed_ip.editor) if address
+    Range.new(cidr: address.cidr, size: size_of(address), editor: allowed_ip.editor, token: allowed_ip.token) if address
   end
 
   def size_of(address)

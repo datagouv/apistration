@@ -1,0 +1,3 @@
+<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'securite', anchor: 'ip-autorisees') } do %>
+  <p><%= security_problem_text(problem.key, :finding, calls: security_calls_count(problem.calls_count), share: security_share(problem.share), countries: problem.countries.map { |code| t("countries.#{code}", default: code) }.to_sentence) %></p>
+<% end %>
