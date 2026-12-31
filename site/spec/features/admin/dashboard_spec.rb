@@ -104,6 +104,28 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
       expect(user_request.reload).to be_pending
     end
 
+    it 'does not apply a request whose requester is no longer a contact of the habilitation' do
+      user_request.update!(status: 'replaced')
+      former = create(:allowed_ips_change_request, :on_authorization_request)
+      visit '/admin'
+      former.target.user_authorization_request_roles.where(user: former.requester).delete_all
+      click_on 'Accepter', match: :first
+
+      expect(page).to have_text("Le demandeur n'a plus le droit de faire cette demande")
+      expect(former.target.reload.allowed_ip_ranges).to be_empty
+      expect(former.reload).to be_pending
+    end
+
+    it 'leaves the request pending, with no trace, when the change itself is refused' do
+      user_request.update_column(:after, { 'allowed_ips' => ['10.0.0.1'] })
+      accept
+
+      expect(page).to have_text('10.0.0.1')
+      expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
+      expect(user_request.reload).to have_attributes(status: 'pending', reviewer: nil)
+      expect(AdminActivity.count).to eq(0)
+    end
+
     it 'does not apply a request on a habilitation suspended since' do
       user_request.update!(status: 'replaced')
       suspended = create(:allowed_ips_change_request, :on_authorization_request)
@@ -135,6 +157,15 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
       expect(user_request.reload).to have_attributes(status: 'refused', refusal_reason: 'Adresse inconnue', reviewer: admin)
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
       expect(AdminActivity.last).to have_attributes(name: 'user_request_refused', entity: editor, admin:)
+    end
+
+    it 'does not refuse a request accepted meanwhile from another tab' do
+      user_request.update!(status: 'accepted')
+      fill_in 'Motif du refus éditeur UMAD Editor', with: 'Adresse inconnue'
+      click_on 'Confirmer le refus', match: :first
+
+      expect(page).to have_text('Cette demande a déjà été traitée ou remplacée')
+      expect(user_request.reload).to have_attributes(status: 'accepted', refusal_reason: nil)
     end
 
     it 'requires a reason' do
