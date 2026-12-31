@@ -39,6 +39,19 @@ Celui-ci effectue les tâches suivantes de manière séquentielle:
 Cette dernière étape s'appuie sur un fichier de configuration, expliqué
 ci-dessous.
 
+## Archivage et révocation
+
+Une habilitation archivée n'a plus de jeton utilisable : DataPass refuse
+d'archiver une demande dont une habilitation est encore active
+(`AuthorizationRequest#archive`, condition `active_authorizations`). Il faut
+donc la révoquer avant, et l'événement `revoke` blackliste ses jetons
+(`AuthorizationRequest#revoke!`). C'est pourquoi `AuthorizationRequest#archive!`
+ne touche pas aux jetons.
+
+`ArchivePreviousAuthorizationRequest` archive, lui, sans révoquer, mais ne sert
+plus : les webhooks v2 n'envoient jamais de demande précédente
+(`AdaptV2ToV1`, `copied_from_enrollment_id` à `nil`).
+
 ## Fichier de configuration
 
 Les fichiers de configuration

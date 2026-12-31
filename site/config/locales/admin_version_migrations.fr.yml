@@ -1,0 +1,34 @@
+fr:
+  admin:
+    version_usages:
+      frame:
+        done: Calcul terminé, les usagers sont affichés.
+        failed: Le calcul n'a pas abouti.
+    version_migrations:
+      callers:
+        habilitations:
+          zero: Aucune habilitation
+          one: 1 habilitation
+          other: "%{count} habilitations"
+        people:
+          zero: Aucune personne
+          one: 1 personne
+          other: "%{count} personnes"
+        still_calling_html:
+          one: "<strong>1 habilitation</strong> a encore appelé"
+          other: "<strong>%{count} habilitations</strong> ont encore appelé"
+        unreachable:
+          one: "1 habilitation n'a aucun contact connu : personne ne peut être prévenu pour elle."
+          other: "%{count} habilitations n'ont aucun contact connu : personne ne peut être prévenu pour elles."
+        closed:
+          one: "1 habilitation archivée ou révoquée a aussi appelé une ancienne version : ses jetons sont coupés, elle n'est pas listée."
+          other: "%{count} habilitations archivées ou révoquées ont aussi appelé une ancienne version : leurs jetons sont coupés, elles ne sont pas listées."
+        suspended:
+          one: "1 habilitation suspendue a aussi appelé une ancienne version : elle n'est pas listée, elle reviendra ici une fois réactivée."
+          other: "%{count} habilitations suspendues ont aussi appelé une ancienne version : elles ne sont pas listées, elles reviendront ici une fois réactivées."
+        france_connect_services:
+          one: 1 service appelle une ancienne version par FranceConnect
+          other: "%{count} services appellent une ancienne version par FranceConnect"
+        calls:
+          one: 1 appel
+          other: "%{formatted} appels"

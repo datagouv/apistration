@@ -107,6 +107,13 @@
   }
 }
 
+.visible-width {
+  position: sticky;
+  left: 1rem;
+  width: fit-content;
+  max-width: calc(100vw - 5rem);
+}
+
 .fr-table--large {
   width: 1200px !important;
 }

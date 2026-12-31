@@ -1,0 +1,25 @@
+<% content_for :page_title, 'Migrations de version' %>
+<% content_for(:head, tag.meta(name: 'turbo-cache-control', content: 'no-cache')) %>
+
+<h1>Migrations de version</h1>
+
+<p>Qui appelle encore les anciennes versions d'une API, regroupé par éditeur d'après les délégations.</p>
+
+<%= form_with url: admin_version_migrations_path, method: :get, class: 'fr-mb-4w' do %>
+  <%= render 'shared/dsfr_searchable_select',
+      name: :endpoint_uid,
+      id: 'endpoint_uid',
+      label: 'Fiche',
+      hint: 'La version vers laquelle migrer. Ses anciennes versions sont retrouvées automatiquement.',
+      grouped_options: @endpoint_options,
+      selected: @versions&.uid,
+      placeholder: 'Sélectionner une fiche',
+      errors: @endpoint_errors,
+      select_options: {} %>
+  <button type="submit" class="fr-btn">Afficher les usagers</button>
+<% end %>
+
+<% if @versions %>
+  <p class="fr-sr-only" role="status" id="usage-status"></p>
+  <%= render 'admin/version_usages/frame', versions: @versions, usage: @usage, result: @result, callers: @callers, src: admin_version_usage_path(endpoint_uid: @versions.uid) %>
+<% end %>

@@ -542,6 +542,7 @@ class Seeds
       seed_access_logs_for(token, attrs[:validated_days_ago])
     end
     create_pending_insee_habilitations
+    create_version_migration_data
   end
 
   def create_insee_consumer(attrs)
@@ -588,6 +589,7 @@ class Seeds
       timestamp: day_offset.days.ago - rand(0..23).hours - rand(0..59).minutes,
       request_id: SecureRandom.uuid,
       token:,
+      authorization_request_id: token.authorization_request_model_id,
       path: "/v3/#{controller.split('/').last}/#{rand(10_000_000..99_999_999)}",
       controller:,
       status:,
@@ -596,6 +598,19 @@ class Seeds
       cached: rand < 0.15,
       params: { 'recipient' => '13002526500013' }
     }
+  end
+
+  def create_version_migration_data
+    delegated = AuthorizationRequest.where(external_id: %w[50001 50002]).order(:external_id).to_a
+    delegated.each { |authorization_request| EditorDelegation.create!(editor: @editor, authorization_request:) }
+    create_user_authorization_request_role(user: @contact, authorization_request: delegated.first, role: 'contact_technique')
+    seed_calls_to_current_version(delegated.last)
+  end
+
+  def seed_calls_to_current_version(authorization_request)
+    token = authorization_request.tokens.first
+
+    10.times { |day_offset| AccessLog.create!(seed_access_log_attributes(token, INSEE_ENDPOINTS.first, day_offset).merge(api_version: 'v4')) }
   end
 
   def create_pending_insee_habilitations
