@@ -42,6 +42,10 @@ production:
   geoip_database_sync:
     cron: '45 3 * * * Europe/Paris'
     class: 'GeoipDatabaseSyncJob'
+  geoip_operators_sync:
+    cron: '50 3 * * * Europe/Paris'
+    class: 'GeoipDatabaseSyncJob'
+    args: ['GeoLite2-ASN']
   insee_password_rotation:
     cron: '5 0 * * * Europe/Paris'
     class: 'INSEEPasswordRotationJob'

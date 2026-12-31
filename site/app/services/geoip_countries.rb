@@ -1,5 +1,5 @@
 class GeoipCountries < GeoipDatabase
-  STORAGE_KEY = GeoipDatabaseSyncJob::STORAGE_KEY
+  STORAGE_KEY = GeoipDatabaseSyncJob.storage_key(GeoipDatabaseSyncJob::COUNTRIES)
   COUNTRY_CODE_FORMAT = /\A[A-Z]{2}\z/
 
   def code_for(ip_address)

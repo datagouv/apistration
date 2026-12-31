@@ -1,7 +1,12 @@
 class GeoipDatabaseSyncJob < ApplicationJob
-  STORAGE_KEY = 'geoip/GeoLite2-Country.mmdb'.freeze
+  COUNTRIES = 'GeoLite2-Country'.freeze
+  OPERATORS = 'GeoLite2-ASN'.freeze
 
-  def perform
-    ActiveStorage::Blob.service.upload(STORAGE_KEY, StringIO.new(MaxmindClient.new.country_database))
+  def self.storage_key(edition)
+    "geoip/#{edition}.mmdb"
+  end
+
+  def perform(edition = COUNTRIES)
+    ActiveStorage::Blob.service.upload(self.class.storage_key(edition), StringIO.new(MaxmindClient.new(edition).database))
   end
 end

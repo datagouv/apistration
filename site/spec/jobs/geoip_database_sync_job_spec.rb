@@ -72,4 +72,18 @@ RSpec.describe GeoipDatabaseSyncJob do
     expect { described_class.new.perform }.to raise_error(MaxmindClient::DatabaseMissingFromArchiveError)
     expect(stored_database).to eq('previous database')
   end
+
+  it 'stores the database of network operators under a key of its own, leaving that of siade alone' do
+    operators_url = 'https://download.maxmind.com/geoip/databases/GeoLite2-ASN/download'
+    operators_archive = archive_with('GeoLite2-ASN_20261229/GeoLite2-ASN.mmdb' => 'operators database')
+    stub_request(:get, operators_url).with(query: { suffix: 'tar.gz' }, basic_auth: %w[42 license]).to_return(body: operators_archive)
+    stub_request(:get, operators_url).with(query: { suffix: 'tar.gz.sha256' }, basic_auth: %w[42 license]).to_return(body: Digest::SHA256.hexdigest(operators_archive))
+
+    described_class.new.perform(*Rails.application.config_for(:schedule, env: 'production').dig(:geoip_operators_sync, :args))
+
+    expect(storage.download('geoip/GeoLite2-ASN.mmdb')).to eq('operators database')
+    expect(stored_database).to eq('previous database')
+  ensure
+    storage.delete('geoip/GeoLite2-ASN.mmdb')
+  end
 end
