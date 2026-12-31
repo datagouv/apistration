@@ -7,7 +7,7 @@ class VersionMigration::Usage
   CACHE_NAMESPACE = 'version_migration_usage'.freeze
 
   Result = Data.define(:computed_at, :calls, :france_connect_services)
-  FranceConnectService = Data.define(:name, :total)
+  FranceConnectService = Data.define(:client_id, :total)
   Calls = Data.define(:total, :last_at, :editor_ids) do
     def +(other)
       with(total: total + other.total, last_at: [last_at, other.last_at].max, editor_ids: editor_ids | other.editor_ids)
@@ -63,12 +63,8 @@ class VersionMigration::Usage
     rows
       .select { |row| @versions.old.include?(version_of(row)) }
       .group_by(&:france_connect_client_id)
-      .map { |client_id, service_rows| [service_name(service_rows) || client_id, service_rows.sum(&:total)] }
-      .sort_by { |name, total| [-total, name] }
-  end
-
-  def service_name(rows)
-    rows.filter_map(&:france_connect_client_name).first
+      .transform_values { |service_rows| service_rows.sum(&:total) }
+      .sort_by { |client_id, total| [-total, client_id] }
   end
 
   def periods_until(computed_at)

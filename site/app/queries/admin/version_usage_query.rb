@@ -3,7 +3,6 @@ class Admin::VersionUsageQuery
   REFUSED_STATUSES = %w[401 403].freeze
 
   FRANCE_CONNECT_CLIENT_ID = "access_logs.params->'france_connect_client'->>'id'".freeze
-  FRANCE_CONNECT_CLIENT_NAME = "MAX(access_logs.params->'france_connect_client'->>'name')".freeze
   CALLER_COLUMNS = [
     'access_logs.authorization_request_id',
     "CASE WHEN access_logs.authorization_request_id IS NULL THEN #{FRANCE_CONNECT_CLIENT_ID} END",
@@ -12,7 +11,7 @@ class Admin::VersionUsageQuery
     'access_logs.api_version'
   ].freeze
 
-  Row = Data.define(:authorization_request_id, :france_connect_client_id, :editor_id, :controller, :api_version, :france_connect_client_name, :total, :last_call_at)
+  Row = Data.define(:authorization_request_id, :france_connect_client_id, :editor_id, :controller, :api_version, :total, :last_call_at)
 
   def initialize(versions, period)
     @versions = versions
@@ -23,7 +22,7 @@ class Admin::VersionUsageQuery
     AccessLog.with_statement_timeout(STATEMENT_TIMEOUT) do
       calls
         .group(*CALLER_COLUMNS.map { |column| Arel.sql(column) })
-        .pluck(*[*CALLER_COLUMNS, FRANCE_CONNECT_CLIENT_NAME, 'COUNT(*)', 'MAX(access_logs.timestamp)'].map { |column| Arel.sql(column) })
+        .pluck(*[*CALLER_COLUMNS, 'COUNT(*)', 'MAX(access_logs.timestamp)'].map { |column| Arel.sql(column) })
         .map { |values| Row.new(*values) }
     end
   end

@@ -26,10 +26,10 @@
 <% if result.france_connect_services.any? %>
   <div class="fr-callout" id="france-connect-services">
     <h3 class="fr-callout__title fr-h6"><%= t('.france_connect_services', count: result.france_connect_services.size) %></h3>
-    <p class="fr-callout__text fr-text--sm">Ces appels ne sont rattachés à aucune habilitation : ces services ne sont pas dans la liste, et nous n'avons pas leur contact.</p>
+    <p class="fr-callout__text fr-text--sm">Ces appels ne sont rattachés à aucune habilitation : ces services ne sont pas dans la liste. FranceConnect ne nous donne que leur identifiant client, ni leur nom ni leur contact.</p>
     <ul class="fr-text--sm">
       <% result.france_connect_services.each do |service| %>
-        <li><%= service.name %> : <%= t('.calls', count: service.total, formatted: number_with_delimiter(service.total)) %></li>
+        <li class="break-anywhere">Client <%= service.client_id %> : <%= t('.calls', count: service.total, formatted: number_with_delimiter(service.total)) %></li>
       <% end %>
     </ul>
   </div>
