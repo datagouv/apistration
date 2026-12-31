@@ -1,6 +1,6 @@
 <p>Avant de réactiver, vérifiez que les comptes des contacts et l'origine de la fuite sont traités. Les délégations aux éditeurs redeviennent utilisables : révoquez celles qui sont en cause dans l'onglet Informations.</p>
 <%= form_with url: admin_authorization_request_suspension_path(authorization_request), method: :delete, id: 'reactivation-form' do |form| %>
-  <%= render 'admin/authorization_requests/suspension_reason', form: %>
+  <%= render('admin/authorization_requests/reason', form:, hint: "Conservé dans le journal d'activité et transmis au CISRT, jamais montré aux usagers. Pas de donnée personnelle.") %>
 
   <% tokens = authorization_request.reusable_tokens %>
   <% choices = (flash[:reactivation_choices] || {}).with_indifferent_access %>

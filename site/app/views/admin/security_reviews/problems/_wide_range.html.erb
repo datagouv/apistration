@@ -1,0 +1,5 @@
+<%= render layout: frame, locals: { problem:, settings_path: wide_range_settings_path(problem) } do %>
+  <% problem.wide_ips.each do |allowed_ip| %>
+    <p><%= security_problem_text(problem.key, wide_range_finding(allowed_ip), cidr: allowed_ip.range.cidr, editor: allowed_ip.editor&.name, size: number_with_delimiter(problem.size_of(allowed_ip.range))) %></p>
+  <% end %>
+<% end %>

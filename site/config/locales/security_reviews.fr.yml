@@ -1,0 +1,56 @@
+fr:
+  admin:
+    security_reviews:
+      sorts:
+        gravite: Trier par gravité
+        appels: Trier par nombre d'appels
+      closed_statuses:
+        archived: Archivée
+        revoked: Révoquée
+      calls:
+        one: "%{number} appel"
+        other: "%{number} appels"
+      tiny_share: moins de 0,1 %
+      problems:
+        follow_up:
+          label: À suivre
+          title: Marquée « à suivre » par un admin
+          action: Modifier le suivi
+          updated: "%{email}, le %{date}"
+        foreign_calls:
+          label: Appels depuis l'étranger
+          title: Appels depuis l'étranger
+          action: Saisir les IP autorisées
+          finding: "%{calls} hors de France sur 90 jours (%{share}) : %{countries}"
+          reopening: ", ou dès qu'un appel viendra d'un autre pays"
+        wide_range:
+          label: Plage d'IP trop large
+          title: Plage d'IP trop large
+          action: Réduire la plage d'IP
+          finding: "%{cidr} autorise %{size} adresses"
+          token_finding: "%{cidr} (liste d'un jeton) autorise %{size} adresses"
+          editor_finding: "%{cidr} (éditeur délégué %{editor}) autorise %{size} adresses"
+          reopening: ", ou dès qu'une autre plage trop large sera saisie"
+        silent_token:
+          label: Jeton sans appel
+          title: Jeton valide sans appel depuis 90 jours
+          action: Voir les jetons
+          finding: "Jeton %{id} : aucun appel depuis 90 jours, valide jusqu'au %{date}"
+          reopening: ", ou dès que le jeton sera prolongé"
+        unlinked_editor:
+          label: Éditeur probable
+          title: Éditeur probable, sans délégation
+          action: Créer la délégation
+          closed_action: Voir les jetons
+          ip_finding: "%{share} des appels depuis les IP de %{editor}, sans délégation"
+          demarche_finding: "Démarche rattachée à %{editor}, sans délégation"
+          reopening: ", ou dès qu'un autre éditeur sera probable"
+        no_ip_list:
+          label: Pas de liste d'IP
+          title: "Pas de liste d'IP : appels acceptés de partout"
+          action: Saisir les IP autorisées
+          only_token: Aucune liste sur l'habilitation, ni sur un éditeur délégué, ni sur son jeton actif
+          all_tokens: "Aucune liste sur l'habilitation, ni sur un éditeur délégué, ni sur ses %{total} jetons actifs"
+          several_tokens: "Aucune liste sur l'habilitation, ni sur un éditeur délégué, ni sur %{count} de ses %{total} jetons actifs"
+          editor_finding: "Aucune liste sur l'éditeur délégué %{editor}, ni sur son jeton éditeur"
+          reopening: ", ou dès qu'un autre jeton ou éditeur pourra appeler sans liste"

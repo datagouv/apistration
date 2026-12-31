@@ -1,0 +1,6 @@
+<%= render layout: frame, locals: { problem:, settings_path: admin_authorization_request_path(problem.authorization_request, onglet: 'securite', anchor: 'suivi') } do %>
+  <%= simple_format(h(problem.note)) %>
+  <% if (update = @follow_up_updates[problem.authorization_request.id]) %>
+    <p class="fr-text--xs"><%= security_problem_text(problem.key, :updated, email: update.admin.email, date: l(update.created_at.to_date)) %></p>
+  <% end %>
+<% end %>
