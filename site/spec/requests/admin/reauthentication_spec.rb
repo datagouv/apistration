@@ -374,13 +374,20 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
 
       confirm_identity
       return_from_proconnect(authenticated_at: Time.current)
+      expect(response).to redirect_to('http://entreprise.api.localtest.me/compte')
       expect(signed_in_account).to include(impersonated_user.email)
     end
 
-    it 'ends the impersonation after 4 hours without authenticating again' do
+    it 'ends the impersonation from the verification page, which opens the account of the admin but not the admin space' do
       travel 241.minutes
-      post '/admin/users/stop_impersonating'
+      get '/compte'
+      follow_redirect!
+      post Nokogiri::HTML(response.body).at_css('form:has(#stop_impersonate)')['action']
+      follow_redirect!
+      expect_identity_confirmation
 
+      follow_redirect!
+      expect(response.body).not_to include('connecté en tant que')
       expect(signed_in_account).to include(admin.email)
     end
 
