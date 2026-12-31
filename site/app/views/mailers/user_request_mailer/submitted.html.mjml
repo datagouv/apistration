@@ -1,0 +1,11 @@
+<%= render partial: "mailers/header" %>
+<%= render "mailers/status_band", tone: :info, status: "Demande en attente", title: t('admin.user_requests.user_request.title') %>
+<%= render layout: "mailers/status_body", locals: { href: admin_dashboard_url, cta: "Voir la demande" } do %>
+  <p>
+    <%= @user_request.requester.email %> a déposé une demande pour : <b><%= user_request_target_name(@user_request) %></b>.
+  </p>
+  <p>
+    Vous recevez cet email parce que vous avez activé les notifications sur l'accueil de l'admin, où vous pouvez les désactiver.
+  </p>
+<% end %>
+<%= render partial: "mailers/footer" %>

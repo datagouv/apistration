@@ -1,0 +1,9 @@
+Bonjour,
+
+<%= t('admin.user_requests.user_request.title') %> : <%= @user_request.requester.email %> a déposé une demande pour : <%= user_request_target_name(@user_request) %>.
+
+Voir la demande : <%= admin_dashboard_url %>
+
+Vous recevez cet email parce que vous avez activé les notifications sur l'accueil de l'admin, où vous pouvez les désactiver.
+
+L'équipe <%= api_full_name %>
