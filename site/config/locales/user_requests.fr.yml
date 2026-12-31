@@ -57,6 +57,7 @@ fr:
       new:
         page_title: "Demande de modification des adresses IP"
         notice: "Cette liste filtre les appels faits avec vos jetons éditeur et ceux que vos clients délégants font avec leurs jetons, sauf pour ces derniers si leur habilitation a ses propres adresses."
+        tokens_notice: "Un jeton éditeur qui a ses propres adresses n'est accepté que depuis une adresse présente dans les deux listes. Pour changer d'adresse sans coupure : demandez ici l'ancienne et la nouvelle ensemble, ajoutez la nouvelle à vos jetons une fois la demande acceptée, puis demandez le retrait de l'ancienne."
   admin:
     dashboards:
       show:

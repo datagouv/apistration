@@ -133,6 +133,13 @@ RSpec.describe 'Allowed IPs change requests' do
       expect(UserRequest.count).to eq(0)
     end
 
+    it 'tells a member of an editor how to change address without cutting the tokens which have their own IPs' do
+      login_as(create(:user, editor: create(:editor, :full)))
+      visit new_editor_allowed_ips_change_request_path
+
+      expect(page).to have_text('demandez ici l\'ancienne et la nouvelle ensemble, ajoutez la nouvelle à vos jetons une fois la demande acceptée')
+    end
+
     it 'lets a member of an editor ask for new IPs, then shows them the refusal and its reason' do
       editor = create(:editor, :full)
       login_as(create(:user, editor:))
