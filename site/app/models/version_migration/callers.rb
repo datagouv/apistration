@@ -21,8 +21,16 @@ class VersionMigration::Callers
     groups.flat_map(&:people).uniq(&:key).size
   end
 
-  def set_aside_count
-    authorization_requests.count { |authorization_request| set_aside?(authorization_request) }
+  def unreachable_count
+    groups.flat_map { |group| group.callers.reject { |caller| group.reach?(caller) } }.uniq.size
+  end
+
+  def closed_count
+    authorization_requests.count(&:closed?)
+  end
+
+  def suspended_count
+    authorization_requests.count { |authorization_request| authorization_request.suspended? && !authorization_request.closed? }
   end
 
   private

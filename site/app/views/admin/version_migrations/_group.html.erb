@@ -3,25 +3,27 @@
   <p class="visible-width">Cet éditeur n'a ni contact avec email ni membre : seuls les contacts de ses habilitations peuvent être prévenus. <%= link_to "Compléter la fiche de l'éditeur", admin_editor_path(group.editor), class: 'fr-link' %></p>
 <% end %>
 
-<h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
-<table class="fr-mb-3w" aria-labelledby="people-<%= group.id %>">
-  <%= table_head('Personne', 'Rôle', 'Ses habilitations') %>
-  <tbody>
-    <% group.people.each do |person| %>
-      <tr>
-        <td class="break-anywhere"><%= person.email %></td>
-        <td><%= person.role %></td>
-        <td>
-          <% if person.callers.one? %>
-            <%= render('admin/version_migrations/habilitation', caller: person.callers.first) %>
-          <% else %>
-            <%= t('admin.version_migrations.callers.habilitations', count: person.callers.size) %>
-          <% end %>
-        </td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<% if group.people.any? %>
+  <h3 class="fr-h6 fr-mb-1w" id="people-<%= group.id %>">Personnes : <%= group.name %></h3>
+  <table class="fr-mb-3w" aria-labelledby="people-<%= group.id %>">
+    <%= table_head('Personne', 'Rôle', 'Ses habilitations') %>
+    <tbody>
+      <% group.people.each do |person| %>
+        <tr>
+          <td class="break-anywhere"><%= person.email %></td>
+          <td><%= person.role %></td>
+          <td>
+            <% if person.callers.one? %>
+              <%= render('admin/version_migrations/habilitation', caller: person.callers.first) %>
+            <% else %>
+              <%= t('admin.version_migrations.callers.habilitations', count: person.callers.size) %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
 
 <h3 class="fr-h6 fr-mb-1w" id="habilitations-<%= group.id %>">Habilitations : <%= group.name %></h3>
 <table aria-labelledby="habilitations-<%= group.id %>">
@@ -31,6 +33,9 @@
       <tr>
         <td>
           <%= render('admin/version_migrations/habilitation', caller: caller) %>
+          <% unless group.reach?(caller) %>
+            <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
+          <% end %>
         </td>
         <% [*versions.old, versions.current].each do |version| %>
           <td><%= number_with_delimiter(caller.total(version.uid)) %></td>

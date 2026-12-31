@@ -11,8 +11,16 @@
   Du <%= l((result.computed_at - VersionMigration::Usage::WINDOW).to_date, format: :long) %> au <%= l(result.computed_at.to_date, format: :long) %>, calculé le <%= l(result.computed_at.to_date) %> à <%= l(result.computed_at, format: '%H:%M') %>.
 </p>
 
-<% if callers.set_aside_count.positive? %>
-  <p class="fr-text--sm" id="callers-set-aside"><%= t('.set_aside', count: callers.set_aside_count) %></p>
+<% if callers.unreachable_count.positive? %>
+  <p class="fr-text--sm" id="callers-unreachable"><%= t('.unreachable', count: callers.unreachable_count) %></p>
+<% end %>
+
+<% if callers.closed_count.positive? %>
+  <p class="fr-text--sm" id="callers-closed"><%= t('.closed', count: callers.closed_count) %></p>
+<% end %>
+
+<% if callers.suspended_count.positive? %>
+  <p class="fr-text--sm" id="callers-suspended"><%= t('.suspended', count: callers.suspended_count) %></p>
 <% end %>
 
 <% if result.france_connect_services.any? %>

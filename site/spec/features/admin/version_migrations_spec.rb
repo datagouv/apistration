@@ -144,7 +144,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     end
   end
 
-  it 'says how many closed or suspended habilitations are set aside' do
+  it 'says how many closed habilitations are set aside, and that the suspended ones will be back' do
     calls(habilitation('101'))
     calls(habilitation('102', suspended_at: 1.day.ago))
     calls(create(:authorization_request, external_id: '103', status: 'archived'))
@@ -153,7 +153,8 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     show_usage
 
     expect(page).to have_css('#callers-summary', text: '1 habilitation a encore appelé v3')
-    expect(page).to have_css('#callers-set-aside', text: '2 habilitations archivées, révoquées ou suspendues')
+    expect(page).to have_css('#callers-closed', text: '1 habilitation archivée ou révoquée')
+    expect(page).to have_css('#callers-suspended', text: "1 habilitation suspendue a aussi appelé une ancienne version : elle n'est pas listée, elle reviendra ici une fois réactivée.")
   end
 
   it 'puts back under its own contacts a habilitation whose delegation was revoked' do
@@ -242,6 +243,17 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     expect(group_row('Éditeur Bêta')).to be_present
     expect(group_row('Éditeur Alpha')).to be_present
+  end
+
+  it 'says for which habilitations nobody can be warned' do
+    calls(create(:authorization_request, external_id: '101', status: 'validated'))
+    calls(habilitation('102', technique: 'dsi@ville.fr'))
+
+    show_usage
+
+    expect(page).to have_css('#callers-unreachable', text: "1 habilitation n'a aucun contact connu")
+    expect(details_of('Sans éditeur').find('tr', text: 'n° 101', visible: :all).text(:all)).to include('Injoignable')
+    expect(details_of('Sans éditeur').all('tr', text: 'n° 102', visible: :all).map { |row| row.text(:all) }.join).not_to include('Injoignable')
   end
 
   it 'leaves the requester alone when one of the two editors can be reached' do
