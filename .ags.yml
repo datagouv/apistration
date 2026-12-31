@@ -135,7 +135,13 @@ jobs:
   ci-durations-audit:
     schedule: "0 8 * * 1-5"
     catch_up: "12h"
-    precheck: '"$AGS_APPROVED_DIR/bin/ci/durations-precheck"'
+    precheck: |
+      measures=$("$AGS_APPROVED_DIR/bin/ci/durations-precheck") ||
+        { status=$?; printf '%s\n' "$measures"; exit "$status"; }
+      apps=$(printf '%s\n' "$measures" | sed -n 's/^Above the limit: //p' | tr ' ' '\n' | ags seen --ttl 12h) || exit 2
+      printf '%s\n' "$measures"
+      test -n "$apps" || { echo "No audit: refused less than 4 weeks ago, or already started today"; exit 1; }
+      echo "To audit: $(printf '%s\n' "$apps" | tr '\n' ' ')"
     precheck_timeout: 3m
     approve_files: [bin/ci/durations-precheck]
     prompt_file: .ags/ci-durations-audit.md

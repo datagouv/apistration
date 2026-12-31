@@ -39,10 +39,12 @@ class CIDurationsPrecheck
   end
 
   def run
-    outcomes = APPS.map { |app| outcome(app) }
-    return 0 if outcomes.include?(:drift)
+    outcomes = APPS.to_h { |app| [app.name, outcome(app)] }
+    drifting = outcomes.select { |_, outcome| outcome == :drift }.keys
+    return outcomes.value?(:unavailable) ? OUTAGE_EXIT_CODE : 1 if drifting.empty?
 
-    outcomes.include?(:unavailable) ? OUTAGE_EXIT_CODE : 1
+    puts "Above the limit: #{drifting.join(' ')}"
+    0
   end
 
   private

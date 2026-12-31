@@ -35,6 +35,7 @@ class CIDurationsPrecheckTest < Minitest::Test
       assert_equal 0, status
       assert_includes output, "#{app}: 190s median over the last 5 successful runs of develop, above the 180s limit"
       assert_includes output, 'Tests (3,4) > Coverage'
+      assert_includes output, "\nAbove the limit: #{app}\n"
     end
   end
 

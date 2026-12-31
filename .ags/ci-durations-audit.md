@@ -16,7 +16,7 @@ the merged branch of a former audit. Give it the measures above and the
 brief below. Once the tab is launched, report done with its name as the
 summary.
 
-Brief of the audit, only for an app above the limit:
+Brief of the audit, only for the apps listed after "To audit":
 
 - Read the root `CLAUDE.md`, section "Tests en CI", then find what grew:
   the critical path given above, the steps of its longest job on several
@@ -34,6 +34,10 @@ Brief of the audit, only for an app above the limit:
   with its expected gain in seconds, its cost and its risk. Implement
   nothing before the user has picked the proposals to keep: ask, then
   wait for the answer.
+- When the user refuses every proposal for an app, silence it for 4 weeks,
+  or the same audit starts again the next weekday. Give the app as named
+  after "To audit", and the reason in your own words, without any quote:
+  `ags snooze {run.id} --for 28d --reason '<why>' -- '<app>'`
 - Implement on the branch of the worktree, whose name contains
   `ci-durations-audit`: the measure counts only the runs made since the
   last merged pull request of such a branch.
