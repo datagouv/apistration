@@ -35,8 +35,7 @@ class AuthorizationRequest < ApplicationRecord
 
   has_many :editor_delegations,
     dependent: :destroy
-  has_many :editors,
-    through: :editor_delegations
+  has_many :editors, through: :editor_delegations
   has_one :editor_delegation_request,
     dependent: :restrict_with_exception
 
