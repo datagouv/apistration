@@ -22,22 +22,30 @@ module UserRequestsHelper
            when 'AuthorizationRequest' then admin_authorization_request_path(user_request.target, onglet: 'securite')
            end
 
-    link_to user_request_target_name(user_request), path, class: 'fr-link'
+    link_to user_request_target_name(user_request).upcase_first, path, class: 'fr-link'
   end
 
-  def user_request_ip_list(ips, marked: [], badge: nil)
+  def user_request_ip_list(ips)
     return tag.p(t('user_requests.no_ip'), class: 'fr-mb-0') if ips.empty?
 
-    tag.ul(safe_join(ips.map { |ip| user_request_ip_item(ip, badge: (badge if marked.include?(ip))) }), class: 'fr-raw-list')
+    tag.ul(safe_join(ips.map { |ip| tag.li(tag.code(ip)) }), class: 'fr-raw-list')
   end
 
-  def user_request_mark(label, modifier)
-    tag.span(label, class: "fr-badge fr-badge--sm fr-badge--no-icon fr-badge--#{modifier}")
+  def user_request_ip_codes(ips)
+    safe_join(ips.map { |ip| tag.code(ip) }, ' ')
   end
 
-  private
+  def user_request_ip_change(ips, kind:, sign:, label:)
+    return if ips.empty?
 
-  def user_request_ip_item(address, badge:)
-    tag.li(safe_join([tag.code(address), badge].compact, ' '))
+    tag.p(class: "ip-changes__group ip-changes__group--#{kind}") do
+      safe_join([tag.span(label, class: 'fr-sr-only'), tag.span(sign, 'aria-hidden': true), user_request_ip_codes(ips)], ' ')
+    end
+  end
+
+  def user_request_warning(text)
+    tag.p(class: 'user-request__warning') do
+      safe_join([tag.span(class: 'fr-icon-warning-line fr-icon--sm', 'aria-hidden': true), text], ' ')
+    end
   end
 end

@@ -42,6 +42,10 @@ class UserRequest::AllowedIpsChange < UserRequest
     previous_ips - requested_ips
   end
 
+  def unchanged_ips
+    previous_ips & requested_ips
+  end
+
   def current_ips
     canonical_ips(change_target.current_ips)
   end

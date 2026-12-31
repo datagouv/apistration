@@ -13,8 +13,9 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     within("##{dom_id(user_request)}") do
       expect(page).to have_text(editor.name)
       expect(page).to have_text(user_request.requester.email)
-      expect(all('.user-request-before li').map(&:text)).to eq(['1.2.3.4', '5.6.7.8 Retirée'])
-      expect(all('.user-request-after li').map(&:text)).to eq(['1.2.3.4', '203.0.113.9 Ajoutée'])
+      expect(page).to have_text('Retirées : − 5.6.7.8')
+      expect(page).to have_text('Ajoutées : + 203.0.113.9')
+      expect(page).to have_text('1 inchangée 1.2.3.4')
     end
   end
 
@@ -49,7 +50,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
   describe 'accepting' do
     subject(:accept) do
       visit '/admin'
-      click_on 'Accepter et appliquer', match: :first
+      click_on 'Accepter', match: :first
     end
 
     it 'applies the new IPs of the editor, with the journal and the CISRT event of a change by hand' do
@@ -75,10 +76,10 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     it 'never overwrites IPs changed since the request was filed' do
       visit '/admin'
       editor.update!(allowed_ips: ['9.9.9.9'])
-      click_on 'Accepter et appliquer', match: :first
+      click_on 'Accepter', match: :first
 
       expect(page).to have_text('Les adresses IP ont changé depuis le dépôt de la demande')
-      expect(page).to have_no_button(/Accepter et appliquer/)
+      expect(page).to have_no_button(/Accepter/)
       expect(editor.reload.allowed_ips).to eq(['9.9.9.9'])
       expect(user_request.reload).to be_pending
       expect(AdminActivity.count).to eq(0)
@@ -87,7 +88,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     it 'does not apply a request whose requester left the editor since' do
       visit '/admin'
       user_request.requester.update!(editor: nil)
-      click_on 'Accepter et appliquer', match: :first
+      click_on 'Accepter', match: :first
 
       expect(page).to have_text("Le demandeur n'a plus le droit de faire cette demande")
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
@@ -99,7 +100,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
       suspended = create(:allowed_ips_change_request, :on_authorization_request)
       visit '/admin'
       suspended.target.update!(suspended_at: Time.zone.now)
-      click_on 'Accepter et appliquer', match: :first
+      click_on 'Accepter', match: :first
 
       expect(suspended.target.reload.allowed_ip_ranges).to be_empty
       expect(suspended.reload).to be_pending
@@ -108,7 +109,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     it 'does not apply a request replaced while the admin was reading it' do
       visit '/admin'
       user_request.update!(status: 'replaced')
-      click_on 'Accepter et appliquer', match: :first
+      click_on 'Accepter', match: :first
 
       expect(page).to have_text('Cette demande a déjà été traitée ou remplacée')
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
@@ -120,7 +121,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
 
     it 'keeps the IPs in force and records the reason and the admin' do
       fill_in 'Motif du refus éditeur UMAD Editor', with: 'Adresse inconnue'
-      click_on 'Refuser', match: :first
+      click_on 'Confirmer le refus', match: :first
 
       expect(user_request.reload).to have_attributes(status: 'refused', refusal_reason: 'Adresse inconnue', reviewer: admin)
       expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
@@ -128,7 +129,7 @@ RSpec.describe 'Admin: dashboard', app: :api_entreprise do
     end
 
     it 'requires a reason' do
-      click_on 'Refuser', match: :first
+      click_on 'Confirmer le refus', match: :first
 
       expect(user_request.reload).to be_pending
       expect(page).to have_text('Motif du refus doit être rempli(e)')

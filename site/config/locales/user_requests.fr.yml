@@ -78,18 +78,20 @@ fr:
         requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : il n'est plus contact ou membre, ou l'habilitation est suspendue, révoquée ou archivée. Elle ne peut pas être acceptée."
       user_request:
         title: "Modification des adresses IP"
-        requested_by: "Demandée par %{email} le %{date}"
-        accept: "Accepter et appliquer"
+        requested_by: "%{title}, demandée par %{email} le %{date}"
+        accept: "Accepter"
         accept_confirmation: "Appliquer ces adresses IP (%{target}) ? Les appels venant de toute autre adresse seront refusés."
         refusal_reason:
           label: "Motif du refus"
           hint: "Obligatoire. Visible par tous les contacts de l'habilitation ou membres de l'éditeur."
-        refuse: "Refuser"
+        open_refusal: "Refuser…"
+        refuse: "Confirmer le refus"
       diffs:
         allowed_ips_change:
-          caption: "Adresses IP avant et après la demande"
-          before: "Avant"
-          after: "Après"
-          removed: "Retirée"
-          added: "Ajoutée"
+          removed: "Retirées :"
+          added: "Ajoutées :"
+          no_previous_ip: "Aucune restriction propre avant"
+          unchanged:
+            one: "%{count} inchangée"
+            other: "%{count} inchangées"
           editor_replaced: "L'habilitation n'a pas de liste propre : les appels faits avec ses jetons sont aujourd'hui limités aux adresses de l'éditeur délégué %{editor} (%{ips}). La liste demandée les remplacera."
