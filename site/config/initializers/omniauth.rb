@@ -90,6 +90,12 @@ module OmniAuth
 
       private
 
+      def verify_state!(returned_state)
+        raise Error, 'the state of the callback is not the one of the pending request' if current_state.blank? || returned_state != current_state
+
+        session.delete('omniauth.state')
+      end
+
       def authorization_uri
         URI(discovered_configuration['authorization_endpoint']).tap do |endpoint|
           endpoint.query = URI.encode_www_form(
