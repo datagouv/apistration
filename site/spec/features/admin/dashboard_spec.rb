@@ -1,0 +1,104 @@
+RSpec.describe 'Admin: dashboard', app: :api_entreprise do
+  include ActionView::RecordIdentifier
+
+  let(:admin) { create(:user, :admin) }
+  let(:editor) { create(:editor, :full) }
+  let!(:user_request) { create(:allowed_ips_change_request, target: editor, allowed_ips: ['1.2.3.4', '203.0.113.9']) }
+
+  before { login_as(admin) }
+
+  it 'shows on the main page of the admin the pending requests with their before and after' do
+    visit '/admin'
+
+    within("##{dom_id(user_request)}") do
+      expect(page).to have_text(editor.name)
+      expect(page).to have_text(user_request.requester.email)
+      expect(all('.user-request-before li').map(&:text)).to eq(['1.2.3.4', '5.6.7.8 Retirée'])
+      expect(all('.user-request-after li').map(&:text)).to eq(['1.2.3.4', '203.0.113.9 Ajoutée'])
+    end
+  end
+
+  it 'leaves out the requests of the other API and those already handled' do
+    create(:allowed_ips_change_request, target: create(:editor), api: 'particulier')
+    user_request.update!(status: 'replaced')
+
+    visit '/admin'
+
+    expect(page).to have_text('Aucune demande en attente')
+  end
+
+  it 'is closed to a user who is not an admin' do
+    login_as(create(:user))
+    page.driver.post(accept_admin_user_request_path(user_request))
+
+    expect(user_request.reload).to be_pending
+  end
+
+  describe 'accepting' do
+    subject(:accept) do
+      visit '/admin'
+      click_on 'Accepter et appliquer'
+    end
+
+    it 'applies the new IPs of the editor, with the journal and the CISRT event of a change by hand' do
+      expect { accept }.to emit_security_event('access.editor_config.changed')
+
+      expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '203.0.113.9'])
+      expect(user_request.reload).to have_attributes(status: 'accepted', reviewer: admin)
+      expect(AdminActivity.where(entity: editor, admin:).pluck(:name)).to contain_exactly('editor_updated', 'user_request_accepted')
+    end
+
+    it 'applies the new IPs of a habilitation without touching its other security settings' do
+      authorization_request = create(:authorization_request, :validated)
+      others = { rate_limit_per_minute: 30, accept_same_siren_recipients: true, allow_foreign_ips: true }
+      create(:authorization_request_security_settings, authorization_request:, allowed_ips: ['203.0.113.1'], **others)
+      user_request.update!(status: 'replaced')
+      create(:allowed_ips_change_request, target: authorization_request, allowed_ips: ['203.0.113.9'])
+
+      expect { accept }.to emit_security_event('access.authorization_request_security.changed')
+
+      expect(authorization_request.reload.security_settings).to have_attributes(allowed_ips: ['203.0.113.9'], **others)
+    end
+
+    it 'never overwrites IPs changed since the request was filed' do
+      visit '/admin'
+      editor.update!(allowed_ips: ['9.9.9.9'])
+      click_on 'Accepter et appliquer'
+
+      expect(page).to have_text('Les adresses IP ont changé depuis le dépôt de la demande')
+      expect(page).to have_no_button('Accepter et appliquer')
+      expect(editor.reload.allowed_ips).to eq(['9.9.9.9'])
+      expect(user_request.reload).to be_pending
+      expect(AdminActivity.count).to eq(0)
+    end
+
+    it 'does not apply a request replaced while the admin was reading it' do
+      visit '/admin'
+      user_request.update!(status: 'replaced')
+      click_on 'Accepter et appliquer'
+
+      expect(page).to have_text('Cette demande a déjà été traitée ou remplacée')
+      expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
+    end
+  end
+
+  describe 'refusing' do
+    before { visit '/admin' }
+
+    it 'keeps the IPs in force and records the reason and the admin' do
+      fill_in 'Motif du refus', with: 'Adresse inconnue'
+      click_on 'Refuser'
+
+      expect(user_request.reload).to have_attributes(status: 'refused', refusal_reason: 'Adresse inconnue', reviewer: admin)
+      expect(editor.reload.allowed_ips).to eq(['1.2.3.4', '5.6.7.8'])
+      expect(AdminActivity.last).to have_attributes(name: 'user_request_refused', entity: editor, admin:)
+    end
+
+    it 'requires a reason' do
+      click_on 'Refuser'
+
+      expect(user_request.reload).to be_pending
+      expect(page).to have_text('Motif du refus doit être rempli(e)')
+    end
+  end
+end

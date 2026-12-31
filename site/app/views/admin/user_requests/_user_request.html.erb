@@ -1,0 +1,25 @@
+<article id="<%= dom_id(user_request) %>" class="fr-mb-4w fr-pb-2w">
+  <h3 class="fr-h6 fr-mb-1v"><%= t('.title') %> : <%= user_request_target_link(user_request) %></h3>
+  <p class="fr-text--sm"><%= t('.requested_by', email: user_request.requester.email, date: l(user_request.created_at, format: :long)) %></p>
+
+  <%= render("admin/user_requests/diffs/#{user_request.class.name.demodulize.underscore}", user_request:) %>
+
+  <% if user_request.stale? %>
+    <div class="fr-alert fr-alert--warning fr-alert--sm fr-mb-2w">
+      <p><%= t('.stale', ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip')) %></p>
+    </div>
+  <% else %>
+    <%= button_to t('.accept'), accept_admin_user_request_path(user_request), class: 'fr-btn', form_class: 'fr-mb-2w', data: { turbo_confirm: t('.accept_confirmation') } %>
+  <% end %>
+
+  <%= form_with(url: refuse_admin_user_request_path(user_request), method: :post) do |f| %>
+    <div class="fr-input-group">
+      <%= f.label :refusal_reason, for: dom_id(user_request, :refusal_reason), class: 'fr-label' do %>
+        <%= t('.refusal_reason.label') %>
+        <span class="fr-hint-text"><%= t('.refusal_reason.hint') %></span>
+      <% end %>
+      <%= f.text_field :refusal_reason, id: dom_id(user_request, :refusal_reason), class: 'fr-input', required: true %>
+    </div>
+    <%= f.submit t('.refuse'), class: 'fr-btn fr-btn--secondary' %>
+  <% end %>
+</article>

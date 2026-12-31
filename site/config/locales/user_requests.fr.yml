@@ -46,3 +46,35 @@ fr:
       new:
         page_title: "Demande de modification des adresses IP"
         notice: "Cette liste filtre les appels faits avec vos jetons éditeur et ceux des clients qui vous ont délégué leur habilitation, sauf si leur habilitation a ses propres adresses."
+  admin:
+    dashboards:
+      show:
+        title: "Accueil"
+      user_requests:
+        title: "Demandes des usagers en attente (%{count})"
+        empty: "Aucune demande en attente."
+    user_requests:
+      accept:
+        success: "Demande acceptée, modification appliquée"
+      refuse:
+        success: "Demande refusée"
+      errors:
+        already_reviewed: "Cette demande a déjà été traitée ou remplacée"
+        stale: "Les adresses IP ont changé depuis le dépôt de la demande : elle n'a pas été appliquée"
+      user_request:
+        title: "Modification des adresses IP"
+        requested_by: "Demandée par %{email} le %{date}"
+        stale: "Les adresses IP ont changé depuis le dépôt de la demande, qui ne peut plus être acceptée telle quelle. En vigueur : %{ips}. Refusez-la en demandant à l'usager d'en déposer une nouvelle, ou modifiez les adresses à la main."
+        accept: "Accepter et appliquer"
+        accept_confirmation: "Appliquer ces adresses IP ? Les appels venant des adresses retirées seront refusés."
+        refusal_reason:
+          label: "Motif du refus"
+          hint: "Visible par l'usager dans son espace."
+        refuse: "Refuser"
+      diffs:
+        allowed_ips_change:
+          caption: "Adresses IP avant et après la demande"
+          before: "Avant"
+          after: "Après"
+          removed: "Retirée"
+          added: "Ajoutée"

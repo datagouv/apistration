@@ -61,6 +61,7 @@ class Seeds
 
   def create_data_shared
     create_magic_link
+    create_user_requests
   end
 
   def create_main_user
@@ -480,6 +481,16 @@ class Seeds
           'Audit sécurité - activité suspecte détectée',
           'Investigation - paramètres incorrects dans les requêtes'
         ][index % 3]
+      )
+    end
+  end
+
+  def create_user_requests
+    authorization_request = User.find_by(email: 'user@yopmail.com').authorization_requests.eligible_for_token_creation.find_by!(api: 'entreprise')
+
+    [[@editor, 'editeur@yopmail.com', "203.0.113.20\n203.0.113.21"], [authorization_request, 'user@yopmail.com', '198.51.100.7']].each do |target, email, allowed_ips_text|
+      UserRequest::Submit.call(
+        user_request: UserRequest::AllowedIpsChange.new(target:, requester: User.find_by(email:), api: 'entreprise', allowed_ips_text:)
       )
     end
   end

@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   end
   mount GoodJob::Engine => '/workers'
 
-  get '/admin', to: redirect('/admin/users')
+  get '/admin', to: 'admin/dashboards#show'
 
   namespace :admin do
     resources :users, only: %i[index edit update] do
@@ -64,6 +64,12 @@ Rails.application.routes.draw do
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'
     resource :facilitators, only: %i[show], path: 'facilitateurs'
+    resources :user_requests, only: [], path: 'demandes-usagers' do
+      member do
+        post :accept, path: 'accepter'
+        post :refuse, path: 'refuser'
+      end
+    end
   end
 
   get '/editeur', to: redirect('/editeur/habilitations'), as: :editor

@@ -1,0 +1,12 @@
+<div class="fr-table fr-table--bordered">
+  <table>
+    <caption class="fr-sr-only"><%= t('.caption') %></caption>
+    <%= table_head(t('.before'), t('.after')) %>
+    <tbody>
+      <tr>
+        <td class="user-request-before"><%= user_request_ip_list(user_request.previous_ips, marked: user_request.removed_ips, mark: t('.removed'), modifier: 'error') %></td>
+        <td class="user-request-after"><%= user_request_ip_list(user_request.requested_ips, marked: user_request.added_ips, mark: t('.added'), modifier: 'success') %></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
