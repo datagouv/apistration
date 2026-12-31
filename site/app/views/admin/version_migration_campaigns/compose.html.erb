@@ -1,0 +1,34 @@
+<% content_for :page_title, 'Écrire aux usagers des anciennes versions' %>
+
+<h1>Écrire aux usagers des anciennes versions de « <%= @versions.title %> »</h1>
+
+<% if @usage_expired %>
+  <div class="fr-alert fr-alert--warning fr-mb-4w" id="usage-expired" tabindex="-1" autofocus>
+    <h2 class="fr-alert__title"><%= @usage_failed ? "Le dernier calcul n'a pas abouti" : 'Les appels comptés datent de plus de 24 heures' %></h2>
+    <p>Rien n'a été envoyé. Un nouveau calcul est en cours, il prend jusqu'à quelques minutes. Votre message est conservé ici : vérifiez-le à nouveau ensuite.</p>
+  </div>
+<% else %>
+  <p id="recipients-summary">
+    <strong><%= t('.emails', count: @selection.recipients.size) %></strong> pour <%= t('admin.version_migrations.callers.habilitations', count: @selection.callers_to_warn.size) %>. Chaque personne reçoit un seul email, avec la liste de ses propres habilitations.
+  </p>
+<% end %>
+
+<p>Tous les champs sont obligatoires.</p>
+
+<%= form_with model: @campaign, url: preview_admin_version_migration_campaigns_path, method: :post, data: { turbo: false } do |f| %>
+  <%= render 'context_fields', versions: @versions %>
+
+  <%= render('admin/shared/message_errors', form: f, id: 'campaign-errors') %>
+
+  <div class="fr-grid-row">
+    <div class="fr-col-12 fr-col-md-8">
+      <%= editor_profile_field(f, :text_field, :subject, 'Objet', required: true) %>
+      <%= editor_profile_field(f, :text_area, :body, 'Message', hint: "Texte brut, sans mise en forme : les adresses web deviennent cliquables. La liste des habilitations et la signature « L'équipe #{namespace == 'entreprise' ? 'API Entreprise' : 'API Particulier'} » sont ajoutées sous le message.", rows: 12, required: true) %>
+
+      <div class="fr-btns-group fr-btns-group--inline">
+        <%= f.submit 'Vérifier avant envoi', class: 'fr-btn' %>
+        <%= f.submit 'Changer les destinataires', name: nil, formaction: recipients_admin_version_migration_campaigns_path, formnovalidate: true, class: 'fr-btn fr-btn--secondary' %>
+      </div>
+    </div>
+  </div>
+<% end %>

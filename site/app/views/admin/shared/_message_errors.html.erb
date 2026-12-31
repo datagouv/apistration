@@ -1,0 +1,11 @@
+<%# locals: (form:, id:) -%>
+<% if form.object.errors.any? %>
+  <div class="fr-alert fr-alert--error fr-mb-4w" id="<%= id %>" tabindex="-1" autofocus>
+    <h2 class="fr-alert__title">Le message n'est pas prêt à être envoyé</h2>
+    <ul>
+      <% form.object.errors.each do |error| %>
+        <li><%= link_to error.message, "##{form.field_id(error.attribute)}" %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

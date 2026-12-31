@@ -16,6 +16,22 @@ class VersionMigration::Group
     editor&.name || 'Sans éditeur'
   end
 
+  def editor_target
+    "editeur-#{id}"
+  end
+
+  def habilitation_target
+    "habilitations-#{id}"
+  end
+
+  def people_by_target
+    { editor_target => editor_contacts, habilitation_target => habilitation_contacts }
+  end
+
+  def blocked_count
+    callers.count(&:blocked?)
+  end
+
   def old_total
     callers.sum(&:old_total)
   end

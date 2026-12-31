@@ -1,0 +1,10 @@
+<%# locals: (person:, target:, selection:) -%>
+<% if person.reachable? %>
+  <% id = "#{target}-#{person.key.parameterize}-#{Digest::SHA256.hexdigest(person.key).first(6)}" %>
+  <div class="fr-checkbox-group fr-checkbox-group--sm">
+    <input type="checkbox" id="<%= id %>"<%= ' checked' if selection.target?(target) && selection.kept?(person) %> data-recipient-selection-target="person" data-group="<%= target %>" data-key="<%= person.key %>" data-action="recipient-selection#togglePerson">
+    <label class="fr-label" for="<%= id %>"><%= person.email %></label>
+  </div>
+<% else %>
+  <%= person.email %>
+<% end %>

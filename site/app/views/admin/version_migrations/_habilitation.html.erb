@@ -1,3 +1,4 @@
 <%# locals: (caller:) -%>
-<%= link_to "n° #{caller.authorization_request.external_id}", admin_authorization_request_path(caller.authorization_request), class: 'fr-link fr-link--sm' %><br>
+<%= link_to caller.authorization_request.external_id ? "n° #{caller.authorization_request.external_id}" : 'Demande pas encore déposée', admin_authorization_request_path(caller.authorization_request), class: 'fr-link fr-link--sm' %><br>
 <%= caller.organization_name %>
+<%= render('admin/version_migrations/blocking', caller: caller) %>

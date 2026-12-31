@@ -61,6 +61,14 @@ Rails.application.routes.draw do
     resources :provider_incident_notifications, only: %i[index], path: 'incidents-fournisseurs'
     resources :audit_notifications, only: %i[index new create]
     resources :version_migrations, only: %i[index], path: 'migrations-de-version'
+    resources :version_migration_campaigns, only: %i[index show create], path: 'emails-de-migration' do
+      collection do
+        %i[recipients compose preview].each do |step|
+          get step, to: redirect('/admin/migrations-de-version')
+          post step
+        end
+      end
+    end
     resource :version_usage, only: %i[show create], path: 'consommation-par-version'
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'

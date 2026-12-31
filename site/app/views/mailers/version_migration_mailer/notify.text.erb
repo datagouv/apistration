@@ -1,0 +1,10 @@
+<%= @campaign.body %>
+
+Habilitations concernées
+
+Appels aux anciennes versions de « <%= @campaign.endpoint_title %> » sur les 3 derniers mois :
+<% @notifications.each do |notification| -%>
+- <%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)
+<% end -%>
+
+L'équipe <%= api_full_name %>

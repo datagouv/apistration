@@ -103,6 +103,10 @@ class AuthorizationRequest < ApplicationRecord
   has_one :contact_technique, through: :contact_technique_authorization_request_role
   has_one :contact_metier, through: :contact_metier_authorization_request_role
 
+  def organization_name
+    organization&.display_name || "SIRET #{siret}"
+  end
+
   def contacts_no_demandeur
     contacts.reject { |user| user == demandeur }
   end

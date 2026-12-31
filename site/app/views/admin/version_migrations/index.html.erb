@@ -5,6 +5,15 @@
 
 <p>Qui appelle encore les anciennes versions d'une API, regroupé par éditeur d'après les délégations.</p>
 
+<p><%= link_to 'Emails de migration envoyés', admin_version_migration_campaigns_path(endpoint_uid: @versions&.uid), class: 'fr-link' %></p>
+
+<% if @without_recipient %>
+  <div class="fr-alert fr-alert--error fr-mb-4w" id="without-recipient" tabindex="-1" autofocus>
+    <h2 class="fr-alert__title">Aucun destinataire sélectionné</h2>
+    <p>Cochez au moins une personne ou un groupe de contacts.</p>
+  </div>
+<% end %>
+
 <%= form_with url: admin_version_migrations_path, method: :get, class: 'fr-mb-4w' do %>
   <%= render 'shared/dsfr_searchable_select',
       name: :endpoint_uid,
@@ -21,5 +30,5 @@
 
 <% if @versions %>
   <p class="fr-sr-only" role="status" id="usage-status"></p>
-  <%= render 'admin/version_usages/frame', versions: @versions, usage: @usage, result: @result, callers: @callers, src: admin_version_usage_path(endpoint_uid: @versions.uid) %>
+  <%= render 'admin/version_usages/frame', versions: @versions, usage: @usage, result: @result, callers: @callers, selection: @selection, campaign: @campaign, src: admin_version_usage_path(endpoint_uid: @versions.uid) %>
 <% end %>

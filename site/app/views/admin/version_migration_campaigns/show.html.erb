@@ -1,0 +1,33 @@
+<% content_for :page_title, @campaign.subject %>
+
+<%= link_to 'Retour aux emails envoyés', admin_version_migration_campaigns_path, class: 'fr-link fr-icon-arrow-left-line fr-link--icon-left' %>
+
+<h1 class="fr-mt-2w break-anywhere"><%= @campaign.subject %></h1>
+
+<p>Envoyé le <%= l(@campaign.created_at.to_date) %> à <%= l(@campaign.created_at, format: '%H:%M') %> par <%= @campaign.admin.email %>, pour « <%= @campaign.endpoint_title %> ».</p>
+
+<div class="fr-p-3w fr-mb-4w fr-background-default--grey break-anywhere">
+  <%= typed_text_to_html(@campaign.body) %>
+</div>
+
+<h2 class="fr-h4">Destinataires</h2>
+
+<% @notifications.group_by(&:editor).sort_by { |editor, _| editor ? [0, I18n.transliterate(editor.name).downcase] : [1, ''] }.each do |editor, notifications| %>
+  <% title_id = "sent-#{editor&.id || 'sans-editeur'}" %>
+  <h3 class="fr-h6 fr-mb-1w" id="<%= title_id %>"><%= editor&.name || 'Sans éditeur' %></h3>
+  <div class="fr-table fr-table--bordered fr-table--multiline fr-mt-0">
+    <div class="fr-table__wrapper">
+      <div class="fr-table__container">
+        <div class="fr-table__content">
+          <%= foldable_table(notifications.sort_by { |notification| [notification.email, *notification.rank] }, more: :more_rows, labelledby: title_id, head: table_head('Personne', 'Habilitation', 'Appels aux anciennes versions, sur 3 mois')) do |notification| %>
+            <tr>
+              <td class="break-anywhere"><%= notification.email %></td>
+              <td><%= notification.authorization_request ? link_to(notification.reference, admin_authorization_request_path(notification.authorization_request_id), class: 'fr-link fr-link--sm') : notification.reference %><br><%= notification.organization_name %></td>
+              <td><%= version_calls(notification.calls) %></td>
+            </tr>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

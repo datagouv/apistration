@@ -1,4 +1,4 @@
-<%# locals: (versions:, result:, callers:) -%>
+<%# locals: (versions:, result:, callers:, selection:, campaign:) -%>
 <h2>Usagers des anciennes versions de « <%= versions.title %> »</h2>
 
 <% if callers.groups.any? %>
@@ -23,6 +23,10 @@
   <p class="fr-text--sm" id="callers-suspended"><%= t('.suspended', count: callers.suspended_count) %></p>
 <% end %>
 
+<% if callers.blocked_count.positive? %>
+  <p class="fr-text--sm" id="callers-blocked"><%= t('.blocked', count: callers.blocked_count) %></p>
+<% end %>
+
 <% if result.france_connect_services.any? %>
   <div class="fr-callout" id="france-connect-services">
     <h3 class="fr-callout__title fr-h6"><%= t('.france_connect_services', count: result.france_connect_services.size) %></h3>
@@ -36,41 +40,70 @@
 <% end %>
 
 <% if callers.groups.any? %>
-  <div class="fr-table fr-table--bordered fr-table--stretch">
-    <table id="callers">
-      <caption>Usagers par éditeur</caption>
-      <%= table_head('Éditeur', 'Habilitations', 'Appels aux anciennes versions', "Contacts de l'éditeur", 'Contacts des habilitations') %>
-      <% callers.groups.each do |group| %>
-        <tbody data-controller="disclosure">
-          <tr>
-            <td>
-              <strong><%= group.name %></strong><br>
-              <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="group-<%= group.id %>" data-disclosure-target="button" data-action="disclosure#toggle">
-                Voir le détail<span class="fr-sr-only"> : <%= group.name %></span>
-              </button>
-            </td>
-            <td><%= number_with_delimiter(group.callers.size) %></td>
-            <td><%= number_with_delimiter(group.old_total) %></td>
-            <td>
-              <% if group.unreachable_editor? %>
-                <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
-              <% elsif group.editor %>
-                <%= t('.people', count: group.editor_contacts.size) %>
-              <% else %>
-                Sans objet
-              <% end %>
-            </td>
-            <td><%= t('.people', count: group.habilitation_contacts.size) %></td>
-          </tr>
-          <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
-            <td colspan="5" class="fr-p-2w">
-              <%= render('admin/version_migrations/group', group:, versions:) %>
-            </td>
-          </tr>
-        </tbody>
+  <%= form_with url: compose_admin_version_migration_campaigns_path, method: :post, data: { turbo: false, controller: 'recipient-selection' } do %>
+    <%= hidden_field_tag :endpoint_uid, versions.uid, id: nil %>
+    <% if campaign %>
+      <%= hidden_field_tag 'version_migration_campaign[subject]', campaign.subject, id: nil %>
+      <%= hidden_field_tag 'version_migration_campaign[body]', campaign.body, id: nil %>
+    <% end %>
+    <div data-recipient-selection-target="excluded">
+      <% selection.excluded.each do |key| %>
+        <%= hidden_field_tag 'excluded[]', key, id: nil %>
       <% end %>
-    </table>
-  </div>
+    </div>
+
+    <div class="fr-table fr-table--bordered fr-table--multiline">
+      <div class="fr-table__wrapper">
+        <div class="fr-table__container">
+          <div class="fr-table__content">
+            <table id="callers">
+              <caption>Usagers par éditeur</caption>
+              <%= table_head('Éditeur', 'Habilitations', 'Appels aux anciennes versions', "Contacts de l'éditeur", 'Contacts des habilitations') %>
+              <% callers.groups.each do |group| %>
+                <tbody data-controller="disclosure">
+                  <tr>
+                    <td>
+                      <strong><%= group.name %></strong><br>
+                      <button type="button" class="fr-link fr-link--sm fr-link--icon-right fr-icon-arrow-down-s-line" aria-expanded="false" aria-controls="group-<%= group.id %>" data-disclosure-target="button" data-action="disclosure#toggle">
+                        Voir le détail<span class="fr-sr-only"> : <%= group.name %></span>
+                      </button>
+                    </td>
+                    <td class="fr-cell--right">
+                      <%= number_with_delimiter(group.callers.size) %>
+                      <% if group.blocked_count.positive? %>
+                        <br><%= t('.blocked_in_group', count: group.blocked_count) %>
+                      <% end %>
+                    </td>
+                    <td class="fr-cell--right"><%= number_with_delimiter(group.old_total) %></td>
+                    <td>
+                      <% if group.unreachable_editor? %>
+                        <p class="fr-badge fr-badge--error fr-badge--sm">Injoignable</p>
+                      <% elsif group.editor %>
+                        <%= render('admin/version_migrations/target', group: group, target: group.editor_target, people: group.editor_contacts, label: "contacts de l'éditeur", selection: selection) %>
+                      <% else %>
+                        Sans objet
+                      <% end %>
+                    </td>
+                    <td><%= render('admin/version_migrations/target', group: group, target: group.habilitation_target, people: group.habilitation_contacts, label: 'contacts des habilitations', selection: selection) %></td>
+                  </tr>
+                  <tr id="group-<%= group.id %>" data-disclosure-target="content" hidden>
+                    <td colspan="5" class="fr-p-2w">
+                      <%= render('admin/version_migrations/group', group: group, versions: versions, selection: selection) %>
+                    </td>
+                  </tr>
+                </tbody>
+              <% end %>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <% if callers.people_count.positive? %>
+      <p role="status" data-recipient-selection-target="count"><%= t('.selected', count: selection.recipients.size) %></p>
+      <button type="submit" class="fr-btn">Rédiger l'email</button>
+    <% end %>
+  <% end %>
 <% else %>
   <p>Aucune habilitation active n'a appelé une ancienne version sur cette période.</p>
 <% end %>

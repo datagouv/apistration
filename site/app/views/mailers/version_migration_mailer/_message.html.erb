@@ -1,0 +1,14 @@
+<%# locals: (campaign:, notifications:, api_name:) -%>
+<%= typed_text_to_html(campaign.body) %>
+
+<h3 class="fr-h6">Habilitations concernées</h3>
+
+<p>Appels aux anciennes versions de « <%= campaign.endpoint_title %> » sur les 3 derniers mois :</p>
+
+<ul>
+  <% notifications.each do |notification| %>
+    <li><%= notification.reference %>, <%= notification.organization_name %> (<%= version_calls(notification.calls) %>)</li>
+  <% end %>
+</ul>
+
+<p>L'équipe <%= api_name %></p>

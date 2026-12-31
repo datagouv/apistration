@@ -3,6 +3,22 @@ class VersionMigration::Recipients
     def key
       email.downcase
     end
+
+    def +(other)
+      with(role: [role, other.role].uniq.to_sentence, callers: callers | other.callers)
+    end
+
+    def open_callers
+      callers.reject(&:blocked?)
+    end
+
+    def reachable?
+      open_callers.any?
+    end
+
+    def blocked_count
+      callers.count(&:blocked?)
+    end
   end
 
   def initialize(editor, callers)

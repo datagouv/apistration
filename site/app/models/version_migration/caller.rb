@@ -1,10 +1,13 @@
 class VersionMigration::Caller
-  attr_reader :authorization_request
+  attr_reader :authorization_request, :notified_at
 
-  def initialize(authorization_request, calls, old_uids)
+  delegate :organization_name, :external_id, :siret, to: :authorization_request
+
+  def initialize(authorization_request, calls, old_uids, notified_at: nil)
     @authorization_request = authorization_request
     @calls = calls
     @old_uids = old_uids
+    @notified_at = notified_at
   end
 
   def total(uid)
@@ -25,8 +28,16 @@ class VersionMigration::Caller
     delegated_editors.select { |editor| calling_editor_ids.include?(editor.id) }.presence || delegated_editors
   end
 
-  def organization_name
-    authorization_request.organization&.display_name || "SIRET #{authorization_request.siret}"
+  def blocked?
+    notified_at.present?
+  end
+
+  def blocked_until
+    (notified_at + VersionMigrationNotification::BLOCKING_PERIOD).to_date
+  end
+
+  def reference
+    external_id.present? ? "Habilitation DataPass n° #{external_id}" : "Demande pas encore déposée sur DataPass (SIRET #{siret})"
   end
 
   private

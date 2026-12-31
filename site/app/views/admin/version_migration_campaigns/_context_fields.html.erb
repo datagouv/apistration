@@ -1,0 +1,7 @@
+<%# locals: (versions:) -%>
+<%= hidden_field_tag :endpoint_uid, versions.uid, id: nil %>
+<% %i[targets excluded].each do |name| %>
+  <% Array(params[name]).each do |value| %>
+    <%= hidden_field_tag "#{name}[]", value, id: nil %>
+  <% end %>
+<% end %>

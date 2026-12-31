@@ -15,4 +15,11 @@ module Admin::VersionMigrationScoped
     @result = @usage.result
     @callers = VersionMigration::Callers.new(namespace, @versions, @result.calls) if @result
   end
+
+  def endpoint_options
+    EndpointVersions.replacing(namespace)
+      .group_by { |versions| versions.endpoint.providers.map(&:name).to_sentence }
+      .transform_values { |group| group.map { |versions| [versions.title, versions.uid] } }
+      .sort.to_h
+  end
 end

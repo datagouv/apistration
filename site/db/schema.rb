@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_29_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -522,6 +522,35 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_170000) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  create_table "version_migration_campaigns", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "admin_id", null: false
+    t.string "api", null: false
+    t.string "endpoint_uid", null: false
+    t.string "endpoint_title", null: false
+    t.string "subject", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["admin_id"], name: "index_version_migration_campaigns_on_admin_id"
+    t.index ["api", "endpoint_uid", "created_at"], name: "idx_version_migration_campaigns_sheet"
+  end
+
+  create_table "version_migration_notifications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "campaign_id", null: false
+    t.uuid "authorization_request_id", null: false
+    t.uuid "editor_id"
+    t.string "email", null: false
+    t.string "reference", null: false
+    t.string "siret"
+    t.string "organization_name", null: false
+    t.jsonb "calls", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["authorization_request_id"], name: "idx_on_authorization_request_id_d8608a349b"
+    t.index ["campaign_id", "authorization_request_id", "email"], name: "idx_version_migration_notifications_once", unique: true
+    t.index ["editor_id"], name: "index_version_migration_notifications_on_editor_id"
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "admin_activities", "users", column: "admin_id"
@@ -543,6 +572,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_29_170000) do
   add_foreign_key "provider_members", "users"
   add_foreign_key "user_authorization_request_roles", "authorization_requests"
   add_foreign_key "user_authorization_request_roles", "users"
+  add_foreign_key "version_migration_campaigns", "users", column: "admin_id"
+  add_foreign_key "version_migration_notifications", "editors"
+  add_foreign_key "version_migration_notifications", "version_migration_campaigns", column: "campaign_id"
 
   create_view "admin_apientreprise_#{Rails.env}_access_logs_consumption_summary", sql_definition: <<-SQL
       SELECT date(al."timestamp") AS date,

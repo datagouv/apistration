@@ -1,5 +1,6 @@
 RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
   include ActiveJob::TestHelper
+  include VersionMigrationHelpers
   include ActiveSupport::Testing::TimeHelpers
 
   let(:endpoint_uid) { 'insee/etablissements' }
@@ -11,19 +12,6 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
   end
 
   after { Rails.cache.clear }
-
-  def habilitation(external_id, delegated_to: nil, technique: nil, demandeur: nil, **attributes)
-    create(:authorization_request, :with_demandeur, external_id:, status: 'validated', demandeur: demandeur && create(:user, email: demandeur), **attributes).tap do |authorization_request|
-      create(:user_authorization_request_role, :contact_technique, authorization_request:, user: User.find_by(email: technique) || create(:user, email: technique)) if technique
-      create(:editor_delegation, editor: delegated_to, authorization_request:) if delegated_to
-    end
-  end
-
-  def calls(authorization_request, count: 1, version: 'v3', called_at: 1.day.ago, **attributes)
-    count.times do
-      create(:access_log, token: nil, authorization_request_id: authorization_request.id, api_version: version, timestamp: called_at, status: '200', controller: 'api_entreprise/v3_and_more/insee/etablissements', **attributes)
-    end
-  end
 
   def show_usage
     visit admin_version_usage_path(endpoint_uid:)
@@ -55,8 +43,8 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     expect(page).to have_css('#callers-summary', text: /2 habilitations .* 3 personnes/, wait: 10)
     expect(page).to have_css('#usage-status', text: 'Calcul terminé')
     expect(all('#callers > tbody > tr:first-child').map { |row| row.all('td').map(&:text) }).to match([
-      [/Éditeur Alpha/, '1', '3', '1 personne', '1 personne'],
-      [/Sans éditeur/, '1', '2', 'Sans objet', '1 personne']
+      [/Éditeur Alpha/, '1', '3', /\A1 personne/, /\A1 personne/],
+      [/Sans éditeur/, '1', '2', 'Sans objet', /\A1 personne/]
     ])
     expect(page).to have_no_text('dsi@ville.fr')
 
@@ -291,7 +279,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
     show_usage
 
     expect(page).to have_css('#callers-summary', text: '1 personne')
-    expect(group_row('Éditeur Alpha')).to have_text('1 personne Aucune personne', normalize_ws: true)
+    expect(group_row('Éditeur Alpha')).to have_text(/1 personne : contacts de l'éditeur, Éditeur Alpha Aucune personne/, normalize_ws: true)
   end
 
   it 'shows no figure when a period could not be read, and lets the admin start again' do

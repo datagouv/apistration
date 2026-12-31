@@ -11,5 +11,8 @@ Rails.application.config.filter_parameters += [
   :certificate,
   :otp,
   :ssn,
-  'data.pass'
+  'data.pass',
+  'excluded',
+  'version_migration_campaign.subject',
+  'version_migration_campaign.body'
 ]
