@@ -3,7 +3,7 @@ require 'maxmind/db'
 class GeoipDatabase
   REFRESH_INTERVAL = 1.day
   RETRY_INTERVAL = 5.minutes
-  LOADING = Mutex.new
+  LOADING_LIMIT = 5.seconds
 
   class << self
     def load
@@ -13,28 +13,24 @@ class GeoipDatabase
     end
 
     def current
-      LOADING.synchronize do
+      self::LOADING.synchronize do
         refresh if @refresh_at.nil? || @refresh_at.past?
         @current
       end
     end
 
     def forget
-      LOADING.synchronize { @current = @refresh_at = nil }
+      self::LOADING.synchronize { @current = @refresh_at = nil }
     end
 
     private
 
     def refresh
-      @current = load_or_report
-      @refresh_at = (@current ? REFRESH_INTERVAL : RETRY_INTERVAL).from_now
-    end
-
-    def load_or_report
-      load
+      @refresh_at = RETRY_INTERVAL.from_now
+      @current = Timeout.timeout(LOADING_LIMIT) { load }
+      @refresh_at = REFRESH_INTERVAL.from_now if @current
     rescue StandardError => e
       MonitoringService.instance.track("#{name} not loaded (#{e.class.name})", level: :error)
-      nil
     end
   end
 
