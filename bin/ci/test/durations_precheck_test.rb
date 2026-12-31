@@ -37,6 +37,28 @@ class CIDurationsPrecheckTest < Minitest::Test
     end
   end
 
+  def test_judges_the_median_of_runs_of_uneven_durations
+    output, _, status = precheck(site: runs([90, 220, 180, 210, 200].map { |duration| split_run(tests: [duration]) }))
+
+    assert_equal 0, status
+    assert_includes output, 'site: 210s median'
+    assert_includes output, '(100s to 230s, runner wait excluded)'
+  end
+
+  def test_judges_all_the_comparable_runs_and_not_only_the_latest
+    output, error, status = precheck(site: runs(([split_run(tests: [100])] * 5) + ([split_run(tests: [200])] * 5)))
+
+    assert_equal [1, ''], [status, error]
+    assert_includes output, 'site: 160s median over the last 10 successful runs'
+  end
+
+  def test_accepts_three_minutes_exactly
+    output, error, status = precheck(site: runs([split_run(tests: [170, 60])] * 5))
+
+    assert_equal [1, ''], [status, error]
+    assert_includes output, 'site: 180s median over the last 5 successful runs of develop, within the 180s limit'
+  end
+
   def test_runs_the_audit_when_a_job_outside_the_tests_is_the_longest
     output, _, status = precheck(siade: runs([split_run(tests: [100], swagger: 200)] * 5))
 
@@ -77,8 +99,8 @@ class CIDurationsPrecheckTest < Minitest::Test
     output, error, status = precheck(site: runs([split_run(tests: [900])] * 4))
 
     assert_equal [1, ''], [status, error]
-    assert_includes output, 'site: no verdict, 4 successful runs of develop with the current jobs, 5 needed'
-    assert_includes output, 'site: 910s median'
+    assert_includes output, 'site: 910s median over the last 4 successful runs of develop, no verdict: 5 runs with the current jobs needed'
+    refute_includes output, 'above'
   end
 
   def test_reports_an_outage_when_github_is_down

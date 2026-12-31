@@ -54,13 +54,22 @@ class CIDurationsPrecheck
 
   def drift?(app)
     runs = comparable_runs(app)
-    if runs.size < MINIMUM_RUNS
-      puts "#{app.name}: no verdict, #{runs.size} successful runs of #{@branch} with the current jobs, #{MINIMUM_RUNS} needed"
-      puts report(app, runs) unless runs.empty?
-      return false
-    end
+    puts report(app, runs) unless runs.empty?
+    puts "#{app.name}: no successful run of #{@branch}" if runs.empty?
+    enough?(runs) && above_limit?(runs)
+  end
 
-    puts report(app, runs)
+  def verdict(runs)
+    return "no verdict: #{MINIMUM_RUNS} runs with the current jobs needed" unless enough?(runs)
+
+    "#{above_limit?(runs) ? 'above' : 'within'} the #{LIMIT}s limit"
+  end
+
+  def enough?(runs)
+    runs.size >= MINIMUM_RUNS
+  end
+
+  def above_limit?(runs)
     median_seconds(runs) > LIMIT
   end
 
@@ -73,7 +82,7 @@ class CIDurationsPrecheck
     fastest, slowest = runs.minmax_by(&:seconds)
     [
       "#{app.name}: #{seconds.round}s median over the last #{runs.size} successful runs of #{@branch}, " \
-      "#{seconds > LIMIT ? 'above' : 'within'} the #{LIMIT}s limit (#{fastest.seconds.round}s to #{slowest.seconds.round}s, runner wait excluded)",
+      "#{verdict(runs)} (#{fastest.seconds.round}s to #{slowest.seconds.round}s, runner wait excluded)",
       "  critical path of the slowest run: #{slowest.critical_path.join(' > ')} (#{slowest.url})",
       *job_medians(runs).map { |job, duration| "  #{job}: #{duration.round}s median" },
     ]
