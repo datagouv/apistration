@@ -9,69 +9,105 @@ require 'tmpdir'
 class CIDurationsPrecheckTest < Minitest::Test
   PRECHECK = File.expand_path('../durations-precheck', __dir__)
   STARTED_AT = Time.utc(2026, 12, 31, 8)
-  WORKFLOW = <<~YAML
-    jobs:
-      lint: { name: Lint }
-      tests: { name: Tests }
-      coverage: { name: Coverage, needs: tests }
-      merge-with-main: { needs: [lint, tests, coverage] }
-      deploy: { needs: [lint, tests, coverage] }
-  YAML
+  RUNS_QUERY = 'branch=develop&event=push&status=success&per_page=10'
+  WORKFLOWS = { site: 'site-ci_cd.yml', siade: 'api-ci_cd.yml' }.freeze
+  GATES = { site: 'merge-with-main', siade: 'deploy' }.freeze
+  SPLIT_JOBS = {
+    'swagger' => { 'name' => 'Check Swagger generation' },
+    'tests' => { 'name' => 'Tests' },
+    'coverage' => { 'name' => 'Coverage', 'needs' => 'tests' },
+    'quality' => { 'name' => 'Duplication and complexity' },
+  }.freeze
+  SINGLE_JOB = SPLIT_JOBS.except('coverage').freeze
   FAKE_GH = <<~'RUBY'
     #!/usr/bin/env ruby
     require 'json'
-    answers = JSON.parse(File.read(File.join(__dir__, 'answers.json')))
-    abort(answers['error']) if answers['error']
-    path = ARGV.last.delete_prefix('repos/{owner}/{repo}/')
-    puts JSON.generate(answers.find { |prefix, _| path.start_with?(prefix) }.last)
+    answer = JSON.parse(File.read(File.join(__dir__, 'answers.json'))).fetch(ARGV.last.delete_prefix('repos/{owner}/{repo}/'))
+    abort(answer['error']) if answer['error']
+    puts JSON.generate(answer)
   RUBY
 
   def test_runs_the_audit_when_the_median_is_above_three_minutes
-    output, _, status = precheck(site: [ci_run(tests: 175, coverage: 15)] * 5)
+    WORKFLOWS.each_key do |app|
+      output, _, status = precheck(app => runs([split_run(tests: [100, 175], coverage: 15)] * 5))
+
+      assert_equal 0, status
+      assert_includes output, "#{app}: 190s median over the last 5 successful runs of develop, above the 180s limit"
+      assert_includes output, 'Tests (3,4) > Coverage'
+    end
+  end
+
+  def test_runs_the_audit_when_a_job_outside_the_tests_is_the_longest
+    output, _, status = precheck(siade: runs([split_run(tests: [100], swagger: 200)] * 5))
 
     assert_equal 0, status
-    assert_includes output, 'site: 190s median over the last 5 successful runs of develop, above the 180s limit'
-    assert_includes output, 'Tests (1,2) > Coverage'
+    assert_includes output, 'siade: 200s median'
   end
 
   def test_skips_when_the_median_is_within_three_minutes_despite_slow_runs
-    output, error, status = precheck(site: ([ci_run(tests: 100)] * 3) + ([ci_run(tests: 400)] * 2))
+    output, error, status = precheck(site: runs(([split_run(tests: [100])] * 3) + ([split_run(tests: [400])] * 2)))
 
     assert_equal [1, ''], [status, error]
     assert_includes output, 'site: 110s median over the last 5 successful runs of develop, within the 180s limit'
   end
 
   def test_leaves_the_wait_for_a_runner_out
-    _, _, status = precheck(site: [ci_run(tests: 100, wait: 600)] * 5)
+    output, error, status = precheck(site: runs([split_run(tests: [100], wait: 600)] * 5))
 
-    assert_equal 1, status
+    assert_equal [1, ''], [status, error]
+    assert_includes output, 'site: 110s median'
+  end
+
+  def test_leaves_out_the_jobs_the_deployment_does_not_wait_for
+    output, error, status = precheck(site: runs([split_run(tests: [100], quality: 900)] * 5))
+
+    assert_equal [1, ''], [status, error]
+    assert_includes output, 'site: 110s median'
   end
 
   def test_ignores_the_runs_made_before_the_jobs_changed
-    output, _, status = precheck(site: ([ci_run(tests: 100)] * 5) + ([ci_run(tests: 900, groups: ['1'])] * 5))
+    before = { definitions: SINGLE_JOB, jobs: [job('Check Swagger generation', 5, 50), job('Tests', 5, 900)] }
+    output, error, status = precheck(site: runs(([split_run(tests: [100])] * 5) + ([before] * 5)))
 
-    assert_equal 1, status
+    assert_equal [1, ''], [status, error]
     assert_includes output, 'site: 110s median over the last 5 successful runs'
   end
 
-  def test_gives_no_verdict_on_too_few_runs
-    output, error, status = precheck(site: [ci_run(tests: 900)] * 4)
+  def test_measures_without_a_verdict_on_too_few_runs
+    output, error, status = precheck(site: runs([split_run(tests: [900])] * 4))
 
     assert_equal [1, ''], [status, error]
     assert_includes output, 'site: no verdict, 4 successful runs of develop with the current jobs, 5 needed'
+    assert_includes output, 'site: 910s median'
   end
 
   def test_reports_an_outage_when_github_is_down
-    ['gh: Server Error (HTTP 502)', 'gh: API rate limit exceeded (HTTP 403)', 'error connecting to api.github.com'].each do |message|
-      output, error, status = precheck(error: message)
+    [
+      'gh: Server Error (HTTP 502)',
+      'gh: API rate limit exceeded (HTTP 403)',
+      'error connecting to api.github.com',
+      'stream error: stream ID 1; CANCEL; received from peer',
+    ].each do |message|
+      output, error, status = precheck(site: failure(message))
 
       assert_equal [75, ''], [status, error]
       assert_includes output, message
     end
   end
 
+  def test_runs_the_audit_of_one_app_despite_an_outage_on_the_other
+    slow = runs([split_run(tests: [300])] * 5)
+
+    [{ site: slow, siade: failure('HTTP 502') }, { site: failure('HTTP 502'), siade: slow }].each do |apps|
+      output, error, status = precheck(**apps)
+
+      assert_equal [0, ''], [status, error]
+      assert_includes output, '310s median'
+    end
+  end
+
   def test_fails_loudly_when_github_refuses_the_request
-    _, error, status = precheck(error: 'gh: Not Found (HTTP 404)')
+    _, error, status = precheck(site: failure('gh: Not Found (HTTP 404)'))
 
     assert_equal 1, status
     assert_includes error, 'HTTP 404'
@@ -79,30 +115,55 @@ class CIDurationsPrecheckTest < Minitest::Test
 
   private
 
-  def ci_run(tests:, coverage: 10, wait: 5, groups: ['1,2', '3,4'])
-    test_jobs = groups.map { |group| job("Tests (#{group})", wait, tests - (group == groups.first ? 0 : 20)) }
-    [job('Lint', wait, 30), *test_jobs, job('Coverage', (wait * 2) + tests, coverage)]
+  def runs(runs)
+    { runs: }
+  end
+
+  def failure(message)
+    { error: message }
+  end
+
+  def split_run(tests:, coverage: 10, swagger: 50, quality: 20, wait: 5)
+    shards = tests.each_with_index.map { |duration, index| job("Tests (#{(index * 2) + 1},#{(index * 2) + 2})", wait, duration) }
+    {
+      definitions: SPLIT_JOBS,
+      jobs: [
+        job('Check Swagger generation', wait, swagger),
+        *shards,
+        job('Coverage', (wait * 2) + tests.max, coverage),
+        job('Duplication and complexity', wait, quality),
+      ],
+    }
   end
 
   def job(name, start, duration)
     { name:, created_at: STARTED_AT.iso8601, started_at: (STARTED_AT + start).iso8601, completed_at: (STARTED_AT + start + duration).iso8601 }
   end
 
-  def precheck(site: [], error: nil)
+  def precheck(site: runs([]), siade: runs([]))
     Dir.mktmpdir do |directory|
       File.write(File.join(directory, 'gh'), FAKE_GH, perm: 0o755)
-      File.write(File.join(directory, 'answers.json'), JSON.generate(error ? { error: } : answers(site)))
+      File.write(File.join(directory, 'answers.json'), JSON.generate({ **answers(:site, site), **answers(:siade, siade) }))
       output, errors, status = Open3.capture3({ 'PATH' => "#{directory}:#{ENV.fetch('PATH')}" }, PRECHECK)
       [output, errors, status.exitstatus]
     end
   end
 
-  def answers(site)
+  def answers(app, runs)
+    list = "actions/workflows/#{WORKFLOWS.fetch(app)}/runs?#{RUNS_QUERY}"
+    return { list => runs } if runs.key?(:error)
+
+    runs = runs.fetch(:runs)
+    ids = runs.each_index.map { |index| "#{app}-#{index}" }
     {
-      'actions/workflows/site-ci_cd.yml/runs' => { workflow_runs: site.each_index.map { |id| { id:, head_sha: 'abc', html_url: "https://example.com/#{id}" } } },
-      'actions/workflows/api-ci_cd.yml/runs' => { workflow_runs: [] },
-      'contents/' => { content: [WORKFLOW].pack('m') },
-      **site.each_with_index.to_h { |jobs, id| ["actions/runs/#{id}/jobs", { jobs: }] },
+      list => { workflow_runs: ids.map { |id| { id:, head_sha: "sha-#{id}", html_url: "https://example.com/#{id}" } } },
+      **ids.zip(runs).to_h { |id, run| ["actions/runs/#{id}/jobs?per_page=100", { jobs: run.fetch(:jobs) }] },
+      **ids.zip(runs).to_h { |id, run| ["contents/.github/workflows/#{WORKFLOWS.fetch(app)}?ref=sha-#{id}", workflow(app, run)] },
     }
+  end
+
+  def workflow(app, run)
+    awaited = run.fetch(:definitions).keys - ['quality', ('tests' if run.fetch(:definitions).key?('coverage'))]
+    { content: [JSON.generate({ jobs: { **run.fetch(:definitions), GATES.fetch(app) => { needs: awaited } } })].pack('m') }
   end
 end
