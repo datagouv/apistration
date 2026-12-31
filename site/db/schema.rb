@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_31_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gin"
   enable_extension "pg_catalog.plpgsql"
@@ -508,6 +508,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
     t.index ["user_id", "authorization_request_id", "role"], name: "index_authorization_id_user_id_role", unique: true
   end
 
+  create_table "user_request_subscriptions", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "user_id", null: false
+    t.string "api", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "api"], name: "index_user_request_subscriptions_on_user_id_and_api", unique: true
+  end
+
   create_table "user_requests", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "kind", null: false
     t.string "status", default: "pending", null: false
@@ -566,6 +574,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_31_100000) do
   add_foreign_key "provider_members", "users"
   add_foreign_key "user_authorization_request_roles", "authorization_requests"
   add_foreign_key "user_authorization_request_roles", "users"
+  add_foreign_key "user_request_subscriptions", "users"
   add_foreign_key "user_requests", "users", column: "requester_id"
   add_foreign_key "user_requests", "users", column: "reviewer_id"
 

@@ -63,6 +63,15 @@ fr:
       user_requests:
         title: "Demandes des usagers en attente (%{count})"
         empty: "Aucune demande en attente."
+      user_request_subscription:
+        title: "Notifications"
+        label: "M'envoyer un email à chaque nouvelle demande d'usager sur %{api_name}"
+        hint: "À %{email}. Réglage propre à votre compte et à cette API."
+        submit: "Enregistrer"
+    user_request_subscriptions:
+      update:
+        subscribed: "Notifications activées"
+        unsubscribed: "Notifications désactivées"
     user_requests:
       accept:
         success: "Demande acceptée, modification appliquée"

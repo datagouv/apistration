@@ -35,6 +35,7 @@ class AdminActivity < ApplicationRecord
     editor_delegation_revoked
     user_request_accepted
     user_request_refused
+    user_request_subscription_updated
   ].freeze
 
   belongs_to :admin, class_name: 'User'
