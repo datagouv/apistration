@@ -1,0 +1,8 @@
+<%# locals: (telex_entries:, filtered: false) -%>
+<% if telex_entries.any? %>
+  <%= render layout: 'shared/dsfr_table', locals: { classes: 'fr-table--bordered', caption: t('.caption'), caption_classes: 'fr-sr-only', headers: %w[date action author target details].map { |column| t(".#{column}") } } do %>
+    <%= render(partial: 'admin/telex_entries/telex_entry', collection: telex_entries) %>
+  <% end %>
+<% else %>
+  <p><%= filtered ? t('.no_match') : t('.empty') %></p>
+<% end %>

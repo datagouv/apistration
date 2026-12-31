@@ -5,6 +5,7 @@ module SecurityEvent
   DATAPASS_ACTOR = { email: nil, role: 'datapass' }.freeze
   API_CLIENT_ACTOR = { email: nil, role: 'api_client' }.freeze
   REQUEST_CONTEXT_KEY = :security_event_request
+  NAMESPACE_CONTEXT_KEY = :security_event_namespace
 
   class UndeclaredError < StandardError; end
 
@@ -22,6 +23,10 @@ module SecurityEvent
         security_event_actor: actor_for(user),
         security_event_impersonated_by: impersonator_email(user, true_user)
       )
+    end
+
+    def assign_namespace(namespace)
+      Rails.event.set_context(NAMESPACE_CONTEXT_KEY => namespace)
     end
 
     def assign_request_actor(actor)

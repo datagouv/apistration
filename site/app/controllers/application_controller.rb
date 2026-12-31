@@ -56,14 +56,17 @@ class ApplicationController < ActionController::Base
 
   def set_security_event_context
     SecurityEvent.set_request_context(user: current_user, true_user:)
+    SecurityEvent.assign_namespace(namespace_from_host)
   end
 
   def namespace
-    host_segments = request.host.split('.')
-    return 'particulier' if host_segments.include?('particulier')
-    return 'entreprise' if host_segments.include?('entreprise')
+    namespace_from_host || raise("Unknown namespace for host: #{request.host}")
+  end
 
-    raise "Unknown namespace for host: #{request.host}"
+  def namespace_from_host
+    host_segments = request.host.split('.')
+
+    %w[particulier entreprise].find { |namespace| host_segments.include?(namespace) }
   end
 
   def flash_message(kind, title:, description:, id:)

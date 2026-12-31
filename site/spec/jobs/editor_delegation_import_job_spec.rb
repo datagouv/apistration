@@ -25,6 +25,12 @@ RSpec.describe EditorDelegationImportJob do
     expect(AdminActivity.last).to have_attributes(name: 'editor_delegation_campaign_imported', admin:, entity: campaign)
   end
 
+  it 'reports the delegations of the import in the telex of the API it was started from' do
+    perform
+
+    expect(TelexEntry.sole).to have_attributes(event_name: 'delegation.editor.granted', author_email: admin.email, namespace: 'particulier')
+  end
+
   context 'when the job belongs to an earlier import of the campaign, retried by hand after a new one started' do
     subject(:perform) { described_class.perform_now(campaign.id, blob.id, admin.id, 'particulier', 1.day.ago.iso8601(6)) }
 

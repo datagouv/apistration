@@ -66,6 +66,7 @@ Rails.application.routes.draw do
     resources :audit_notifications, only: %i[index new create]
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'
+    resources :telex_entries, only: %i[index], path: 'telex'
     resource :facilitators, only: %i[show], path: 'facilitateurs'
     resources :user_requests, only: [], path: 'demandes-usagers' do
       member do
