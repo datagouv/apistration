@@ -14,6 +14,9 @@ fr:
           zero: Aucune personne
           one: 1 personne
           other: "%{count} personnes"
+        still_calling_html:
+          one: "<strong>1 habilitation</strong> a encore appelé"
+          other: "<strong>%{count} habilitations</strong> ont encore appelé"
         set_aside:
           one: 1 habilitation archivée, révoquée ou suspendue a aussi appelé une ancienne version, elle n'est pas listée.
           other: "%{count} habilitations archivées, révoquées ou suspendues ont aussi appelé une ancienne version, elles ne sont pas listées."

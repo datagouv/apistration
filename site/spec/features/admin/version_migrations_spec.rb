@@ -110,7 +110,7 @@ RSpec.describe 'Admin: usage of old versions', app: :api_entreprise do
 
     show_usage
 
-    expect(page).to have_css('#audience-summary', text: '1 habilitation')
+    expect(page).to have_css('#audience-summary', text: '1 habilitation a encore appelé v3')
     expect(page).to have_css('#audience-set-aside', text: '2 habilitations archivées, révoquées ou suspendues')
   end
 

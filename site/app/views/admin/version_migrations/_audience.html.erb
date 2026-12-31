@@ -3,7 +3,7 @@
 
 <% if audience.groups.any? %>
   <p id="audience-summary">
-    <strong><%= t('.habilitations', count: audience.consumptions.size) %></strong> ont encore appelé <%= versions.old.map { |version| versions.label(version) }.to_sentence %>, hors appels refusés : <strong><%= t('.people', count: audience.people_count) %></strong> à prévenir.
+    <%= t('.still_calling_html', count: audience.consumptions.size) %> <%= versions.old.map { |version| versions.label(version) }.to_sentence %>, hors appels refusés : <strong><%= t('.people', count: audience.people_count) %></strong> à prévenir.
   </p>
 <% end %>
 
