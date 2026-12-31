@@ -1,4 +1,4 @@
-RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :entreprise do
+RSpec.describe 'Daily cap per habilitation', api: :entreprise do
   let(:authorization_request) { AuthorizationRequest.create!(siret: '12345678901234', external_id: '4242') }
   let(:token_record) do
     Token.create!(
@@ -14,13 +14,17 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
   let(:monthly_headcount_url) { '/v3/gip_mds/etablissements/12345678901234/effectifs_mensuels/01/annee/2024' }
   let(:today) { DailyCapCounter.today }
   let(:paris_noon) { today.in_time_zone(DailyCapCounter::TIME_ZONE) + 12.hours }
+  let(:paris_midnight) { (today + 1.day).in_time_zone(DailyCapCounter::TIME_ZONE) }
 
   def call(url, times: 1)
-    times.times { get url, headers: headers_params }
+    Array.new(times) do
+      get(url, headers: headers_params)
+      response.status
+    end
   end
 
-  def report(day)
-    daily_cap_crossings(day, authorization_request.id)
+  def refused?
+    response.status == 429 && response.parsed_body.dig('errors', 0, 'code') == '00431'
   end
 
   before do
@@ -33,59 +37,54 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
     clear_daily_cap_counters
   end
 
-  it 'serves every call over the endpoint cap as it would without the cap, and reports the calls it would have refused' do
+  it 'serves the calls within the endpoint cap and refuses the next ones until midnight in Paris' do
     Timecop.freeze(paris_noon) do
-      call(annual_headcount_url, times: 2)
-      within_cap_response = [response.status, response.body]
+      expect(call(annual_headcount_url, times: 2)).not_to include(429)
 
       call(annual_headcount_url)
 
-      expect([response.status, response.body]).to eq(within_cap_response)
-      expect(report(today)).to include(
-        hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', datapass_id: '4242', limit: 2, count: 3, would_block: 1)
-      )
+      expect(refused?).to be(true)
+      expect(response.headers['Retry-After']).to eq(12.hours.to_i.to_s)
+      expect(response.parsed_body.dig('errors', 0, 'meta')).to eq('limite_journaliere' => 2, 'reinitialisation' => paris_midnight.iso8601)
     end
   end
 
-  it 'reports nothing while the habilitation stays within its caps' do
+  it 'refuses any endpoint of the API once the habilitation reached the total of its API' do
     Timecop.freeze(paris_noon) do
-      call(annual_headcount_url, times: 2)
+      expect(call(annual_headcount_url, times: 2) + call(monthly_headcount_url)).not_to include(429)
 
-      expect(report(today)).to be_empty
+      call(monthly_headcount_url)
+
+      expect(refused?).to be(true)
     end
   end
 
-  it 'counts every endpoint of the habilitation against the total cap of its API' do
-    Timecop.freeze(paris_noon) do
-      call(annual_headcount_url, times: 2)
-      call(monthly_headcount_url, times: 2)
-
-      expect(report(today)).to contain_exactly(
-        hash_including(scope: 'api_entreprise_total', limit: 3, count: 4, would_block: 1)
-      )
+  it 'serves the habilitation again after midnight in Paris, not after midnight UTC' do
+    Timecop.freeze(paris_midnight - 1.minute) do
+      call(annual_headcount_url, times: 3)
+      expect(refused?).to be(true)
     end
-  end
 
-  it 'starts a new count at midnight in Paris, not at midnight UTC' do
-    paris_midnight = (today + 1.day).in_time_zone(DailyCapCounter::TIME_ZONE)
-
-    Timecop.freeze(paris_midnight - 1.minute) { call(annual_headcount_url, times: 3) }
-    Timecop.freeze(paris_midnight + 1.minute) { call(annual_headcount_url, times: 3) }
-
-    endpoint = 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise'
-    expect(report(today)).to include(hash_including(scope: endpoint, count: 3))
-    expect(report(today + 1.day)).to include(hash_including(scope: endpoint, count: 3))
-  end
-
-  it 'still serves the call when the counter store is down' do
-    Timecop.freeze(paris_noon) do
+    Timecop.freeze(paris_midnight + 1.minute) do
       call(annual_headcount_url)
-      healthy_response = [response.status, response.body]
+      expect(response).not_to have_http_status(:too_many_requests)
+    end
+  end
 
-      allow(DailyCapCounter).to receive(:request_pool).and_return(Redis.new(url: 'redis://127.0.0.1:1'))
-      call(annual_headcount_url)
+  it 'tells Sentry once per day and per cap, however many calls it refuses' do
+    allow(MonitoringService.instance).to receive(:track_blocked_call)
 
-      expect([response.status, response.body]).to eq(healthy_response)
+    Timecop.freeze(paris_noon) { call(annual_headcount_url, times: 5) }
+
+    expect(MonitoringService.instance).to have_received(:track_blocked_call)
+      .with(/daily cap of 2 reached on api_entreprise_v3_gip_mds_effectifs_annuels_entreprise: DataPass 4242/, anything, anything).once
+  end
+
+  it 'serves every call when the counter store is down' do
+    allow(DailyCapCounter).to receive(:request_pool).and_return(Redis.new(url: 'redis://127.0.0.1:1'))
+
+    Timecop.freeze(paris_noon) do
+      expect(call(annual_headcount_url, times: 4)).not_to include(429)
     end
   end
 
@@ -98,14 +97,10 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
       grant('api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', 5)
 
       Timecop.freeze(paris_noon) do
-        call(annual_headcount_url, times: 5)
-        expect(report(today)).to be_empty
+        expect(call(annual_headcount_url, times: 5) + call(monthly_headcount_url)).not_to include(429)
 
-        call(annual_headcount_url, times: 2)
-        expect(report(today)).to contain_exactly(
-          hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 5, count: 7),
-          hash_including(scope: 'api_entreprise_total', limit: 6, count: 7)
-        )
+        call(monthly_headcount_url)
+        expect(refused?).to be(true)
       end
     end
 
@@ -113,11 +108,10 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
       grant('api_entreprise_total', 10)
 
       Timecop.freeze(paris_noon) do
-        call(annual_headcount_url, times: 10)
-        expect(report(today)).to contain_exactly(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 10))
+        expect(call(annual_headcount_url, times: 2) + call(monthly_headcount_url, times: 2)).not_to include(429)
 
         call(annual_headcount_url)
-        expect(report(today)).to include(hash_including(scope: 'api_entreprise_total', limit: 10, count: 11))
+        expect(refused?).to be(true)
       end
     end
 
@@ -127,7 +121,7 @@ RSpec.describe 'Daily cap per habilitation, measured without blocking', api: :en
       Timecop.freeze(paris_noon) do
         call(annual_headcount_url, times: 3)
 
-        expect(report(today)).to include(hash_including(scope: 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise', limit: 2, count: 3))
+        expect(refused?).to be(true)
       end
     end
   end

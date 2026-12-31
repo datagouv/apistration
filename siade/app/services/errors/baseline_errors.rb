@@ -37,6 +37,7 @@ class Errors::BaselineErrors
         AmbiguousDelegationError.new,
         DelegationSiretMismatchError.new,
         TooManyRequestsError.new,
+        DailyCapExceededError.new,
         NetworkError.new
       ]
   end

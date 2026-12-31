@@ -5,11 +5,21 @@ volé peut faire des centaines de milliers d'appels par jour. Le plafond
 journalier borne les appels d'une habilitation par endpoint et au total,
 pour tous les jetons, safelist compris.
 
-## Phase actuelle : mesure à blanc
+## Blocage
 
-`DailyCapMiddleware` compte et journalise, il ne refuse rien : aucune
-réponse 429 ne vient de lui. Le blocage viendra dans une PR à part, avec son
-code d'erreur, ses en-têtes et son security event.
+Avant l'appel, `DailyCapMiddleware` lit les compteurs de l'endpoint et du
+total de l'API (un `MGET`). Si l'un a atteint son plafond, il répond 429
+sans appeler l'application : code d'erreur `00431` (nomenclature publique,
+`Errors::BaselineErrors#platform`), `meta.limite_journaliere`,
+`meta.reinitialisation` et `Retry-After` jusqu'à minuit, heure de Paris.
+Les en-têtes `RateLimit-*` restent ceux de la limite par minute. Le
+premier refus du jour pour une habilitation et un plafond écrit une ligne
+de log `daily_cap.blocked` et un avertissement Sentry (« Call blocked,
+daily cap of … »). Pas de security event : `commons/security_events.yml`
+est un contrat avec le CISRT.
+
+Deux appels simultanés peuvent passer le plafond de quelques unités : la
+lecture précède l'appel, l'incrément le suit.
 
 ## Paliers
 
@@ -41,14 +51,14 @@ Une exception sur un endpoint relève aussi le total de son API d'autant ;
 une exception sur le total ne s'applique que si elle va plus haut. Une
 exception que le défaut a rattrapée (défaut relevé depuis) est ignorée. Les exceptions ne sont lues
 qu'au-delà d'un plafond par défaut, pour ne pas ajouter de requête aux
-appels ordinaires ; une base indisponible met la mesure en pause comme un
+appels ordinaires ; une base indisponible met le plafond en pause comme un
 Redis en échec.
 
 ## Comptage
 
 - Après la réponse, dans le middleware placé derrière Rack::Attack : un
-  appel refusé par une limite par minute, une IP ou une suspension n'est
-  pas compté. L'appel est compté sur le jour où il est arrivé, et une
+  appel refusé par une limite par minute, une IP, une suspension ou le
+  plafond lui-même n'est pas compté. L'appel est compté sur le jour où il est arrivé, et une
   erreur levée par l'application (400 rendue plus haut) est comptée avec
   son statut.
 - Compté : tout appel d'un jeton résolu (jeton d'habilitation, jeton
@@ -63,21 +73,8 @@ Redis en échec.
   (`CACHE_REDIS_URL`), par un pool à lui : timeout de 50 ms, sans
   reconnexion ni rejeu, pour qu'un Redis lent ne retienne pas la réponse et
   qu'un rejeu ne compte pas deux fois. La remise à zéro suit le jour de
-  Paris ; les compteurs sont gardés 35 jours, la durée de la mesure
-  (une clé par habilitation active, endpoint appelé et jour, plus son total).
-- Redis en échec : l'appel est servi sans compte, la mesure se met en pause
-  30 secondes et Sentry reçoit un avertissement
-  (`daily_cap_measurement_paused`).
-
-## Ce qui aurait été bloqué
-
-À chaque appel au-delà d'un plafond, le middleware note le dépassement et
-le plafond en vigueur (hash `<jour>:crossings`, gardé 35 jours), en un
-seul aller-retour pour l'endpoint et le total ; le
-premier du jour écrit une ligne de log `daily_cap.would_block`. Le rapport
-d'un jour liste chaque dépassement, avec le plafond, le compte et le nombre
-d'appels qui auraient été refusés (vide si le compteur a expiré) :
-
-```bash
-bin/rails 'daily_caps:report[2026-12-30]'
-```
+  Paris ; les compteurs expirent le lendemain à minuit (une clé par
+  habilitation active, endpoint appelé et jour, plus son total).
+- Redis ou base en échec : l'appel est servi sans contrôle ni compte, le
+  plafond se met en pause 30 secondes et Sentry reçoit un avertissement
+  (`daily_cap_paused`). L'API ne tombe jamais à cause d'un compteur.

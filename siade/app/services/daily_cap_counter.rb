@@ -1,10 +1,14 @@
 class DailyCapCounter
   TIME_ZONE = 'Europe/Paris'.freeze
-  RETENTION = 35.days
+  RETENTION = 1.day
   REQUEST_TIMEOUT = 0.05
 
   def self.today
     Time.current.in_time_zone(TIME_ZONE).to_date
+  end
+
+  def self.next_midnight
+    (today + 1.day).in_time_zone(TIME_ZONE)
   end
 
   def self.request_pool
@@ -19,10 +23,6 @@ class DailyCapCounter
     end
   end
 
-  def self.report_client
-    Redis.new(url: redis_url)
-  end
-
   def self.redis_url
     Rails.application.config_for(:cache_redis)[:url]
   end
@@ -31,43 +31,28 @@ class DailyCapCounter
     @redis = redis
   end
 
-  def increment(discriminator, scopes, day)
+  def counts(discriminator, scopes, day)
     keys = scopes.map { |scope| counter_key(day, discriminator, scope) }
 
-    counts = redis do |connection|
+    scopes.zip(redis { |connection| connection.mget(*keys) }.map(&:to_i)).to_h
+  end
+
+  def increment(discriminator, scopes, day)
+    redis do |connection|
       connection.pipelined do |pipeline|
-        keys.each do |key|
+        scopes.each do |scope|
+          key = counter_key(day, discriminator, scope)
           pipeline.incr(key)
           pipeline.expireat(key, expires_at(day))
         end
       end
     end
-
-    scopes.zip(counts.each_slice(2).map(&:first)).to_h
   end
 
-  def record_crossings(day, discriminator, limits)
-    key = crossings_key(day)
+  def first_block?(day, discriminator, scope)
+    key = [counter_key(day, discriminator, scope), 'blocked'].join(':')
 
-    replies = redis do |connection|
-      connection.pipelined do |pipeline|
-        limits.each { |scope, limit| pipeline.hset(key, crossing_field(discriminator, scope), limit) }
-        pipeline.expireat(key, expires_at(day))
-      end
-    end
-
-    limits.keys.zip(replies).filter_map { |scope, added| scope if added.positive? }
-  end
-
-  def crossings(day)
-    crossed = redis { |connection| connection.hgetall(crossings_key(day)) }
-    return [] if crossed.empty?
-
-    crossed.keys.zip(counts_of(day, crossed.keys)).map do |field, count|
-      discriminator, scope = field.split('|', 2)
-
-      { discriminator:, scope:, limit: crossed[field].to_i, count: count&.to_i }
-    end
+    redis { |connection| connection.set(key, '1', nx: true, exat: expires_at(day)) }
   end
 
   private
@@ -76,26 +61,8 @@ class DailyCapCounter
     @redis.then(&)
   end
 
-  def counts_of(day, fields)
-    keys = fields.map { |field| counter_key(day, *field.split('|', 2)) }
-
-    redis { |connection| connection.mget(*keys) }
-  end
-
   def counter_key(day, discriminator, scope)
-    [key_prefix(day), discriminator, scope].join(':')
-  end
-
-  def crossings_key(day)
-    [key_prefix(day), 'crossings'].join(':')
-  end
-
-  def crossing_field(discriminator, scope)
-    [discriminator, scope].join('|')
-  end
-
-  def key_prefix(day)
-    [Rails.configuration.daily_cap_namespace, day.iso8601].join(':')
+    [Rails.configuration.daily_cap_namespace, day.iso8601, discriminator, scope].join(':')
   end
 
   def expires_at(day)

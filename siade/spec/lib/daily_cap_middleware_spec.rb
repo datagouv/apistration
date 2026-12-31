@@ -1,32 +1,35 @@
 RSpec.describe DailyCapMiddleware do
   subject(:middleware) { described_class.new(app) }
 
-  let(:app) { ->(_env) { response } }
-  let(:response) { [status, { 'X-Provider' => 'insee' }, ['payload']] }
+  let(:app) { ->(_env) { [status, { 'X-Provider' => 'insee' }, ['payload']] } }
   let(:status) { 200 }
-  let(:user) { JwtUser.new(uid: SecureRandom.uuid, jti: SecureRandom.uuid, scopes: [], iat: Time.zone.now.to_i, authorization_request_id:) }
-  let(:authorization_request_id) { SecureRandom.uuid }
-  let(:endpoint) { 'api_entreprise_v3_gip_mds_effectifs_annuels_entreprise' }
-  let(:env) do
-    Rack::MockRequest.env_for('/v3/gip_mds/unites_legales/123456789/effectifs_annuels/2024').merge(
-      UserResolutionMiddleware::USER_ENV_KEY => user,
-      'action_dispatch.request.path_parameters' => { controller: 'api_entreprise/v3_and_more/gip_mds/effectifs_annuels_entreprise', action: 'show' }
+  let(:user) { JwtUser.new(uid: SecureRandom.uuid, jti: SecureRandom.uuid, scopes: [], iat: Time.zone.now.to_i, authorization_request_id: SecureRandom.uuid) }
+
+  def call_endpoint
+    middleware.call(
+      Rack::MockRequest.env_for('http://entreprise.api.localtest.me/v3/gip_mds/unites_legales/123456789/effectifs_annuels/2024').merge(
+        UserResolutionMiddleware::USER_ENV_KEY => user
+      )
     )
   end
 
-  def crossings
-    daily_cap_crossings(DailyCapCounter.today, authorization_request_id)
+  def served_calls_out_of(attempts)
+    Array.new(attempts) { call_endpoint.first }.count { |status| status != 429 }
   end
 
   before { clear_daily_cap_counters }
   after { clear_daily_cap_counters }
 
-  it 'returns the response of the application untouched, over the cap too' do
-    4.times do
-      served = middleware.call(env.dup)
-
-      expect(served.zip(response)).to all(satisfy { |served_part, part| served_part.equal?(part) })
+  it 'never reaches the application once the habilitation is refused' do
+    reached = 0
+    counting_app = lambda do |_env|
+      reached += 1
+      [200, {}, ['payload']]
     end
+
+    4.times { described_class.new(counting_app).call(Rack::MockRequest.env_for('http://entreprise.api.localtest.me/v3/gip_mds/unites_legales/123456789/effectifs_annuels/2024').merge(UserResolutionMiddleware::USER_ENV_KEY => user)) }
+
+    expect(reached).to eq(2)
   end
 
   [500, 502, 503, 504].each do |provider_error|
@@ -34,9 +37,7 @@ RSpec.describe DailyCapMiddleware do
       let(:status) { provider_error }
 
       it 'does not charge the habilitation' do
-        3.times { middleware.call(env.dup) }
-
-        expect(crossings).to be_empty
+        expect(served_calls_out_of(4)).to eq(4)
       end
     end
   end
@@ -45,9 +46,7 @@ RSpec.describe DailyCapMiddleware do
     let(:status) { 422 }
 
     it 'charges the habilitation, broken integrations being the calls to stop' do
-      3.times { middleware.call(env.dup) }
-
-      expect(crossings).to include(hash_including(scope: endpoint, count: 3))
+      expect(served_calls_out_of(4)).to eq(2)
     end
   end
 
@@ -55,9 +54,9 @@ RSpec.describe DailyCapMiddleware do
     let(:app) { ->(_env) { raise ActionController::BadRequest } }
 
     it 'charges the habilitation and lets the error through' do
-      3.times { expect { middleware.call(env.dup) }.to raise_error(ActionController::BadRequest) }
+      2.times { expect { call_endpoint }.to raise_error(ActionController::BadRequest) }
 
-      expect(crossings).to include(hash_including(scope: endpoint, count: 3))
+      expect(call_endpoint.first).to eq(429)
     end
   end
 
@@ -66,39 +65,34 @@ RSpec.describe DailyCapMiddleware do
     let(:app) do
       lambda do |_env|
         Timecop.travel(paris_midnight + 1.second)
-        response
+        [200, {}, ['payload']]
       end
     end
 
     after { Timecop.return }
 
     it 'charges the day the call arrived' do
-      arrival_day = DailyCapCounter.today
+      2.times { Timecop.travel(paris_midnight - 1.second) { call_endpoint } }
 
-      3.times { Timecop.travel(paris_midnight - 1.second) { middleware.call(env.dup) } }
-
-      expect(daily_cap_crossings(arrival_day, authorization_request_id)).to include(hash_including(scope: endpoint, count: 3))
+      Timecop.travel(paris_midnight - 1.second) { expect(call_endpoint.first).to eq(429) }
     end
   end
 
   context 'when the counter store fails' do
-    let(:broken_store) { Redis.new(url: 'redis://127.0.0.1:1') }
+    before { allow(DailyCapCounter).to receive(:request_pool).and_return(Redis.new(url: 'redis://127.0.0.1:1')) }
 
-    before { allow(DailyCapCounter).to receive(:request_pool).and_return(broken_store) }
-
-    it 'serves the call, pauses the measurement and tells Sentry once' do
+    it 'serves every call, pauses the cap and tells Sentry once' do
       allow(MonitoringService.instance).to receive(:track_with_added_context)
 
-      3.times { expect(middleware.call(env.dup)).to eq(response) }
-
+      expect(served_calls_out_of(4)).to eq(4)
       expect(MonitoringService.instance).to have_received(:track_with_added_context)
-        .with('warning', 'Daily cap measurement paused: counter store failed', anything, fingerprint: ['daily_cap_measurement_paused']).once
+        .with('warning', 'Daily cap paused: counter store failed', anything, fingerprint: ['daily_cap_paused']).once
     end
 
     it 'serves the call even when Sentry fails too' do
       allow(MonitoringService.instance).to receive(:track_with_added_context).and_raise(IOError)
 
-      expect(middleware.call(env.dup)).to eq(response)
+      expect(call_endpoint.first).to eq(200)
     end
   end
 end

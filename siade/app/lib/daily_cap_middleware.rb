@@ -4,14 +4,16 @@ class DailyCapMiddleware
   end
 
   def call(env)
-    day = DailyCapCounter.today
-    status, headers, body = @app.call(env)
+    guard = DailyCapGuard.new(env)
+    limit = guard.reached_limit
+    return DailyCapRefusal.new(env, limit).response if limit
 
-    DailyCapUsage.record(env, status, day)
+    status, headers, body = @app.call(env)
+    guard.record(status)
 
     [status, headers, body]
   rescue StandardError => e
-    DailyCapUsage.record(env, ActionDispatch::ExceptionWrapper.status_code_for_exception(e.class.name), day) if day
+    guard&.record(ActionDispatch::ExceptionWrapper.status_code_for_exception(e.class.name))
 
     raise
   end
