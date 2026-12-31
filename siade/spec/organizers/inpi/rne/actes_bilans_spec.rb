@@ -53,7 +53,7 @@ RSpec.describe INPI::RNE::ActesBilans, type: :retriever_organizer do
         end
 
         context 'with valid token' do
-          before(:all) do
+          before do
             Token.create!(
               id: 'c1a72399-2fdd-427e-a9f7-dc480f158603',
               iat: 2.hours.ago.to_i,
