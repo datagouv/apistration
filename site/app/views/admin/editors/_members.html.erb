@@ -1,7 +1,7 @@
 <h2 class="fr-h4 fr-mt-6w">Membres de l'espace éditeur (<%= editor.users.count %>)</h2>
 
 <% if editor.users.any? %>
-  <div class="fr-table fr-table--bordered fr-table--no-caption fr-table--layout-fixed">
+  <div class="fr-table fr-table--bordered fr-table--no-caption">
     <table>
       <caption>Membres de l'éditeur</caption>
       <thead>
@@ -28,13 +28,13 @@
 
 <%= form_with url: admin_editor_members_path(editor), method: :post, class: 'fr-mb-4w' do |f| %>
   <div class="fr-grid-row fr-grid-row--gutters fr-grid-row--bottom">
-    <div class="fr-col-8">
+    <div class="fr-col-12 fr-col-md-8">
       <div class="fr-input-group">
         <%= f.label :email, 'Ajouter un membre par email', class: 'fr-label' %>
         <%= f.email_field :email, class: 'fr-input', placeholder: 'utilisateur@exemple.fr' %>
       </div>
     </div>
-    <div class="fr-col-4">
+    <div class="fr-col-12 fr-col-md-4">
       <%= f.submit 'Ajouter', class: 'fr-btn fr-btn--secondary' %>
     </div>
   </div>

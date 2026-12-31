@@ -77,6 +77,7 @@ class AuthorizationRequest < ApplicationRecord
   scope :closed, -> { where(status: CLOSED_STATUSES) }
   scope :eligible_for_token_creation, -> { where.not(validated_at: nil).where.not(status: CLOSED_STATUSES).where(suspended_at: nil) }
   scope :for_api, ->(api) { where(api:) }
+  scope :matching, ->(term) { AuthorizationRequestSearchQuery.new(all, term).call }
   scope :needing_follow_up, -> { where(needs_follow_up: true) }
   scope :viewable_by_users, -> { where('(status in (?) or validated_at is not null) and status is distinct from ?', %w[archived revoked validated], 'refused') }
   scope :listed_to_users, -> { viewable_by_users.where('status is distinct from ?', 'archived') }

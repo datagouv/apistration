@@ -15,6 +15,6 @@ test: &test
   <<: *default
   gssencmode: disable
   host: <%= ENV.fetch("POSTGRES_HOST") { 'localhost' } %>
-  database: <%= ENV.fetch("DATABASE_NAME_TEST") { 'siade_test' } %>
+  database: <%= [ENV.fetch("DATABASE_NAME_TEST") { 'siade_test' }, ENV['TEST_ENV_NUMBER'].presence].compact.join('-') %>
 
 production: *test

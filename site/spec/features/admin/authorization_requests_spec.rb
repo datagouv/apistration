@@ -21,15 +21,66 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
       expect(page).to have_no_text('Habilitation particulier')
     end
 
-    %w[46238 12000032800019 ESUS].each do |term|
+    def search(term)
+      visit admin_authorization_requests_path
+      fill_in 'Rechercher par IP autorisée, numéro DataPass, email, SIRET ou intitulé', with: term
+      click_on 'Rechercher'
+    end
+
+    %w[46238 #46238 12000032800019 ESUS].each do |term|
       it "finds a habilitation by #{term}" do
-        visit admin_authorization_requests_path
-        fill_in 'Rechercher par numéro DataPass, SIRET ou intitulé', with: term
-        click_on 'Rechercher'
+        search(term)
 
         expect(page).to have_link('Portail ESUS', href: admin_authorization_request_path(searched))
         expect(page).to have_no_link('Autre démarche')
       end
+    end
+
+    it 'finds a habilitation by the email of a contact' do
+      create(:user_authorization_request_role, :contact_technique, authorization_request: searched, user: create(:user, email: 'technique@example.org'))
+
+      search('technique@example.org')
+
+      expect(page).to have_link('Portail ESUS')
+      expect(page).to have_no_link('Autre démarche')
+    end
+
+    it 'finds a habilitation by an IP it allows, saying that the IPs of the calls are not searched' do
+      create(:authorization_request_security_settings, authorization_request: searched, allowed_ips: ['203.0.113.0/28'])
+
+      search('203.0.113.5')
+
+      expect(page).to have_link('Portail ESUS')
+      expect(page).to have_no_link('Autre démarche')
+      expect(page).to have_field('search', with: '203.0.113.5')
+      expect(page).to have_text('et non dans les IP des appels')
+      expect(page).to have_no_css('#editor-ip-notice')
+    end
+
+    it 'says that the IP is the one of an editor, and which habilitations come from it' do
+      editor = create(:editor, name: 'Logiciel Mairie', allowed_ips: ['203.0.113.0/28'])
+      create(:editor_delegation, authorization_request: searched, editor:)
+      create(:authorization_request_security_settings, authorization_request: other, allowed_ips: ['203.0.113.5'])
+
+      search('203.0.113.5')
+
+      within('#editor-ip-notice') do
+        expect(page).to have_text("203.0.113.5 est une IP d'éditeur, présente dans les listes de Logiciel Mairie")
+        expect(page).to have_link('Logiciel Mairie', href: admin_editor_path(editor))
+      end
+      expect(page).to have_css("##{dom_id(searched)}", text: "IP d'éditeur")
+      expect(page).to have_css("##{dom_id(other)}")
+      expect(page).to have_no_css("##{dom_id(other)}", text: "IP d'éditeur")
+    end
+
+    it 'keeps the search on the next page' do
+      create_list(:authorization_request, Kaminari.config.default_per_page + 1, intitule: 'Cantine')
+
+      search('Cantine')
+      click_on '2', match: :first
+
+      expect(page).to have_link('Cantine', count: 1)
+      expect(page).to have_field('search', with: 'Cantine')
     end
   end
 

@@ -1,4 +1,4 @@
-<div class="fr-table fr-table--bordered fr-table--layout-fixed">
+<div class="fr-table fr-table--bordered">
   <table>
     <caption>
       Tokens de l'utilisateur <%= @user.email %>
@@ -36,7 +36,7 @@
           <td class="token-expires-at">
             <%= friendly_date_from_timestamp(token.exp) %>
           </td>
-          <td class="token-intitule">
+          <td class="token-intitule break-anywhere">
             <%= token.authorization_request.intitule %>
           </td>
           <td class="token-datapass">
@@ -46,7 +46,7 @@
               <%= link_to "#{token.authorization_request.intitule} (#{t('shared.links.not_on_datapass_yet')})", admin_authorization_request_path(token.authorization_request) %>
             <% end %>
           </td>
-          <td class="token-rehash">
+          <td class="token-rehash break-anywhere">
             <% rehash = token.rehash %>
             <%= rehash[0..10] %>...<%= rehash[-30..] %>
           </td>

@@ -4,6 +4,12 @@
   description: |
     Vos serveurs changent d'adresse ? La page de [votre habilitation](<%= authorization_requests_path %>) et, pour les éditeurs, l'onglet sécurité de [vos informations éditeur](<%= editor_settings_path(onglet: 'security') %>) permettent désormais de demander la modification des adresses IP autorisées, sans écrire au support. Les adresses actuelles restent en vigueur tant que notre équipe n'a pas accepté la demande, dont l'état s'affiche au même endroit.
 
+- date: 2026-12-31
+  scope: both
+  title: "Appels depuis une adresse IP hors de France refusés"
+  description: |
+    Pour qu'un jeton volé ne puisse pas servir depuis l'étranger, les appels faits en production avec votre jeton depuis une adresse IP localisée hors de France (outre-mer accepté) sont désormais refusés avec une erreur `403` (code `00111`, sauf sur les API Particulier en `/api/v2/`, dont les erreurs n'ont pas de code). Deux cas échappent à ce contrôle : l'habilitation a une exception, ou notre équipe a enregistré une liste d'IP autorisées pour elle ou pour l'éditeur à qui elle est déléguée. Avec une liste, le pays ne compte plus : seules les adresses autorisées passent. Les IP que vous fixez vous-même sur un jeton ne suffisent pas. Vos serveurs sont à l'étranger ? Demandez l'enregistrement de leurs adresses IP ou, si elles changent, une exception, à `support@entreprise.api.gouv.fr` ou `support@particulier.api.gouv.fr`, en indiquant le numéro de [votre habilitation](<%= authorization_requests_path %>).
+
 - date: 2026-12-30
   scope: both
   title: "Habilitations déléguées : appels limités aux IP de l'éditeur"

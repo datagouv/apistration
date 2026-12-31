@@ -147,6 +147,26 @@ depuis un contrôleur ni un modèle.
   qu'aucun lien de la page ne s'ouvre dans un nouvel onglet sans
   `rel="noopener"`.
 
+## Responsive (téléphone et tablette)
+
+Tout écran créé ou modifié, back-office `Admin::` compris, est utilisable
+à 390 px (téléphone) et 768 px (tablette), sans régression à 1280 px. Le
+vérifier dans l'app lancée, à ces trois largeurs, avant d'ouvrir la PR,
+onglets, modales et sections chargées au défilement compris ; les
+captures avant / après à 390 px vont dans la preuve de la PR.
+
+- La page ne défile jamais horizontalement : un tableau large défile dans
+  son conteneur, sans masquer de colonne.
+- Tableau : pas de `fr-table--layout-fixed`, qui partage la largeur de
+  l'écran à parts égales et coupe les mots toutes les deux lettres sur
+  téléphone. Nouveau tableau : partial `shared/_dsfr_table`.
+- Cellule au contenu long et insécable (email, jeton, intitulé) :
+  `break-anywhere`, sinon elle pousse la colonne des actions hors de
+  l'écran à 1280 px. Avec le partial, ajouter `fr-cell--multiline` : ses
+  cellules sont en `nowrap`. Tester avec un email long sans tiret.
+- Grille : `fr-col-12 fr-col-md-*`, jamais `fr-col-8` ou `fr-col-4` seuls ;
+  groupe de boutons : `fr-btns-group--inline-md`.
+
 ## Code Style Guidelines
 
 - **Testing**: RSpec, feature tests with Capybara.
