@@ -7,6 +7,10 @@ on:
       - 'mocks/**'
 
 jobs:
+  tests:
+    name: Mocks tests
+    uses: ./.github/workflows/mocks-tests.yml
+
   gate:
     name: Wait for the siade checks
     runs-on: ubuntu-latest
@@ -30,7 +34,9 @@ jobs:
         run: bin/gate_mocks_deploy "$BEFORE" "$GITHUB_SHA"
 
   deploy:
-    needs: gate
+    needs:
+      - tests
+      - gate
     if: needs.gate.outputs.deploy == 'true'
     concurrency:
       group: mocks-deploy

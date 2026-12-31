@@ -15,6 +15,7 @@ on:
   pull_request:
     paths:
       - 'mocks/**'
+  workflow_call:
 
 jobs:
   tests:
