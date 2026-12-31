@@ -10,11 +10,11 @@ shared:
     migration_editeur: "Éditeur en attente de migration"
     autre: "Autre (commentaire obligatoire)"
   totals:
-    api_entreprise: 5000
-    api_particulier: 5000
+    api_entreprise: 50000
+    api_particulier: 50000
   tiers:
     documents:
-      limit: 500
+      limit: 10000
       endpoints:
         - api_entreprise_v3_acoss_attestations_sociales
         - api_entreprise_v3_ademe_certificats_rge
@@ -34,7 +34,7 @@ shared:
         - api_entreprise_v3_qualibat_certifications_batiment
         - api_entreprise_v3_qualifelec_certificats
     fiscal_social:
-      limit: 1000
+      limit: 10000
       endpoints:
         - api_entreprise_v3_banque_de_france_bilans_entreprise
         - api_entreprise_v3_dgfip_chiffres_affaires
@@ -45,7 +45,7 @@ shared:
         - api_entreprise_v3_gip_mds_effectifs_mensuels_etablissement
         - api_entreprise_v3_inpi_rne_beneficiaires_effectifs
     referentiels:
-      limit: 2000
+      limit: 20000
       endpoints:
         - api_entreprise_v3_dgddi_eori
         - api_entreprise_v3_european_commission_vies
@@ -69,7 +69,7 @@ shared:
         - api_entreprise_v3_mi_unites_legales_open_data
         - api_entreprise_v3_rnm_entreprises_artisanales
     donnees_personnelles:
-      limit: 1000
+      limit: 10000
       endpoints:
         - api_particulier_v2_cnav_allocation_adulte_handicape
         - api_particulier_v2_cnav_allocation_soutien_familial
@@ -118,7 +118,7 @@ shared:
         - api_particulier_v3_mesri_statut_etudiant_with_ine
         - api_particulier_v3_sdh_statut_sportif_with_identifiant
     quotient_familial:
-      limit: 5000
+      limit: 50000
       endpoints:
         - api_particulier_v2_cnav_quotient_familial_v2
         - api_particulier_v3_cnav_quotient_familial_with_civility
