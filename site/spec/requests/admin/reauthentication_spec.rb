@@ -57,6 +57,11 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
     Nokogiri::HTML(response.body).at_css('#user_details').text
   end
 
+  def show_error_pages
+    error_pages = { 'action_dispatch.show_exceptions' => :all, 'action_dispatch.show_detailed_exceptions' => false }
+    allow(Rails.application).to receive(:env_config).and_return(Rails.application.env_config.merge(error_pages))
+  end
+
   def confirm_identity
     follow_redirect! while response.redirect?
     post Nokogiri::HTML(response.body).at_css('form:has(#login_pro_connect)')['action'], headers: { 'Referer' => request.url }
@@ -436,6 +441,16 @@ RSpec.describe 'Admin reauthentication with ProConnect' do
 
       get '/compte'
       expect(response).to redirect_to(login_url)
+    end
+
+    it 'does not redirect endlessly a request for a format the verification page does not have' do
+      show_error_pages
+      travel 61.minutes
+      get '/stats', headers: { 'Accept' => 'application/json' }
+      expect_identity_confirmation
+
+      get response.location, headers: { 'Accept' => 'application/json' }
+      expect(response).not_to be_redirect
     end
 
     it 'ends the impersonation as soon as the account is no longer an admin' do
