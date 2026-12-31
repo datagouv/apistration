@@ -1,14 +1,14 @@
-<section class="fr-mb-6w" aria-labelledby="user_request_subscription_title">
-  <h2 id="user_request_subscription_title" class="fr-h4"><%= t('.title') %></h2>
+<details class="user-request-subscription">
+  <summary><%= subscribed ? t('.enabled') : t('.disabled') %></summary>
 
   <%= form_with(url: admin_user_request_subscription_path, method: :patch) do |f| %>
-    <div class="fr-checkbox-group fr-mb-2w">
+    <div class="fr-checkbox-group fr-checkbox-group--sm fr-my-1w">
       <%= f.check_box :subscribed, id: 'user_request_subscribed', checked: subscribed %>
       <%= f.label :subscribed, for: 'user_request_subscribed', class: 'fr-label' do %>
         <%= t('.label', api_name:) %>
         <span class="fr-hint-text"><%= t('.hint', email:) %></span>
       <% end %>
     </div>
-    <%= f.submit t('.submit'), class: 'fr-btn fr-btn--secondary' %>
+    <%= f.submit t('.submit'), class: 'fr-btn fr-btn--sm fr-btn--secondary' %>
   <% end %>
-</section>
+</details>

@@ -8,9 +8,14 @@ RSpec.describe 'Admin: notifications of the user requests' do
 
   def set_notifications(user, enabled:)
     login_as(user)
-    visit '/admin'
+    open_notifications
     enabled ? check('user_request_subscribed') : uncheck('user_request_subscribed')
-    within('section', text: 'Notifications') { click_on 'Enregistrer' }
+    within('details', text: 'Emails') { click_on 'Enregistrer' }
+  end
+
+  def open_notifications
+    visit '/admin'
+    find('summary', text: 'Emails').click
   end
 
   def file_request(api)
@@ -24,7 +29,7 @@ RSpec.describe 'Admin: notifications of the user requests' do
   shared_examples 'notifications of an API' do |api|
     it 'sends no email as long as the admin has not checked the box, unchecked by default' do
       login_as(admin)
-      visit '/admin'
+      open_notifications
       expect(page).to have_unchecked_field('user_request_subscribed')
 
       perform_enqueued_jobs { file_request(api) }
@@ -37,7 +42,7 @@ RSpec.describe 'Admin: notifications of the user requests' do
       other_subscriber = create(:user, :admin)
       set_notifications(other_subscriber, enabled: true)
       set_notifications(admin, enabled: true)
-      expect(page).to have_checked_field('user_request_subscribed')
+      expect(page).to have_css('summary', text: 'Emails : activés')
 
       perform_enqueued_jobs { file_request(api) }
 
@@ -110,11 +115,11 @@ RSpec.describe 'Admin: notifications of the user requests' do
       user = create(:user)
       login_as(admin)
       page.driver.post(impersonate_admin_user_path(user))
-      visit '/admin'
+      open_notifications
       check 'user_request_subscribed'
-      within('section', text: 'Notifications') { click_on 'Enregistrer' }
+      within('details', text: 'Emails') { click_on 'Enregistrer' }
 
-      expect(page).to have_checked_field('user_request_subscribed')
+      expect(page).to have_css('summary', text: 'Emails : activés')
       expect(UserRequestSubscription.pluck(:user_id)).to eq([admin.id])
     end
 

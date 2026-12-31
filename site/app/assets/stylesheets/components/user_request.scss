@@ -92,3 +92,24 @@
     cursor: pointer;
   }
 }
+
+.admin-dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.user-request-subscription {
+  font-size: 0.875rem;
+
+  &[open] {
+    flex-basis: 100%;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}
