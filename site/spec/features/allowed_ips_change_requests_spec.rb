@@ -78,6 +78,16 @@ RSpec.describe 'Allowed IPs change requests' do
       expect(page).to have_field('Liste complète des adresses IP souhaitées', with: '203.0.113.50')
     end
 
+    it 'lets a habilitation granted more than 10 entries swap one, not add one' do
+      granted = (1..12).map { |n| "198.51.100.#{n}" }
+      authorization_request.security_settings.update_column(:allowed_ips, granted)
+      submit_ips([*granted, '203.0.113.9'].join("\n"))
+      expect(page).to have_text('ne peut pas contenir plus de 12 entrées')
+
+      submit_ips([*granted.drop(1), '203.0.113.9'].join("\n"))
+      expect(last_request.after['allowed_ips']).to eq([*granted.drop(1), '203.0.113.9'])
+    end
+
     it 'refuses to keep an old IPv6 entry, which an admin could not accept' do
       authorization_request.security_settings.update_column(:allowed_ips, ['2001:db8::1'])
       submit_ips("2001:db8::1\n203.0.113.9")
@@ -131,6 +141,21 @@ RSpec.describe 'Allowed IPs change requests' do
 
       page.driver.post(editor_allowed_ips_change_request_path, user_request: { allowed_ips_text: '203.0.113.9' })
       expect(UserRequest.count).to eq(0)
+    end
+
+    it 'does not let a member of an editor cancel the request of another editor' do
+      other = create(:allowed_ips_change_request, target: create(:editor))
+      login_as(create(:user, editor: create(:editor, :full)))
+      page.driver.submit(:delete, editor_allowed_ips_change_request_path, user_request_id: other.id)
+
+      expect(other.reload).to be_pending
+    end
+
+    it 'tells a member of an editor how to change address without cutting the tokens which have their own IPs' do
+      login_as(create(:user, editor: create(:editor, :full)))
+      visit new_editor_allowed_ips_change_request_path
+
+      expect(page).to have_text('demandez ici l\'ancienne et la nouvelle ensemble, ajoutez la nouvelle à vos jetons une fois la demande acceptée')
     end
 
     it 'lets a member of an editor ask for new IPs, then shows them the refusal and its reason' do

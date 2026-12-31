@@ -4,7 +4,7 @@
     <p class="fr-badge fr-badge--sm fr-badge--<%= user_request_badge_modifier(last_request) %> fr-mb-1v"><%= t("user_requests.statuses.#{last_request.status}") %></p>
     <p class="fr-text--sm fr-mb-0"><%= t('.summary_html', date: l(last_request.created_at.to_date), ips: safe_join(last_request.requested_ips.map { |ip| tag.code(ip) }, ' ')) %></p>
     <% if last_request.refused? %>
-      <p class="fr-text--sm fr-mb-0"><%= t('.refusal_reason', reason: last_request.refusal_reason) %></p>
+      <p class="fr-text--sm fr-mb-0 break-anywhere"><%= t('.refusal_reason', reason: last_request.refusal_reason) %></p>
     <% end %>
   </div>
 <% end %>

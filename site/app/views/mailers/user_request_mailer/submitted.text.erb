@@ -1,6 +1,6 @@
 Bonjour,
 
-<%= t('admin.user_requests.user_request.title') %> : <%= @user_request.requester.email %> a déposé une demande pour : <%= user_request_target_name(@user_request) %>.
+<%= t("user_requests.kinds.#{@user_request.kind_key}.title") %> : <%= @user_request.requester.email %> a déposé une demande pour : <%= user_request_target_name(@user_request) %>.
 
 Voir la demande : <%= admin_dashboard_url(anchor: dom_id(@user_request)) %>
 
