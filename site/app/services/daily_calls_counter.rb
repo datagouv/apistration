@@ -13,20 +13,28 @@ class DailyCallsCounter
   LOCATE_IPS = 'UPDATE daily_call_counts SET country_code = :country_code WHERE country_code IS NULL AND ip IN (:ips)'.freeze
 
   def call
-    CountedDay.left_to_count.each { |day| aggregate(day) }
+    report_failed(CountedDay.left_to_count.reject { |day| count(day) })
     [DailyCallCount, CountedDay].each { |counts| counts.where(day: ...DailyCallCount.window.begin).delete_all }
     locate_unknown_ips
   end
 
   private
 
-  def aggregate(day)
+  def count(day)
     DailyCallCount.transaction do
       execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
       DailyCallCount.where(day:).delete_all
       execute(INSERT_DAY, day:, mapped_ipv4_prefix: MAPPED_IPV4_PREFIX, expired_token_status: EXPIRED_TOKEN_STATUS, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
       CountedDay.record(day)
     end
+  rescue ActiveRecord::StatementInvalid
+    false
+  end
+
+  def report_failed(days)
+    return if days.empty?
+
+    MonitoringService.instance.track('Daily calls not counted', level: :error, context: { days: days.map(&:iso8601) })
   end
 
   def locate_unknown_ips

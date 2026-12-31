@@ -7,8 +7,8 @@ RSpec.describe CountDailyCallsJob do
     allow(countries).to receive(:code_for) { |ip| { '192.0.2.10' => 'FR', '198.51.100.20' => 'DE' }[ip] }
   end
 
-  def call_api(ip_address, moment: Date.yesterday.noon, count: 1, caller: authorization_request, token: caller.tokens.first, **)
-    count.times { create(:access_log, token:, authorization_request_id: caller.id, ip: ip_address, timestamp: moment, **) }
+  def call_api(ip_address, moment: Date.yesterday.noon, count: 1, caller: authorization_request, **)
+    count.times { create(:access_log, token: caller.tokens.first, authorization_request_id: caller.id, ip: ip_address, timestamp: moment, **) }
   end
 
   def aggregates
@@ -104,6 +104,19 @@ RSpec.describe CountDailyCallsJob do
     Timecop.freeze(3.days.from_now) { described_class.new.perform }
 
     expect(aggregates.map(&:second)).to eq(%w[192.0.2.10 198.51.100.20])
+  end
+
+  it 'counts the other days when one fails, and reports it' do
+    call_api('192.0.2.10', moment: 2.days.ago)
+    call_api('198.51.100.20')
+    allow(CountedDay).to receive(:record).and_call_original
+    allow(CountedDay).to receive(:record).with(Date.yesterday).and_raise(ActiveRecord::QueryCanceled)
+    allow(MonitoringService.instance).to receive(:track)
+
+    described_class.new.perform
+
+    expect(aggregates).to eq([[2.days.ago.to_date, '192.0.2.10', 1, 'FR']])
+    expect(MonitoringService.instance).to have_received(:track).with('Daily calls not counted', level: :error, context: { days: [Date.yesterday.iso8601] })
   end
 
   it 'covers the 90 days once each of them is counted, and no longer after a missed night' do
