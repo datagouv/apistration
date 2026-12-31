@@ -59,7 +59,7 @@ RSpec.describe SiadeAccess do
       expect(access.callers.map(&:ip_filtered?)).to eq([false, false])
 
       allow_ips('203.0.113.10')
-      expect(described_class.new(habilitation.reload, tokens: [token], delegated_editors: habilitation.editor_delegations.map(&:editor)).callers).to all(be_ip_filtered)
+      expect(described_class.new(habilitation.reload, tokens: [token], delegated_editors: habilitation.editor_delegations.map(&:editor)).callers.map(&:ip_filtered?)).to eq([true, true])
     end
 
     it 'applies the list of any delegated editor to the own tokens, and only its own to an editor token' do
@@ -67,6 +67,22 @@ RSpec.describe SiadeAccess do
       delegate_to(create(:editor_token).editor)
 
       expect(access.callers.map { |caller| [caller.editor.present?, caller.ip_filtered?] }).to contain_exactly([false, true], [true, false])
+    end
+
+    it 'accepts only the IPs that every list holds, down to none' do
+      allow_ips('203.0.113.0/24', '198.51.100.20')
+      { '203.0.113.10' => %w[203.0.113.10/32], '203.0.0.0/16' => %w[203.0.113.0/24], '192.0.2.10' => [] }.each do |token_ip, accepted|
+        token.allowed_ips = [token_ip]
+
+        expect(described_class.new(habilitation.reload, tokens: [token], delegated_editors: []).callers.first.accepted_ips.map { |ip| ip.range.cidr }).to eq(accepted)
+      end
+    end
+
+    it 'applies both the list of the habilitation and that of the editor to an editor token' do
+      delegate_to(create(:editor_token).editor.tap { |editor| editor.update!(allowed_ips: ['203.0.113.10']) })
+      allow_ips('203.0.113.0/24')
+
+      expect(access.callers.map { |caller| caller.accepted_ips.map { |ip| ip.range.cidr } }).to eq([%w[203.0.113.0/24], %w[203.0.113.10/32]])
     end
 
     it 'applies the list of a token to that token only' do

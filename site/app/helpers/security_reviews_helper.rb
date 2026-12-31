@@ -29,9 +29,15 @@ module SecurityReviewsHelper
   end
 
   def wide_range_settings_path(problem)
-    range = problem.ranges.first
-    return admin_editor_path(range.editor, onglet: 'security') if range.editor
+    editor = problem.wide_ips.first.editor
+    return admin_editor_path(editor, onglet: 'security') if editor
 
-    admin_authorization_request_path(problem.authorization_request, range.token ? { onglet: 'informations', anchor: 'jetons' } : { onglet: 'securite', anchor: 'ip-autorisees' })
+    admin_authorization_request_path(problem.authorization_request, onglet: 'securite', anchor: 'ip-autorisees')
+  end
+
+  def wide_range_finding(allowed_ip)
+    return :editor_finding if allowed_ip.editor
+
+    allowed_ip.token ? :token_finding : :finding
   end
 end

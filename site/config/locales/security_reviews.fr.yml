@@ -28,6 +28,7 @@ fr:
           title: Plage d'IP trop large
           action: Réduire la plage d'IP
           finding: "%{cidr} autorise %{size} adresses"
+          token_finding: "%{cidr} (liste d'un jeton) autorise %{size} adresses"
           editor_finding: "%{cidr} (éditeur délégué %{editor}) autorise %{size} adresses"
           reopening: ", ou dès qu'une autre plage trop large sera saisie"
         silent_token:

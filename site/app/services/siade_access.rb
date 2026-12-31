@@ -1,19 +1,43 @@
 class SiadeAccess
   FRENCH_COUNTRY_CODES = Rails.application.config_for(:french_country_codes).freeze
 
-  AllowedIp = Data.define(:entry, :editor, :token)
+  AllowedIp = Data.define(:range, :editor, :token) do
+    def self.list(entries, editor: nil, token: nil)
+      entries.map { |entry| new(range: AllowedIpsValidator.parse(AllowedIpsValidator.unmapped(entry)), editor:, token:) }
+    end
 
-  Caller = Data.define(:token, :editor, :ips_set_by_admins) do
+    def cover?(other)
+      [self, other].all?(&:range) && as_ipv6.include?(other.as_ipv6)
+    end
+
+    def as_ipv6
+      range.ipv4? ? range.ipv4_mapped : range
+    end
+  end
+
+  Caller = Data.define(:token, :editor, :admin_ips) do
     def ip_filtered?
-      applied_ips.any?
+      ip_lists.any?
     end
 
     def country_checked?
-      ips_set_by_admins.empty?
+      admin_ips.all?(&:empty?)
     end
 
-    def applied_ips
-      ips_set_by_admins.presence || token.allowed_ips.map { |entry| AllowedIp.new(entry:, editor:, token:) }
+    def accepted_ips
+      ip_lists.reduce { |accepted, list| accepted.product(list).filter_map { |ip, other| narrower(ip, other) } }.to_a.select(&:range)
+    end
+
+    private
+
+    def ip_lists
+      [*admin_ips, AllowedIp.list(token.allowed_ips, editor:, token:)].reject(&:empty?)
+    end
+
+    def narrower(allowed_ip, other)
+      return allowed_ip if other.cover?(allowed_ip)
+
+      other if allowed_ip.cover?(other)
     end
   end
 
@@ -39,7 +63,7 @@ class SiadeAccess
   end
 
   def own_callers
-    @own_callers ||= tokens.map { |token| Caller.new(token:, editor: nil, ips_set_by_admins: habilitation_ips.presence || ips_of(delegated_editors)) }
+    @own_callers ||= tokens.map { |token| Caller.new(token:, editor: nil, admin_ips: [habilitation_ips.presence || ips_of(delegated_editors)]) }
   end
 
   def refuses_calls_from_abroad?
@@ -54,15 +78,15 @@ class SiadeAccess
     return [] if authorization_request.closed?
 
     delegated_editors.flat_map do |editor|
-      editor.tokens.select(&:active?).map { |token| Caller.new(token:, editor:, ips_set_by_admins: habilitation_ips.presence || ips_of([editor])) }
+      editor.tokens.select(&:active?).map { |token| Caller.new(token:, editor:, admin_ips: [habilitation_ips, ips_of([editor])]) }
     end
   end
 
   def habilitation_ips
-    @habilitation_ips ||= authorization_request.allowed_ip_ranges.map { |entry| AllowedIp.new(entry:, editor: nil, token: nil) }
+    @habilitation_ips ||= AllowedIp.list(authorization_request.allowed_ip_ranges)
   end
 
   def ips_of(editors)
-    editors.flat_map { |editor| editor.allowed_ips.map { |entry| AllowedIp.new(entry:, editor:, token: nil) } }
+    editors.flat_map { |editor| AllowedIp.list(editor.allowed_ips, editor:) }
   end
 end
