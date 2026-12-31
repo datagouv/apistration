@@ -9,7 +9,7 @@ require 'tmpdir'
 class CIDurationsPrecheckTest < Minitest::Test
   PRECHECK = File.expand_path('../durations-precheck', __dir__)
   STARTED_AT = Time.utc(2026, 12, 31, 8)
-  RUNS_QUERY = 'branch=develop&event=push&status=success&per_page=10'
+  RUNS_QUERY = 'branch=%s&event=push&status=success&per_page=10'
   WORKFLOWS = { site: 'site-ci_cd.yml', siade: 'api-ci_cd.yml' }.freeze
   GATES = { site: 'merge-with-main', siade: 'deploy' }.freeze
   SPLIT_JOBS = {
@@ -135,6 +135,35 @@ class CIDurationsPrecheckTest < Minitest::Test
     assert_includes error, 'HTTP 404'
   end
 
+  def test_names_the_critical_path_of_the_slowest_run
+    fast = split_run(tests: [50], swagger: 190)
+    output, = precheck(site: runs(([fast] * 4) + [split_run(tests: [300])]))
+
+    assert_includes output, 'critical path of the slowest run: Tests (1,2) > Coverage (https://example.com/site-4)'
+  end
+
+  def test_measures_the_requested_branch
+    output, = precheck('--branch', 'feature/faster', branch: 'feature%2Ffaster', site: runs([split_run(tests: [100])] * 5))
+
+    assert_includes output, 'site: 110s median over the last 5 successful runs of feature/faster, within'
+  end
+
+  def test_fails_loudly_when_an_awaited_job_is_missing_from_a_run
+    incomplete = split_run(tests: [400])
+    incomplete[:jobs].reject! { |job| job[:name].start_with?('Tests') }
+    _, error, status = precheck(site: runs([incomplete] * 5))
+
+    assert_equal 1, status
+    assert_includes error, 'no job named Tests'
+  end
+
+  def test_reports_an_outage_when_the_time_given_by_ags_is_over
+    output, error, status = precheck(environment: { 'AGS_PRECHECK_DEADLINE' => '1' }, site: runs([split_run(tests: [100])] * 5))
+
+    assert_equal [75, ''], [status, error]
+    assert_includes output, 'no answer within the time budget'
+  end
+
   private
 
   def runs(runs)
@@ -162,17 +191,17 @@ class CIDurationsPrecheckTest < Minitest::Test
     { name:, created_at: STARTED_AT.iso8601, started_at: (STARTED_AT + start).iso8601, completed_at: (STARTED_AT + start + duration).iso8601 }
   end
 
-  def precheck(site: runs([]), siade: runs([]))
+  def precheck(*arguments, branch: 'develop', environment: {}, site: runs([]), siade: runs([]))
     Dir.mktmpdir do |directory|
       File.write(File.join(directory, 'gh'), FAKE_GH, perm: 0o755)
-      File.write(File.join(directory, 'answers.json'), JSON.generate({ **answers(:site, site), **answers(:siade, siade) }))
-      output, errors, status = Open3.capture3({ 'PATH' => "#{directory}:#{ENV.fetch('PATH')}" }, PRECHECK)
+      File.write(File.join(directory, 'answers.json'), JSON.generate({ **answers(:site, site, branch), **answers(:siade, siade, branch) }))
+      output, errors, status = Open3.capture3({ 'PATH' => "#{directory}:#{ENV.fetch('PATH')}", **environment }, PRECHECK, *arguments)
       [output, errors, status.exitstatus]
     end
   end
 
-  def answers(app, runs)
-    list = "actions/workflows/#{WORKFLOWS.fetch(app)}/runs?#{RUNS_QUERY}"
+  def answers(app, runs, branch)
+    list = "actions/workflows/#{WORKFLOWS.fetch(app)}/runs?#{format(RUNS_QUERY, branch)}"
     return { list => runs } if runs.key?(:error)
 
     runs = runs.fetch(:runs)
