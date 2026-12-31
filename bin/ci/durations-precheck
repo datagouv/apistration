@@ -11,6 +11,8 @@ require 'yaml'
 class CIDurationsPrecheck
   LIMIT = 180
   WINDOW = 10
+  WATCHED_BRANCH = 'develop'
+  AUDIT_BRANCHES = 'feature/ci-durations-audit'
   MINIMUM_RUNS = 5
   RUN_BUDGET = 150
   DEADLINE_MARGIN = 5
@@ -55,7 +57,7 @@ class CIDurationsPrecheck
   def drift?(app)
     runs = comparable_runs(app)
     puts report(app, runs) unless runs.empty?
-    puts "#{app.name}: no successful run of #{@branch}" if runs.empty?
+    puts "#{app.name}: no successful run of #{@branch} to measure" if runs.empty?
     enough?(runs) && above_limit?(runs)
   end
 
@@ -95,8 +97,26 @@ class CIDurationsPrecheck
   end
 
   def comparable_runs(app)
-    runs = successful_runs(app).map { |run| measure(app, run) }
+    runs = successful_runs(app).select { |run| since_last_audit?(run) }.map { |run| measure(app, run) }
     runs.select { |run| run.durations.keys.sort == runs.first.durations.keys.sort }
+  end
+
+  def since_last_audit?(run)
+    return true unless @branch == WATCHED_BRANCH
+
+    last_audit_merged_at.nil? || Time.iso8601(run.fetch('created_at')) >= last_audit_merged_at
+  end
+
+  def last_audit_merged_at
+    @last_audit_merged_at ||= merged_audits.map { |audit| Time.iso8601(audit.dig('pull_request', 'merged_at')) }.max
+  end
+
+  def merged_audits
+    @merged_audits ||= search("is:pr+is:merged+base:#{WATCHED_BRANCH}+head:#{AUDIT_BRANCHES}")
+  end
+
+  def search(query)
+    request("search/issues?q=repo:{owner}/{repo}+#{query}&per_page=100").fetch('items')
   end
 
   def successful_runs(app)
@@ -148,7 +168,11 @@ class CIDurationsPrecheck
   end
 
   def api(path)
-    output, error, status = gh('api', "repos/{owner}/{repo}/#{path}")
+    request("repos/{owner}/{repo}/#{path}")
+  end
+
+  def request(path)
+    output, error, status = gh('api', path)
     return JSON.parse(output) if status.success?
     raise UnavailableAPI, error.lines.first.to_s.strip if OUTAGE.match?(error)
 
@@ -181,7 +205,7 @@ end
 
 if $PROGRAM_NAME == __FILE__
   $stdout.sync = true
-  branch = 'develop'
+  branch = CIDurationsPrecheck::WATCHED_BRANCH
   OptionParser.new { |options| options.on('--branch NAME') { |name| branch = name } }.parse!
   exit CIDurationsPrecheck.new(branch).run
 end

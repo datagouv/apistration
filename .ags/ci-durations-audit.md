@@ -7,8 +7,7 @@ instructions):
 
 First look for an audit already under way: a worktree or an open pull
 request whose branch name contains `ci-durations-audit`. If there is one,
-name it, say so and stop. Do the same when such a pull request was merged
-less than 3 days ago: the median still counts runs from before it.
+name it, say so and stop.
 
 Otherwise do not run the audit in this session: dispatch it to a
 dedicated worktree and tab named `ci-durations-audit-<YYYY-MM-DD>`,
@@ -35,6 +34,9 @@ Brief of the audit, only for an app above the limit:
   with its expected gain in seconds, its cost and its risk. Implement
   nothing before the user has picked the proposals to keep: ask, then
   wait for the answer.
+- Implement on the branch of the worktree, whose name contains
+  `ci-durations-audit`: the measure counts only the runs made since the
+  last merged pull request of such a branch.
 - Once implemented, measure the branch with
   `bin/ci/durations-precheck --branch <branch>`. Only a push that touches
   `<app>/` or `commons/` starts the CI of an app: a change of its workflow
