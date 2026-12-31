@@ -13,6 +13,7 @@ RSpec.describe ForeignIpsAllowance do
 
     expect(authorization_request.reload.security_settings.allow_foreign_ips).to be true
     expect(AdminActivity.last).to have_attributes(admin:, entity: authorization_request, namespace: authorization_request.api)
+    expect(TelexEntry.sole.namespace).to eq(authorization_request.api)
   end
 
   it 'keeps the other security settings of the habilitation' do
