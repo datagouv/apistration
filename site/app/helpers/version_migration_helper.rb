@@ -1,6 +1,8 @@
 module VersionMigrationHelper
   FOLDED_FROM = 10
-  TYPED_URL = %r{(https?://[^\s<>"«»]*[^\s<>"«».,;:!?)'’\]])}
+  URL_CHARACTER = /[^[:space:]<>"«»()]/
+  BRACKETED = /\(#{URL_CHARACTER}*\)/
+  TYPED_URL = %r{(https?://(?:#{BRACKETED}|#{URL_CHARACTER})*(?:#{BRACKETED}|[^[:space:]<>"«»().,;:!?'’\]]))}
 
   def typed_text_to_html(text)
     simple_format(safe_join(text.split(TYPED_URL).map { |part| part.match?(/\A#{TYPED_URL}\z/o) ? link_to(part, part) : part }))
@@ -13,6 +15,6 @@ module VersionMigrationHelper
   end
 
   def version_calls(calls)
-    calls.sort_by(&:first).reverse.map { |label, total| "#{label} : #{number_with_delimiter(total)}" }.join(', ')
+    calls.sort_by(&:first).reverse.map { |label, total| "#{label}\u00A0:\u00A0#{number_with_delimiter(total)}" }.join(', ')
   end
 end
