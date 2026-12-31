@@ -11,6 +11,10 @@ fr:
             allowed_ips_text:
               unchanged: "sont déjà celles en vigueur : modifiez la liste avant d'envoyer la demande"
   user_requests:
+    kinds:
+      allowed_ips_change:
+        title: "Modification des adresses IP"
+        accept_confirmation: "Appliquer ces adresses IP (%{target}) ? Les appels venant de toute autre adresse seront refusés."
     no_ip: "Aucune restriction propre"
     untitled: "sans intitulé"
     statuses:
@@ -72,16 +76,12 @@ fr:
         success: "Demande refusée"
       errors:
         already_reviewed: "Cette demande a déjà été traitée ou remplacée"
-        stale: "Les adresses IP ont changé depuis le dépôt de la demande : elle n'a pas été appliquée"
+        stale: "Ce que la demande modifie a changé depuis son dépôt : elle n'a pas été appliquée"
         requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : elle n'a pas été appliquée"
-      blockers:
-        stale: "Les adresses IP ont changé depuis le dépôt de la demande, qui ne peut plus être acceptée telle quelle. En vigueur : %{ips}. Refusez-la en demandant à l'usager d'en déposer une nouvelle, ou modifiez les adresses à la main."
-        requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : il n'est plus contact ou membre, ou l'habilitation est suspendue, révoquée ou archivée. Elle ne peut pas être acceptée."
       user_request:
-        title: "Modification des adresses IP"
+        requester_not_allowed: "Le demandeur n'a plus le droit de faire cette demande : il n'est plus contact ou membre, ou l'habilitation est suspendue, révoquée ou archivée. Elle ne peut pas être acceptée."
         requested_by: "%{title}, demandée par %{email} le %{date}"
         accept: "Accepter"
-        accept_confirmation: "Appliquer ces adresses IP (%{target}) ? Les appels venant de toute autre adresse seront refusés."
         refusal_reason:
           label: "Motif du refus"
           hint: "Obligatoire. Visible par tous les contacts de l'habilitation ou membres de l'éditeur."
@@ -89,6 +89,7 @@ fr:
         refuse: "Confirmer le refus"
       diffs:
         allowed_ips_change:
+          stale: "Les adresses IP ont changé depuis le dépôt de la demande, qui ne peut plus être acceptée telle quelle. En vigueur : %{ips}. Refusez-la en demandant à l'usager d'en déposer une nouvelle, ou modifiez les adresses à la main."
           removed: "Retirées :"
           added: "Ajoutées :"
           no_previous_ip: "Aucune restriction propre avant"

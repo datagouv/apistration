@@ -3,19 +3,19 @@
 <article id="<%= dom_id(user_request) %>" class="user-request">
   <div class="user-request__summary">
     <h3 class="fr-text--md fr-mb-0"><%= user_request_target_link(user_request) %></h3>
-    <p class="user-request__meta"><%= t('.requested_by', title: t('.title'), email: user_request.requester.email, date: l(user_request.created_at, format: :compact)) %></p>
+    <p class="user-request__meta"><%= t('.requested_by', title: t("user_requests.kinds.#{user_request.kind_key}.title"), email: user_request.requester.email, date: l(user_request.created_at, format: :compact)) %></p>
 
-    <%= render("admin/user_requests/diffs/#{user_request.class.name.demodulize.underscore}", user_request:) %>
+    <%= render("admin/user_requests/diffs/#{user_request.kind_key}", user_request:) %>
 
-    <% if user_request.acceptance_blocker %>
-      <%= user_request_warning(t("admin.user_requests.blockers.#{user_request.acceptance_blocker}", ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip'))) %>
+    <% if user_request.acceptance_blocker == :requester_not_allowed %>
+      <%= user_request_warning(t('.requester_not_allowed')) %>
     <% end %>
   </div>
 
   <div class="user-request__actions">
     <div class="user-request__buttons">
       <% unless user_request.acceptance_blocker %>
-        <%= button_to accept_admin_user_request_path(user_request), class: 'fr-btn fr-btn--sm', data: { turbo_confirm: t('.accept_confirmation', target: target_name) } do %>
+        <%= button_to accept_admin_user_request_path(user_request), class: 'fr-btn fr-btn--sm', data: { turbo_confirm: t("user_requests.kinds.#{user_request.kind_key}.accept_confirmation", target: target_name) } do %>
           <%= editor_profile_action_label(t('.accept'), target_name) %>
         <% end %>
       <% end %>

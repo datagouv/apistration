@@ -11,6 +11,9 @@
   <% end %>
 </div>
 
+<% if user_request.acceptance_blocker == :stale %>
+  <%= user_request_warning(t('.stale', ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip'))) %>
+<% end %>
 <% if user_request.first_list? %>
   <%= user_request_warning(t('.country_check_replaced')) %>
 <% end %>

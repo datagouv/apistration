@@ -21,6 +21,8 @@ class UserRequest < ApplicationRecord
     where(target:).where.not(status: %w[replaced withdrawn]).order(created_at: :desc).first
   end
 
+  def kind_key = self.class.name.demodulize.underscore
+
   def withdraw
     with_lock { pending? && update!(status: 'withdrawn') }
   end
