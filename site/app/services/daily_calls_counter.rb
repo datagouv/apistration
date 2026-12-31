@@ -1,13 +1,14 @@
 class DailyCallsCounter
   STATEMENT_TIMEOUT = '10min'.freeze
+  EXPIRED_TOKEN_STATUS = '401'.freeze
   MAPPED_IPV4_PREFIX = '^::ffff:(?=[0-9]+[.])'.freeze
   INSERT_DAY = <<~SQL.squish.freeze
-    INSERT INTO daily_call_counts (authorization_request_id, day, ip, calls_count)
-    SELECT access_logs.authorization_request_id, :day, COALESCE(regexp_replace(access_logs.ip, :mapped_ipv4_prefix, '', 'i'), ''), count(*)
+    INSERT INTO daily_call_counts (authorization_request_id, token_id, day, ip, calls_count)
+    SELECT access_logs.authorization_request_id, access_logs.token_id, :day, COALESCE(regexp_replace(access_logs.ip, :mapped_ipv4_prefix, '', 'i'), ''), count(*)
     FROM access_logs
     JOIN authorization_requests ON authorization_requests.id = access_logs.authorization_request_id
-    WHERE access_logs.timestamp >= :from AND access_logs.timestamp < :until
-    GROUP BY 1, 3
+    WHERE access_logs.timestamp >= :from AND access_logs.timestamp < :until AND access_logs.status IS DISTINCT FROM :expired_token_status
+    GROUP BY 1, 2, 4
   SQL
   LOCATE_IPS = 'UPDATE daily_call_counts SET country_code = :country_code WHERE country_code IS NULL AND ip IN (:ips)'.freeze
 
@@ -23,7 +24,7 @@ class DailyCallsCounter
     DailyCallCount.transaction do
       execute("SET LOCAL statement_timeout = '#{STATEMENT_TIMEOUT}'")
       DailyCallCount.where(day:).delete_all
-      execute(INSERT_DAY, day:, mapped_ipv4_prefix: MAPPED_IPV4_PREFIX, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
+      execute(INSERT_DAY, day:, mapped_ipv4_prefix: MAPPED_IPV4_PREFIX, expired_token_status: EXPIRED_TOKEN_STATUS, from: day.beginning_of_day, until: day.next_day.beginning_of_day)
       CountedDay.record(day)
     end
   end

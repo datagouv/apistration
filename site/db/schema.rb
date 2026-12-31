@@ -141,11 +141,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_30_120000) do
 
   create_table "daily_call_counts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.uuid "authorization_request_id", null: false
+    t.uuid "token_id"
     t.date "day", null: false
     t.string "ip", null: false
     t.integer "calls_count", null: false
     t.string "country_code"
-    t.index ["authorization_request_id", "day", "ip"], name: "idx_on_authorization_request_id_day_ip_73e78c0d9d", unique: true
+    t.index ["authorization_request_id", "day", "ip", "token_id"], name: "idx_on_authorization_request_id_day_ip_token_id_50a8eff03d", unique: true
     t.index ["day"], name: "index_daily_call_counts_on_day"
   end
 

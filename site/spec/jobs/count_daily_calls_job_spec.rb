@@ -7,8 +7,8 @@ RSpec.describe CountDailyCallsJob do
     allow(countries).to receive(:code_for) { |ip| { '192.0.2.10' => 'FR', '198.51.100.20' => 'DE' }[ip] }
   end
 
-  def call_api(ip_address, moment: Date.yesterday.noon, count: 1, caller: authorization_request)
-    count.times { create(:access_log, token: caller.tokens.first, authorization_request_id: caller.id, ip: ip_address, timestamp: moment) }
+  def call_api(ip_address, moment: Date.yesterday.noon, count: 1, caller: authorization_request, token: caller.tokens.first, **)
+    count.times { create(:access_log, token:, authorization_request_id: caller.id, ip: ip_address, timestamp: moment, **) }
   end
 
   def aggregates
@@ -75,6 +75,25 @@ RSpec.describe CountDailyCallsJob do
     described_class.new.perform
 
     expect(DailyCallCount.pluck(:authorization_request_id, :calls_count)).to contain_exactly([authorization_request.id, 2], [other.id, 1])
+  end
+
+  it 'counts apart the calls of each token of a habilitation' do
+    second_token = create(:token, authorization_request:, intitule: authorization_request.intitule)
+    call_api('192.0.2.10', count: 2)
+    call_api('192.0.2.10', token: second_token)
+
+    described_class.new.perform
+
+    expect(DailyCallCount.pluck(:token_id, :calls_count)).to contain_exactly([authorization_request.tokens.first.id, 2], [second_token.id, 1])
+  end
+
+  it 'leaves out the calls refused for an expired token, not those of a valid token refused for its scopes' do
+    call_api('192.0.2.10', status: '401')
+    call_api('198.51.100.20', status: '403')
+
+    described_class.new.perform
+
+    expect(aggregates.map(&:second)).to eq(%w[198.51.100.20])
   end
 
   it 'adds the calls logged after the first count of a day, even when a night was missed' do
