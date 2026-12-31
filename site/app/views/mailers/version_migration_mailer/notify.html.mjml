@@ -1,0 +1,11 @@
+<%= render partial: "mailers/header" %>
+
+<mj-section mj-class="section-main">
+  <mj-column>
+    <mj-text>
+      <%= render partial: "mailers/version_migration_mailer/message", formats: [:html], handlers: [:erb], locals: { campaign: @campaign, notifications: @notifications, api_name: api_full_name } %>
+    </mj-text>
+  </mj-column>
+</mj-section>
+
+<%= render partial: "mailers/footer" %>

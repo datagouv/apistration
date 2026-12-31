@@ -40,6 +40,9 @@ class AuthorizationRequest < ApplicationRecord
   has_one :editor_delegation_request,
     dependent: :restrict_with_exception
 
+  has_many :version_migration_notifications,
+    dependent: :restrict_with_exception
+
   def available_editors_for_delegation
     Editor.for_api(api).where.not(id: editor_delegations.active.select(:editor_id))
   end
@@ -102,6 +105,10 @@ class AuthorizationRequest < ApplicationRecord
   has_one :demandeur, through: :demandeur_authorization_request_role
   has_one :contact_technique, through: :contact_technique_authorization_request_role
   has_one :contact_metier, through: :contact_metier_authorization_request_role
+
+  def organization_name
+    organization&.display_name || "SIRET #{siret}"
+  end
 
   def contacts_no_demandeur
     contacts.reject { |user| user == demandeur }

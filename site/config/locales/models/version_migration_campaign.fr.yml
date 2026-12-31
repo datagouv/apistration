@@ -1,0 +1,14 @@
+fr:
+  activerecord:
+    attributes:
+      version_migration_campaign:
+        subject: "Objet"
+        body: "Message"
+    errors:
+      models:
+        version_migration_campaign:
+          attributes:
+            subject:
+              blank: "Renseignez l'objet"
+            body:
+              blank: "Renseignez le message"
