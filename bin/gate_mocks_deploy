@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ $# -ne 2 ]; then
+  echo "Usage: GITHUB_REPOSITORY=<owner/name> $0 <sha-before-push> <pushed-sha>" >&2
+  exit 64
+fi
+
+POLL_INTERVAL=30
+CHECKS_PASSED_JOB="Deploy / Merge develop with main"
+
+before=$(git rev-parse --verify "$1^{commit}")
+pushed=$(git rev-parse --verify "$2^{commit}")
+
+decide() {
+  echo "$2"
+  echo "deploy=$1" >> "${GITHUB_OUTPUT:-/dev/null}"
+  exit 0
+}
+
+refuse() {
+  echo "::error::$1"
+  exit 1
+}
+
+siade_code() {
+  git rev-parse "$1:siade" "$1:commons"
+}
+
+latest_siade_run() {
+  local runs id sha
+  runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/api-ci_cd.yml/runs" \
+    -f branch=develop -f event=push -F per_page=100 \
+    --jq '.workflow_runs[] | "\(.id) \(.head_sha)"') || return
+
+  while read -r id sha; do
+    if git merge-base --is-ancestor "$sha" "$pushed" 2>/dev/null; then
+      [ "$(siade_code "$sha")" = "$pushed_code" ] && echo "$id"
+      return 0
+    fi
+  done <<< "$runs"
+}
+
+run_status() {
+  gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1" --jq .status
+}
+
+checks_verdict() {
+  gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$1/jobs" -F per_page=100 \
+    --jq ".jobs[] | select(.name == \"$CHECKS_PASSED_JOB\") | .conclusion"
+}
+
+before_code=$(siade_code "$before")
+pushed_code=$(siade_code "$pushed")
+
+if [ "$before_code" != "$pushed_code" ]; then
+  decide false "This push also changes siade/ or commons/: API: CI - CD deploys it once green."
+fi
+
+run=$(latest_siade_run)
+[ -n "$run" ] || refuse "No API: CI - CD run found for the siade code of $pushed."
+run_url="https://github.com/$GITHUB_REPOSITORY/actions/runs/$run"
+
+status=$(run_status "$run")
+until [ "$status" = completed ]; do
+  echo "Waiting for $run_url ($status)"
+  sleep "$POLL_INTERVAL"
+  status=$(run_status "$run")
+done
+
+verdict=$(checks_verdict "$run")
+[ "$verdict" = success ] || refuse "The siade code of $pushed was not cleared for deployment by API: CI - CD: $run_url"
+
+decide true "The siade code of $pushed passed its checks: $run_url"

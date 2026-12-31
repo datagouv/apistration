@@ -7,8 +7,35 @@ on:
       - 'mocks/**'
 
 jobs:
+  gate:
+    name: Wait for the siade checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      deploy: ${{ steps.gate.outputs.deploy }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Decide whether staging can be deployed
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: bin/gate_mocks_deploy "$BEFORE" "$GITHUB_SHA"
+
   deploy:
+    needs: gate
+    if: needs.gate.outputs.deploy == 'true'
+    concurrency:
+      group: mocks-deploy
     uses: ./.github/workflows/_api-deploy.yml
     secrets: inherit
     with:
       skip_production: true
+      keep_newer_main: true
