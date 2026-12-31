@@ -87,13 +87,32 @@ RSpec.describe CountDailyCallsJob do
     expect(DailyCallCount.pluck(:token_id, :calls_count)).to contain_exactly([authorization_request.tokens.first.id, 2], [second_token.id, 1])
   end
 
-  it 'leaves out the calls refused for an expired token, not those of a valid token refused for its scopes' do
+  it 'counts the calls refused to a valid token, for a missing right or FranceConnect token, whether siade answers 401 or 403' do
     call_api('192.0.2.10', status: '401')
     call_api('198.51.100.20', status: '403')
 
     described_class.new.perform
 
-    expect(aggregates.map(&:second)).to eq(%w[198.51.100.20])
+    expect(aggregates.map(&:second)).to eq(%w[192.0.2.10 198.51.100.20])
+  end
+
+  it 'leaves out the calls refused because the token had expired, not those it made before' do
+    authorization_request.tokens.first.update!(exp: 2.days.ago.noon.to_i)
+    call_api('192.0.2.10', status: '401', moment: 2.days.ago.noon - 1.minute)
+    call_api('198.51.100.20', status: '401', moment: 2.days.ago.noon + 1.minute)
+
+    described_class.new.perform
+
+    expect(aggregates.map(&:second)).to eq(%w[192.0.2.10])
+  end
+
+  it 'applies the same rule to the token of an editor calling for the habilitation' do
+    call_api('192.0.2.10', status: '401', token: nil, token_id: create(:editor_token).id)
+    call_api('198.51.100.20', status: '401', token: nil, token_id: create(:editor_token, :expired).id)
+
+    described_class.new.perform
+
+    expect(aggregates.map(&:second)).to eq(%w[192.0.2.10])
   end
 
   it 'adds the calls logged after the first count of a day, even when a night was missed' do
