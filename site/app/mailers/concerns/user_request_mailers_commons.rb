@@ -5,7 +5,7 @@ module UserRequestMailersCommons
     helper :user_requests
 
     before_action :attach_logos
-    before_deliver :ensure_recipient_still_notified
+    before_deliver :ensure_still_relevant
   end
 
   def submitted
@@ -16,7 +16,7 @@ module UserRequestMailersCommons
 
   private
 
-  def ensure_recipient_still_notified
-    throw :abort unless UserRequestSubscription.notifies?(params[:admin], api: namespace)
+  def ensure_still_relevant
+    throw :abort unless @user_request.pending? && UserRequestSubscription.notifies?(params[:admin], api: namespace)
   end
 end
