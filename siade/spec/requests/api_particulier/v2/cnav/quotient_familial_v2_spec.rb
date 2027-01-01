@@ -1,6 +1,8 @@
 require 'swagger_helper'
 
 RSpec.describe 'CNAV: Quotient Familial V2', api: :particulierv2, type: %i[request swagger] do
+  include ActiveSupport::Testing::TimeHelpers
+
   path '/api/v2/composition-familiale-v2' do
     get SwaggerData.get('cnav.v2.quotient-familial-v2.title') do
       deprecated true
@@ -57,6 +59,10 @@ RSpec.describe 'CNAV: Quotient Familial V2', api: :particulierv2, type: %i[reque
         let(:codePaysLieuDeNaissance) { '99100' }
         let(:mois) { 12 }
         let(:annee) { Time.zone.today.year - 1 }
+
+        before do
+          travel_to(Time.zone.local(2026, 7, 15))
+        end
 
         after do |example|
           example.metadata[:response][:content] = {
