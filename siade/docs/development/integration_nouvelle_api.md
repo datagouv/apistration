@@ -83,9 +83,9 @@ champs :
 
 Le warning donne le nom du schéma, la règle violée (`required`, `type`,
 `unknown_field`, `pattern`…) et le chemin du champ, jamais sa valeur. Un
-nom de champ qui n'est ni en camelCase ni en snake_case devient `?` : ce
-peut être une donnée (nom, date) utilisée comme clé. Le warning
-part au plus une fois par jour et par écart, 10 écarts au plus par
+champ déclaré dans le schéma est toujours nommé. Un champ inconnu dont le
+nom n'est ni en camelCase ni en snake_case devient `?` : ce peut être une
+donnée (nom, date) utilisée comme clé. Le warning part au plus une fois par jour et par écart, 10 écarts au plus par
 réponse, avec une issue Sentry par écart. Un warning légitime se traite
 en corrigeant le code ou le schéma : un nouveau champ sans intérêt se
 déclare à `true`.

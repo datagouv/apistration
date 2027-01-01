@@ -64,4 +64,59 @@ RSpec.describe ProviderResponseSchema do
       end
     end
   end
+
+  describe 'the field names it reports' do
+    subject(:paths) { described_class.new('provider/eleve').violations(payload).map(&:path) }
+
+    let(:root) { Pathname(Dir.mktmpdir) }
+    let(:payload) { { 'identification' => { 'date-naissance' => '2012-04-01', 'code-mef-stat' => '123' }, 'responsables' => {} } }
+    let(:schema) do
+      {
+        properties: {
+          identification: {
+            required: %w[date-naissance code-mef-stat],
+            properties: { 'date-naissance': { type: 'string' }, 'code-mef-stat': { type: 'string' } },
+            additionalProperties: false
+          },
+          responsables: { additionalProperties: { required: %w[Code-Postal] } }
+        }
+      }
+    end
+
+    before do
+      stub_const("#{described_class}::ROOT", root)
+      root.join('provider').mkpath
+      root.join('provider/eleve.json').write(schema.to_json)
+      AppConfig.reset!
+    end
+
+    after do
+      AppConfig.reset!
+      root.rmtree
+    end
+
+    it 'names every missing field of the schema, whatever its spelling' do
+      payload['identification'] = {}
+
+      expect(paths).to contain_exactly('/identification/date-naissance', '/identification/code-mef-stat')
+    end
+
+    it 'names a field of the schema whose type changed, whatever its spelling' do
+      payload['identification']['code-mef-stat'] = 123
+
+      expect(paths).to contain_exactly('/identification/code-mef-stat')
+    end
+
+    it 'hides an unknown field that may be a value' do
+      payload['identification']['Jean-Pierre'] = 'contenu'
+
+      expect(paths).to contain_exactly('/identification/?')
+    end
+
+    it 'hides a value used as a key above a field of the schema' do
+      payload['responsables'] = { 'Jean-Pierre' => {} }
+
+      expect(paths).to contain_exactly('/responsables/?/Code-Postal')
+    end
+  end
 end

@@ -53,6 +53,20 @@ class ProviderResponseSchema
   def payload_free(segment)
     return '*' if segment.match?(ARRAY_INDEX)
 
-    segment.match?(FIELD_NAME) ? segment : '?'
+    declared_fields.include?(segment) || segment.match?(FIELD_NAME) ? segment : '?'
+  end
+
+  def declared_fields
+    schema = schemer.value
+
+    AppConfig.fetch("provider_response_schema_fields:#{@name}") { field_names(schema).to_set }
+  end
+
+  def field_names(node)
+    case node
+    in Hash then [*node['properties'].try(:keys), *node['required'], *field_names(node.values)]
+    in Array then node.flat_map { |child| field_names(child) }
+    else []
+    end
   end
 end
