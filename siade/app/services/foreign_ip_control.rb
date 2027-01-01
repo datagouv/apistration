@@ -1,5 +1,5 @@
 class ForeignIpControl
-  FRENCH_COUNTRY_CODES = %w[FR RE GP MQ GF YT NC PF PM BL MF WF TF].freeze
+  FRENCH_COUNTRY_CODES = Rails.application.config_for(:french_country_codes).freeze
   COUNTRY_ENV_KEY = 'siade.ip_country'.freeze
   REFUSED_ENV_KEY = 'siade.ip_country_refused'.freeze
 

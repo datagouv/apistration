@@ -1,4 +1,5 @@
 require 'rails_helper'
+require 'rubygems/package'
 
 RSpec.describe GeoipDatabaseSyncJob do
   let(:archive_url) { 'https://download.maxmind.com/geoip/databases/GeoLite2-Country/download' }

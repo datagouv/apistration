@@ -271,7 +271,7 @@ RSpec.describe 'Admin: authorization requests', app: :api_entreprise do
           fill_in 'IPs autorisées', with: '203.0.113.0/24'
         end
 
-        dismiss_confirm(text: /Motif\.\s+Continuer sans les enregistrer \?/) { save_security_settings }
+        dismiss_confirm(text: /Motif \(obligatoire\)\.\s+Continuer sans les enregistrer \?/) { save_security_settings }
 
         expect(page).to have_field('Motif', with: 'Jeton volé')
         expect(authorization_request.reload.security_settings).to be_nil

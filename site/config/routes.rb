@@ -5,15 +5,16 @@ Rails.application.routes.draw do
   end
 
   GoodJob::Engine.middleware.use(Rack::Auth::Basic) do |username, password|
-    ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(username), ::Digest::SHA256.hexdigest(AdminApientreprise.credentials[:workers_ui_username])) &
-      ActiveSupport::SecurityUtils.secure_compare(::Digest::SHA256.hexdigest(password), ::Digest::SHA256.hexdigest(AdminApientreprise.credentials[:workers_ui_password]))
+    ActiveSupport::SecurityUtils.secure_compare(Digest::SHA256.hexdigest(username), Digest::SHA256.hexdigest(AdminApientreprise.credentials[:workers_ui_username])) &
+      ActiveSupport::SecurityUtils.secure_compare(Digest::SHA256.hexdigest(password), Digest::SHA256.hexdigest(AdminApientreprise.credentials[:workers_ui_password]))
   end
   mount GoodJob::Engine => '/workers'
 
-  get '/admin', to: redirect('/admin/users')
+  get '/admin', to: redirect('/admin/accueil', status: 302)
 
   namespace :admin do
     resource :reauthentication, only: %i[show], path: 'verification'
+    resource :dashboard, only: %i[show], path: 'accueil'
     resources :users, only: %i[index edit update] do
       post :impersonate, on: :member
       post :stop_impersonating, on: :collection
@@ -41,8 +42,10 @@ Rails.application.routes.draw do
       resource :suspension, only: %i[create destroy], controller: 'authorization_request_suspensions'
       resource :follow_up, only: %i[update], controller: 'authorization_request_follow_ups', path: 'suivi'
       resource :traffic, only: %i[show], controller: 'authorization_request_traffic', path: 'trafic'
+      resources :ignored_security_problems, only: %i[new create destroy], path: 'problemes-ignores'
       resources :editor_delegations, only: %i[create destroy], controller: 'authorization_request_editor_delegations', path: 'delegations'
     end
+    resources :security_reviews, only: %i[index], path: 'suivi-securisation'
     resources :provider_dashboards, only: %i[index show], path: 'providers' do
       member do
         get :global_section
@@ -65,6 +68,7 @@ Rails.application.routes.draw do
     resources :audit_notifications, only: %i[index new create]
     resources :api_requests, only: %i[index create]
     resources :admin_activities, only: %i[index], path: 'journal'
+    resources :telex_entries, only: %i[index], path: 'telex'
     resource :facilitators, only: %i[show], path: 'facilitateurs'
   end
 

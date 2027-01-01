@@ -1,0 +1,16 @@
+<% authorization_request = entry.authorization_request %>
+<article id="<%= dom_id(authorization_request) %>" class="security-review-card">
+  <h3 class="fr-h6 fr-mb-0"><%= link_to security_review_title(authorization_request), admin_authorization_request_path(authorization_request), class: 'fr-link' %><% if authorization_request.closed? %> <span class="fr-badge fr-badge--sm fr-badge--no-icon"><%= t("admin.security_reviews.closed_statuses.#{authorization_request.status}") %></span><% end %></h3>
+  <p class="fr-text--sm fr-mb-1w security-review-card__meta">
+    <%= authorization_request.external_id.present? ? "DataPass ##{authorization_request.external_id}" : t('shared.links.not_on_datapass_yet') %> · <strong><%= security_calls_count(entry.calls_count) %></strong> en 90 jours
+  </p>
+  <table class="security-review-card__problems">
+    <caption class="fr-sr-only">Problèmes de <%= security_review_title(authorization_request) %></caption>
+    <%= table_head('Problème', 'Constat', 'Que faire') %>
+    <tbody>
+      <% entry.problems.each do |problem| %>
+        <%= render "admin/security_reviews/problems/#{problem.key}", problem:, frame: 'admin/security_reviews/problem_row' %>
+      <% end %>
+    </tbody>
+  </table>
+</article>
