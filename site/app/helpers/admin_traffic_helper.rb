@@ -9,8 +9,9 @@ module AdminTrafficHelper
     'other' => 'Autres'
   }.freeze
 
-  def traffic_ip_signals(row, allowed_ips:, window:)
+  def traffic_ip_signals(row, allowed_ips:, window:, countries:)
     [
+      traffic_country_signal(row['ip'], countries),
       ('hors liste autorisée' if outside_allowlist?(row['ip'], allowed_ips)),
       ('apparue dans les dernières 48 h de la période' if new_in_window?(row, window))
     ].compact
@@ -27,6 +28,13 @@ module AdminTrafficHelper
   end
 
   private
+
+  def traffic_country_signal(address, countries)
+    country_code = countries&.code_for(address)
+    return unless SiadeAccess.abroad?(country_code)
+
+    "#{countries.in_european_union?(address) ? 'hors France' : 'hors UE'} : #{country_name(country_code)}"
+  end
 
   def new_in_window?(row, window)
     row['ip'].present? && window.duration > NEW_IP_DELAY && Time.zone.parse(row['first_seen_at'].to_s) > NEW_IP_DELAY.ago
