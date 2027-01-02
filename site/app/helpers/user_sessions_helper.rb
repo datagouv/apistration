@@ -21,12 +21,16 @@ module UserSessionsHelper
   end
 
   def sanitized_return_to_location
-    location = session[:return_to]
-    return if location.blank?
-    return unless location.start_with?('/')
-    return if location.start_with?('//')
+    local_path(session[:return_to])
+  end
 
-    location
+  def local_path(location)
+    path = location.to_s
+    return if !path.start_with?('/') || path.start_with?('//')
+
+    URI(path).to_s
+  rescue URI::InvalidURIError
+    nil
   end
 
   def redirect_to_root

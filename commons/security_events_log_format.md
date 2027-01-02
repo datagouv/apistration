@@ -62,7 +62,12 @@ celle où la session expire devient `anonymous` (l'event
 
 `actor` est l'auteur de l'action de l'event et peut différer de `user` :
 sur un login refusé, `user` est `anonymous` et `actor` la personne qui a
-tenté de se connecter. Comme `user`, il porte `editor_name` et
+tenté de se connecter. Exception : un admin déjà connecté qui confirme
+son identité pour rouvrir `/admin`. `user` y porte alors l'identité de sa
+session, que l'authentification réussisse ou soit refusée (motif
+`stale_authentication` compris) ; pendant une impersonation, c'est la
+personne dont il a pris l'identité, sans `impersonated_by`. `actor` reste
+le compte authentifié auprès de ProConnect. Comme `user`, `actor` porte `editor_name` et
 `editor_siret` quand la personne est membre d'un éditeur (`actor_fields`
 au catalogue).
 

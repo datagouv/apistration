@@ -76,15 +76,47 @@ module OmniAuth
       end
     end
 
+    module ProconnectReauthentication
+      FRESH_AUTHENTICATION_MAX_AGE = 1
+
+      def request_phase
+        session['omniauth.pc.reauthentication_requested_at'] = (Time.current.to_i if reauthentication?)
+        move_return_page_out_of_session if reauthentication?
+
+        super
+      end
+
+      private
+
+      def move_return_page_out_of_session
+        return_to = request.params['return_to'].to_s
+        session['omniauth.params'] = session['omniauth.params'].except('return_to')
+        ActionDispatch::Request.new(env).cookie_jar.encrypted[:admin_return_to] = { value: return_to, httponly: true, same_site: :lax }
+      end
+
+      def reauthentication?
+        request.params['reauthenticate'].present?
+      end
+
+      def reauthentication_params
+        reauthentication? ? { max_age: FRESH_AUTHENTICATION_MAX_AGE } : {}
+      end
+    end
+
     class Proconnect
       prepend ProconnectAuthorizationErrors
+      prepend ProconnectReauthentication
+
+      option :origin_param, false
 
       REQUIRED_ACR_VALUES = %w[eidas1-mfa eidas2 eidas3].freeze
 
       extra do
         {
           raw_info: @userinfo,
-          acr: id_token_claims['acr']
+          acr: id_token_claims['acr'],
+          auth_time: id_token_claims['auth_time'],
+          reauthentication_requested_at: session['omniauth.pc.reauthentication_requested_at']
         }
       end
 
@@ -105,7 +137,8 @@ module OmniAuth
             scope: options[:scope],
             state: store_new_state!,
             nonce: store_new_nonce!,
-            claims: required_acr_claims.to_json
+            claims: required_claims.to_json,
+            **reauthentication_params
           )
         end
       end
@@ -114,10 +147,11 @@ module OmniAuth
         JSON::JWT.decode(session['omniauth.pc.id_token'], :skip_verification)
       end
 
-      def required_acr_claims
+      def required_claims
         {
           id_token: {
-            acr: { essential: true, values: REQUIRED_ACR_VALUES }
+            acr: { essential: true, values: REQUIRED_ACR_VALUES },
+            auth_time: { essential: true }
           }
         }
       end

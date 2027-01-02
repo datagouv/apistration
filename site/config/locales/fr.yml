@@ -30,6 +30,13 @@ fr:
           title: Délégation révoquée
         error:
           not_found: Cette délégation n'existe pas ou a déjà été révoquée.
+    admin_reauthentication:
+      action_not_saved:
+        title: Votre dernière action n'a pas été enregistrée.
+        description: Confirmez votre identité, puis recommencez-la.
+      stale_authentication:
+        title: L'accès à l'espace admin est refusé.
+        description: ProConnect n'a pas confirmé une nouvelle authentification. Réessayez.
     sessions_management:
       proconnect_level_required:
         title: "La connexion avec ProConnect n'a pas abouti."

@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
 
   include SessionLifecycle
   include UserSessionsHelper
+  include AdminReauthentication
 
   helper UserSessionsHelper
 
@@ -21,6 +22,8 @@ class ApplicationController < ActionController::Base
   end
 
   impersonates :user
+
+  before_action :require_recent_authentication_to_impersonate
 
   def user_signed_in?
     !current_user.nil?

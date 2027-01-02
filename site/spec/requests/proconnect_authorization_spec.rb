@@ -15,7 +15,7 @@ RSpec.describe 'POST /auth/proconnect_api_*' do
         expect(authorization_uri.to_s).to start_with('https://proconnect.test/authorize?')
       end
 
-      it 'requires MFA and a verified identity as an essential claim of the id_token' do
+      it 'requires MFA, a verified identity and the authentication time as essential claims of the id_token' do
         claims = Rack::Utils.parse_query(authorization_uri.query)['claims']
 
         expect(JSON.parse(claims)).to eq(
@@ -23,7 +23,8 @@ RSpec.describe 'POST /auth/proconnect_api_*' do
             'acr' => {
               'essential' => true,
               'values' => %w[eidas1-mfa eidas2 eidas3]
-            }
+            },
+            'auth_time' => { 'essential' => true }
           }
         )
       end
