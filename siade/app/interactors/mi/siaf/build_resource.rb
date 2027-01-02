@@ -163,19 +163,15 @@ class MI::SIAF::BuildResource < BuildResource
     libelle = [file['typeFile'], nom_normalise(file['name'])]
     fingerprint = ["siaf-#{type_organisme}s-unknown-attachment", *libelle]
 
-    return unless premier_signalement_du_jour?(fingerprint)
-
-    MonitoringService.instance.track(
-      'warning',
-      "[SIAF] #{type_organisme.capitalize} attachment not served, unknown to the access table: #{libelle.map(&:inspect).join(' ')}",
-      fingerprint:
-    )
+    MonitoringService.instance.track_once_a_day(fingerprint) do |monitoring|
+      monitoring.track(
+        'warning',
+        "[SIAF] #{type_organisme.capitalize} attachment not served, unknown to the access table: #{libelle.map(&:inspect).join(' ')}",
+        fingerprint:
+      )
+    end
 
     nil
-  end
-
-  def premier_signalement_du_jour?(fingerprint)
-    Rails.cache.write(fingerprint.join(':'), true, expires_in: 1.day, unless_exist: true)
   end
 
   def scope_document(_nature)

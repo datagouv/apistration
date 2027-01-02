@@ -2,6 +2,8 @@ class CNAV::QuotientFamilialV2::ValidateResponse < CNAV::ValidateResponse
   raises ProviderUnprocessableEntityError, reason: :rejected_period
   raises MSAError, kind: :qf_calculation_impossible
 
+  expects_response_schema 'cnav/quotient_familial_v2'
+
   PERIOD_TOO_OLD_ERROR_CODE = 40_029
   PERIOD_TOO_OLD_MESSAGE = 'La période demandée est antérieure de plus de 23 mois.'.freeze
 

@@ -41,12 +41,13 @@ class MI::SIAF::AssociationsDossiers::BuildResource < MI::SIAF::BuildResource
   def track_missing_keys
     missing_keys = json_body['records'].flat_map { |record| READ_KEYS - record.keys }.uniq.sort
     return if missing_keys.empty?
-    return unless premier_signalement_du_jour?(['siaf-associations-dossiers-missing-keys', *missing_keys])
 
-    MonitoringService.instance.track_with_added_context(
-      'warning',
-      '[SIAF] Association filings without some expected keys',
-      { rna: json_body['id'], missing_keys: }
-    )
+    MonitoringService.instance.track_once_a_day(['siaf-associations-dossiers-missing-keys', *missing_keys]) do |monitoring|
+      monitoring.track_with_added_context(
+        'warning',
+        '[SIAF] Association filings without some expected keys',
+        { rna: json_body['id'], missing_keys: }
+      )
+    end
   end
 end
