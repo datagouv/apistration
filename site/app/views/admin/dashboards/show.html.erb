@@ -1,4 +1,5 @@
 <% content_for :page_title, t('.title') %>
 <h1 class="fr-h3"><%= t('.title') %></h1>
 
+<%= render 'admin/dashboards/user_requests', user_requests: @user_requests %>
 <%= render 'admin/dashboards/telex', telex_entries: @telex_entries %>

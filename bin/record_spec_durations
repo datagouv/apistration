@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+app="${1:?Usage: bin/record_spec_durations <siade|site> [run-id]}"
+case "$app" in
+  siade) workflow="api-ci_cd.yml" ;;
+  site) workflow="site-ci_cd.yml" ;;
+  *) echo "Unknown app: $app" >&2; exit 1 ;;
+esac
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+run="${2:-$(gh run list --workflow "$workflow" --branch develop --status success --limit 1 --json databaseId --jq '.[0].databaseId')}"
+artifacts="$(mktemp -d)"
+trap 'rm -rf "$artifacts"' EXIT
+
+gh run download "$run" --pattern "tests-$app-*" --dir "$artifacts"
+cat "$artifacts"/*/tmp/spec_durations.log | LC_ALL=C sort > "$root/$app/spec/durations.txt"
+
+wc -l "$root/$app/spec/durations.txt"

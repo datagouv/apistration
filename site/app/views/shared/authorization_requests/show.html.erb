@@ -7,6 +7,10 @@
       <header class="account-view__top fr-mb-4w">
         <div>
           <%= render partial: 'shared/authorization_requests/header', locals: { authorization_request: @authorization_request } %>
+          <%= render 'shared/allowed_ips_change_requests/last_request', target: @authorization_request %>
+          <% if policy(@authorization_request).request_allowed_ips_change? %>
+            <p class="fr-text--sm fr-mb-0"><%= link_to t('.request_allowed_ips_change'), new_authorization_request_allowed_ips_change_request_path(authorization_request_id: @authorization_request.id), id: :request_allowed_ips_change, class: 'fr-link fr-link--sm' %></p>
+          <% end %>
           <%= render partial: 'shared/authorization_requests/contacts', locals: { authorization_request: @authorization_request } %>
 
           <div class="fr-mt-3w">

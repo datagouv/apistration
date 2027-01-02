@@ -8,6 +8,7 @@
  *= require components/footer_brand
  *= require components/security_review
  *= require components/upload_progress
+ *= require components/user_request
  *= require_tree ./vendor
  *= require_self
 */

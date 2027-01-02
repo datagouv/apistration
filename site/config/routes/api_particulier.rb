@@ -60,6 +60,10 @@ constraints(APIParticulierDomainConstraint.new) do
     post '/compte/demandes/:authorization_request_id/delegations', to: 'delegations#create', as: :authorization_request_delegations
     delete '/compte/demandes/:authorization_request_id/delegations/:id', to: 'delegations#destroy', as: :authorization_request_delegation
 
+    get '/compte/demandes/:authorization_request_id/adresses-ip/modifier', to: 'allowed_ips_change_requests#new', as: :new_authorization_request_allowed_ips_change_request
+    post '/compte/demandes/:authorization_request_id/adresses-ip', to: 'allowed_ips_change_requests#create', as: :authorization_request_allowed_ips_change_request
+    delete '/compte/demandes/:authorization_request_id/adresses-ip', to: 'allowed_ips_change_requests#destroy'
+
     get '/compte/demandes/:authorization_request_id/jetons/nouveau', to: 'self_service_tokens#new', as: :new_authorization_request_token
     post '/compte/demandes/:authorization_request_id/jetons', to: 'self_service_tokens#create', as: :authorization_request_tokens
     get '/compte/jetons/:id/revoquer', to: 'self_service_tokens#revocation', as: :token_revocation

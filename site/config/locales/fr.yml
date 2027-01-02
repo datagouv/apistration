@@ -485,6 +485,7 @@ fr:
         delivered_at_html: "<strong>Délivré le :</strong> %{humanized_date}"
       show:
         datapass_cta: "Voir sur DataPass n°%{external_id}"
+        request_allowed_ips_change: "Demander une modification des adresses IP"
         delegations:
           title: Délégations
           description: "Vous pouvez déléguer la gestion technique de votre habilitation à un éditeur de logiciel. Il appellera l'API pour votre compte, avec ses propres accès et dans le cadre de votre habilitation : vous restez responsable de l'usage des données. Choisissez uniquement l'éditeur avec lequel vous avez un contrat ; en cas d'erreur, retirez la délégation, l'accès de l'éditeur est coupé aussitôt."
@@ -535,6 +536,8 @@ fr:
       allowed_ip_ranges:
         restricted_html: "<strong>IP autorisées :</strong> %{ranges}"
         unusable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. Écrivez à %{support_link}."
+        unusable_correctable_html: "<strong>IP autorisées :</strong> aucune, les plages de l'habilitation sont invalides et tout appel à l'API est refusé. %{request_link}."
+        request_correction: "Demandez leur modification"
         support_subject: "Plages d'adresses IP de l'habilitation DataPass %{external_id}"
       expired_token_alert:
         title: Votre jeton est périmé

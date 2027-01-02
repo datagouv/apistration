@@ -70,12 +70,19 @@ Rails.application.routes.draw do
     resources :admin_activities, only: %i[index], path: 'journal'
     resources :telex_entries, only: %i[index], path: 'telex'
     resource :facilitators, only: %i[show], path: 'facilitateurs'
+    resources :user_requests, only: [], path: 'demandes-usagers' do
+      member do
+        post :accept, path: 'accepter'
+        post :refuse, path: 'refuser'
+      end
+    end
   end
 
   get '/editeur', to: redirect('/editeur/habilitations'), as: :editor
 
   namespace :editor, path: 'editeur' do
     resource :settings, only: %i[show update], path: 'parametres'
+    resource :allowed_ips_change_request, only: %i[new create destroy], path: 'parametres/adresses-ip', path_names: { new: 'modifier' }
     resources :contacts, only: %i[create edit update destroy], path: 'parametres/contacts', path_names: { edit: 'modifier' }
     resources :use_cases, only: %i[new create edit update destroy], path: 'parametres/cas-usage', path_names: { new: 'nouveau', edit: 'modifier' }
     resources :authorization_requests, only: %i[index], path: 'habilitations' do

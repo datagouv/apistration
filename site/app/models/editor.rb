@@ -25,6 +25,9 @@ class Editor < ApplicationRecord
   has_many :delegation_campaigns,
     class_name: 'EditorDelegationCampaign',
     dependent: :restrict_with_exception
+  has_many :user_requests,
+    as: :target,
+    dependent: :destroy
 
   normalizes :deployment_type, :two_factor_status, :hosting_provider, :hosting_country, with: ->(value) { value.strip.presence }
   normalizes :allowed_ips, with: ->(entries) { entries.map { |entry| AllowedIpsValidator.unmapped(entry) } }

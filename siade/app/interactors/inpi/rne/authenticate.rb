@@ -11,10 +11,6 @@ class INPI::RNE::Authenticate < AbstractGetToken
     %i[api_entreprise inpi/rne/actes_bilans]
   ].freeze
 
-  def self.lift_all_rejections!
-    ACCOUNT_POOLS.each { |pool| new(params: { inpi_rne_account_pool: pool }).lift_rejections! }
-  end
-
   def call
     try_each_account(usable_account_suffixes) { return super }
     try_each_account(readmitted_account_suffixes) do

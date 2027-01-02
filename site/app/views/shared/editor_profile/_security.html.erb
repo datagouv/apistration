@@ -41,7 +41,7 @@
   <% if admin %>
     <%= editor_profile_field(f, :text_area, :allowed_ips, 'IPs autorisées', hint: 'Séparées par des virgules ou retours à la ligne. Adresses IPv4 publiques uniquement (l’API n’est joignable qu’en IPv4), 10 maximum, préfixe minimum : /24. Elles filtrent les appels faits avec un jeton éditeur, mais aussi ceux des clients qui ont délégué leur habilitation à cet éditeur, avec leur propre jeton, sauf si leur habilitation a ses propres IPs : oublier ou retirer une adresse de la liste coupe les clients qui l’utilisent. Vide : aucun filtrage par l’éditeur. Elles remplacent le contrôle du pays : une adresse à l’étranger n’est plus refusée pour ce motif', value: editor.allowed_ips.join(', '), rows: 3) %>
   <% else %>
-    <p class="fr-text--sm">Quand des adresses sont renseignées, les appels ne sont acceptés que depuis celles-ci, avec un jeton éditeur comme avec les jetons des clients qui vous ont délégué leur habilitation, sauf si cette habilitation a ses propres adresses. Pour les modifier, écrivez à <a href="mailto:support@<%= namespace %>.api.gouv.fr?subject=Modification des adresses IP autorisées">support@<%= namespace %>.api.gouv.fr</a>.</p>
+    <p class="fr-text--sm">Quand des adresses sont renseignées, les appels ne sont acceptés que depuis celles-ci, avec un jeton éditeur comme avec les jetons des clients qui vous ont délégué leur habilitation, sauf si cette habilitation a ses propres adresses.</p>
     <% if editor.allowed_ips.any? %>
       <ul class="fr-tags-group fr-mb-3w">
         <% editor.allowed_ips.each do |ip| %>
@@ -51,6 +51,8 @@
     <% else %>
       <p class="fr-text--sm fr-text-mention--grey">Aucune restriction d'adresse IP configurée.</p>
     <% end %>
+    <%= render 'shared/allowed_ips_change_requests/last_request', target: editor %>
+    <p><%= external_link_to 'Demander une modification des adresses IP', new_editor_allowed_ips_change_request_path, class: 'fr-link' %></p>
   <% end %>
 
   <%= f.submit 'Enregistrer', class: 'fr-btn' %>

@@ -35,10 +35,11 @@ class AuthorizationRequest < ApplicationRecord
 
   has_many :editor_delegations,
     dependent: :destroy
-  has_many :editors,
-    through: :editor_delegations
+  has_many :editors, through: :editor_delegations
   has_one :editor_delegation_request,
     dependent: :restrict_with_exception
+
+  has_many :user_requests, as: :target, dependent: :destroy
 
   def available_editors_for_delegation
     Editor.for_api(api).where.not(id: editor_delegations.active.select(:editor_id))

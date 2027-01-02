@@ -206,16 +206,17 @@ class AbstractEndpoint
   end
 
   def faq
-    @faq || []
-  end
-
-  def faq=(faq)
-    @faq = faq.map do |faq_entry|
+    @faq ||= Array(@faq_entries).map do |faq_entry|
       {
         'question' => faq_entry['q'],
         'answer' => MarkdownInterpolator.new(faq_entry['a']).perform
       }
     end
+  end
+
+  def faq=(faq_entries)
+    @faq = nil
+    @faq_entries = faq_entries
   end
 
   def open_api_definition

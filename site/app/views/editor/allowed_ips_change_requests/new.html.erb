@@ -1,0 +1,2 @@
+<% content_for :page_title, t('.page_title') %>
+<%= render 'shared/allowed_ips_change_requests/form', user_request: @user_request, url: editor_allowed_ips_change_request_path, return_path: editor_settings_path(onglet: 'security'), notice: t('.notice'), steps: render('editor/allowed_ips_change_requests/steps') %>
