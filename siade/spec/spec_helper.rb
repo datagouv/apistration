@@ -65,7 +65,7 @@ RSpec.configure do |config|
     Siade.credentials[:men_scolarites_client_id] = 'api-particuliers-tests'
   end
 
-  config.before(:all) do
+  config.before(:suite) do
     Token.delete_all
     Seeds.new.perform
   end
@@ -74,7 +74,7 @@ RSpec.configure do |config|
     Rails.cache.clear
     INSEE::Authenticate.clear_guards!
     DGFIP::DictionariesBackoff.clear!
-    INPI::RNE::Authenticate.lift_all_rejections!
+    INPIRNERejectedAccounts.lift!
   end
 
   # If true, the base class of anonymous controllers will be inferred

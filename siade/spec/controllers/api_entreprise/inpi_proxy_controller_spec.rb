@@ -20,7 +20,7 @@ RSpec.describe APIEntreprise::INPIProxyController do
 
     let(:document_url_regexp) { %r{http://test\.entreprise\.api\.gouv\.fr/proxy/files/[a-f0-9-]{36}} }
 
-    before(:all) do
+    before do
       Token.create!(
         id: 'c1a72399-2fdd-427e-a9f7-dc480f158603',
         iat: 2.hours.ago.to_i,

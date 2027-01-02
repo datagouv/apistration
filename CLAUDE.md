@@ -128,6 +128,23 @@ locale (la branche distante est conservée) et toutes ses bases Postgres.
   `user`, `outcome`), même contrat avec le CISRT et, côté siade, avec le
   filtre fluentd vers `access_logs`.
 
+## Tests en CI
+
+Le job `Tests` de chaque app est une matrice : `parallel_tests` répartit les
+fichiers de specs entre tous les processus de la matrice (4 par job), d'après
+les durées enregistrées dans `<app>/spec/durations.txt`. Le job `Coverage`
+fusionne ensuite la couverture de tous les processus et vérifie le seuil.
+
+- Un fichier de specs absent de `durations.txt` compte pour la durée moyenne :
+  rien à faire à chaque nouveau spec. Quand un job dure nettement plus que les
+  autres, réenregistrer les durées du dernier run de `develop` :
+  `bin/record_spec_durations site` (ou `siade`), puis committer le fichier.
+- Un fichier n'est jamais réparti entre deux processus : la durée du plus long
+  est le plancher de la suite. Le scinder au-delà d'une trentaine de secondes.
+- Changer le nombre de jobs : `groups`, `-n` et le nombre de processus passé à
+  `bin/merge_coverage` vont ensemble. Ce dernier échoue si la couverture d'un
+  processus manque.
+
 ## Duplication et complexité (exhale)
 
 La CI de `siade/` et `site/` lance [exhale](https://github.com/tools4imps/exhale-ruby)
