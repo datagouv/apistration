@@ -194,7 +194,7 @@
       "properties": {
         "dateDebut": { "$ref": "#/$defs/date" },
         "dateFin": { "$ref": "#/$defs/date" },
-        "etatAdministratifEtablissement": { "enum": ["A", "F"] },
+        "etatAdministratifEtablissement": { "enum": ["A", "F", null] },
         "changementEtatAdministratifEtablissement": { "type": "boolean" },
         "enseigne1Etablissement": { "type": ["string", "null"] },
         "enseigne2Etablissement": { "type": ["string", "null"] },
@@ -208,7 +208,9 @@
         "caractereEmployeurEtablissement": true,
         "changementCaractereEmployeurEtablissement": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": { "properties": { "dateFin": { "const": null } } },
+      "then": { "properties": { "etatAdministratifEtablissement": { "enum": ["A", "F"] } } }
     }
   }
 }

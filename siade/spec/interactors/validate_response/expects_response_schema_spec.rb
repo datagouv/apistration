@@ -164,6 +164,14 @@ RSpec.describe ValidateResponse, '.expects_response_schema' do
       expect(sentry_events).to be_empty
     end
 
+    it 'reports nothing when INSEE does not know the administrative status of a past period' do
+      past_period = payload['etablissement']['periodesEtablissement'].find { |period| period['dateFin'] }
+      past_period['etatAdministratifEtablissement'] = nil
+
+      expect(call).to be_a_success
+      expect(sentry_events).to be_empty
+    end
+
     it 'reports the missing etablissement of an empty answer' do
       expect(validator.call(provider_name: 'INSEE', response: instance_double(Net::HTTPOK, code: '200', body: '{"header":{}}'))).to be_a_success
       expect(warnings).to contain_exactly('[INSEE] Response does not match schema insee/etablissement: required at /etablissement')
@@ -173,6 +181,7 @@ RSpec.describe ValidateResponse, '.expects_response_schema' do
       'a diffusion status we do not know, which would disclose a protected identity' => [%w[statutDiffusionEtablissement], 'X', 'enum'],
       'a diffusion status we do not know on the unite legale' => [%w[uniteLegale statutDiffusionUniteLegale], nil, 'enum'],
       'an administrative status we do not know' => [['periodesEtablissement', 0, 'etatAdministratifEtablissement'], 'active', 'enum'],
+      'no administrative status on the current period, the one we serve' => [['periodesEtablissement', 0, 'etatAdministratifEtablissement'], nil, 'enum'],
       'an administrative status we do not know on the unite legale' => [%w[uniteLegale etatAdministratifUniteLegale], 'F', 'enum'],
       'an ESS code we do not know, served as false' => [%w[uniteLegale economieSocialeSolidaireUniteLegale], 'OUI', 'enum'],
       'an empty legal category' => [%w[uniteLegale categorieJuridiqueUniteLegale], '', 'pattern'],
