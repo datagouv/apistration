@@ -1,0 +1,3 @@
+class APIParticulier::AllowedIpsChangeRequestsController < APIParticulier::AuthenticatedUsersController
+  include AuthorizationRequestAllowedIpsChangeRequests
+end

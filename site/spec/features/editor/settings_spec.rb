@@ -30,7 +30,7 @@ RSpec.describe 'Editor: settings', app: :api_entreprise do
     it 'displays the allowed IPs read-only, without an editable field' do
       editor.allowed_ips.each { |ip| expect(page).to have_text(ip) }
       expect(page).to have_no_field('editor_allowed_ips')
-      expect(page).to have_link('support@entreprise.api.gouv.fr')
+      expect(page).to have_link('Demander une modification des adresses IP')
     end
 
     it 'displays the INSEE data known for the SIRET' do

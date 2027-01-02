@@ -75,8 +75,6 @@ fr:
       suspended_at: "Suspendue le"
   admin:
     dashboards:
-      show:
-        title: "Tableau de bord"
       telex:
         title: "Telex des actions sensibles"
         see_all: "Voir tout le telex"

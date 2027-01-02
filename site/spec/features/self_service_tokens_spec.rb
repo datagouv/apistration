@@ -373,6 +373,11 @@ RSpec.describe 'Self-service tokens', app: :api_entreprise do
       visit authorization_request_path(authorization_request)
 
       expect(page).to have_css('header #habilitation_allowed_ips.fr-text-default--error', text: 'tout appel à l\'API est refusé')
+      expect(page).to have_link('Demandez leur modification', href: new_authorization_request_allowed_ips_change_request_path(authorization_request_id: authorization_request.id))
+
+      authorization_request.update!(suspended_at: 1.hour.ago)
+      visit authorization_request_path(authorization_request)
+
       expect(page).to have_css('#habilitation_allowed_ips a[href^="mailto:support@entreprise.api.gouv.fr"]', text: 'support@entreprise.api.gouv.fr')
     end
   end

@@ -5,7 +5,7 @@ RSpec.describe 'Site map' do
     {
       'connexion et déconnexion' => %w[/compte/se-connecter /compte/dev-login /compte/deconnexion /auth/failure],
       'redirection' => %w[/compte/apres-deconnexion /infolettre/confirmation /editeur /cas_usages],
-      'formulaire atteint depuis Vos informations éditeur' => %w[/editeur/parametres/cas-usage/nouveau],
+      'formulaire atteint depuis Vos informations éditeur' => %w[/editeur/parametres/cas-usage/nouveau /editeur/parametres/adresses-ip/modifier],
       'fragment chargé dans une autre page' => %w[/developpeurs/etat-des-fournisseurs/statuts /apis/status /status/apis],
       'fichier' => %w[/robots.txt /open-api.yml /open-api-v2.yml /open-api-v3.yml /open-api-without-deprecated-paths.yml /editeur/open-api.yml],
       'API JSON' => %w[/api/frontal /editeur/api/v1/delegations],

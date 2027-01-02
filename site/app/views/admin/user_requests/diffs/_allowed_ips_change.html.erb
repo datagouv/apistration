@@ -1,0 +1,22 @@
+<div class="ip-changes">
+  <%= user_request_ip_change(user_request.removed_ips, kind: 'removed', sign: '−', label: t('.removed')) %>
+  <%= user_request_ip_change(user_request.added_ips, kind: 'added', sign: '+', label: t('.added')) %>
+  <% if user_request.previous_ips.empty? %>
+    <span class="user-request__meta"><%= t('.no_previous_ip') %></span>
+  <% elsif user_request.unchanged_ips.any? %>
+    <details class="ip-changes__unchanged">
+      <summary><%= t('.unchanged', count: user_request.unchanged_ips.size) %></summary>
+      <%= user_request_ip_codes(user_request.unchanged_ips) %>
+    </details>
+  <% end %>
+</div>
+
+<% if user_request.acceptance_blocker == :stale %>
+  <%= user_request_warning(t('.stale', ips: user_request.current_ips.join(', ').presence || t('user_requests.no_ip'))) %>
+<% end %>
+<% if user_request.target_country_checked? %>
+  <%= user_request_warning(t('.country_check_replaced')) %>
+<% end %>
+<% user_request.target_editors_filtering_instead.each do |editor| %>
+  <%= user_request_warning(t('.editor_replaced', editor: editor.name, ips: editor.allowed_ips.join(', '))) %>
+<% end %>
