@@ -1,0 +1,216 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require 'json'
+require 'open3'
+require 'optparse'
+require 'time'
+require 'uri'
+require 'yaml'
+
+class CIDurationsPrecheck
+  LIMIT = 180
+  WINDOW = 10
+  WATCHED_BRANCH = 'develop'
+  AUDIT_BRANCHES = 'feature/ci-durations-audit'
+  MINIMUM_RUNS = 5
+  RUN_BUDGET = 150
+  DEADLINE_MARGIN = 5
+  OUTAGE_EXIT_CODE = 75
+  OUTAGE = /HTTP (5\d\d|429)|rate limit|error connecting to|timeout|timed out|connection re(set|fused)|unexpected EOF|stream error|no such host/i
+
+  App = Struct.new(:name, :workflow, :deployment_job)
+  Run = Struct.new(:url, :durations, :critical_path) do
+    def seconds
+      critical_path.sum { |job| durations.fetch(job) }
+    end
+  end
+
+  APPS = [
+    App.new('site', 'site-ci_cd.yml', 'merge-with-main'),
+    App.new('siade', 'api-ci_cd.yml', 'deploy'),
+  ].freeze
+
+  class UnavailableAPI < StandardError; end
+
+  def initialize(branch)
+    @branch = branch
+    @deadline = [Time.now + RUN_BUDGET, ags_deadline].compact.min
+  end
+
+  def run
+    outcomes = APPS.to_h { |app| [app.name, outcome(app)] }
+    drifting = outcomes.select { |_, outcome| outcome == :drift }.keys
+    return outcomes.value?(:unavailable) ? OUTAGE_EXIT_CODE : 1 if drifting.empty?
+
+    puts "Above the limit: #{drifting.join(' ')}"
+    0
+  end
+
+  private
+
+  def outcome(app)
+    drift?(app) ? :drift : :within_limit
+  rescue UnavailableAPI => e
+    puts "#{app.name}: GitHub API unavailable: #{e.message}"
+    :unavailable
+  end
+
+  def drift?(app)
+    runs = comparable_runs(app)
+    puts report(app, runs) unless runs.empty?
+    puts "#{app.name}: no successful run of #{@branch} to measure" if runs.empty?
+    enough?(runs) && above_limit?(runs)
+  end
+
+  def verdict(runs)
+    return "no verdict: #{MINIMUM_RUNS} runs with the current jobs needed" unless enough?(runs)
+
+    "#{above_limit?(runs) ? 'above' : 'within'} the #{LIMIT}s limit"
+  end
+
+  def enough?(runs)
+    runs.size >= MINIMUM_RUNS
+  end
+
+  def above_limit?(runs)
+    median_seconds(runs) > LIMIT
+  end
+
+  def median_seconds(runs)
+    median(runs.map(&:seconds))
+  end
+
+  def report(app, runs)
+    seconds = median_seconds(runs)
+    fastest, slowest = runs.minmax_by(&:seconds)
+    [
+      "#{app.name}: #{seconds.round}s median over the last #{runs.size} successful runs of #{@branch}, " \
+      "#{verdict(runs)} (#{fastest.seconds.round}s to #{slowest.seconds.round}s, runner wait excluded)",
+      "  critical path of the slowest run: #{slowest.critical_path.join(' > ')} (#{slowest.url})",
+      *job_medians(runs).map { |job, duration| "  #{job}: #{duration.round}s median" },
+    ]
+  end
+
+  def job_medians(runs)
+    runs.first.durations.keys
+      .to_h { |job| [job, median(runs.map { |run| run.durations.fetch(job) })] }
+      .sort_by { |_, duration| -duration }
+  end
+
+  def comparable_runs(app)
+    runs = successful_runs(app).select { |run| since_last_audit?(run) }.map { |run| measure(app, run) }
+    runs.select { |run| run.durations.keys.sort == runs.first.durations.keys.sort }
+  end
+
+  def since_last_audit?(run)
+    return true unless @branch == WATCHED_BRANCH
+
+    last_audit_merged_at.nil? || Time.iso8601(run.fetch('created_at')) >= last_audit_merged_at
+  end
+
+  def last_audit_merged_at
+    @last_audit_merged_at ||= merged_audits.map { |audit| Time.iso8601(audit.dig('pull_request', 'merged_at')) }.max
+  end
+
+  def merged_audits
+    @merged_audits ||= search("is:pr+is:merged+base:#{WATCHED_BRANCH}+head:#{AUDIT_BRANCHES}")
+  end
+
+  def search(query)
+    results = request("search/issues?q=repo:{owner}/{repo}+#{query}&per_page=100")
+    raise UnavailableAPI, 'incomplete search results' if results.fetch('incomplete_results')
+
+    results.fetch('items')
+  end
+
+  def successful_runs(app)
+    api("actions/workflows/#{app.workflow}/runs?branch=#{URI.encode_www_form_component(@branch)}&event=push&status=success&per_page=#{WINDOW}").fetch('workflow_runs')
+  end
+
+  def measure(app, run)
+    definitions = workflow_jobs(app, run.fetch('head_sha'))
+    durations = job_durations(run.fetch('id'))
+    awaited = awaited_jobs(app.deployment_job, definitions).to_h { |id| [id, matching(durations, definitions.dig(id, 'name') || id)] }
+    paths = needs(definitions, app.deployment_job).map { |id| critical_path(id, definitions, awaited) }
+    Run.new(run.fetch('html_url'), awaited.values.reduce(:merge), longest(paths, durations))
+  end
+
+  def awaited_jobs(id, definitions)
+    needs(definitions, id).flat_map { |needed| [needed, *awaited_jobs(needed, definitions)] }.uniq
+  end
+
+  def critical_path(id, definitions, awaited)
+    durations = awaited.values.reduce(:merge)
+    before = needs(definitions, id).map { |needed| critical_path(needed, definitions, awaited) }
+    longest(before, durations) + [awaited.fetch(id).max_by(&:last).first]
+  end
+
+  def longest(paths, durations)
+    paths.max_by { |path| path.sum { |job| durations.fetch(job) } } || []
+  end
+
+  def needs(definitions, id)
+    [*definitions.fetch(id)['needs']]
+  end
+
+  def matching(durations, name)
+    jobs = durations.select { |job, _| job == name || job.start_with?("#{name} (") }
+    raise "no job named #{name} in a successful run" if jobs.empty?
+
+    jobs
+  end
+
+  def job_durations(run_id)
+    api("actions/runs/#{run_id}/jobs?per_page=100").fetch('jobs').to_h do |job|
+      [job.fetch('name'), [Time.iso8601(job.fetch('completed_at')) - Time.iso8601(job.fetch('started_at')), 0].max]
+    end
+  end
+
+  def workflow_jobs(app, sha)
+    content = api("contents/.github/workflows/#{app.workflow}?ref=#{sha}").fetch('content')
+    YAML.safe_load(content.unpack1('m').force_encoding(Encoding::UTF_8), aliases: true).fetch('jobs')
+  end
+
+  def api(path)
+    request("repos/{owner}/{repo}/#{path}")
+  end
+
+  def request(path)
+    output, error, status = gh('api', path)
+    return JSON.parse(output) if status.success?
+    raise UnavailableAPI, error.lines.first.to_s.strip if OUTAGE.match?(error)
+
+    raise "gh api #{path} failed: #{error.strip}"
+  end
+
+  def gh(*arguments)
+    Open3.popen3('gh', *arguments) do |stdin, stdout, stderr, process|
+      stdin.close
+      readers = [stdout, stderr].map { |stream| Thread.new { stream.read } }
+      unless process.join([@deadline - Time.now, 0].max)
+        Process.kill('KILL', process.pid)
+        readers.each(&:join)
+        raise UnavailableAPI, 'no answer within the time budget'
+      end
+      [*readers.map(&:value), process.value]
+    end
+  end
+
+  def ags_deadline
+    deadline = ENV.fetch('AGS_PRECHECK_DEADLINE', '')
+    Time.at(Integer(deadline) - DEADLINE_MARGIN) unless deadline.empty?
+  end
+
+  def median(values)
+    sorted = values.sort
+    (sorted[(sorted.size - 1) / 2] + sorted[sorted.size / 2]) / 2.0
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  $stdout.sync = true
+  branch = CIDurationsPrecheck::WATCHED_BRANCH
+  OptionParser.new { |options| options.on('--branch NAME') { |name| branch = name } }.parse!
+  exit CIDurationsPrecheck.new(branch).run
+end
