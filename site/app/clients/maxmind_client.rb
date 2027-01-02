@@ -6,9 +6,11 @@ class MaxmindClient
   class ChecksumMismatchError < StandardError; end
   class DatabaseMissingFromArchiveError < StandardError; end
 
-  COUNTRY_DATABASE_URL = 'https://download.maxmind.com/geoip/databases/GeoLite2-Country/download'.freeze
+  def initialize(edition)
+    @database_url = "https://download.maxmind.com/geoip/databases/#{edition}/download"
+  end
 
-  def country_database
+  def database
     archive = download('tar.gz')
     raise ChecksumMismatchError unless Digest::SHA256.hexdigest(archive) == expected_checksum
 
@@ -32,7 +34,7 @@ class MaxmindClient
   end
 
   def download(suffix)
-    http_connection.get(COUNTRY_DATABASE_URL, { suffix: }).body
+    http_connection.get(@database_url, { suffix: }).body
   end
 
   def http_connection
