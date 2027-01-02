@@ -15,6 +15,7 @@ Rails.application.routes.draw do
   namespace :admin do
     resource :reauthentication, only: %i[show], path: 'verification'
     resource :dashboard, only: %i[show], path: 'accueil'
+    resource :user_request_subscription, only: %i[update], path: 'accueil/notifications'
     resources :users, only: %i[index edit update] do
       post :impersonate, on: :member
       post :stop_impersonating, on: :collection

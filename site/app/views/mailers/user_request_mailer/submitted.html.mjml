@@ -1,0 +1,11 @@
+<%= render partial: "mailers/header" %>
+<%= render "mailers/status_band", tone: :info, status: "Demande en attente", title: t("user_requests.kinds.#{@user_request.kind_key}.title") %>
+<%= render layout: "mailers/status_body", locals: { href: admin_dashboard_url(anchor: dom_id(@user_request)), cta: "Voir la demande" } do %>
+  <p>
+    <%= @user_request.requester.email %> a déposé une demande pour : <b><%= user_request_target_name(@user_request) %></b>.
+  </p>
+  <p>
+    Vous recevez cet email parce que vous avez activé les notifications. <%= link_to "Les désactiver", admin_dashboard_url(anchor: 'user_request_subscription_title') %>.
+  </p>
+<% end %>
+<%= render partial: "mailers/footer" %>

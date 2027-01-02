@@ -38,6 +38,7 @@ fr:
       editor_delegation_revoked: "Révocation d'une délégation d'habilitation à un éditeur"
       user_request_accepted: "Acceptation d'une demande d'usager"
       user_request_refused: "Refus d'une demande d'usager"
+      user_request_subscription_updated: "Modification des notifications de demandes d'usagers"
   admin:
     admin_activities:
       index:

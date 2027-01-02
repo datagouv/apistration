@@ -3,5 +3,6 @@ class UserRequest::Submit < ApplicationOrganizer
     ActiveRecord::Base.transaction { organizer.call }
   end
 
-  organize UserRequest::SaveModel
+  organize UserRequest::SaveModel,
+    UserRequest::NotifyAdmins
 end

@@ -1,0 +1,9 @@
+Bonjour,
+
+<%= t("user_requests.kinds.#{@user_request.kind_key}.title") %> : <%= @user_request.requester.email %> a déposé une demande pour : <%= user_request_target_name(@user_request) %>.
+
+Voir la demande : <%= admin_dashboard_url(anchor: dom_id(@user_request)) %>
+
+Vous recevez cet email parce que vous avez activé les notifications. Les désactiver : <%= admin_dashboard_url(anchor: 'user_request_subscription_title') %>
+
+L'équipe <%= api_full_name %>
